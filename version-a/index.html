@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Slovo — Russian, step by step</title>
-  <meta name="description" content="Slovo is a complete offline-first Russian course for English speakers: lessons from A1 to C2, five skill trainers (read, write, speak, listen, distinguish), spaced-repetition flashcards, and a multi-language comparative dictionary.">
+  <title>OpenPolyglot — Russian ↔ English</title>
+  <meta name="description" content="OpenPolyglot is a complete offline-first Russian and English course and phrasebook: lessons from A1 to C2, five skill trainers, Simple Mode, spaced-repetition flashcards, and a multi-language comparative dictionary.">
   <meta name="theme-color" content="#1c2942">
   <meta name="color-scheme" content="light dark">
   <link rel="manifest" href="manifest.json">
@@ -22,7 +22,7 @@
   <a class="skip-link" id="skip-link" href="#view">Skip to main content</a>
 
   <div class="app-shell" id="app-shell">
-    <aside class="sidebar" id="sidebar" aria-label="Slovo navigation"></aside>
+    <aside class="sidebar" id="sidebar" aria-label="OpenPolyglot navigation"></aside>
     <button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="Close navigation" tabindex="-1" hidden></button>
 
     <div class="main-shell">
@@ -33,6 +33,12 @@
           <span class="net-pill" id="net-pill" role="status" aria-live="polite" title="Connection status">
             <span data-net-icon></span><span class="net-pill__online-label">Online</span><span class="net-pill__offline-label">Offline</span>
           </span>
+          <button class="chip-btn" id="mode-toggle" type="button" aria-pressed="false" title="Switch between Study Mode and Simple Mode">
+            <span class="chip-btn__glyph chip-btn__glyph--text" aria-hidden="true">M</span><span class="chip-btn__label" id="mode-toggle-label">Study</span>
+          </button>
+          <button class="chip-btn" id="direction-toggle" type="button" title="Switch learning and translation direction">
+            <span class="chip-btn__glyph chip-btn__glyph--text" aria-hidden="true">↔</span><span class="chip-btn__label" id="direction-toggle-label">EN→RU</span>
+          </button>
           <button class="chip-btn" id="stress-toggle" type="button" aria-pressed="true" title="Show or hide stress marks across the course">
             <span class="chip-btn__glyph" aria-hidden="true">á</span><span class="chip-btn__label">Stress</span>
           </button>
@@ -65,7 +71,7 @@
   <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
 
   <noscript>
-    <div class="noscript">Slovo needs JavaScript to run. Enable JavaScript in your browser and reload this page.</div>
+    <div class="noscript">OpenPolyglot needs JavaScript to run. Enable JavaScript in your browser and reload this page.</div>
   </noscript>
 </body>
 </html>

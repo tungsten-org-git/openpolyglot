@@ -81,7 +81,7 @@ const dataBootstrap = `/* ======================================================
    data are inline. It makes no network requests and runs when opened by double-click.
 
    HOW TO ADD A MODULE OR LESSON
-   Scroll to window.__SLOVO_DATA__ below. In "modules", copy a module object, give it a
+   Scroll to window.__OPENPOLYGLOT_DATA__ below. In "modules", copy a module object, give it a
    new unique id and levelId, then edit its lessons. Keep exercise ids unique. Every
    vocabulary, phrase, grammar, and exercise field is plain JSON. Save the file and
    reload; progress is stored under localStorage key "slovo.state.v1".
@@ -106,8 +106,8 @@ const dataBootstrap = `/* ======================================================
    "node scripts/build-single.mjs" to regenerate this file. The data object is embedded
    as JavaScript (not fetched), so changes made directly here survive without a rebuild.
    ============================================================================ */
-window.__SLOVO_SINGLE_FILE__ = true;
-window.__SLOVO_DATA__ = ${dataLiteral};`;
+window.__OPENPOLYGLOT_SINGLE_FILE__ = true;
+window.__OPENPOLYGLOT_DATA__ = ${dataLiteral};`;
 
 // 2. Bundle the ES modules with a pinned esbuild. The output is an IIFE and needs no imports.
 const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'slovo-build-'));

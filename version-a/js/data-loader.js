@@ -2,8 +2,8 @@
 // The rest of the app only ever sees the normalized shape
 // { meta, levels, modules, alphabet, grammar, placement, dictionary, skills }.
 export async function loadCurriculum() {
-  if (window.__SLOVO_SINGLE_FILE__ && window.__SLOVO_DATA__) {
-    return window.__SLOVO_DATA__;
+  if (window.__OPENPOLYGLOT_SINGLE_FILE__ && window.__OPENPOLYGLOT_DATA__) {
+    return window.__OPENPOLYGLOT_DATA__;
   }
 
   // Resolve data relative to the page URL; this keeps the module bundler-friendly.

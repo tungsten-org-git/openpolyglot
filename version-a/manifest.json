@@ -1,6 +1,6 @@
 {
-  "name": "Slovo — Russian, step by step",
-  "short_name": "Slovo",
+  "name": "OpenPolyglot — Russian ↔ English",
+  "short_name": "OpenPolyglot",
   "description": "A complete offline-first Russian course for English speakers, from the first Cyrillic letter to C2 nuance.",
   "id": "./",
   "start_url": "./index.html",

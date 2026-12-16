@@ -119,6 +119,10 @@ Push this repository to a **static** Space and [`index.html`](index.html) at the
 
 ## Features
 
+### Simple Mode (senior-friendly translation)
+
+- **Simple Mode** is available from the mode switcher or `?mode=simple`. It hides CEFR levels, grammar, IPA and quizzes, uses large print and oversized touch targets, and shows six phrasebook categories (health, everyday needs, emergency, family, shopping, directions). Tapping a phrase speaks it at 0.85× and opens a full-screen show card. A central microphone button provides voice lookup with fallback to category browsing.
+
 ### Five skill pillars (every CEFR level covered)
 
 - **Reading** — graded passages for A1, A2, B1, B2, C1 and C2. Every passage has stress marks, transliteration, an English translation toggle, a clickable glossary (click any dotted word for meaning, IPA, transliteration and usage note), and three comprehension questions. The existing 33-letter alphabet and phonetics guide, toggleable stress marks and transliteration remain in the top bar and the Alphabet view.

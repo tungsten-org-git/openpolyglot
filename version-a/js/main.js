@@ -21,6 +21,7 @@ import { renderSpeaking } from './views/speaking.js';
 import { renderListening } from './views/listening.js';
 import { renderDiscrimination } from './views/discrimination.js';
 import { renderDictionary } from './views/dictionary.js';
+import { renderSimple } from './views/simple.js';
 
 const APP_VERSION = '1.1.0';
 const TITLES = {
@@ -38,7 +39,8 @@ const TITLES = {
   speaking: 'Speaking',
   listening: 'Listening',
   distinguish: 'Distinguish',
-  dictionary: 'Dictionary'
+  dictionary: 'Dictionary',
+  simple: 'Simple Mode'
 };
 
 const NAV_ITEMS = [
@@ -55,6 +57,7 @@ const NAV_ITEMS = [
   { route: 'distinguish', label: 'Distinguish', icon: 'globe', href: '#/distinguish' },
   { section: 'Reference' },
   { route: 'dictionary', label: 'Dictionary', icon: 'dictionary', href: '#/dictionary' },
+  { route: 'simple', label: 'Simple Mode', icon: 'heart', href: '#/simple' },
   { route: 'alphabet', label: 'Alphabet', icon: 'type', href: '#/alphabet' },
   { route: 'grammar', label: 'Grammar', icon: 'layers', href: '#/grammar' },
   { route: 'placement', label: 'Placement', icon: 'flag', href: '#/placement' },
@@ -76,7 +79,8 @@ const ROUTES = {
   speaking: renderSpeaking,
   listening: renderListening,
   distinguish: renderDiscrimination,
-  dictionary: renderDictionary
+  dictionary: renderDictionary,
+  simple: renderSimple
 };
 
 let app = null;
@@ -189,6 +193,24 @@ function openSettings() {
     </section>
 
     <section class="settings-section">
+      <h3>${icon('heart')} Interface</h3>
+      <label class="setting-row">
+        <span class="setting-row__copy"><strong>Mode</strong><small>Study Mode shows the full course. Simple Mode shows large everyday phrases.</small></span>
+        <select class="select select--sm" data-setting="mode" aria-label="Mode">
+          <option value="study" ${settings.mode === 'study' ? 'selected' : ''}>Study</option>
+          <option value="simple" ${settings.mode === 'simple' ? 'selected' : ''}>Simple</option>
+        </select>
+      </label>
+      <label class="setting-row">
+        <span class="setting-row__copy"><strong>Direction</strong><small>English to Russian or Russian to English.</small></span>
+        <select class="select select--sm" data-setting="direction" aria-label="Direction">
+          <option value="en-ru" ${settings.direction === 'en-ru' ? 'selected' : ''}>English → Russian</option>
+          <option value="ru-en" ${settings.direction === 'ru-en' ? 'selected' : ''}>Russian → English</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="settings-section">
       <h3>${icon('globe')} Course</h3>
       <p class="settings-about">You are learning <strong>${esc(data.meta.targetLanguage.name)}</strong> from <strong>${esc(data.meta.sourceLanguage.name)}</strong> with the <strong>${esc(data.meta.name)}</strong> engine. Curriculum version ${esc(data.meta.contentVersion)} · App ${APP_VERSION}.</p>
       <div class="modal-actions modal-actions--left">
@@ -196,7 +218,7 @@ function openSettings() {
         <button type="button" class="btn btn--ghost btn--sm" data-open-alphabet>${icon('type')} Open alphabet guide</button>
       </div>
     </section>
-    <p class="modal-note">${icon('info')} Settings save automatically on this device. ${window.__SLOVO_SINGLE_FILE__ ? 'This standalone build works fully offline.' : 'The app works offline after the first visit.'}</p>
+    <p class="modal-note">${icon('info')} Settings save automatically on this device. ${window.__OPENPOLYGLOT_SINGLE_FILE__ ? 'This standalone build works fully offline.' : 'The app works offline after the first visit.'}</p>
   `;
 
   openModal({
@@ -238,6 +260,7 @@ function applySettingsToDocument() {
   const root = document.documentElement;
   root.classList.toggle('stress-hidden', !settings.stress);
   root.classList.toggle('translit-hidden', !settings.translit);
+  document.body.classList.toggle('simple-mode', settings.mode === 'simple');
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   root.dataset.theme = settings.theme === 'auto' ? (prefersDark ? 'dark' : 'light') : settings.theme;
 }
@@ -278,6 +301,11 @@ function refreshChrome() {
   stressBtn.classList.toggle('is-on', settings.stress);
   translitBtn.setAttribute('aria-pressed', String(settings.translit));
   translitBtn.classList.toggle('is-on', settings.translit);
+
+  const modeLabel = $('#mode-toggle-label');
+  if (modeLabel) modeLabel.textContent = settings.mode === 'simple' ? 'Simple' : 'Study';
+  const directionLabel = $('#direction-toggle-label');
+  if (directionLabel) directionLabel.textContent = settings.direction === 'ru-en' ? 'RU→EN' : 'EN→RU';
 
   const level = data.levels.find((item) => item.id === state.profile.activeLevel) || data.levels[0];
   const stats = levelStats(state, level);
@@ -431,6 +459,17 @@ function wireShell() {
     app.store.updateSettings({ translit: next });
     showToast(`Transliteration ${next ? 'shown' : 'hidden'}.`);
   });
+  $('#mode-toggle')?.addEventListener('click', () => {
+    const next = app.store.state.settings.mode === 'simple' ? 'study' : 'simple';
+    app.store.updateSettings({ mode: next });
+    showToast(next === 'simple' ? 'Simple Mode.' : 'Study Mode.');
+    app.navigate(next === 'simple' ? '#/simple' : '#/dashboard');
+  });
+  $('#direction-toggle')?.addEventListener('click', () => {
+    const next = app.store.state.settings.direction === 'ru-en' ? 'en-ru' : 'ru-en';
+    app.store.updateSettings({ direction: next });
+    showToast(next === 'ru-en' ? 'Russian to English.' : 'English to Russian.');
+  });
   document.addEventListener('click', (event) => {
     const speakButton = event.target.closest('[data-speak]');
     if (!speakButton) return;
@@ -465,7 +504,7 @@ function wireShell() {
 }
 
 function registerServiceWorker() {
-  if (window.__SLOVO_SINGLE_FILE__) return;
+  if (window.__OPENPOLYGLOT_SINGLE_FILE__) return;
   if (!('serviceWorker' in navigator)) return;
   const isLocalhost = ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname);
   if (window.location.protocol !== 'https:' && !(window.location.protocol === 'http:' && isLocalhost)) return;
@@ -492,7 +531,7 @@ function showFatal(error) {
 }
 
 async function boot() {
-  if (window.__SLOVO_SINGLE_FILE__ && !window.__SLOVO_LOADED__) {
+  if (window.__OPENPOLYGLOT_SINGLE_FILE__ && !window.__OPENPOLYGLOT_LOADED__) {
     // In the standalone build the bootstrap is invoked after the embedded data script runs.
   }
   let data;
@@ -504,9 +543,16 @@ async function boot() {
     return;
   }
   app = createApp(data);
-  window.__slovo = app;
+  window.__openpolyglot = app;
+  window.__openpolyglot = app;
   renderSidebar();
   wireShell();
+
+  const modeParam = new URLSearchParams(window.location.search).get('mode') || new URLSearchParams((window.location.hash.split('?')[1] || '')).get('mode');
+  if (modeParam === 'simple' || modeParam === 'study') {
+    app.store.updateSettings({ mode: modeParam });
+    if (modeParam === 'simple') app.navigate('#/simple');
+  }
   initSpeech();
   setSpeechNotifier((message) => showToast(message, 4200));
   app.store.subscribe(() => {

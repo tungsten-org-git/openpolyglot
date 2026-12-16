@@ -8,12 +8,12 @@
   "title": "Comparative dictionary",
   "intro": "Every entry gives the stressed Russian word, IPA, transliteration, part of speech, an audio trigger, translations in six languages, and a list of lookalikes, cognates, and false friends with their own IPA and audio.",
   "languages": {
-    "en": { "name": "English", "nativeName": "English", "speechLang": "en-US" },
-    "uk": { "name": "Ukrainian", "nativeName": "Українська", "speechLang": "uk-UA" },
-    "pl": { "name": "Polish", "nativeName": "Polski", "speechLang": "pl-PL" },
-    "de": { "name": "German", "nativeName": "Deutsch", "speechLang": "de-DE" },
-    "fr": { "name": "French", "nativeName": "Français", "speechLang": "fr-FR" },
-    "es": { "name": "Spanish", "nativeName": "Español", "speechLang": "es-ES" }
+    "en": { "name": "English", "nativeName": "English", "speechLang": "en-US", "scriptType": "latin", "textDirection": "ltr", "ttsLocale": "en-US" },
+    "uk": { "name": "Ukrainian", "nativeName": "Українська", "speechLang": "uk-UA", "scriptType": "cyrillic", "textDirection": "ltr", "ttsLocale": "uk-UA" },
+    "pl": { "name": "Polish", "nativeName": "Polski", "speechLang": "pl-PL", "scriptType": "latin", "textDirection": "ltr", "ttsLocale": "pl-PL" },
+    "de": { "name": "German", "nativeName": "Deutsch", "speechLang": "de-DE", "scriptType": "latin", "textDirection": "ltr", "ttsLocale": "de-DE" },
+    "fr": { "name": "French", "nativeName": "Français", "speechLang": "fr-FR", "scriptType": "latin", "textDirection": "ltr", "ttsLocale": "fr-FR" },
+    "es": { "name": "Spanish", "nativeName": "Español", "speechLang": "es-ES", "scriptType": "latin", "textDirection": "ltr", "ttsLocale": "es-ES" }
   },
   "translationOrder": ["en", "uk", "pl", "de", "fr", "es"],
   "partsOfSpeech": {

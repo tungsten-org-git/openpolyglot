@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Slovo — Russian, step by step</title>
-  <meta name="description" content="Slovo is a complete offline-first Russian course for English speakers: lessons from A1 to C2, five skill trainers (read, write, speak, listen, distinguish), spaced-repetition flashcards, and a multi-language comparative dictionary.">
+  <title>OpenPolyglot — Russian ↔ English</title>
+  <meta name="description" content="OpenPolyglot is a complete offline-first Russian and English course and phrasebook: lessons from A1 to C2, five skill trainers, Simple Mode, spaced-repetition flashcards, and a multi-language comparative dictionary.">
   <meta name="theme-color" content="#1c2942">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2324385c%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23162238%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url(%23g)%22%2F%3E%20%3Ccircle%20cx%3D%2249%22%20cy%3D%2215%22%20r%3D%226%22%20fill%3D%22%23d4513b%22%2F%3E%20%3Cpath%20d%3D%22M42%2022c-4.2-5-11-7.5-17.5-7.5C15.5%2014.5%209%2020.8%209%2029.5v5C9%2043.2%2015.5%2049.5%2024.5%2049.5c6.5%200%2013.3-2.5%2017.5-7.5%22%20fill%3D%22none%22%20stroke%3D%22%23fffdf8%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Ccircle%20cx%3D%2213%22%20cy%3D%2248%22%20r%3D%222.4%22%20fill%3D%22%23e0b25f%22%2F%3E%20%3C%2Fsvg%3E">
@@ -1511,13 +1511,153 @@ html.stress-hidden .gloss-word { border-bottom-style: solid; }
   .pillar-card, .kb__key, .speak-chip, .pair-option, .lang-btn { transition: none; }
 }
 
+/* Simple Mode: large print, high contrast, oversized targets */
+body.simple-mode {
+  font-size: 18px;
+}
+body.simple-mode .view {
+  font-size: 1.05rem;
+}
+.simple-home {
+  display: grid;
+  gap: 1.2rem;
+}
+.simple-home__head h1 {
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.8rem);
+}
+.simple-mic-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: 1.2rem;
+  border-radius: 20px;
+  background: var(--surface, #fffdf9);
+  border: 1px solid var(--line);
+}
+.simple-mic-btn {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.simple-mic-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.simple-mic-btn.is-listening {
+  animation: simple-pulse 1.2s ease-in-out infinite;
+}
+@keyframes simple-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+.simple-mic-status {
+  text-align: center;
+  font-size: 1.05rem;
+  max-width: 42ch;
+}
+.simple-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.simple-category-btn {
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface, #fffdf9);
+  font-size: 1rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+.simple-category-btn.is-active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.simple-phrases {
+  display: grid;
+  gap: 0.75rem;
+}
+.simple-phrase-card {
+  text-align: left;
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface, #fffdf9);
+  cursor: pointer;
+  display: grid;
+  gap: 0.35rem;
+}
+.simple-phrase-card__source {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.simple-phrase-card__target {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.simple-phrase-card__translit {
+  font-style: italic;
+  color: var(--muted);
+}
+.simple-show-card {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #111;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+}
+.simple-show-card__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  cursor: pointer;
+}
+.simple-show-card__text {
+  font-size: clamp(2.4rem, 2rem + 4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.simple-show-card__translit {
+  margin-top: 1rem;
+  font-size: 1.4rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.75);
+}
+.simple-show-card__source {
+  margin-top: 1.5rem;
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.7);
+}
+
   </style>
 </head>
 <body>
   <a class="skip-link" id="skip-link" href="#view">Skip to main content</a>
 
   <div class="app-shell" id="app-shell">
-    <aside class="sidebar" id="sidebar" aria-label="Slovo navigation"></aside>
+    <aside class="sidebar" id="sidebar" aria-label="OpenPolyglot navigation"></aside>
     <button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="Close navigation" tabindex="-1" hidden></button>
 
     <div class="main-shell">
@@ -1528,6 +1668,12 @@ html.stress-hidden .gloss-word { border-bottom-style: solid; }
           <span class="net-pill" id="net-pill" role="status" aria-live="polite" title="Connection status">
             <span data-net-icon></span><span class="net-pill__online-label">Online</span><span class="net-pill__offline-label">Offline</span>
           </span>
+          <button class="chip-btn" id="mode-toggle" type="button" aria-pressed="false" title="Switch between Study Mode and Simple Mode">
+            <span class="chip-btn__glyph chip-btn__glyph--text" aria-hidden="true">M</span><span class="chip-btn__label" id="mode-toggle-label">Study</span>
+          </button>
+          <button class="chip-btn" id="direction-toggle" type="button" title="Switch learning and translation direction">
+            <span class="chip-btn__glyph chip-btn__glyph--text" aria-hidden="true">↔</span><span class="chip-btn__label" id="direction-toggle-label">EN→RU</span>
+          </button>
           <button class="chip-btn" id="stress-toggle" type="button" aria-pressed="true" title="Show or hide stress marks across the course">
             <span class="chip-btn__glyph" aria-hidden="true">á</span><span class="chip-btn__label">Stress</span>
           </button>
@@ -1560,7 +1706,7 @@ html.stress-hidden .gloss-word { border-bottom-style: solid; }
   <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
 
   <noscript>
-    <div class="noscript">Slovo needs JavaScript to run. Enable JavaScript in your browser and reload this page.</div>
+    <div class="noscript">OpenPolyglot needs JavaScript to run. Enable JavaScript in your browser and reload this page.</div>
   </noscript>
 <script>
 /* ============================================================================
@@ -1570,7 +1716,7 @@ html.stress-hidden .gloss-word { border-bottom-style: solid; }
    data are inline. It makes no network requests and runs when opened by double-click.
 
    HOW TO ADD A MODULE OR LESSON
-   Scroll to window.__SLOVO_DATA__ below. In "modules", copy a module object, give it a
+   Scroll to window.__OPENPOLYGLOT_DATA__ below. In "modules", copy a module object, give it a
    new unique id and levelId, then edit its lessons. Keep exercise ids unique. Every
    vocabulary, phrase, grammar, and exercise field is plain JSON. Save the file and
    reload; progress is stored under localStorage key "slovo.state.v1".
@@ -1595,18 +1741,22 @@ html.stress-hidden .gloss-word { border-bottom-style: solid; }
    "node scripts/build-single.mjs" to regenerate this file. The data object is embedded
    as JavaScript (not fetched), so changes made directly here survive without a rebuild.
    ============================================================================ */
-window.__SLOVO_SINGLE_FILE__ = true;
-window.__SLOVO_DATA__ = {
+window.__OPENPOLYGLOT_SINGLE_FILE__ = true;
+window.__OPENPOLYGLOT_DATA__ = {
   /* Course settings: name, languages, speech code, direction, level order. */
   "meta":   {
-    "id": "slovo-ru-en",
-    "name": "Slovo",
-    "tagline": "Russian, step by step",
-    "description": "A complete offline-first Russian course for English speakers, from the first Cyrillic letter to C2 nuance.",
+    "id": "openpolyglot-ru-en",
+    "name": "OpenPolyglot",
+    "tagline": "Russian ↔ English, step by step",
+    "description": "A complete offline-first Russian and English course and phrasebook, from the first Cyrillic letter to C2 nuance.",
     "contentVersion": "2027.01",
     "sourceLanguage": {
       "code": "en",
-      "name": "English"
+      "name": "English",
+      "nativeName": "English",
+      "scriptType": "latin",
+      "textDirection": "ltr",
+      "ttsLocale": "en-US"
     },
     "targetLanguage": {
       "code": "ru",
@@ -1614,7 +1764,11 @@ window.__SLOVO_DATA__ = {
       "nativeName": "Русский язык",
       "speechLang": "ru-RU",
       "direction": "ltr",
-      "alphabetName": "Cyrillic"
+      "alphabetName": "Cyrillic",
+      "scriptType": "cyrillic",
+      "textDirection": "ltr",
+      "ttsLocale": "ru-RU",
+      "stressMark": "combining acute accent (U+0301)"
     },
     "contentFiles": {
       "alphabet": "alphabet.json",
@@ -13040,32 +13194,50 @@ window.__SLOVO_DATA__ = {
       "en": {
         "name": "English",
         "nativeName": "English",
-        "speechLang": "en-US"
+        "speechLang": "en-US",
+        "scriptType": "latin",
+        "textDirection": "ltr",
+        "ttsLocale": "en-US"
       },
       "uk": {
         "name": "Ukrainian",
         "nativeName": "Українська",
-        "speechLang": "uk-UA"
+        "speechLang": "uk-UA",
+        "scriptType": "cyrillic",
+        "textDirection": "ltr",
+        "ttsLocale": "uk-UA"
       },
       "pl": {
         "name": "Polish",
         "nativeName": "Polski",
-        "speechLang": "pl-PL"
+        "speechLang": "pl-PL",
+        "scriptType": "latin",
+        "textDirection": "ltr",
+        "ttsLocale": "pl-PL"
       },
       "de": {
         "name": "German",
         "nativeName": "Deutsch",
-        "speechLang": "de-DE"
+        "speechLang": "de-DE",
+        "scriptType": "latin",
+        "textDirection": "ltr",
+        "ttsLocale": "de-DE"
       },
       "fr": {
         "name": "French",
         "nativeName": "Français",
-        "speechLang": "fr-FR"
+        "speechLang": "fr-FR",
+        "scriptType": "latin",
+        "textDirection": "ltr",
+        "ttsLocale": "fr-FR"
       },
       "es": {
         "name": "Spanish",
         "nativeName": "Español",
-        "speechLang": "es-ES"
+        "speechLang": "es-ES",
+        "scriptType": "latin",
+        "textDirection": "ltr",
+        "ttsLocale": "es-ES"
       }
     },
     "translationOrder": [
@@ -18939,6 +19111,233 @@ window.__SLOVO_DATA__ = {
           ]
         }
       ]
+    },
+    "simple": {
+      "intro": "Large-print phrases for quick everyday communication. Tap a phrase to hear it and to show a full-screen card.",
+      "categories": [
+        {
+          "id": "health",
+          "icon": "heart",
+          "title": "Health & medical",
+          "phrases": [
+            {
+              "id": "h-1",
+              "ru": "Мне нужен врач.",
+              "translit": "Mne nuzhen vrach.",
+              "en": "I need a doctor."
+            },
+            {
+              "id": "h-2",
+              "ru": "У меня болит голова.",
+              "translit": "U menya bolit golova.",
+              "en": "I have a headache."
+            },
+            {
+              "id": "h-3",
+              "ru": "Где ближайшая аптека?",
+              "translit": "Gde blizhayshaya apteka?",
+              "en": "Where is the nearest pharmacy?"
+            },
+            {
+              "id": "h-4",
+              "ru": "У меня аллергия на пенициллин.",
+              "translit": "U menya allergiya na penitsillin.",
+              "en": "I am allergic to penicillin."
+            },
+            {
+              "id": "h-5",
+              "ru": "Пожалуйста, вызовите скорую.",
+              "translit": "Pozhaluysta, vyzovite skoruyu.",
+              "en": "Please call an ambulance."
+            }
+          ]
+        },
+        {
+          "id": "everyday",
+          "icon": "coffee",
+          "title": "Everyday needs",
+          "phrases": [
+            {
+              "id": "e-1",
+              "ru": "Где туалет?",
+              "translit": "Gde tualet?",
+              "en": "Where is the toilet?"
+            },
+            {
+              "id": "e-2",
+              "ru": "Сколько это стоит?",
+              "translit": "Skol'ko eto stoit?",
+              "en": "How much does this cost?"
+            },
+            {
+              "id": "e-3",
+              "ru": "Я не понимаю.",
+              "translit": "Ya ne ponimayu.",
+              "en": "I do not understand."
+            },
+            {
+              "id": "e-4",
+              "ru": "Говорите, пожалуйста, медленнее.",
+              "translit": "Govorite, pozhaluysta, medlennee.",
+              "en": "Please speak more slowly."
+            },
+            {
+              "id": "e-5",
+              "ru": "Спасибо, всё хорошо.",
+              "translit": "Spasibo, vsyo khorosho.",
+              "en": "Thank you, everything is fine."
+            }
+          ]
+        },
+        {
+          "id": "emergency",
+          "icon": "zap",
+          "title": "Emergency & help",
+          "phrases": [
+            {
+              "id": "em-1",
+              "ru": "Помогите!",
+              "translit": "Pomogite!",
+              "en": "Help!"
+            },
+            {
+              "id": "em-2",
+              "ru": "Вызовите полицию.",
+              "translit": "Vyzovite politsiyu.",
+              "en": "Call the police."
+            },
+            {
+              "id": "em-3",
+              "ru": "Я потерялся.",
+              "translit": "Ya poteryalsya.",
+              "en": "I am lost."
+            },
+            {
+              "id": "em-4",
+              "ru": "Мне нужна помощь.",
+              "translit": "Mne nuzhna pomoshch'.",
+              "en": "I need help."
+            },
+            {
+              "id": "em-5",
+              "ru": "Пожар!",
+              "translit": "Pozhar!",
+              "en": "Fire!"
+            }
+          ]
+        },
+        {
+          "id": "family",
+          "icon": "home",
+          "title": "Family",
+          "phrases": [
+            {
+              "id": "f-1",
+              "ru": "Это моя дочь.",
+              "translit": "Eto moya doch'.",
+              "en": "This is my daughter."
+            },
+            {
+              "id": "f-2",
+              "ru": "Это мой сын.",
+              "translit": "Eto moy syn.",
+              "en": "This is my son."
+            },
+            {
+              "id": "f-3",
+              "ru": "У меня двое детей.",
+              "translit": "U menya dvoye detey.",
+              "en": "I have two children."
+            },
+            {
+              "id": "f-4",
+              "ru": "Моя жена не говорит по-английски.",
+              "translit": "Moya zhena ne govorit po-angliyski.",
+              "en": "My wife does not speak English."
+            },
+            {
+              "id": "f-5",
+              "ru": "Мой муж работает здесь.",
+              "translit": "Moy muzh rabotaet zdes'.",
+              "en": "My husband works here."
+            }
+          ]
+        },
+        {
+          "id": "shopping",
+          "icon": "briefcase",
+          "title": "Shopping",
+          "phrases": [
+            {
+              "id": "sh-1",
+              "ru": "Можно посмотреть?",
+              "translit": "Mozhno posmotret'?",
+              "en": "May I look?"
+            },
+            {
+              "id": "sh-2",
+              "ru": "Это слишком дорого.",
+              "translit": "Eto slishkom dorogo.",
+              "en": "That is too expensive."
+            },
+            {
+              "id": "sh-3",
+              "ru": "Есть ли скидка?",
+              "translit": "Yest' li skidka?",
+              "en": "Is there a discount?"
+            },
+            {
+              "id": "sh-4",
+              "ru": "Я возьму это.",
+              "translit": "Ya voz'mu eto.",
+              "en": "I will take this."
+            },
+            {
+              "id": "sh-5",
+              "ru": "Где касса?",
+              "translit": "Gde kassa?",
+              "en": "Where is the checkout?"
+            }
+          ]
+        },
+        {
+          "id": "directions",
+          "icon": "map",
+          "title": "Directions",
+          "phrases": [
+            {
+              "id": "d-1",
+              "ru": "Как пройти к метро?",
+              "translit": "Kak proyti k metro?",
+              "en": "How do I get to the metro?"
+            },
+            {
+              "id": "d-2",
+              "ru": "Налево.",
+              "translit": "Nalevo.",
+              "en": "To the left."
+            },
+            {
+              "id": "d-3",
+              "ru": "Направо.",
+              "translit": "Napravo.",
+              "en": "To the right."
+            },
+            {
+              "id": "d-4",
+              "ru": "Прямо.",
+              "translit": "Pryamo.",
+              "en": "Straight ahead."
+            },
+            {
+              "id": "d-5",
+              "ru": "Где остановка автобуса?",
+              "translit": "Gde ostanovka avtobusa?",
+              "en": "Where is the bus stop?"
+            }
+          ]
+        }
+      ]
     }
   }
 };
@@ -18951,8 +19350,8 @@ window.__SLOVO_DATA__ = {
 (() => {
   // version-a/js/data-loader.js
   async function loadCurriculum() {
-    if (window.__SLOVO_SINGLE_FILE__ && window.__SLOVO_DATA__) {
-      return window.__SLOVO_DATA__;
+    if (window.__OPENPOLYGLOT_SINGLE_FILE__ && window.__OPENPOLYGLOT_DATA__) {
+      return window.__OPENPOLYGLOT_DATA__;
     }
     const base = new URL("./data/", document.baseURI);
     const loadJson = async (path) => {
@@ -19158,8 +19557,8 @@ window.__SLOVO_DATA__ = {
   }
 
   // version-a/js/core/store.js
-  var STORAGE_KEY = "slovo.state.v1";
-  var BACKUP_APP = "slovo";
+  var STORAGE_KEY = "openpolyglot.state.v1";
+  var BACKUP_APP = "openpolyglot";
   function defaultState() {
     return {
       version: 1,
@@ -19171,7 +19570,9 @@ window.__SLOVO_DATA__ = {
         rate: 0.9,
         theme: "light",
         dailyGoal: 50,
-        flashcardDirection: "en-ru"
+        flashcardDirection: "en-ru",
+        mode: "study",
+        direction: "en-ru"
       },
       profile: {
         activeLevel: "a1",
@@ -19219,6 +19620,8 @@ window.__SLOVO_DATA__ = {
     s.theme = ["light", "dark", "auto"].includes(s.theme) ? s.theme : "light";
     s.dailyGoal = [30, 50, 75, 100].includes(Number(s.dailyGoal)) ? Number(s.dailyGoal) : 50;
     s.flashcardDirection = ["en-ru", "ru-en"].includes(s.flashcardDirection) ? s.flashcardDirection : "en-ru";
+    s.mode = ["study", "simple"].includes(s.mode) ? s.mode : "study";
+    s.direction = ["en-ru", "ru-en"].includes(s.direction) ? s.direction : "en-ru";
     const p = state.profile;
     p.activeLevel = levelIds.includes(p.activeLevel) ? p.activeLevel : levelIds[0] || "a1";
     p.unlockedLevelIndex = Math.min(Math.max(0, Math.floor(toNumber(p.unlockedLevelIndex, 0))), Math.max(0, levelIds.length - 1));
@@ -19477,7 +19880,7 @@ window.__SLOVO_DATA__ = {
           throw new Error("That file is not valid JSON.");
         }
         if (!isPlainObject(parsed) || parsed.app !== BACKUP_APP || parsed.version !== 1 || !isPlainObject(parsed.state)) {
-          throw new Error("That file is not a Slovo progress backup.");
+          throw new Error("That file is not an OpenPolyglot progress backup.");
         }
         const next = normalizeState(parsed.state, data);
         state = next;
@@ -21502,7 +21905,7 @@ window.__SLOVO_DATA__ = {
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = `slovo-progress-${today}.json`;
+        link.download = `openpolyglot-progress-${today}.json`;
         document.body.appendChild(link);
         link.click();
         link.remove();
@@ -23515,6 +23918,150 @@ window.__SLOVO_DATA__ = {
     };
   }
 
+  // version-a/js/views/simple.js
+  function phraseParts(app2, phrase) {
+    const direction = app2.store.state.settings.direction === "ru-en" ? "ru-en" : "en-ru";
+    const ruText = phrase.ru;
+    const enText = phrase.en;
+    if (direction === "ru-en") {
+      return { sourceText: ruText, targetText: enText, sourceLang: "ru-RU", targetLang: "en-US", translit: phrase.translit, sourceIsRussian: true };
+    }
+    return { sourceText: enText, targetText: ruText, sourceLang: "en-US", targetLang: "ru-RU", translit: phrase.translit, sourceIsRussian: false };
+  }
+  function showCard(app2, parts) {
+    const root = document.getElementById("modal-root");
+    if (!root) return;
+    root.innerHTML = `<div class="simple-show-card" role="dialog" aria-modal="true" aria-label="Show card">
+    <button type="button" class="simple-show-card__close" data-simple-close aria-label="Close card">${icon("x")}</button>
+    <div class="simple-show-card__text">${esc(parts.targetText)}</div>
+    ${parts.translit ? `<div class="simple-show-card__translit">${esc(parts.translit)}</div>` : ""}
+    <div class="simple-show-card__source">${esc(parts.sourceText)}</div>
+  </div>`;
+    document.body.classList.add("modal-open");
+    root.querySelector("[data-simple-close]")?.addEventListener("click", () => {
+      root.innerHTML = "";
+      document.body.classList.remove("modal-open");
+    });
+  }
+  function renderSimple(app2) {
+    const { data, store, view } = app2;
+    const simple = data.skills?.simple;
+    if (!simple?.categories?.length) {
+      view.innerHTML = `<div class="empty-state"><div class="empty-state__icon">${icon("info", "icon icon--lg")}</div><h1>Simple Mode is empty</h1><p class="lead">Add phrases to skills.json to populate it.</p></div>`;
+      return null;
+    }
+    let selectedCategory = simple.categories[0].id;
+    let recognitionController = null;
+    let listening = false;
+    function render() {
+      const category = simple.categories.find((item) => item.id === selectedCategory) || simple.categories[0];
+      const settings = store.state.settings;
+      const rate = 0.85;
+      const voiceAvailable = isRecognitionSupported() && isOnline();
+      view.innerHTML = `
+      <section class="simple-home">
+        <div class="simple-home__head">
+          <p class="eyebrow">${icon("heart")} Simple Mode</p>
+          <h1>Tap to speak and show</h1>
+          <p class="lead">Large phrases for everyday use. Tap any card to hear it and to show a full-screen card.</p>
+        </div>
+
+        <div class="simple-mic-card">
+          <button type="button" class="simple-mic-btn ${listening ? "is-listening" : ""}" id="simple-mic" aria-label="Voice lookup" ${voiceAvailable ? "" : "disabled"}>
+            ${icon("mic", "icon icon--xl")}
+          </button>
+          <div class="simple-mic-status" id="simple-mic-status">
+            ${voiceAvailable ? listening ? "Listening\u2026" : "Tap the microphone and say a phrase." : "Voice lookup needs a browser with speech recognition and a connection. Use the categories below."}
+          </div>
+        </div>
+
+        <div class="simple-categories" role="tablist" aria-label="Phrase categories">
+          ${simple.categories.map((item) => `<button type="button" class="simple-category-btn ${item.id === selectedCategory ? "is-active" : ""}" data-simple-category="${esc(item.id)}" role="tab" aria-selected="${item.id === selectedCategory}">${icon(item.icon)}<span>${esc(item.title)}</span></button>`).join("")}
+        </div>
+
+        <div class="simple-phrases">
+          ${category.phrases.map((phrase) => {
+        const parts = phraseParts(app2, phrase);
+        return `<button type="button" class="simple-phrase-card" data-simple-phrase="${esc(phrase.id)}" data-category="${esc(category.id)}">
+              <span class="simple-phrase-card__source">${esc(parts.sourceText)}</span>
+              <span class="simple-phrase-card__target">${esc(parts.targetText)}</span>
+              ${parts.translit ? `<span class="simple-phrase-card__translit">${esc(parts.translit)}</span>` : ""}
+            </button>`;
+      }).join("")}
+        </div>
+      </section>
+    `;
+      view.querySelectorAll("[data-simple-category]").forEach((button) => {
+        button.addEventListener("click", () => {
+          selectedCategory = button.dataset.simpleCategory;
+          render();
+        });
+      });
+      view.querySelectorAll("[data-simple-phrase]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const phrase = category.phrases.find((item) => item.id === button.dataset.simplePhrase);
+          if (!phrase) return;
+          const parts = phraseParts(app2, phrase);
+          speak(parts.targetText, { lang: parts.targetLang, rate, enabled: settings.sound });
+          showCard(app2, parts);
+        });
+      });
+      const micButton = view.querySelector("#simple-mic");
+      if (micButton && voiceAvailable) {
+        micButton.addEventListener("click", () => {
+          if (listening) {
+            recognitionController?.stop?.();
+            return;
+          }
+          listening = true;
+          render();
+          const sourceLang = app2.store.state.settings.direction === "ru-en" ? "ru-RU" : "en-US";
+          recognitionController = startRecognition({
+            lang: sourceLang,
+            onResult(transcript) {
+              const heard = normalizeSpeech(transcript).toLowerCase();
+              let best = null;
+              for (const currentCategory of simple.categories) {
+                for (const phrase of currentCategory.phrases) {
+                  const parts = phraseParts(app2, phrase);
+                  const source = normalizeSpeech(parts.sourceText).toLowerCase();
+                  if (heard && (source.includes(heard) || heard.includes(source.split(" ")[0]))) {
+                    best = { phrase, parts };
+                    break;
+                  }
+                }
+                if (best) break;
+              }
+              if (best) {
+                app2.showToast("Found a matching phrase.");
+                speak(best.parts.targetText, { lang: best.parts.targetLang, rate: 0.85, enabled: app2.store.state.settings.sound });
+                showCard(app2, best.parts);
+              } else {
+                app2.showToast("No matching phrase found. Try the categories below.");
+              }
+            },
+            onError(error) {
+              app2.showToast(error.message || "Voice lookup stopped.");
+            },
+            onEnd() {
+              listening = false;
+              recognitionController = null;
+              render();
+            }
+          });
+          if (!recognitionController) {
+            listening = false;
+            render();
+          }
+        });
+      }
+    }
+    render();
+    return () => {
+      recognitionController?.abort?.();
+    };
+  }
+
   // version-a/js/main.js
   var APP_VERSION = "1.1.0";
   var TITLES = {
@@ -23532,7 +24079,8 @@ window.__SLOVO_DATA__ = {
     speaking: "Speaking",
     listening: "Listening",
     distinguish: "Distinguish",
-    dictionary: "Dictionary"
+    dictionary: "Dictionary",
+    simple: "Simple Mode"
   };
   var NAV_ITEMS = [
     { section: "Learn" },
@@ -23548,6 +24096,7 @@ window.__SLOVO_DATA__ = {
     { route: "distinguish", label: "Distinguish", icon: "globe", href: "#/distinguish" },
     { section: "Reference" },
     { route: "dictionary", label: "Dictionary", icon: "dictionary", href: "#/dictionary" },
+    { route: "simple", label: "Simple Mode", icon: "heart", href: "#/simple" },
     { route: "alphabet", label: "Alphabet", icon: "type", href: "#/alphabet" },
     { route: "grammar", label: "Grammar", icon: "layers", href: "#/grammar" },
     { route: "placement", label: "Placement", icon: "flag", href: "#/placement" },
@@ -23568,7 +24117,8 @@ window.__SLOVO_DATA__ = {
     speaking: renderSpeaking,
     listening: renderListening,
     distinguish: renderDiscrimination,
-    dictionary: renderDictionary
+    dictionary: renderDictionary,
+    simple: renderSimple
   };
   var app = null;
   var currentCleanup = null;
@@ -23675,6 +24225,24 @@ window.__SLOVO_DATA__ = {
     </section>
 
     <section class="settings-section">
+      <h3>${icon("heart")} Interface</h3>
+      <label class="setting-row">
+        <span class="setting-row__copy"><strong>Mode</strong><small>Study Mode shows the full course. Simple Mode shows large everyday phrases.</small></span>
+        <select class="select select--sm" data-setting="mode" aria-label="Mode">
+          <option value="study" ${settings.mode === "study" ? "selected" : ""}>Study</option>
+          <option value="simple" ${settings.mode === "simple" ? "selected" : ""}>Simple</option>
+        </select>
+      </label>
+      <label class="setting-row">
+        <span class="setting-row__copy"><strong>Direction</strong><small>English to Russian or Russian to English.</small></span>
+        <select class="select select--sm" data-setting="direction" aria-label="Direction">
+          <option value="en-ru" ${settings.direction === "en-ru" ? "selected" : ""}>English \u2192 Russian</option>
+          <option value="ru-en" ${settings.direction === "ru-en" ? "selected" : ""}>Russian \u2192 English</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="settings-section">
       <h3>${icon("globe")} Course</h3>
       <p class="settings-about">You are learning <strong>${esc(data.meta.targetLanguage.name)}</strong> from <strong>${esc(data.meta.sourceLanguage.name)}</strong> with the <strong>${esc(data.meta.name)}</strong> engine. Curriculum version ${esc(data.meta.contentVersion)} \xB7 App ${APP_VERSION}.</p>
       <div class="modal-actions modal-actions--left">
@@ -23682,7 +24250,7 @@ window.__SLOVO_DATA__ = {
         <button type="button" class="btn btn--ghost btn--sm" data-open-alphabet>${icon("type")} Open alphabet guide</button>
       </div>
     </section>
-    <p class="modal-note">${icon("info")} Settings save automatically on this device. ${window.__SLOVO_SINGLE_FILE__ ? "This standalone build works fully offline." : "The app works offline after the first visit."}</p>
+    <p class="modal-note">${icon("info")} Settings save automatically on this device. ${window.__OPENPOLYGLOT_SINGLE_FILE__ ? "This standalone build works fully offline." : "The app works offline after the first visit."}</p>
   `;
     openModal({
       title: "Settings",
@@ -23722,6 +24290,7 @@ window.__SLOVO_DATA__ = {
     const root = document.documentElement;
     root.classList.toggle("stress-hidden", !settings.stress);
     root.classList.toggle("translit-hidden", !settings.translit);
+    document.body.classList.toggle("simple-mode", settings.mode === "simple");
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = settings.theme === "auto" ? prefersDark ? "dark" : "light" : settings.theme;
   }
@@ -23760,6 +24329,10 @@ window.__SLOVO_DATA__ = {
     stressBtn.classList.toggle("is-on", settings.stress);
     translitBtn.setAttribute("aria-pressed", String(settings.translit));
     translitBtn.classList.toggle("is-on", settings.translit);
+    const modeLabel = $("#mode-toggle-label");
+    if (modeLabel) modeLabel.textContent = settings.mode === "simple" ? "Simple" : "Study";
+    const directionLabel = $("#direction-toggle-label");
+    if (directionLabel) directionLabel.textContent = settings.direction === "ru-en" ? "RU\u2192EN" : "EN\u2192RU";
     const level = data.levels.find((item) => item.id === state.profile.activeLevel) || data.levels[0];
     const stats = levelStats(state, level);
     const widget = $("#sidebar-level");
@@ -23904,6 +24477,17 @@ window.__SLOVO_DATA__ = {
       app.store.updateSettings({ translit: next });
       showToast(`Transliteration ${next ? "shown" : "hidden"}.`);
     });
+    $("#mode-toggle")?.addEventListener("click", () => {
+      const next = app.store.state.settings.mode === "simple" ? "study" : "simple";
+      app.store.updateSettings({ mode: next });
+      showToast(next === "simple" ? "Simple Mode." : "Study Mode.");
+      app.navigate(next === "simple" ? "#/simple" : "#/dashboard");
+    });
+    $("#direction-toggle")?.addEventListener("click", () => {
+      const next = app.store.state.settings.direction === "ru-en" ? "en-ru" : "ru-en";
+      app.store.updateSettings({ direction: next });
+      showToast(next === "ru-en" ? "Russian to English." : "English to Russian.");
+    });
     document.addEventListener("click", (event) => {
       const speakButton = event.target.closest("[data-speak]");
       if (!speakButton) return;
@@ -23937,7 +24521,7 @@ window.__SLOVO_DATA__ = {
     }
   }
   function registerServiceWorker() {
-    if (window.__SLOVO_SINGLE_FILE__) return;
+    if (window.__OPENPOLYGLOT_SINGLE_FILE__) return;
     if (!("serviceWorker" in navigator)) return;
     const isLocalhost = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
     if (window.location.protocol !== "https:" && !(window.location.protocol === "http:" && isLocalhost)) return;
@@ -23960,7 +24544,7 @@ window.__SLOVO_DATA__ = {
   </div>`;
   }
   async function boot() {
-    if (window.__SLOVO_SINGLE_FILE__ && !window.__SLOVO_LOADED__) {
+    if (window.__OPENPOLYGLOT_SINGLE_FILE__ && !window.__OPENPOLYGLOT_LOADED__) {
     }
     let data;
     try {
@@ -23971,9 +24555,15 @@ window.__SLOVO_DATA__ = {
       return;
     }
     app = createApp(data);
-    window.__slovo = app;
+    window.__openpolyglot = app;
+    window.__openpolyglot = app;
     renderSidebar();
     wireShell();
+    const modeParam = new URLSearchParams(window.location.search).get("mode") || new URLSearchParams(window.location.hash.split("?")[1] || "").get("mode");
+    if (modeParam === "simple" || modeParam === "study") {
+      app.store.updateSettings({ mode: modeParam });
+      if (modeParam === "simple") app.navigate("#/simple");
+    }
     initSpeech();
     setSpeechNotifier((message) => showToast(message, 4200));
     app.store.subscribe(() => {

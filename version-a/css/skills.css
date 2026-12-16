@@ -343,3 +343,143 @@ html.stress-hidden .gloss-word { border-bottom-style: solid; }
   .rec-pulse { animation: none; }
   .pillar-card, .kb__key, .speak-chip, .pair-option, .lang-btn { transition: none; }
 }
+
+/* Simple Mode: large print, high contrast, oversized targets */
+body.simple-mode {
+  font-size: 18px;
+}
+body.simple-mode .view {
+  font-size: 1.05rem;
+}
+.simple-home {
+  display: grid;
+  gap: 1.2rem;
+}
+.simple-home__head h1 {
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.8rem);
+}
+.simple-mic-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: 1.2rem;
+  border-radius: 20px;
+  background: var(--surface, #fffdf9);
+  border: 1px solid var(--line);
+}
+.simple-mic-btn {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.simple-mic-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.simple-mic-btn.is-listening {
+  animation: simple-pulse 1.2s ease-in-out infinite;
+}
+@keyframes simple-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+.simple-mic-status {
+  text-align: center;
+  font-size: 1.05rem;
+  max-width: 42ch;
+}
+.simple-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.simple-category-btn {
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface, #fffdf9);
+  font-size: 1rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+.simple-category-btn.is-active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.simple-phrases {
+  display: grid;
+  gap: 0.75rem;
+}
+.simple-phrase-card {
+  text-align: left;
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface, #fffdf9);
+  cursor: pointer;
+  display: grid;
+  gap: 0.35rem;
+}
+.simple-phrase-card__source {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.simple-phrase-card__target {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.simple-phrase-card__translit {
+  font-style: italic;
+  color: var(--muted);
+}
+.simple-show-card {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #111;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+}
+.simple-show-card__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  cursor: pointer;
+}
+.simple-show-card__text {
+  font-size: clamp(2.4rem, 2rem + 4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.simple-show-card__translit {
+  margin-top: 1rem;
+  font-size: 1.4rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.75);
+}
+.simple-show-card__source {
+  margin-top: 1.5rem;
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.7);
+}

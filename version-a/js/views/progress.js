@@ -122,7 +122,7 @@ export function renderProgress(app) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `slovo-progress-${today}.json`;
+      link.download = `openpolyglot-progress-${today}.json`;
       document.body.appendChild(link);
       link.click();
       link.remove();

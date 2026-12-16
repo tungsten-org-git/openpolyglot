@@ -3,8 +3,8 @@
 import { dayKey, shiftDayKey } from './utils.js';
 import { lessonCardIds, newCardState, scheduleCard } from './srs.js';
 
-export const STORAGE_KEY = 'slovo.state.v1';
-export const BACKUP_APP = 'slovo';
+export const STORAGE_KEY = 'openpolyglot.state.v1';
+export const BACKUP_APP = 'openpolyglot';
 
 export function defaultState() {
   return {
@@ -17,7 +17,9 @@ export function defaultState() {
       rate: 0.9,
       theme: 'light',
       dailyGoal: 50,
-      flashcardDirection: 'en-ru'
+      flashcardDirection: 'en-ru',
+      mode: 'study',
+      direction: 'en-ru'
     },
     profile: {
       activeLevel: 'a1',
@@ -71,6 +73,8 @@ function normalizeState(raw, data) {
   s.theme = ['light', 'dark', 'auto'].includes(s.theme) ? s.theme : 'light';
   s.dailyGoal = [30, 50, 75, 100].includes(Number(s.dailyGoal)) ? Number(s.dailyGoal) : 50;
   s.flashcardDirection = ['en-ru', 'ru-en'].includes(s.flashcardDirection) ? s.flashcardDirection : 'en-ru';
+  s.mode = ['study', 'simple'].includes(s.mode) ? s.mode : 'study';
+  s.direction = ['en-ru', 'ru-en'].includes(s.direction) ? s.direction : 'en-ru';
 
   const p = state.profile;
   p.activeLevel = levelIds.includes(p.activeLevel) ? p.activeLevel : levelIds[0] || 'a1';
@@ -352,7 +356,7 @@ export function createStore(data) {
         throw new Error('That file is not valid JSON.');
       }
       if (!isPlainObject(parsed) || parsed.app !== BACKUP_APP || parsed.version !== 1 || !isPlainObject(parsed.state)) {
-        throw new Error('That file is not a Slovo progress backup.');
+        throw new Error('That file is not an OpenPolyglot progress backup.');
       }
       const next = normalizeState(parsed.state, data);
       state = next;

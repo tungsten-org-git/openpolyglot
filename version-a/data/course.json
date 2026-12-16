@@ -6,19 +6,23 @@
     "addALanguagePair": "Change meta.targetLanguage (code, name, nativeName, speechLang, direction) and meta.sourceLanguage, then replace the JSON content (alphabet, grammar, placement, levels, dictionary, skills). The dictionary and skill trainers read their language lists (dictionary.languages, dictionary.translationOrder, skills.discrimination.languages) from JSON, so the UI adapts without code changes. Every item uses language-neutral keys: target = text in the language being learned, source = text in the learner's language, translit = optional romanisation. The engine never hard-codes Russian letters or words. Set targetLanguage.speechLang to the BCP-47 voice code you want Web Speech to use. For right-to-left targets set targetLanguage.direction to rtl. Add stress marks to target text if the language uses them; the Stress marks setting removes combining acute accents (U+0301) for display."
   },
   "meta": {
-    "id": "slovo-ru-en",
-    "name": "Slovo",
-    "tagline": "Russian, step by step",
-    "description": "A complete offline-first Russian course for English speakers, from the first Cyrillic letter to C2 nuance.",
+    "id": "openpolyglot-ru-en",
+    "name": "OpenPolyglot",
+    "tagline": "Russian ↔ English, step by step",
+    "description": "A complete offline-first Russian and English course and phrasebook, from the first Cyrillic letter to C2 nuance.",
     "contentVersion": "2027.01",
-    "sourceLanguage": { "code": "en", "name": "English" },
+    "sourceLanguage": { "code": "en", "name": "English", "nativeName": "English", "scriptType": "latin", "textDirection": "ltr", "ttsLocale": "en-US" },
     "targetLanguage": {
       "code": "ru",
       "name": "Russian",
       "nativeName": "Русский язык",
       "speechLang": "ru-RU",
       "direction": "ltr",
-      "alphabetName": "Cyrillic"
+      "alphabetName": "Cyrillic",
+      "scriptType": "cyrillic",
+      "textDirection": "ltr",
+      "ttsLocale": "ru-RU",
+      "stressMark": "combining acute accent (U+0301)"
     },
     "contentFiles": {
       "alphabet": "alphabet.json",
