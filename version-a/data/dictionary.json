@@ -73,7 +73,8 @@
     "numeral": "Numeral",
     "phrase": "Phrase",
     "pronoun": "Pronoun",
-    "preposition": "Preposition"
+    "preposition": "Preposition",
+    "conjunction": "Conjunction"
   },
   "topics": {
     "people": "People & family",
@@ -84,7 +85,8 @@
     "time": "Time & travel",
     "work": "Work & study",
     "society": "Society & ideas",
-    "culture": "Language & culture"
+    "culture": "Language & culture",
+    "health": "Health & body"
   },
   "entries": [
     {
@@ -321,7 +323,7 @@
         }
       ],
       "example": {
-        "target": "Мой друг живёт в Москве́.",
+        "target": "Мой друг живё́т в Москве́.",
         "translit": "Moy drug zhivyót v Moskvé.",
         "source": "My friend lives in Moscow."
       },
@@ -1617,7 +1619,7 @@
         }
       ],
       "example": {
-        "target": "Во дворе́ растёт де́рево.",
+        "target": "Во дворе́ растё́т де́рево.",
         "translit": "Vo dvoré rastyót dérevo.",
         "source": "A tree grows in the yard."
       },
@@ -1863,7 +1865,7 @@
         }
       ],
       "example": {
-        "target": "Учёный наблюда́ет за звёздами.",
+        "target": "Учё́ный наблюда́ет за звё́здами.",
         "translit": "Uchyónyy nablyudáet za zvyózdami.",
         "source": "The scientist observes the stars."
       },
@@ -2465,7 +2467,7 @@
         }
       ],
       "example": {
-        "target": "Он защища́л своё досто́инство.",
+        "target": "Он защища́л своё́ досто́инство.",
         "translit": "On zashchishchál svoyó dostóinstvo.",
         "source": "He defended his dignity."
       },
@@ -2916,32 +2918,6 @@
       "note": "The double л is pronounced as one long soft [lʲ:]. Stress falls on -лю́-."
     },
     {
-      "id": "d-mother-мама",
-      "target": "ма́ма",
-      "translit": "máma",
-      "ipa": "[ˈmamə]",
-      "pos": "noun",
-      "gender": "feminine",
-      "level": "a1",
-      "topic": "people",
-      "source": "mother",
-      "translations": {
-        "en": "mother",
-        "uk": "ма́ма",
-        "pl": "mama",
-        "de": "Mama",
-        "fr": "maman",
-        "es": "madre"
-      },
-      "similar": [],
-      "example": {
-        "target": "Моя́ ма́ма до́ма.",
-        "translit": "Moyá máma dóma.",
-        "source": "My mother is at home."
-      },
-      "note": "Feminine noun. Affectionate but standard."
-    },
-    {
       "id": "d-father-папа",
       "target": "па́па",
       "translit": "pápa",
@@ -2988,7 +2964,7 @@
       "similar": [],
       "example": {
         "target": "Мой брат ста́рше меня́.",
-        "translit": "Moy brat stárshе menyá.",
+        "translit": "Moy brat stárshe menyá.",
         "source": "My brother is older than me."
       },
       "note": "Masculine noun."
@@ -3013,8 +2989,8 @@
       },
       "similar": [],
       "example": {
-        "target": "Моя́ сестра́ живёт в Питере.",
-        "translit": "Moyá sestrá zhivёт v Pítere.",
+        "target": "Моя́ сестра́ живё́т в Питере.",
+        "translit": "Moyá sestrá zhivyot v Pítere.",
         "source": "My sister lives in St Petersburg."
       },
       "note": "Feminine noun."
@@ -3150,58 +3126,6 @@
       "note": "Masculine noun. Plural дети́."
     },
     {
-      "id": "d-friend-друг",
-      "target": "друг",
-      "translit": "drug",
-      "ipa": "[drug]",
-      "pos": "noun",
-      "gender": "masculine",
-      "level": "a1",
-      "topic": "people",
-      "source": "friend",
-      "translations": {
-        "en": "friend",
-        "uk": "друг",
-        "pl": "przyjaciel",
-        "de": "Freund",
-        "fr": "ami",
-        "es": "amigo"
-      },
-      "similar": [],
-      "example": {
-        "target": "Мой друг живёт в Москве́.",
-        "translit": "Moy drug zhivёт v Moskvé.",
-        "source": "My friend lives in Moscow."
-      },
-      "note": "Masculine noun."
-    },
-    {
-      "id": "d-family-семья",
-      "target": "семья́",
-      "translit": "sem'yá",
-      "ipa": "[sʲɪˈmʲja]",
-      "pos": "noun",
-      "gender": "feminine",
-      "level": "a1",
-      "topic": "people",
-      "source": "family",
-      "translations": {
-        "en": "family",
-        "uk": "сім'я́",
-        "pl": "rodzina",
-        "de": "Familie",
-        "fr": "famille",
-        "es": "familia"
-      },
-      "similar": [],
-      "example": {
-        "target": "Наша семья́ больша́я.",
-        "translit": "Nasha sem'yá bol'sháya.",
-        "source": "Our family is large."
-      },
-      "note": "Feminine noun."
-    },
-    {
       "id": "d-person-человек",
       "target": "челове́к",
       "translit": "chelovek",
@@ -3226,58 +3150,6 @@
         "source": "This person helped me."
       },
       "note": "Masculine noun."
-    },
-    {
-      "id": "d-bread-хлеб",
-      "target": "хлеб",
-      "translit": "khleb",
-      "ipa": "[xlʲep]",
-      "pos": "noun",
-      "gender": "masculine",
-      "level": "a1",
-      "topic": "food",
-      "source": "bread",
-      "translations": {
-        "en": "bread",
-        "uk": "хліб",
-        "pl": "chleb",
-        "de": "Brot",
-        "fr": "pain",
-        "es": "pan"
-      },
-      "similar": [],
-      "example": {
-        "target": "Я ем хлеб с ма́слом.",
-        "translit": "Ya yem khleb s mа́slom.",
-        "source": "I eat bread with butter."
-      },
-      "note": "Masculine noun."
-    },
-    {
-      "id": "d-water-вода",
-      "target": "вода́",
-      "translit": "vodá",
-      "ipa": "[vɐˈda]",
-      "pos": "noun",
-      "gender": "feminine",
-      "level": "a1",
-      "topic": "food",
-      "source": "water",
-      "translations": {
-        "en": "water",
-        "uk": "вода́",
-        "pl": "woda",
-        "de": "Wasser",
-        "fr": "eau",
-        "es": "agua"
-      },
-      "similar": [],
-      "example": {
-        "target": "Пейте бо́льше воды́.",
-        "translit": "Peyte ból'she vodы́.",
-        "source": "Drink more water."
-      },
-      "note": "Feminine noun."
     },
     {
       "id": "d-tea-чай",
@@ -3306,32 +3178,6 @@
       "note": "Masculine noun."
     },
     {
-      "id": "d-coffee-кофе",
-      "target": "ко́фе",
-      "translit": "kófe",
-      "ipa": "[ˈkofʲe]",
-      "pos": "noun",
-      "gender": "masculine",
-      "level": "a1",
-      "topic": "food",
-      "source": "coffee",
-      "translations": {
-        "en": "coffee",
-        "uk": "ка́ва",
-        "pl": "kawa",
-        "de": "Kaffee",
-        "fr": "café",
-        "es": "café"
-      },
-      "similar": [],
-      "example": {
-        "target": "Он пьёт ко́фе у́тром.",
-        "translit": "On p'yot kófe útrom.",
-        "source": "He drinks coffee in the morning."
-      },
-      "note": "Indeclinable masculine noun."
-    },
-    {
       "id": "d-soup-суп",
       "target": "суп",
       "translit": "sup",
@@ -3356,84 +3202,6 @@
         "source": "The soup is hot."
       },
       "note": "Masculine noun."
-    },
-    {
-      "id": "d-meat-мясо",
-      "target": "мя́со",
-      "translit": "myáso",
-      "ipa": "[ˈmʲjasə]",
-      "pos": "noun",
-      "gender": "neuter",
-      "level": "a1",
-      "topic": "food",
-      "source": "meat",
-      "translations": {
-        "en": "meat",
-        "uk": "м'я́со",
-        "pl": "mięso",
-        "de": "Fleisch",
-        "fr": "viande",
-        "es": "carne"
-      },
-      "similar": [],
-      "example": {
-        "target": "Я не ем мя́со.",
-        "translit": "Ya ne yem myáso.",
-        "source": "I do not eat meat."
-      },
-      "note": "Neuter noun."
-    },
-    {
-      "id": "d-fish-рыба",
-      "target": "ры́ба",
-      "translit": "rýba",
-      "ipa": "[ˈrɨbə]",
-      "pos": "noun",
-      "gender": "feminine",
-      "level": "a1",
-      "topic": "food",
-      "source": "fish",
-      "translations": {
-        "en": "fish",
-        "uk": "ри́ба",
-        "pl": "ryba",
-        "de": "Fisch",
-        "fr": "poisson",
-        "es": "pescado"
-      },
-      "similar": [],
-      "example": {
-        "target": "Ры́ба све́жая.",
-        "translit": "Rýba svézhaya.",
-        "source": "The fish is fresh."
-      },
-      "note": "Feminine noun."
-    },
-    {
-      "id": "d-apple-яблоко",
-      "target": "я́блоко",
-      "translit": "yábloko",
-      "ipa": "[ˈjabləkə]",
-      "pos": "noun",
-      "gender": "neuter",
-      "level": "a1",
-      "topic": "food",
-      "source": "apple",
-      "translations": {
-        "en": "apple",
-        "uk": "я́блуко",
-        "pl": "jabłko",
-        "de": "Apfel",
-        "fr": "pomme",
-        "es": "manzana"
-      },
-      "similar": [],
-      "example": {
-        "target": "Я ем я́блоко.",
-        "translit": "Ya yem yábloko.",
-        "source": "I eat an apple."
-      },
-      "note": "Neuter noun."
     },
     {
       "id": "d-cheese-сыр",
@@ -3482,7 +3250,7 @@
       "similar": [],
       "example": {
         "target": "Яйцо́ ва́рится.",
-        "translit": "Yaytsó várится.",
+        "translit": "Yaytsó váritcya.",
         "source": "The egg is boiling."
       },
       "note": "Neuter noun."
@@ -3534,7 +3302,7 @@
       "similar": [],
       "example": {
         "target": "Карто́фель ва́рится.",
-        "translit": "Kartófel' várится.",
+        "translit": "Kartófel' váritcya.",
         "source": "The potato is boiling."
       },
       "note": "Masculine noun."
@@ -3568,7 +3336,7 @@
     {
       "id": "d-sugar-сахар",
       "target": "са́хар",
-      "translit": "sákhар",
+      "translit": "sákhap",
       "ipa": "[ˈsaxər]",
       "pos": "noun",
       "gender": "masculine",
@@ -3586,7 +3354,7 @@
       "similar": [],
       "example": {
         "target": "Са́хар в ча́е.",
-        "translit": "Sákhар v cháе.",
+        "translit": "Sákhap v cháe.",
         "source": "Sugar in tea."
       },
       "note": "Masculine noun."
@@ -3612,36 +3380,10 @@
       "similar": [],
       "example": {
         "target": "Масло́ та́ет.",
-        "translit": "Masló táет.",
+        "translit": "Masló táet.",
         "source": "The butter is melting."
       },
       "note": "Neuter noun."
-    },
-    {
-      "id": "d-house-дом",
-      "target": "дом",
-      "translit": "dom",
-      "ipa": "[dom]",
-      "pos": "noun",
-      "gender": "masculine",
-      "level": "a1",
-      "topic": "home",
-      "source": "house",
-      "translations": {
-        "en": "house",
-        "uk": "дім",
-        "pl": "dom",
-        "de": "Haus",
-        "fr": "maison",
-        "es": "casa"
-      },
-      "similar": [],
-      "example": {
-        "target": "Я живу́ в до́ме.",
-        "translit": "Ya zhivú v dóme.",
-        "source": "I live in a house."
-      },
-      "note": "Masculine noun."
     },
     {
       "id": "d-apartment-квартира",
@@ -3722,58 +3464,6 @@
       "note": "Feminine noun."
     },
     {
-      "id": "d-window-окно",
-      "target": "о́кно",
-      "translit": "ókno",
-      "ipa": "[ˈoknə]",
-      "pos": "noun",
-      "gender": "neuter",
-      "level": "a1",
-      "topic": "home",
-      "source": "window",
-      "translations": {
-        "en": "window",
-        "uk": "вікно́",
-        "pl": "okno",
-        "de": "Fenster",
-        "fr": "fenêtre",
-        "es": "ventana"
-      },
-      "similar": [],
-      "example": {
-        "target": "О́кно откры́то.",
-        "translit": "Ókno otkrýto.",
-        "source": "The window is open."
-      },
-      "note": "Neuter noun."
-    },
-    {
-      "id": "d-table-стол",
-      "target": "стол",
-      "translit": "stol",
-      "ipa": "[stol]",
-      "pos": "noun",
-      "gender": "masculine",
-      "level": "a1",
-      "topic": "home",
-      "source": "table",
-      "translations": {
-        "en": "table",
-        "uk": "стіл",
-        "pl": "stół",
-        "de": "Tisch",
-        "fr": "table",
-        "es": "mesa"
-      },
-      "similar": [],
-      "example": {
-        "target": "Кни́ги на столе́.",
-        "translit": "Knígi na stolé.",
-        "source": "The books are on the table."
-      },
-      "note": "Masculine noun."
-    },
-    {
       "id": "d-chair-стул",
       "target": "стул",
       "translit": "stul",
@@ -3820,7 +3510,7 @@
       "similar": [],
       "example": {
         "target": "Кро́вать удобная.",
-        "translit": "Króvat' udóbная.",
+        "translit": "Króvat' udóbhaya.",
         "source": "The bed is comfortable."
       },
       "note": "Feminine noun."
@@ -3852,32 +3542,6 @@
       "note": "Feminine noun."
     },
     {
-      "id": "d-city-город",
-      "target": "го́род",
-      "translit": "górod",
-      "ipa": "[ˈgorət]",
-      "pos": "noun",
-      "gender": "masculine",
-      "level": "a1",
-      "topic": "home",
-      "source": "city",
-      "translations": {
-        "en": "city",
-        "uk": "місто́",
-        "pl": "miasto",
-        "de": "Stadt",
-        "fr": "ville",
-        "es": "ciudad"
-      },
-      "similar": [],
-      "example": {
-        "target": "Москва́ — большо́й го́род.",
-        "translit": "Moskvá — bol'shóy górod.",
-        "source": "Moscow is a big city."
-      },
-      "note": "Masculine noun."
-    },
-    {
       "id": "d-street-улица",
       "target": "у́лица",
       "translit": "úlitsa",
@@ -3904,32 +3568,6 @@
       "note": "Feminine noun."
     },
     {
-      "id": "d-shop-магазин",
-      "target": "магази́н",
-      "translit": "magazín",
-      "ipa": "[məɡɐˈzʲin]",
-      "pos": "noun",
-      "gender": "masculine",
-      "level": "a1",
-      "topic": "home",
-      "source": "shop",
-      "translations": {
-        "en": "shop",
-        "uk": "крамни́ця",
-        "pl": "sklep",
-        "de": "Laden",
-        "fr": "magasin",
-        "es": "tienda"
-      },
-      "similar": [],
-      "example": {
-        "target": "Магази́н закры́т.",
-        "translit": "Magazín zakrýt.",
-        "source": "The shop is closed."
-      },
-      "note": "Masculine noun."
-    },
-    {
       "id": "d-park-парк",
       "target": "парк",
       "translit": "park",
@@ -3950,7 +3588,7 @@
       "similar": [],
       "example": {
         "target": "Мы гуля́ем в па́рке.",
-        "translit": "My gulyáem v páрke.",
+        "translit": "My gulyáem v pápke.",
         "source": "We walk in the park."
       },
       "note": "Masculine noun."
@@ -4058,32 +3696,6 @@
         "source": "I have no time."
       },
       "note": "Neuter noun. Genitive времени́."
-    },
-    {
-      "id": "d-day-день",
-      "target": "день",
-      "translit": "den'",
-      "ipa": "[dʲenʲ]",
-      "pos": "noun",
-      "gender": "masculine",
-      "level": "a1",
-      "topic": "time",
-      "source": "day",
-      "translations": {
-        "en": "day",
-        "uk": "день",
-        "pl": "dzień",
-        "de": "Tag",
-        "fr": "jour",
-        "es": "día"
-      },
-      "similar": [],
-      "example": {
-        "target": "Хоро́ший день.",
-        "translit": "Khoróshiy den'.",
-        "source": "A good day."
-      },
-      "note": "Masculine noun."
     },
     {
       "id": "d-night-ночь",
@@ -4242,32 +3854,6 @@
       "note": "Masculine noun."
     },
     {
-      "id": "d-hour-час",
-      "target": "ча́с",
-      "translit": "chás",
-      "ipa": "[tɕas]",
-      "pos": "noun",
-      "gender": "masculine",
-      "level": "a1",
-      "topic": "time",
-      "source": "hour",
-      "translations": {
-        "en": "hour",
-        "uk": "го́дина",
-        "pl": "godzina",
-        "de": "Stunde",
-        "fr": "heure",
-        "es": "hora"
-      },
-      "similar": [],
-      "example": {
-        "target": "Через ча́с.",
-        "translit": "Cherez chás.",
-        "source": "In an hour."
-      },
-      "note": "Masculine noun."
-    },
-    {
       "id": "d-minute-минута",
       "target": "мину́та",
       "translit": "minúta",
@@ -4299,7 +3885,6 @@
       "translit": "segódnya",
       "ipa": "[sʲɪˈɡodnʲə]",
       "pos": "adverb",
-      "gender": null,
       "level": "a1",
       "topic": "time",
       "source": "today",
@@ -4325,7 +3910,6 @@
       "translit": "závtra",
       "ipa": "[ˈzavtrə]",
       "pos": "adverb",
-      "gender": null,
       "level": "a1",
       "topic": "time",
       "source": "tomorrow",
@@ -4351,7 +3935,6 @@
       "translit": "vcherá",
       "ipa": "[ftɕɪˈra]",
       "pos": "adverb",
-      "gender": null,
       "level": "a1",
       "topic": "time",
       "source": "yesterday",
@@ -4373,11 +3956,10 @@
     },
     {
       "id": "d-now-сейчас",
-      "target": "сейчас",
-      "translit": "seychas",
+      "target": "сейча́с",
+      "translit": "seychás",
       "ipa": "[sʲɪˈtɕas]",
       "pos": "adverb",
-      "gender": null,
       "level": "a1",
       "topic": "time",
       "source": "now",
@@ -4403,7 +3985,6 @@
       "translit": "vsegdá",
       "ipa": "[fsʲɪɡˈda]",
       "pos": "adverb",
-      "gender": null,
       "level": "a1",
       "topic": "time",
       "source": "always",
@@ -4429,7 +4010,6 @@
       "translit": "nikogdá",
       "ipa": "[nʲɪkɐɡˈda]",
       "pos": "adverb",
-      "gender": null,
       "level": "a1",
       "topic": "time",
       "source": "never",
@@ -4448,32 +4028,6 @@
         "source": "I have never been there."
       },
       "note": "Adverb."
-    },
-    {
-      "id": "d-sun-солнце",
-      "target": "со́лнце",
-      "translit": "sóntse",
-      "ipa": "[ˈsontsɨ]",
-      "pos": "noun",
-      "gender": "neuter",
-      "level": "a1",
-      "topic": "nature",
-      "source": "sun",
-      "translations": {
-        "en": "sun",
-        "uk": "со́нце",
-        "pl": "słońce",
-        "de": "Sonne",
-        "fr": "soleil",
-        "es": "sol"
-      },
-      "similar": [],
-      "example": {
-        "target": "Со́лнце све́тит.",
-        "translit": "Sóntse svétit.",
-        "source": "The sun is shining."
-      },
-      "note": "Neuter noun."
     },
     {
       "id": "d-moon-луна",
@@ -4502,32 +4056,6 @@
       "note": "Feminine noun."
     },
     {
-      "id": "d-sky-небо",
-      "target": "небо́",
-      "translit": "nebó",
-      "ipa": "[nʲɪˈbo]",
-      "pos": "noun",
-      "gender": "neuter",
-      "level": "a1",
-      "topic": "nature",
-      "source": "sky",
-      "translations": {
-        "en": "sky",
-        "uk": "небо́",
-        "pl": "niebo",
-        "de": "Himmel",
-        "fr": "ciel",
-        "es": "cielo"
-      },
-      "similar": [],
-      "example": {
-        "target": "Небо́ си́нее.",
-        "translit": "Nebó sínee.",
-        "source": "The sky is blue."
-      },
-      "note": "Neuter noun."
-    },
-    {
       "id": "d-earth-земля",
       "target": "земля́",
       "translit": "zemlyá",
@@ -4552,58 +4080,6 @@
         "source": "The earth is round."
       },
       "note": "Feminine noun."
-    },
-    {
-      "id": "d-water-вода2",
-      "target": "вода́",
-      "translit": "vodá",
-      "ipa": "[vɐˈda]",
-      "pos": "noun",
-      "gender": "feminine",
-      "level": "a1",
-      "topic": "nature",
-      "source": "water",
-      "translations": {
-        "en": "water",
-        "uk": "вода́",
-        "pl": "woda",
-        "de": "Wasser",
-        "fr": "eau",
-        "es": "agua"
-      },
-      "similar": [],
-      "example": {
-        "target": "Вода́ в реке́.",
-        "translit": "Vodá v reké.",
-        "source": "Water in the river."
-      },
-      "note": "Feminine noun."
-    },
-    {
-      "id": "d-tree-дерево",
-      "target": "де́рево",
-      "translit": "dérevo",
-      "ipa": "[ˈdʲerʲɪvə]",
-      "pos": "noun",
-      "gender": "neuter",
-      "level": "a1",
-      "topic": "nature",
-      "source": "tree",
-      "translations": {
-        "en": "tree",
-        "uk": "де́рево",
-        "pl": "drzewo",
-        "de": "Baum",
-        "fr": "arbre",
-        "es": "árbol"
-      },
-      "similar": [],
-      "example": {
-        "target": "Де́рево большо́е.",
-        "translit": "Dérevo bol'shóe.",
-        "source": "The tree is big."
-      },
-      "note": "Neuter noun."
     },
     {
       "id": "d-flower-цветок",
@@ -4703,7 +4179,7 @@
       },
       "similar": [],
       "example": {
-        "target": "Река́ те́чёт.",
+        "target": "Река́ те́чё́т.",
         "translit": "Reká téchot.",
         "source": "The river flows."
       },
@@ -4781,8 +4257,8 @@
       },
       "similar": [],
       "example": {
-        "target": "Идёт до́ждь.",
-        "translit": "Idёт dozhd'.",
+        "target": "Идё́т до́ждь.",
+        "translit": "Idyot dozhd'.",
         "source": "It is raining."
       },
       "note": "Masculine noun."
@@ -4864,32 +4340,6 @@
         "source": "Clouds in the sky."
       },
       "note": "Neuter noun."
-    },
-    {
-      "id": "d-work-работа",
-      "target": "рабо́та",
-      "translit": "rabóta",
-      "ipa": "[rɐˈbotə]",
-      "pos": "noun",
-      "gender": "feminine",
-      "level": "a1",
-      "topic": "work",
-      "source": "work",
-      "translations": {
-        "en": "work",
-        "uk": "робо́та",
-        "pl": "praca",
-        "de": "Arbeit",
-        "fr": "travail",
-        "es": "trabajo"
-      },
-      "similar": [],
-      "example": {
-        "target": "Я иду́ на рабо́ту.",
-        "translit": "Ya idú na rabótu.",
-        "source": "I go to work."
-      },
-      "note": "Feminine noun."
     },
     {
       "id": "d-teacher-учитель",
@@ -5015,37 +4465,11 @@
       },
       "similar": [],
       "example": {
-        "target": "Компью́тер включён.",
+        "target": "Компью́тер включё́н.",
         "translit": "Kompyúter vklyuchón.",
         "source": "The computer is on."
       },
       "note": "Masculine noun."
-    },
-    {
-      "id": "d-book-книга",
-      "target": "кни́га",
-      "translit": "kníga",
-      "ipa": "[ˈknʲiɡə]",
-      "pos": "noun",
-      "gender": "feminine",
-      "level": "a1",
-      "topic": "work",
-      "source": "book",
-      "translations": {
-        "en": "book",
-        "uk": "кни́жка",
-        "pl": "książka",
-        "de": "Buch",
-        "fr": "livre",
-        "es": "libro"
-      },
-      "similar": [],
-      "example": {
-        "target": "Я чита́ю кни́гу.",
-        "translit": "Ya chitáyu knígu.",
-        "source": "I read a book."
-      },
-      "note": "Feminine noun."
     },
     {
       "id": "d-notebook-тетрадь",
@@ -5179,7 +4603,7 @@
     },
     {
       "id": "d-report-отчyoт",
-      "target": "отчёт",
+      "target": "отчё́т",
       "translit": "otchót",
       "ipa": "[ɐtˈtɕot]",
       "pos": "noun",
@@ -5197,7 +4621,7 @@
       },
       "similar": [],
       "example": {
-        "target": "Отчёт готов.",
+        "target": "Отчё́т готов.",
         "translit": "Otchót gotov.",
         "source": "The report is ready."
       },
@@ -5254,32 +4678,6 @@
         "source": "My colleague helped."
       },
       "note": "Masculine noun."
-    },
-    {
-      "id": "d-freedom-свобода",
-      "target": "свобо́да",
-      "translit": "svobóda",
-      "ipa": "[svɐˈbodə]",
-      "pos": "noun",
-      "gender": "feminine",
-      "level": "b1",
-      "topic": "society",
-      "source": "freedom",
-      "translations": {
-        "en": "freedom",
-        "uk": "свобо́да",
-        "pl": "wolność",
-        "de": "Freiheit",
-        "fr": "liberté",
-        "es": "libertad"
-      },
-      "similar": [],
-      "example": {
-        "target": "Свобо́да важна́.",
-        "translit": "Svobóda vazhná.",
-        "source": "Freedom is important."
-      },
-      "note": "Feminine noun."
     },
     {
       "id": "d-peace-мир",
@@ -5613,7 +5011,7 @@
       },
       "similar": [],
       "example": {
-        "target": "Страх прошёл.",
+        "target": "Страх прошё́л.",
         "translit": "Strakh proshól.",
         "source": "The fear passed."
       },
@@ -5907,8 +5305,8 @@
     },
     {
       "id": "d-letter-буква",
-      "target": "буква",
-      "translit": "bukva",
+      "target": "бу́ква",
+      "translit": "búkva",
       "ipa": "[ˈbukvə]",
       "pos": "noun",
       "gender": "feminine",
@@ -6082,7 +5480,7 @@
       "similar": [],
       "example": {
         "target": "Ударе́ние на пе́рвом сло́ге.",
-        "translit": "Udaréniye na pérвом slóge.",
+        "translit": "Udaréniye na pérbom slóge.",
         "source": "Stress on the first syllable."
       },
       "note": "Neuter noun."
@@ -6107,7 +5505,7 @@
       },
       "similar": [],
       "example": {
-        "target": "В чём смысл?",
+        "target": "В чё́м смысл?",
         "translit": "V chom smysl?",
         "source": "What is the meaning?"
       },
@@ -6115,8 +5513,8 @@
     },
     {
       "id": "d-context-контекст",
-      "target": "контекст",
-      "translit": "kontekst",
+      "target": "конте́кст",
+      "translit": "kontékst",
       "ipa": "[kɐnˈtʲekst]",
       "pos": "noun",
       "gender": "masculine",
@@ -6219,8 +5617,8 @@
     },
     {
       "id": "d-song-песня",
-      "target": "песня",
-      "translit": "pesnya",
+      "target": "пе́сня",
+      "translit": "pésnya",
       "ipa": "[ˈpʲesnʲə]",
       "pos": "noun",
       "gender": "feminine",
@@ -6275,7 +5673,6 @@
       "translit": "byt'",
       "ipa": "[bɨtʲ]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "to be",
@@ -6290,18 +5687,17 @@
       "similar": [],
       "example": {
         "target": "Я хочу́ быть сча́стливым.",
-        "translit": "Ya khochú byt' schastlívым.",
+        "translit": "Ya khochú byt' schastlívym.",
         "source": "I want to be happy."
       },
       "note": "Verb. Infinitive."
     },
     {
       "id": "d-to-have-иметь",
-      "target": "иметь",
+      "target": "име́ть",
       "translit": "imet'",
       "ipa": "[ɪˈmʲetʲ]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "to have",
@@ -6323,11 +5719,10 @@
     },
     {
       "id": "d-to-do-делать",
-      "target": "делать",
-      "translit": "delat'",
+      "target": "де́лать",
+      "translit": "délat'",
       "ipa": "[ˈdʲelətʲ]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "to do",
@@ -6348,38 +5743,11 @@
       "note": "Verb. Infinitive."
     },
     {
-      "id": "d-to-speak-говорить",
-      "target": "говорить",
-      "translit": "govorit'",
-      "ipa": "[ɡəvɐˈrʲitʲ]",
-      "pos": "verb",
-      "gender": null,
-      "level": "a1",
-      "topic": "everyday",
-      "source": "to speak",
-      "translations": {
-        "en": "to speak",
-        "uk": "говори́ти",
-        "pl": "mówić",
-        "de": "sprechen",
-        "fr": "parler",
-        "es": "hablar"
-      },
-      "similar": [],
-      "example": {
-        "target": "Я говорю́ по-ру́сски.",
-        "translit": "Ya govoryú po-rússki.",
-        "source": "I speak Russian."
-      },
-      "note": "Verb. Infinitive."
-    },
-    {
       "id": "d-to-read-читать",
-      "target": "читать",
-      "translit": "chitat'",
+      "target": "чита́ть",
+      "translit": "chitát'",
       "ipa": "[tɕɪˈtatʲ]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "to read",
@@ -6401,11 +5769,10 @@
     },
     {
       "id": "d-to-write-писать",
-      "target": "писать",
-      "translit": "pisat'",
+      "target": "писа́ть",
+      "translit": "pisát'",
       "ipa": "[pʲɪˈsatʲ]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "to write",
@@ -6427,11 +5794,10 @@
     },
     {
       "id": "d-to-listen-слушать",
-      "target": "слушать",
-      "translit": "slushat'",
+      "target": "слу́шать",
+      "translit": "slúshat'",
       "ipa": "[ˈsluʂətʲ]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "to listen",
@@ -6453,11 +5819,10 @@
     },
     {
       "id": "d-to-watch-смотреть",
-      "target": "смотреть",
-      "translit": "smotret'",
+      "target": "смóтреть",
+      "translit": "smótre'",
       "ipa": "[smɐˈtrʲetʲ]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "to watch",
@@ -6479,11 +5844,10 @@
     },
     {
       "id": "d-to-go-идти",
-      "target": "идти",
-      "translit": "idti",
+      "target": "идти́",
+      "translit": "idtí",
       "ipa": "[ɪˈtʲi]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "to go",
@@ -6504,64 +5868,11 @@
       "note": "Verb. Infinitive."
     },
     {
-      "id": "d-to-eat-есть",
-      "target": "есть",
-      "translit": "yest'",
-      "ipa": "[jesʲtʲ]",
-      "pos": "verb",
-      "gender": null,
-      "level": "a1",
-      "topic": "everyday",
-      "source": "to eat",
-      "translations": {
-        "en": "to eat",
-        "uk": "ї́сти",
-        "pl": "jeść",
-        "de": "essen",
-        "fr": "manger",
-        "es": "comer"
-      },
-      "similar": [],
-      "example": {
-        "target": "Я ем суп.",
-        "translit": "Ya yem sup.",
-        "source": "I eat soup."
-      },
-      "note": "Verb. Infinitive."
-    },
-    {
-      "id": "d-to-drink-пить",
-      "target": "пить",
-      "translit": "pit'",
-      "ipa": "[pʲitʲ]",
-      "pos": "verb",
-      "gender": null,
-      "level": "a1",
-      "topic": "everyday",
-      "source": "to drink",
-      "translations": {
-        "en": "to drink",
-        "uk": "пи́ти",
-        "pl": "pić",
-        "de": "trinken",
-        "fr": "boire",
-        "es": "beber"
-      },
-      "similar": [],
-      "example": {
-        "target": "Пить во́ду.",
-        "translit": "Pit' vódu.",
-        "source": "Drink water."
-      },
-      "note": "Verb. Infinitive."
-    },
-    {
       "id": "d-to-live-жить",
       "target": "жить",
       "translit": "zhit'",
       "ipa": "[ʐɨtʲ]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "to live",
@@ -6583,11 +5894,10 @@
     },
     {
       "id": "d-to-work-работать",
-      "target": "работать",
-      "translit": "rabotat'",
+      "target": "рабо́тать",
+      "translit": "rabótat'",
       "ipa": "[rɐˈbotətʲ]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "work",
       "source": "to work",
@@ -6609,11 +5919,10 @@
     },
     {
       "id": "d-to-study-учиться",
-      "target": "учиться",
-      "translit": "uchit'sya",
+      "target": "учиться́",
+      "translit": "uchít'sya",
       "ipa": "[ʊˈtɕit͡sə]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "work",
       "source": "to study",
@@ -6635,11 +5944,10 @@
     },
     {
       "id": "d-to-understand-понимать",
-      "target": "понимать",
-      "translit": "ponimat'",
+      "target": "понима́ть",
+      "translit": "ponimát'",
       "ipa": "[pənʲɪˈmatʲ]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "culture",
       "source": "to understand",
@@ -6665,7 +5973,6 @@
       "translit": "znat'",
       "ipa": "[znatʲ]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "culture",
       "source": "to know",
@@ -6687,11 +5994,10 @@
     },
     {
       "id": "d-to-want-хотеть",
-      "target": "хотеть",
-      "translit": "khotet'",
+      "target": "хоте́ть",
+      "translit": "khotét'",
       "ipa": "[xɐˈtʲetʲ]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "to want",
@@ -6717,7 +6023,6 @@
       "translit": "moch'",
       "ipa": "[motɕ]",
       "pos": "verb",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "can",
@@ -6739,11 +6044,10 @@
     },
     {
       "id": "d-must-должен",
-      "target": "должен",
-      "translit": "dolzhen",
+      "target": "до́лжен",
+      "translit": "dólzhen",
       "ipa": "[ˈdolʐɨn]",
       "pos": "adjective",
-      "gender": null,
       "level": "a2",
       "topic": "everyday",
       "source": "must",
@@ -6769,7 +6073,6 @@
       "translit": "bol'shóy",
       "ipa": "[bɐlʲˈʂoj]",
       "pos": "adjective",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "big",
@@ -6791,11 +6094,10 @@
     },
     {
       "id": "d-small-маленький",
-      "target": "маленький",
-      "translit": "malen'kiy",
+      "target": "ма́ленький",
+      "translit": "málen'kiy",
       "ipa": "[ˈmalʲɪnkʲɪj]",
       "pos": "adjective",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "small",
@@ -6821,7 +6123,6 @@
       "translit": "khoróshiy",
       "ipa": "[xɐˈroʂɨj]",
       "pos": "adjective",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "good",
@@ -6847,7 +6148,6 @@
       "translit": "plokhóy",
       "ipa": "[plɐˈxoj]",
       "pos": "adjective",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "bad",
@@ -6868,38 +6168,11 @@
       "note": "Adjective."
     },
     {
-      "id": "d-new-новый",
-      "target": "новы́й",
-      "translit": "novýy",
-      "ipa": "[ˈnovɨj]",
-      "pos": "adjective",
-      "gender": null,
-      "level": "a1",
-      "topic": "everyday",
-      "source": "new",
-      "translations": {
-        "en": "new",
-        "uk": "но́вий",
-        "pl": "nowy",
-        "de": "neu",
-        "fr": "nouveau",
-        "es": "nuevo"
-      },
-      "similar": [],
-      "example": {
-        "target": "Но́вый дом.",
-        "translit": "Nóvyy dom.",
-        "source": "A new house."
-      },
-      "note": "Adjective."
-    },
-    {
       "id": "d-old-старый",
       "target": "ста́рый",
       "translit": "stáryy",
       "ipa": "[ˈstarɨj]",
       "pos": "adjective",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "old",
@@ -6925,7 +6198,6 @@
       "translit": "krasívyy",
       "ipa": "[krɐˈsʲivɨj]",
       "pos": "adjective",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "beautiful",
@@ -6951,7 +6223,6 @@
       "translit": "bol'nóy",
       "ipa": "[bɐlʲˈnoj]",
       "pos": "adjective",
-      "gender": null,
       "level": "a1",
       "topic": "health",
       "source": "sick",
@@ -6977,7 +6248,6 @@
       "translit": "zdoróvyy",
       "ipa": "[zdaróvɨj]",
       "pos": "adjective",
-      "gender": null,
       "level": "a1",
       "topic": "health",
       "source": "healthy",
@@ -7003,7 +6273,6 @@
       "translit": "býstryy",
       "ipa": "[ˈbɨstrɨj]",
       "pos": "adjective",
-      "gender": null,
       "level": "a2",
       "topic": "everyday",
       "source": "fast",
@@ -7029,7 +6298,6 @@
       "translit": "médlennyy",
       "ipa": "[ˈmʲedlʲɪnnɨj]",
       "pos": "adjective",
-      "gender": null,
       "level": "a2",
       "topic": "everyday",
       "source": "slow",
@@ -7055,7 +6323,6 @@
       "translit": "tíkhiy",
       "ipa": "[ˈtʲixʲɪj]",
       "pos": "adjective",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "quiet",
@@ -7081,7 +6348,6 @@
       "translit": "gromkíy",
       "ipa": "[ˈɡromkʲɪj]",
       "pos": "adjective",
-      "gender": null,
       "level": "a2",
       "topic": "everyday",
       "source": "loud",
@@ -7107,7 +6373,6 @@
       "translit": "dorogóy",
       "ipa": "[dɐrɐˈɡoj]",
       "pos": "adjective",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "expensive",
@@ -7129,11 +6394,10 @@
     },
     {
       "id": "d-cheap-дешyoвый",
-      "target": "дешёвый",
+      "target": "дешё́вый",
       "translit": "deshóvyy",
       "ipa": "[dʲɪˈʂovɨj]",
       "pos": "adjective",
-      "gender": null,
       "level": "a1",
       "topic": "everyday",
       "source": "cheap",
@@ -7147,11 +6411,4521 @@
       },
       "similar": [],
       "example": {
-        "target": "Дешёвый билет.",
+        "target": "Дешё́вый билет.",
         "translit": "Deshóvyy bilét.",
         "source": "A cheap ticket."
       },
       "note": "Adjective."
+    },
+    {
+      "id": "d-i-я",
+      "target": "я",
+      "translit": "ya",
+      "ipa": "[ja]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "people",
+      "source": "I",
+      "translations": {
+        "en": "I",
+        "uk": "я",
+        "pl": "ja",
+        "de": "ich",
+        "fr": "je",
+        "es": "yo"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "я",
+          "ipa": "[ja]",
+          "meaning": "I",
+          "note": "Ukrainian я is pronounced [ja], just like Russian я. Both are one syllable."
+        },
+        {
+          "lang": "pl",
+          "word": "ja",
+          "ipa": "[ja]",
+          "meaning": "I",
+          "note": "Polish ja is a true friend in sound and meaning. Polish stress is on the first (and only) syllable."
+        }
+      ],
+      "example": {
+        "target": "Я говорю́ по-ру́сски.",
+        "translit": "Ya govoryú po-rússki.",
+        "source": "I speak Russian."
+      },
+      "note": "Nominative case. The stress is on the single syllable я."
+    },
+    {
+      "id": "d-you-ты",
+      "target": "ты",
+      "translit": "ty",
+      "ipa": "[tɨ]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "people",
+      "source": "you (singular, informal)",
+      "translations": {
+        "en": "you",
+        "uk": "ти",
+        "pl": "ty",
+        "de": "du",
+        "fr": "tu",
+        "es": "tú"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "ти",
+          "ipa": "[tɪ]",
+          "meaning": "you",
+          "note": "Ukrainian ти has [ɪ], while Russian ты has [ɨ]."
+        },
+        {
+          "lang": "pl",
+          "word": "ty",
+          "ipa": "[tɨ]",
+          "meaning": "you",
+          "note": "Polish ty is a true friend: same spelling and the same [ɨ] vowel."
+        },
+        {
+          "lang": "fr",
+          "word": "tu",
+          "ipa": "[ty]",
+          "meaning": "you",
+          "note": "French tu sounds close to Russian ты, but French u is rounded [y], a vowel Russian does not have."
+        }
+      ],
+      "example": {
+        "target": "Ты говори́шь по-а́нглийски?",
+        "translit": "Ty govórish' po-ángliyski?",
+        "source": "Do you speak English?"
+      },
+      "note": "Informal singular 'you'. The formal/plural form is вы."
+    },
+    {
+      "id": "d-he-он",
+      "target": "он",
+      "translit": "on",
+      "ipa": "[on]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "people",
+      "source": "he",
+      "translations": {
+        "en": "he",
+        "uk": "він",
+        "pl": "on",
+        "de": "er",
+        "fr": "il",
+        "es": "él"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "він",
+          "ipa": "[ʋin]",
+          "meaning": "he",
+          "note": "Ukrainian він begins with [ʋ], while Russian он begins with [o]."
+        },
+        {
+          "lang": "pl",
+          "word": "on",
+          "ipa": "[ɔn]",
+          "meaning": "he",
+          "note": "Polish on is a true friend in spelling. Polish o is clear [ɔ], Russian о in он is [o]."
+        }
+      ],
+      "example": {
+        "target": "Он живё́т в Москве́.",
+        "translit": "On zhivyót v Moskvé.",
+        "source": "He lives in Moscow."
+      },
+      "note": "Nominative masculine singular pronoun."
+    },
+    {
+      "id": "d-she-она",
+      "target": "она́",
+      "translit": "oná",
+      "ipa": "[ɐˈna]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "people",
+      "source": "she",
+      "translations": {
+        "en": "she",
+        "uk": "вона́",
+        "pl": "ona",
+        "de": "sie",
+        "fr": "elle",
+        "es": "ella"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "вона́",
+          "ipa": "[ʋɔˈna]",
+          "meaning": "she",
+          "note": "Ukrainian вона́ has clear [ɔ] and a [ʋ]-like в. Russian она́ reduces the first vowel to [ɐ]."
+        },
+        {
+          "lang": "pl",
+          "word": "ona",
+          "ipa": "[ˈɔna]",
+          "meaning": "she",
+          "note": "Polish ona has first-syllable stress: Ó-na, not o-NÁ like Russian."
+        }
+      ],
+      "example": {
+        "target": "Она́ чита́ет кни́гу.",
+        "translit": "Oná chitáet knígu.",
+        "source": "She is reading a book."
+      },
+      "note": "Stress on the second syllable: она́."
+    },
+    {
+      "id": "d-it-оно",
+      "target": "оно́",
+      "translit": "onó",
+      "ipa": "[ɐˈno]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "people",
+      "source": "it",
+      "translations": {
+        "en": "it",
+        "uk": "воно́",
+        "pl": "ono",
+        "de": "es",
+        "fr": "il/elle (neuter)",
+        "es": "ello"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "воно́",
+          "ipa": "[ʋɔˈnɔ]",
+          "meaning": "it",
+          "note": "Ukrainian воно́ has clear o's. Russian оно́ reduces the first vowel to [ɐ]."
+        },
+        {
+          "lang": "pl",
+          "word": "ono",
+          "ipa": "[ˈɔnɔ]",
+          "meaning": "it",
+          "note": "Polish ono stresses the first syllable, Russian оно́ stresses the second."
+        }
+      ],
+      "example": {
+        "target": "Оно́ лежи́т на столе́.",
+        "translit": "Onó lezhít na stolé.",
+        "source": "It is lying on the table."
+      },
+      "note": "Neuter singular pronoun, used for objects and animals."
+    },
+    {
+      "id": "d-we-мы",
+      "target": "мы",
+      "translit": "my",
+      "ipa": "[mɨ]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "people",
+      "source": "we",
+      "translations": {
+        "en": "we",
+        "uk": "ми",
+        "pl": "my",
+        "de": "wir",
+        "fr": "nous",
+        "es": "nosotros"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "ми",
+          "ipa": "[mɪ]",
+          "meaning": "we",
+          "note": "Ukrainian ми has [ɪ], Russian мы has [ɨ]."
+        },
+        {
+          "lang": "pl",
+          "word": "my",
+          "ipa": "[mɨ]",
+          "meaning": "we",
+          "note": "Polish my is a true friend: same spelling and [ɨ] vowel."
+        }
+      ],
+      "example": {
+        "target": "Мы живё́м в Москве́.",
+        "translit": "My zhivyóm v Moskvé.",
+        "source": "We live in Moscow."
+      },
+      "note": "First-person plural pronoun."
+    },
+    {
+      "id": "d-you-pl-вы",
+      "target": "вы",
+      "translit": "vy",
+      "ipa": "[vɨ]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "people",
+      "source": "you (plural or formal)",
+      "translations": {
+        "en": "you (pl./formal)",
+        "uk": "ви",
+        "pl": "wy",
+        "de": "Sie/ihr",
+        "fr": "vous",
+        "es": "ustedes/vosotros"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "ви",
+          "ipa": "[ʋɪ]",
+          "meaning": "you (pl.)",
+          "note": "Ukrainian ви has [ɪ] and a [ʋ]-like в. Russian вы has [ɨ] and a stop [v]."
+        },
+        {
+          "lang": "pl",
+          "word": "wy",
+          "ipa": "[vɨ]",
+          "meaning": "you (pl.)",
+          "note": "Polish wy is a true friend: same spelling and [ɨ] vowel."
+        }
+      ],
+      "example": {
+        "target": "Вы говори́те по-ру́сски?",
+        "translit": "Vy govórite po-rússki?",
+        "source": "Do you speak Russian? (formal/plural)"
+      },
+      "note": "Used both for plural 'you' and the formal singular."
+    },
+    {
+      "id": "d-they-они",
+      "target": "они́",
+      "translit": "oní",
+      "ipa": "[ɐˈnʲi]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "people",
+      "source": "they",
+      "translations": {
+        "en": "they",
+        "uk": "вони́",
+        "pl": "oni",
+        "de": "sie",
+        "fr": "ils/elles",
+        "es": "ellos/ellas"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "вони́",
+          "ipa": "[ʋɔˈnʲi]",
+          "meaning": "they",
+          "note": "Ukrainian вони́ has clear [ɔ] and [ʋ]. Russian они́ reduces the first vowel to [ɐ]."
+        },
+        {
+          "lang": "pl",
+          "word": "oni",
+          "ipa": "[ˈɔnʲi]",
+          "meaning": "they (masc.)",
+          "note": "Polish oni stresses the first syllable: Ó-ni, not o-NÍ."
+        }
+      ],
+      "example": {
+        "target": "Они́ рабо́тают в офисе.",
+        "translit": "Oní rabótayut v ófise.",
+        "source": "They work in an office."
+      },
+      "note": "Stress on the second syllable: они́."
+    },
+    {
+      "id": "d-my-мой",
+      "target": "мой",
+      "translit": "moy",
+      "ipa": "[moj]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "people",
+      "source": "my",
+      "translations": {
+        "en": "my",
+        "uk": "мій",
+        "pl": "mój",
+        "de": "mein",
+        "fr": "mon",
+        "es": "mi"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "мій",
+          "ipa": "[mij]",
+          "meaning": "my",
+          "note": "Ukrainian мій has [ɪ] where Russian мой has [o]."
+        },
+        {
+          "lang": "pl",
+          "word": "mój",
+          "ipa": "[muj]",
+          "meaning": "my",
+          "note": "Polish mój sounds like Russian мой, but Polish ó is [u], not [o]."
+        }
+      ],
+      "example": {
+        "target": "Мой друг живё́т в Москве́.",
+        "translit": "Moy drug zhivyót v Moskvé.",
+        "source": "My friend lives in Moscow."
+      },
+      "note": "Possessive pronoun, masculine form. Changes by gender: моя́, моё, мои́."
+    },
+    {
+      "id": "d-your-твой",
+      "target": "твой",
+      "translit": "tvoy",
+      "ipa": "[tvoj]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "people",
+      "source": "your (informal)",
+      "translations": {
+        "en": "your",
+        "uk": "твій",
+        "pl": "twój",
+        "de": "dein",
+        "fr": "ton",
+        "es": "tu"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "твій",
+          "ipa": "[tʋij]",
+          "meaning": "your",
+          "note": "Ukrainian твій has [ɪ] and a [ʋ]-like в. Russian твой has [o]."
+        },
+        {
+          "lang": "pl",
+          "word": "twój",
+          "ipa": "[tvoj]",
+          "meaning": "your",
+          "note": "Polish twój is close to Russian твой. Polish w is [v], not [w]."
+        }
+      ],
+      "example": {
+        "target": "Твой телефо́н звони́т.",
+        "translit": "Tvoy telefón zvonít.",
+        "source": "Your phone is ringing."
+      },
+      "note": "Informal possessive. Formal: ваш."
+    },
+    {
+      "id": "d-our-наш",
+      "target": "наш",
+      "translit": "nash",
+      "ipa": "[naʂ]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "people",
+      "source": "our",
+      "translations": {
+        "en": "our",
+        "uk": "наш",
+        "pl": "nasz",
+        "de": "unser",
+        "fr": "notre",
+        "es": "nuestro"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "наш",
+          "ipa": "[naʂ]",
+          "meaning": "our",
+          "note": "Ukrainian наш is a true friend: same spelling and sound."
+        },
+        {
+          "lang": "pl",
+          "word": "nasz",
+          "ipa": "[naʂ]",
+          "meaning": "our",
+          "note": "Polish nasz is a true friend in spelling and sound."
+        }
+      ],
+      "example": {
+        "target": "Наш дом большо́й.",
+        "translit": "Nash dom bol'shóy.",
+        "source": "Our house is big."
+      },
+      "note": "Possessive pronoun, does not change by gender in the nominative."
+    },
+    {
+      "id": "d-this-этот",
+      "target": "э́тот",
+      "translit": "étot",
+      "ipa": "[ˈɛtət]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "this",
+      "translations": {
+        "en": "this",
+        "uk": "цей",
+        "pl": "ten/ta/to",
+        "de": "dieser",
+        "fr": "ce/cet/cette",
+        "es": "este/esta"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "цей",
+          "ipa": "[t͡sɛj]",
+          "meaning": "this",
+          "note": "Ukrainian цей begins with [t͡s], while Russian этот begins with [ɛ]."
+        },
+        {
+          "lang": "pl",
+          "word": "ten",
+          "ipa": "[tɛn]",
+          "meaning": "this",
+          "note": "Polish ten is a demonstrative pronoun, not a direct sound match, but it serves the same role."
+        }
+      ],
+      "example": {
+        "target": "Э́тот дом большо́й.",
+        "translit": "Étot dom bol'shóy.",
+        "source": "This house is big."
+      },
+      "note": "Demonstrative pronoun. Feminine: э́та, neuter: э́то, plural: э́ти."
+    },
+    {
+      "id": "d-that-тот",
+      "target": "тот",
+      "translit": "tot",
+      "ipa": "[tot]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "that",
+      "translations": {
+        "en": "that",
+        "uk": "той",
+        "pl": "tamten",
+        "de": "jener",
+        "fr": "ce...là",
+        "es": "ese/esa"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "той",
+          "ipa": "[tɔj]",
+          "meaning": "that",
+          "note": "Ukrainian той has clear [ɔ], Russian тот has [o]."
+        },
+        {
+          "lang": "pl",
+          "word": "tamten",
+          "ipa": "[ˈtam.tɛn]",
+          "meaning": "that (over there)",
+          "note": "Polish tamten is a two-part demonstrative, not a sound match."
+        }
+      ],
+      "example": {
+        "target": "Тот дом мале́нький.",
+        "translit": "Tot dom malén'kiy.",
+        "source": "That house is small."
+      },
+      "note": "Demonstrative pronoun. Feminine: та, neuter: то, plural: те."
+    },
+    {
+      "id": "d-what-что",
+      "target": "что",
+      "translit": "chto",
+      "ipa": "[ʂto]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "what",
+      "translations": {
+        "en": "what",
+        "uk": "що",
+        "pl": "co",
+        "de": "was",
+        "fr": "quoi/que",
+        "es": "qué"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "що",
+          "ipa": "[ʂt͡ʃɔ]",
+          "meaning": "what",
+          "note": "Ukrainian що has a softer [t͡ʃ] and clear [ɔ]. Russian что reduces to [ʂto]."
+        },
+        {
+          "lang": "pl",
+          "word": "co",
+          "ipa": "[t͡sɔ]",
+          "meaning": "what",
+          "note": "Polish co is short and has [t͡s]. Russian что is longer with [ʂt]."
+        }
+      ],
+      "example": {
+        "target": "Что э́то?",
+        "translit": "Shto éto?",
+        "source": "What is this?"
+      },
+      "note": "The initial ч is pronounced [ʂ], so что sounds [ʂto]."
+    },
+    {
+      "id": "d-who-кто",
+      "target": "кто",
+      "translit": "kto",
+      "ipa": "[kto]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "people",
+      "source": "who",
+      "translations": {
+        "en": "who",
+        "uk": "хто",
+        "pl": "kto",
+        "de": "wer",
+        "fr": "qui",
+        "es": "quién"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "хто",
+          "ipa": "[xtɔ]",
+          "meaning": "who",
+          "note": "Ukrainian хто begins with [x], Russian кто begins with [k]."
+        },
+        {
+          "lang": "pl",
+          "word": "kto",
+          "ipa": "[ktɔ]",
+          "meaning": "who",
+          "note": "Polish kto is a true friend in spelling and sound."
+        }
+      ],
+      "example": {
+        "target": "Кто э́то?",
+        "translit": "Kto éto?",
+        "source": "Who is this?"
+      },
+      "note": "Interrogative pronoun. Always followed by the nominative in the answer."
+    },
+    {
+      "id": "d-where-где",
+      "target": "где",
+      "translit": "gde",
+      "ipa": "[ɡdʲe]",
+      "pos": "adverb",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "where",
+      "translations": {
+        "en": "where",
+        "uk": "де",
+        "pl": "gdzie",
+        "de": "wo",
+        "fr": "où",
+        "es": "dónde"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "де",
+          "ipa": "[dɛ]",
+          "meaning": "where",
+          "note": "Ukrainian де is shorter: it drops the initial [ɡ]."
+        },
+        {
+          "lang": "pl",
+          "word": "gdzie",
+          "ipa": "[ɡd͡ʑɛ]",
+          "meaning": "where",
+          "note": "Polish gdzie has a soft [d͡ʑ] and a final [ɛ]. Russian где has [dʲe]."
+        }
+      ],
+      "example": {
+        "target": "Где ты живё́шь?",
+        "translit": "Gde ty zhivósh'?",
+        "source": "Where do you live?"
+      },
+      "note": "Question word for location."
+    },
+    {
+      "id": "d-when-когда",
+      "target": "когда́",
+      "translit": "kogdá",
+      "ipa": "[kɐɡˈda]",
+      "pos": "adverb",
+      "level": "a1",
+      "topic": "time",
+      "source": "when",
+      "translations": {
+        "en": "when",
+        "uk": "коли́",
+        "pl": "kiedy",
+        "de": "wann",
+        "fr": "quand",
+        "es": "cuándo"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "коли́",
+          "ipa": "[kɔˈlɪ]",
+          "meaning": "when",
+          "note": "Ukrainian коли́ has clear [ɔ] and [ɪ]. Russian когда́ reduces the first vowel to [ɐ]."
+        },
+        {
+          "lang": "pl",
+          "word": "kiedy",
+          "ipa": "[ˈkʲɛdɨ]",
+          "meaning": "when",
+          "note": "Polish kiedy stresses the first syllable and ends in [ɨ]."
+        }
+      ],
+      "example": {
+        "target": "Когда́ ты прие́дешь?",
+        "translit": "Kogdá ty priyédesh'?",
+        "source": "When will you arrive?"
+      },
+      "note": "Stress on the second syllable: когда́."
+    },
+    {
+      "id": "d-why-почему",
+      "target": "почему́",
+      "translit": "pochemú",
+      "ipa": "[pət͡ɕɪˈmu]",
+      "pos": "adverb",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "why",
+      "translations": {
+        "en": "why",
+        "uk": "чому́",
+        "pl": "dlaczego",
+        "de": "warum",
+        "fr": "pourquoi",
+        "es": "por qué"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "чому́",
+          "ipa": "[t͡ʃɔˈmu]",
+          "meaning": "why",
+          "note": "Ukrainian чому́ has clear [ɔ] and [u]. Russian почему́ reduces the first vowel to [ɪ]."
+        },
+        {
+          "lang": "pl",
+          "word": "dlaczego",
+          "ipa": "[dlaˈt͡ʂɛɡɔ]",
+          "meaning": "why",
+          "note": "Polish dlaczego is a longer compound word, not a sound match."
+        }
+      ],
+      "example": {
+        "target": "Почему́ ты пла́чешь?",
+        "translit": "Pochemú ty pláchesh'?",
+        "source": "Why are you crying?"
+      },
+      "note": "Stress on the last syllable: почему́."
+    },
+    {
+      "id": "d-how-как",
+      "target": "как",
+      "translit": "kak",
+      "ipa": "[kak]",
+      "pos": "adverb",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "how",
+      "translations": {
+        "en": "how",
+        "uk": "як",
+        "pl": "jak",
+        "de": "wie",
+        "fr": "comment",
+        "es": "cómo"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "як",
+          "ipa": "[jak]",
+          "meaning": "how",
+          "note": "Ukrainian як begins with [ja], Russian как begins with [k]."
+        },
+        {
+          "lang": "pl",
+          "word": "jak",
+          "ipa": "[jak]",
+          "meaning": "how",
+          "note": "Polish jak is a true friend in sound: [jak]."
+        }
+      ],
+      "example": {
+        "target": "Как дела́?",
+        "translit": "Kak delá?",
+        "source": "How are you?"
+      },
+      "note": "Also used in comparisons: так же, как (just like)."
+    },
+    {
+      "id": "d-howmuch-сколько",
+      "target": "ско́лько",
+      "translit": "skól'ko",
+      "ipa": "[ˈskolʲkə]",
+      "pos": "pronoun",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "how much, how many",
+      "translations": {
+        "en": "how much/how many",
+        "uk": "скі́льки",
+        "pl": "ile",
+        "de": "wie viel",
+        "fr": "combien",
+        "es": "cuánto"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "скі́льки",
+          "ipa": "[ˈskilʲkɪ]",
+          "meaning": "how much/how many",
+          "note": "Ukrainian скі́льки has [ɪ] vowels. Russian ско́лько has [o] and [ə]."
+        },
+        {
+          "lang": "pl",
+          "word": "ile",
+          "ipa": "[ˈilɛ]",
+          "meaning": "how much/how many",
+          "note": "Polish ile is short and unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Ско́лько э́то сто́ит?",
+        "translit": "Skól'ko éto stóit?",
+        "source": "How much does this cost?"
+      },
+      "note": "Stress on the first syllable: ско́лько."
+    },
+    {
+      "id": "d-in-в",
+      "target": "в",
+      "translit": "v",
+      "ipa": "[v]",
+      "pos": "preposition",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "in, into",
+      "translations": {
+        "en": "in/into",
+        "uk": "в/у",
+        "pl": "w",
+        "de": "in",
+        "fr": "dans/en",
+        "es": "en"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "в",
+          "ipa": "[v]",
+          "meaning": "in",
+          "note": "Ukrainian в is the same letter and sound. Before certain consonants Ukrainian uses у instead."
+        },
+        {
+          "lang": "pl",
+          "word": "w",
+          "ipa": "[v]",
+          "meaning": "in",
+          "note": "Polish w is pronounced [v], the same as Russian в."
+        }
+      ],
+      "example": {
+        "target": "Я живу́ в Москве́.",
+        "translit": "Ya zhivú v Moskvé.",
+        "source": "I live in Moscow."
+      },
+      "note": "Also expresses movement into: идти в школу (to go to school)."
+    },
+    {
+      "id": "d-on-на",
+      "target": "на",
+      "translit": "na",
+      "ipa": "[na]",
+      "pos": "preposition",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "on, onto",
+      "translations": {
+        "en": "on/onto",
+        "uk": "на",
+        "pl": "na",
+        "de": "auf",
+        "fr": "sur",
+        "es": "en/sobre"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "на",
+          "ipa": "[na]",
+          "meaning": "on",
+          "note": "Ukrainian на is identical in spelling and sound."
+        },
+        {
+          "lang": "pl",
+          "word": "na",
+          "ipa": "[na]",
+          "meaning": "on",
+          "note": "Polish na is identical in spelling and sound."
+        }
+      ],
+      "example": {
+        "target": "Кни́га на столе́.",
+        "translit": "Kníga na stolé.",
+        "source": "The book is on the table."
+      },
+      "note": "Also expresses direction: идти на работу (to go to work)."
+    },
+    {
+      "id": "d-with-с",
+      "target": "с",
+      "translit": "s",
+      "ipa": "[s]",
+      "pos": "preposition",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "with, from",
+      "translations": {
+        "en": "with/from",
+        "uk": "з/із",
+        "pl": "z",
+        "de": "mit/von",
+        "fr": "avec/de",
+        "es": "con/de"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "з",
+          "ipa": "[z]",
+          "meaning": "with",
+          "note": "Ukrainian uses з (or із) where Russian uses с. The sounds [z] and [s] are close."
+        },
+        {
+          "lang": "pl",
+          "word": "z",
+          "ipa": "[z]",
+          "meaning": "with/from",
+          "note": "Polish z is pronounced [z], close to Russian с [s]."
+        }
+      ],
+      "example": {
+        "target": "Я пью чай с молоко́м.",
+        "translit": "Ya p'yu chay s molokóm.",
+        "source": "I drink tea with milk."
+      },
+      "note": "Also means 'from' in с работы (from work) and 'off' in снять (to take off)."
+    },
+    {
+      "id": "d-at-у",
+      "target": "у",
+      "translit": "u",
+      "ipa": "[u]",
+      "pos": "preposition",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "at, by, near",
+      "translations": {
+        "en": "at/by",
+        "uk": "у/в",
+        "pl": "u",
+        "de": "bei/an",
+        "fr": "chez/à",
+        "es": "en/a"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "у",
+          "ipa": "[u]",
+          "meaning": "at/in",
+          "note": "Ukrainian у is identical in spelling and sound."
+        },
+        {
+          "lang": "pl",
+          "word": "u",
+          "ipa": "[u]",
+          "meaning": "at/by",
+          "note": "Polish u is identical in spelling and sound."
+        }
+      ],
+      "example": {
+        "target": "Я в гостя́х у дру́га.",
+        "translit": "Ya v gostyákh u drúga.",
+        "source": "I am visiting a friend."
+      },
+      "note": "Indicates possession or location near someone: у меня́ (I have)."
+    },
+    {
+      "id": "d-to-к",
+      "target": "к",
+      "translit": "k",
+      "ipa": "[k]",
+      "pos": "preposition",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "to, toward",
+      "translations": {
+        "en": "to/toward",
+        "uk": "до",
+        "pl": "do",
+        "de": "zu/nach",
+        "fr": "vers/à",
+        "es": "a/hacia"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "до",
+          "ipa": "[dɔ]",
+          "meaning": "to",
+          "note": "Ukrainian uses до where Russian uses к. The sounds differ."
+        },
+        {
+          "lang": "pl",
+          "word": "do",
+          "ipa": "[dɔ]",
+          "meaning": "to",
+          "note": "Polish do is close in meaning but different in sound from Russian к."
+        }
+      ],
+      "example": {
+        "target": "Иди́ к врачу́.",
+        "translit": "Idí k vrachú.",
+        "source": "Go to the doctor."
+      },
+      "note": "Expresses direction toward a person or place."
+    },
+    {
+      "id": "d-from-от",
+      "target": "от",
+      "translit": "ot",
+      "ipa": "[ot]",
+      "pos": "preposition",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "from, away from",
+      "translations": {
+        "en": "from",
+        "uk": "від",
+        "pl": "od",
+        "de": "von",
+        "fr": "de",
+        "es": "de/desde"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "від",
+          "ipa": "[ʋid]",
+          "meaning": "from",
+          "note": "Ukrainian від has [ʋ] and [i]. Russian от has [o] and [t]."
+        },
+        {
+          "lang": "pl",
+          "word": "od",
+          "ipa": "[ɔt]",
+          "meaning": "from",
+          "note": "Polish od is close in sound: [ɔt] vs [ot]."
+        }
+      ],
+      "example": {
+        "target": "Я получи́л письмо́ от дру́га.",
+        "translit": "Ya poluchíl pis'mó ot drúga.",
+        "source": "I received a letter from a friend."
+      },
+      "note": "Also expresses cause: от ра́дости (out of joy)."
+    },
+    {
+      "id": "d-for-для",
+      "target": "для",
+      "translit": "dlya",
+      "ipa": "[dlʲa]",
+      "pos": "preposition",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "for",
+      "translations": {
+        "en": "for",
+        "uk": "для",
+        "pl": "dla",
+        "de": "für",
+        "fr": "pour",
+        "es": "para"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "для",
+          "ipa": "[dlʲa]",
+          "meaning": "for",
+          "note": "Ukrainian для is identical in spelling and sound."
+        },
+        {
+          "lang": "pl",
+          "word": "dla",
+          "ipa": "[dla]",
+          "meaning": "for",
+          "note": "Polish dla is close: [dla] vs [dlʲa]."
+        }
+      ],
+      "example": {
+        "target": "Э́то подаро́к для тебя́.",
+        "translit": "Éto podarók dlya tebyá.",
+        "source": "This is a gift for you."
+      },
+      "note": "Governs the genitive case."
+    },
+    {
+      "id": "d-without-без",
+      "target": "без",
+      "translit": "bez",
+      "ipa": "[bʲez]",
+      "pos": "preposition",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "without",
+      "translations": {
+        "en": "without",
+        "uk": "без",
+        "pl": "bez",
+        "de": "ohne",
+        "fr": "sans",
+        "es": "sin"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "без",
+          "ipa": "[bɛz]",
+          "meaning": "without",
+          "note": "Ukrainian без has clear [ɛ] and [z]. Russian без has [e] and [z]."
+        },
+        {
+          "lang": "pl",
+          "word": "bez",
+          "ipa": "[bɛz]",
+          "meaning": "without",
+          "note": "Polish bez is a true friend: same spelling and sound."
+        }
+      ],
+      "example": {
+        "target": "Я пью ко́фе без са́хара.",
+        "translit": "Ya p'yu kófe bez sákhara.",
+        "source": "I drink coffee without sugar."
+      },
+      "note": "Governs the genitive case."
+    },
+    {
+      "id": "d-about-о",
+      "target": "о",
+      "translit": "o",
+      "ipa": "[ɐ]",
+      "pos": "preposition",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "about, concerning",
+      "translations": {
+        "en": "about",
+        "uk": "про/о",
+        "pl": "o",
+        "de": "über",
+        "fr": "sur/à propos de",
+        "es": "sobre"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "про",
+          "ipa": "[prɔ]",
+          "meaning": "about",
+          "note": "Ukrainian uses про for 'about'. Russian uses о."
+        },
+        {
+          "lang": "pl",
+          "word": "o",
+          "ipa": "[ɔ]",
+          "meaning": "about",
+          "note": "Polish o is close: [ɔ] vs [ɐ]."
+        }
+      ],
+      "example": {
+        "target": "Я ду́маю о тебе́.",
+        "translit": "Ya dúmayu o tebé.",
+        "source": "I am thinking about you."
+      },
+      "note": "Governs the prepositional case. Before a vowel often becomes об: об э́том."
+    },
+    {
+      "id": "d-and-и",
+      "target": "и",
+      "translit": "i",
+      "ipa": "[i]",
+      "pos": "conjunction",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "and",
+      "translations": {
+        "en": "and",
+        "uk": "і/й",
+        "pl": "i",
+        "de": "und",
+        "fr": "et",
+        "es": "y"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "і",
+          "ipa": "[i]",
+          "meaning": "and",
+          "note": "Ukrainian і is the same sound as Russian и."
+        },
+        {
+          "lang": "pl",
+          "word": "i",
+          "ipa": "[i]",
+          "meaning": "and",
+          "note": "Polish i is identical in spelling and sound."
+        }
+      ],
+      "example": {
+        "target": "Хлеб и ма́сло.",
+        "translit": "Khleb i máslo.",
+        "source": "Bread and butter."
+      },
+      "note": "Basic coordinating conjunction."
+    },
+    {
+      "id": "d-but-но",
+      "target": "но",
+      "translit": "no",
+      "ipa": "[no]",
+      "pos": "conjunction",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "but",
+      "translations": {
+        "en": "but",
+        "uk": "але",
+        "pl": "ale",
+        "de": "aber",
+        "fr": "mais",
+        "es": "pero"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "але",
+          "ipa": "[ɐˈlɛ]",
+          "meaning": "but",
+          "note": "Ukrainian але is unrelated in form to Russian но."
+        },
+        {
+          "lang": "pl",
+          "word": "ale",
+          "ipa": "[ˈalɛ]",
+          "meaning": "but",
+          "note": "Polish ale is close to Ukrainian але, not to Russian но."
+        }
+      ],
+      "example": {
+        "target": "Я хоте́л прийти́, но не смог.",
+        "translit": "Ya khotél prití, no ne smog.",
+        "source": "I wanted to come, but I could not."
+      },
+      "note": "Coordinating conjunction expressing contrast."
+    },
+    {
+      "id": "d-or-или",
+      "target": "и́ли",
+      "translit": "íli",
+      "ipa": "[ˈilʲɪ]",
+      "pos": "conjunction",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "or",
+      "translations": {
+        "en": "or",
+        "uk": "або/чи",
+        "pl": "albo/czy",
+        "de": "oder",
+        "fr": "ou",
+        "es": "o"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "або",
+          "ipa": "[ɐˈbɔ]",
+          "meaning": "or",
+          "note": "Ukrainian або is unrelated in form to Russian или́."
+        },
+        {
+          "lang": "pl",
+          "word": "albo",
+          "ipa": "[ˈalbɔ]",
+          "meaning": "or",
+          "note": "Polish albo is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Чай или ко́фе?",
+        "translit": "Chay íli kófe?",
+        "source": "Tea or coffee?"
+      },
+      "note": "Stress on the first syllable: и́ли."
+    },
+    {
+      "id": "d-because-потому-что",
+      "target": "потому́ что",
+      "translit": "potomú chto",
+      "ipa": "[pətɐˈmu ʂto]",
+      "pos": "conjunction",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "because",
+      "translations": {
+        "en": "because",
+        "uk": "тому́ що",
+        "pl": "ponieważ",
+        "de": "weil",
+        "fr": "parce que",
+        "es": "porque"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "тому́ що",
+          "ipa": "[tɔˈmu ʂt͡ʃɔ]",
+          "meaning": "because",
+          "note": "Ukrainian тому́ що is a close parallel to Russian потому́ что."
+        }
+      ],
+      "example": {
+        "target": "Я оста́лся дома́, потому́ что был боле́н.",
+        "translit": "Ya ostálsya domá, potomú chto byl bolén.",
+        "source": "I stayed home because I was sick."
+      },
+      "note": "Two-word conjunction. Stress on му: потому́."
+    },
+    {
+      "id": "d-if-если",
+      "target": "е́сли",
+      "translit": "ésli",
+      "ipa": "[ˈjeslʲɪ]",
+      "pos": "conjunction",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "if",
+      "translations": {
+        "en": "if",
+        "uk": "якщо",
+        "pl": "jeśli",
+        "de": "wenn/falls",
+        "fr": "si",
+        "es": "si"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "якщо",
+          "ipa": "[ˈjakt͡ʃɔ]",
+          "meaning": "if",
+          "note": "Ukrainian якщо begins with [ja], Russian если begins with [je]."
+        },
+        {
+          "lang": "pl",
+          "word": "jeśli",
+          "ipa": "[ˈjɛɕli]",
+          "meaning": "if",
+          "note": "Polish jeśli is close: [ˈjɛɕli] vs [ˈjeslʲɪ]."
+        }
+      ],
+      "example": {
+        "target": "Е́сли бу́дет дождь, мы оста́немся дома́.",
+        "translit": "Ésli búdet dozhd', my ostánemsya domá.",
+        "source": "If it rains, we will stay home."
+      },
+      "note": "Stress on the first syllable: е́сли."
+    },
+    {
+      "id": "d-one-один",
+      "target": "оди́н",
+      "translit": "odín",
+      "ipa": "[ɐˈdʲin]",
+      "pos": "numeral",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "one",
+      "translations": {
+        "en": "one",
+        "uk": "оди́н",
+        "pl": "jeden",
+        "de": "eins",
+        "fr": "un",
+        "es": "uno"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "оди́н",
+          "ipa": "[ɔˈdʲin]",
+          "meaning": "one",
+          "note": "Ukrainian оди́н has clear [ɔ]. Russian оди́н reduces the first vowel to [ɐ]."
+        },
+        {
+          "lang": "pl",
+          "word": "jeden",
+          "ipa": "[ˈjɛdɛn]",
+          "meaning": "one",
+          "note": "Polish jeden is unrelated in form to Russian оди́н."
+        }
+      ],
+      "example": {
+        "target": "У меня́ один брат.",
+        "translit": "U menyá odín brat.",
+        "source": "I have one brother."
+      },
+      "note": "Stress on the second syllable: оди́н. Changes by gender: одна́, одно́, одни́."
+    },
+    {
+      "id": "d-two-два",
+      "target": "два",
+      "translit": "dva",
+      "ipa": "[dva]",
+      "pos": "numeral",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "two",
+      "translations": {
+        "en": "two",
+        "uk": "два",
+        "pl": "dwa",
+        "de": "zwei",
+        "fr": "deux",
+        "es": "dos"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "два",
+          "ipa": "[dʋa]",
+          "meaning": "two",
+          "note": "Ukrainian два has a [ʋ]-like в. Russian два has [v]."
+        },
+        {
+          "lang": "pl",
+          "word": "dwa",
+          "ipa": "[dva]",
+          "meaning": "two",
+          "note": "Polish dwa is a true friend: same spelling and sound."
+        }
+      ],
+      "example": {
+        "target": "У меня́ два брата.",
+        "translit": "U menyá dva brata.",
+        "source": "I have two brothers."
+      },
+      "note": "Feminine form: две."
+    },
+    {
+      "id": "d-three-три",
+      "target": "три",
+      "translit": "tri",
+      "ipa": "[trʲi]",
+      "pos": "numeral",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "three",
+      "translations": {
+        "en": "three",
+        "uk": "три",
+        "pl": "trzy",
+        "de": "drei",
+        "fr": "trois",
+        "es": "tres"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "три",
+          "ipa": "[trɪ]",
+          "meaning": "three",
+          "note": "Ukrainian три has [ɪ]. Russian три has [i]."
+        },
+        {
+          "lang": "pl",
+          "word": "trzy",
+          "ipa": "[tʂɨ]",
+          "meaning": "three",
+          "note": "Polish trzy has a hard [tʂ] and [ɨ]. Russian три has a soft [trʲ] and [i]."
+        }
+      ],
+      "example": {
+        "target": "Три я́блока.",
+        "translit": "Tri yábloka.",
+        "source": "Three apples."
+      },
+      "note": "Numeral. Governs genitive plural after 2, 3, 4: три я́блока."
+    },
+    {
+      "id": "d-four-четыре",
+      "target": "четы́ре",
+      "translit": "chetýre",
+      "ipa": "[t͡ɕɪˈtɨrʲɪ]",
+      "pos": "numeral",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "four",
+      "translations": {
+        "en": "four",
+        "uk": "чоти́ри",
+        "pl": "cztery",
+        "de": "vier",
+        "fr": "quatre",
+        "es": "cuatro"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "чоти́ри",
+          "ipa": "[t͡ʃɔˈtɪrɪ]",
+          "meaning": "four",
+          "note": "Ukrainian чоти́ри has clear [ɔ] and [ɪ]. Russian четы́ре has [ɪ] and [ɨ]."
+        },
+        {
+          "lang": "pl",
+          "word": "cztery",
+          "ipa": "[ˈt͡ʂtɛrɨ]",
+          "meaning": "four",
+          "note": "Polish cztery has a hard [t͡ʂ] and stress on the first syllable."
+        }
+      ],
+      "example": {
+        "target": "Четы́ре сту́ла.",
+        "translit": "Chetýre stúla.",
+        "source": "Four chairs."
+      },
+      "note": "Stress on the second syllable: четы́ре."
+    },
+    {
+      "id": "d-five-пять",
+      "target": "пять",
+      "translit": "pyat'",
+      "ipa": "[pʲatʲ]",
+      "pos": "numeral",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "five",
+      "translations": {
+        "en": "five",
+        "uk": "п'ять",
+        "pl": "pięć",
+        "de": "fünf",
+        "fr": "cinq",
+        "es": "cinco"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "п'ять",
+          "ipa": "[pʲatʲ]",
+          "meaning": "five",
+          "note": "Ukrainian п'ять is identical in spelling (with apostrophe) and sound."
+        },
+        {
+          "lang": "pl",
+          "word": "pięć",
+          "ipa": "[pʲɛɲt͡ɕ]",
+          "meaning": "five",
+          "note": "Polish pięć has a nasal vowel [ɛɲ] and ends in [t͡ɕ]. Russian пять ends in [tʲ]."
+        }
+      ],
+      "example": {
+        "target": "Пять мину́т.",
+        "translit": "Pyat' minút.",
+        "source": "Five minutes."
+      },
+      "note": "After 5 and above, the noun takes genitive plural: пять мину́т."
+    },
+    {
+      "id": "d-ten-десять",
+      "target": "де́сять",
+      "translit": "désyat'",
+      "ipa": "[ˈdʲesʲɪtʲ]",
+      "pos": "numeral",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "ten",
+      "translations": {
+        "en": "ten",
+        "uk": "де́сять",
+        "pl": "dziesięć",
+        "de": "zehn",
+        "fr": "dix",
+        "es": "diez"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "де́сять",
+          "ipa": "[ˈdɛsʲatʲ]",
+          "meaning": "ten",
+          "note": "Ukrainian де́сять has clear [ɛ] and [a]. Russian де́сять has [e] and [ɪ]."
+        },
+        {
+          "lang": "pl",
+          "word": "dziesięć",
+          "ipa": "[ˈd͡ʑɛɕɛɲt͡ɕ]",
+          "meaning": "ten",
+          "note": "Polish dziesięć has nasal [ɛɲ] and soft affricates."
+        }
+      ],
+      "example": {
+        "target": "Де́сять рубле́й.",
+        "translit": "Désyat' rubléy.",
+        "source": "Ten rubles."
+      },
+      "note": "Stress on the first syllable: де́сять."
+    },
+    {
+      "id": "d-red-красный",
+      "target": "кра́сный",
+      "translit": "krásnyy",
+      "ipa": "[ˈkrasnɨj]",
+      "pos": "adjective",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "red",
+      "translations": {
+        "en": "red",
+        "uk": "черво́ний",
+        "pl": "czerwony",
+        "de": "rot",
+        "fr": "rouge",
+        "es": "rojo"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "черво́ний",
+          "ipa": "[t͡ʃerˈvɔnɪj]",
+          "meaning": "red",
+          "note": "Ukrainian черво́ний is unrelated in form to Russian кра́сный."
+        },
+        {
+          "lang": "pl",
+          "word": "czerwony",
+          "ipa": "[t͡ʂɛrˈvɔnɨ]",
+          "meaning": "red",
+          "note": "Polish czerwony is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Кра́сное я́блоко.",
+        "translit": "Krásnoe yábloko.",
+        "source": "A red apple."
+      },
+      "note": "Stress on the first syllable: кра́сный."
+    },
+    {
+      "id": "d-blue-синий",
+      "target": "си́ний",
+      "translit": "síniy",
+      "ipa": "[ˈsʲinʲɪj]",
+      "pos": "adjective",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "blue (dark)",
+      "translations": {
+        "en": "blue (dark)",
+        "uk": "си́ній",
+        "pl": "niebieski (ciemny)",
+        "de": "blau (dunkel)",
+        "fr": "bleu (foncé)",
+        "es": "azul (oscuro)"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "си́ній",
+          "ipa": "[ˈsɪnʲij]",
+          "meaning": "blue (dark)",
+          "note": "Ukrainian си́ній has [ɪ]. Russian си́ний has [i]."
+        },
+        {
+          "lang": "pl",
+          "word": "niebieski",
+          "ipa": "[ɲɛˈbʲɛskʲi]",
+          "meaning": "blue",
+          "note": "Polish niebieski is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Си́нее мо́ре.",
+        "translit": "Sínee móre.",
+        "source": "The blue sea."
+      },
+      "note": "Dark blue. For light blue, Russian uses голубо́й."
+    },
+    {
+      "id": "d-green-зелёный",
+      "target": "зелё́ный",
+      "translit": "zelyónyy",
+      "ipa": "[zʲɪˈlʲonɨj]",
+      "pos": "adjective",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "green",
+      "translations": {
+        "en": "green",
+        "uk": "зелёний",
+        "pl": "zielony",
+        "de": "grün",
+        "fr": "vert",
+        "es": "verde"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "зелёний",
+          "ipa": "[zɛˈlʲɔnɪj]",
+          "meaning": "green",
+          "note": "Ukrainian зелёний has clear [ɛ] and [ɔ]. Russian зелёный reduces the first vowel to [ɪ]."
+        },
+        {
+          "lang": "pl",
+          "word": "zielony",
+          "ipa": "[ʑɛˈlɔnɨ]",
+          "meaning": "green",
+          "note": "Polish zielony has a soft [ʑ] and clear [ɛ]."
+        }
+      ],
+      "example": {
+        "target": "Зелё́ная трава́.",
+        "translit": "Zelyónaya travá.",
+        "source": "Green grass."
+      },
+      "note": "Stress on the second syllable: зелёный."
+    },
+    {
+      "id": "d-yellow-жёлтый",
+      "target": "жё́лтый",
+      "translit": "zhyóltyy",
+      "ipa": "[ˈʐoltɨj]",
+      "pos": "adjective",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "yellow",
+      "translations": {
+        "en": "yellow",
+        "uk": "жо́втий",
+        "pl": "żółty",
+        "de": "gelb",
+        "fr": "jaune",
+        "es": "amarillo"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "жо́втий",
+          "ipa": "[ˈʐɔʋtɪj]",
+          "meaning": "yellow",
+          "note": "Ukrainian жо́втий has [ɔ] and [ʋ]. Russian жёлтый has [o] and [l]."
+        },
+        {
+          "lang": "pl",
+          "word": "żółty",
+          "ipa": "[ˈʐuw.tɨ]",
+          "meaning": "yellow",
+          "note": "Polish żółty has [u] (written ó) and [w] (written ł)."
+        }
+      ],
+      "example": {
+        "target": "Жё́лтое со́лнце.",
+        "translit": "Zhyóltoe sólntse.",
+        "source": "The yellow sun."
+      },
+      "note": "Stress on the first syllable: жёлтый."
+    },
+    {
+      "id": "d-black-чёрный",
+      "target": "чё́рный",
+      "translit": "chyórnyy",
+      "ipa": "[ˈt͡ɕornɨj]",
+      "pos": "adjective",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "black",
+      "translations": {
+        "en": "black",
+        "uk": "чо́рний",
+        "pl": "czarny",
+        "de": "schwarz",
+        "fr": "noir",
+        "es": "negro"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "чо́рний",
+          "ipa": "[ˈt͡ʃɔrnɪj]",
+          "meaning": "black",
+          "note": "Ukrainian чо́рний has clear [ɔ] and [ɪ]. Russian чёрный has [o] and [ɨ]."
+        },
+        {
+          "lang": "pl",
+          "word": "czarny",
+          "ipa": "[ˈt͡ʂarnɨ]",
+          "meaning": "black",
+          "note": "Polish czarny has a hard [t͡ʂ] and [a]."
+        }
+      ],
+      "example": {
+        "target": "Чё́рный кот.",
+        "translit": "Chyórnyy kot.",
+        "source": "A black cat."
+      },
+      "note": "Stress on the first syllable: чёрный."
+    },
+    {
+      "id": "d-white-белый",
+      "target": "бе́лый",
+      "translit": "bélyy",
+      "ipa": "[ˈbʲelɨj]",
+      "pos": "adjective",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "white",
+      "translations": {
+        "en": "white",
+        "uk": "бі́лий",
+        "pl": "biały",
+        "de": "weiß",
+        "fr": "blanc",
+        "es": "blanco"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "бі́лий",
+          "ipa": "[ˈbilɪj]",
+          "meaning": "white",
+          "note": "Ukrainian бі́лий has [ɪ]. Russian бе́лый has [e]."
+        },
+        {
+          "lang": "pl",
+          "word": "biały",
+          "ipa": "[ˈbʲawɨ]",
+          "meaning": "white",
+          "note": "Polish biały has [aw] (written ia + ł)."
+        }
+      ],
+      "example": {
+        "target": "Бе́лая снег.",
+        "translit": "Bélaya sneg.",
+        "source": "White snow."
+      },
+      "note": "Stress on the first syllable: бе́лый."
+    },
+    {
+      "id": "d-hello-здравствуйте",
+      "target": "здра́вствуйте",
+      "translit": "zdrávstvuyte",
+      "ipa": "[ˈzdrastvʊjtʲe]",
+      "pos": "phrase",
+      "level": "a1",
+      "topic": "people",
+      "source": "hello (formal)",
+      "translations": {
+        "en": "hello",
+        "uk": "доброго дня",
+        "pl": "dzień dobry",
+        "de": "guten Tag",
+        "fr": "bonjour",
+        "es": "hola/buenos días"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "доброго дня",
+          "ipa": "[ˈdɔbrɔɦɔ dnʲa]",
+          "meaning": "good day",
+          "note": "Ukrainian uses доброго дня instead of a direct equivalent."
+        },
+        {
+          "lang": "pl",
+          "word": "dzień dobry",
+          "ipa": "[d͡ʑɛɲ ˈdɔbrɨ]",
+          "meaning": "good day",
+          "note": "Polish dzień dobry is the standard formal greeting."
+        }
+      ],
+      "example": {
+        "target": "Здравствуйте! Как дела́?",
+        "translit": "Zdravstvuyte! Kak delá?",
+        "source": "Hello! How are you?"
+      },
+      "note": "Formal greeting. Informal: приве́т."
+    },
+    {
+      "id": "d-hi-привет",
+      "target": "приве́т",
+      "translit": "privét",
+      "ipa": "[prʲɪˈvʲet]",
+      "pos": "phrase",
+      "level": "a1",
+      "topic": "people",
+      "source": "hi",
+      "translations": {
+        "en": "hi",
+        "uk": "приві́т",
+        "pl": "cześć",
+        "de": "hallo",
+        "fr": "salut",
+        "es": "hola"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "приві́т",
+          "ipa": "[prɪˈʋit]",
+          "meaning": "hi",
+          "note": "Ukrainian приві́т has [ɪ] and [ʋ]. Russian приве́т has [e] and [t]."
+        },
+        {
+          "lang": "pl",
+          "word": "cześć",
+          "ipa": "[t͡ʂɛɕt͡ɕ]",
+          "meaning": "hi/bye",
+          "note": "Polish cześć is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Приве́т! Как дела́?",
+        "translit": "Privét! Kak delá?",
+        "source": "Hi! How are you?"
+      },
+      "note": "Informal greeting. Formal: здравствуйте."
+    },
+    {
+      "id": "d-bye-до-свидания",
+      "target": "до свида́ния",
+      "translit": "do svidániya",
+      "ipa": "[də svʲɪˈdanʲɪjə]",
+      "pos": "phrase",
+      "level": "a1",
+      "topic": "people",
+      "source": "goodbye",
+      "translations": {
+        "en": "goodbye",
+        "uk": "до поба́чення",
+        "pl": "do widzenia",
+        "de": "auf Wiedersehen",
+        "fr": "au revoir",
+        "es": "adiós"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "до поба́чення",
+          "ipa": "[dɔ pɔˈbat͡ʃɛnʲːa]",
+          "meaning": "goodbye",
+          "note": "Ukrainian uses до поба́чення instead of a direct equivalent."
+        },
+        {
+          "lang": "pl",
+          "word": "do widzenia",
+          "ipa": "[dɔ ʋidˈzɛɲa]",
+          "meaning": "goodbye",
+          "note": "Polish do widzenia is a close parallel to Russian до свида́ния."
+        }
+      ],
+      "example": {
+        "target": "До свида́ния!",
+        "translit": "Do svidániya!",
+        "source": "Goodbye!"
+      },
+      "note": "Formal farewell. Informal: пока́."
+    },
+    {
+      "id": "d-thanks-спасибо",
+      "target": "спаси́бо",
+      "translit": "spasíbo",
+      "ipa": "[spɐˈsʲibə]",
+      "pos": "phrase",
+      "level": "a1",
+      "topic": "people",
+      "source": "thank you",
+      "translations": {
+        "en": "thank you",
+        "uk": "дя́кую",
+        "pl": "dziękuję",
+        "de": "danke",
+        "fr": "merci",
+        "es": "gracias"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "дя́кую",
+          "ipa": "[ˈdʲakʊjʊ]",
+          "meaning": "thank you",
+          "note": "Ukrainian дя́кую is unrelated in form to Russian спаси́бо."
+        },
+        {
+          "lang": "pl",
+          "word": "dziękuję",
+          "ipa": "[d͡ʑɛŋˈkujɛ]",
+          "meaning": "thank you",
+          "note": "Polish dziękuję is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Спаси́бо за помо́щь!",
+        "translit": "Spasíbo za pómoshch'!",
+        "source": "Thank you for the help!"
+      },
+      "note": "Stress on the second syllable: спаси́бо."
+    },
+    {
+      "id": "d-please-пожалуйста",
+      "target": "пожа́луйста",
+      "translit": "pozháluysta",
+      "ipa": "[pəˈʐalʊstə]",
+      "pos": "phrase",
+      "level": "a1",
+      "topic": "people",
+      "source": "please / you're welcome",
+      "translations": {
+        "en": "please",
+        "uk": "будь ла́ска",
+        "pl": "proszę",
+        "de": "bitte",
+        "fr": "s'il vous plaît",
+        "es": "por favor"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "будь ла́ска",
+          "ipa": "[budʲ ˈlaskɐ]",
+          "meaning": "please",
+          "note": "Ukrainian будь ла́ска is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "proszę",
+          "ipa": "[ˈprɔʂɛ]",
+          "meaning": "please",
+          "note": "Polish proszę is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Да́йте, пожа́луйста, воды́.",
+        "translit": "Dáyte, pozháluysta, vodý.",
+        "source": "Give me some water, please."
+      },
+      "note": "Used both for 'please' and as a response to 'thank you'."
+    },
+    {
+      "id": "d-sorry-извините",
+      "target": "извини́те",
+      "translit": "izviníte",
+      "ipa": "[ɪzvʲɪˈnʲitʲe]",
+      "pos": "phrase",
+      "level": "a1",
+      "topic": "people",
+      "source": "excuse me / sorry",
+      "translations": {
+        "en": "excuse me/sorry",
+        "uk": "ви́бачте",
+        "pl": "przepraszam",
+        "de": "Entschuldigung",
+        "fr": "excusez-moi",
+        "es": "perdón"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "ви́бачте",
+          "ipa": "[ˈvʲibat͡ʃtɛ]",
+          "meaning": "excuse me",
+          "note": "Ukrainian ви́бачте is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "przepraszam",
+          "ipa": "[pʂɛˈpraʂam]",
+          "meaning": "sorry",
+          "note": "Polish przepraszam is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Извини́те, где туале́т?",
+        "translit": "Izviníte, gde tu (a)lét?",
+        "source": "Excuse me, where is the toilet?"
+      },
+      "note": "Formal. Informal: извини́."
+    },
+    {
+      "id": "d-yes-да",
+      "target": "да",
+      "translit": "da",
+      "ipa": "[da]",
+      "pos": "phrase",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "yes",
+      "translations": {
+        "en": "yes",
+        "uk": "так",
+        "pl": "tak",
+        "de": "ja",
+        "fr": "oui",
+        "es": "sí"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "так",
+          "ipa": "[tak]",
+          "meaning": "yes",
+          "note": "Ukrainian так is a different word from Russian да."
+        },
+        {
+          "lang": "pl",
+          "word": "tak",
+          "ipa": "[tak]",
+          "meaning": "yes",
+          "note": "Polish tak is the same as Ukrainian так, not Russian да."
+        }
+      ],
+      "example": {
+        "target": "Да, я согла́сен.",
+        "translit": "Da, ya soglásen.",
+        "source": "Yes, I agree."
+      },
+      "note": "Basic affirmative particle."
+    },
+    {
+      "id": "d-no-нет",
+      "target": "нет",
+      "translit": "net",
+      "ipa": "[nʲet]",
+      "pos": "phrase",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "no / there is not",
+      "translations": {
+        "en": "no/there isn't",
+        "uk": "ні",
+        "pl": "nie",
+        "de": "nein",
+        "fr": "non",
+        "es": "no"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "ні",
+          "ipa": "[nʲi]",
+          "meaning": "no",
+          "note": "Ukrainian ні has [i]. Russian нет has [e] and [t]."
+        },
+        {
+          "lang": "pl",
+          "word": "nie",
+          "ipa": "[ɲɛ]",
+          "meaning": "no",
+          "note": "Polish nie has [ɲɛ]. Russian нет has [nʲet]."
+        }
+      ],
+      "example": {
+        "target": "Нет, я не зна́ю.",
+        "translit": "Net, ya ne znáyu.",
+        "source": "No, I don't know."
+      },
+      "note": "Also means 'there is not': здесь нет воды́ (there is no water here)."
+    },
+    {
+      "id": "d-ok-хорошо",
+      "target": "хорошо́",
+      "translit": "khoroshó",
+      "ipa": "[xərɐˈʂo]",
+      "pos": "phrase",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "okay / good / well",
+      "translations": {
+        "en": "okay/good/well",
+        "uk": "добре",
+        "pl": "dobrze",
+        "de": "gut",
+        "fr": "bien",
+        "es": "bien"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "добре",
+          "ipa": "[ˈdɔbrɛ]",
+          "meaning": "good/well",
+          "note": "Ukrainian добре is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "dobrze",
+          "ipa": "[ˈdɔbʐɛ]",
+          "meaning": "well",
+          "note": "Polish dobrze is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Хорошо́, я поня́л.",
+        "translit": "Khoroshó, ya ponyál.",
+        "source": "Okay, I understood."
+      },
+      "note": "Stress on the last syllable: хорошо́."
+    },
+    {
+      "id": "d-go-идти2",
+      "target": "идти́",
+      "translit": "idtí",
+      "ipa": "[ɪdˈtʲi]",
+      "pos": "verb",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "to go (on foot)",
+      "translations": {
+        "en": "to go (on foot)",
+        "uk": "іти́",
+        "pl": "iść",
+        "de": "gehen",
+        "fr": "aller",
+        "es": "ir (a pie)"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "іти́",
+          "ipa": "[iˈtɪ]",
+          "meaning": "to go",
+          "note": "Ukrainian іти́ has [i] and [ɪ]. Russian идти́ has [ɪ] and [tʲi]."
+        },
+        {
+          "lang": "pl",
+          "word": "iść",
+          "ipa": "[iɕt͡ɕ]",
+          "meaning": "to go",
+          "note": "Polish iść has a soft [ɕt͡ɕ]. Russian идти́ has [dʲtʲ]."
+        }
+      ],
+      "example": {
+        "target": "Я иду́ в школу.",
+        "translit": "Ya idú v shkolu.",
+        "source": "I am going to school."
+      },
+      "note": "Stress on the last syllable: идти́. Imperfective of motion."
+    },
+    {
+      "id": "d-come-приходить",
+      "target": "приходи́ть",
+      "translit": "prikhodít'",
+      "ipa": "[prʲɪxɐˈdʲitʲ]",
+      "pos": "verb",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "to come, to arrive",
+      "translations": {
+        "en": "to come",
+        "uk": "прихо́дити",
+        "pl": "przychodzić",
+        "de": "kommen",
+        "fr": "venir",
+        "es": "venir/llegar"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "прихо́дити",
+          "ipa": "[prɪˈxɔdɪte]",
+          "meaning": "to come",
+          "note": "Ukrainian прихо́дити has clear [ɔ] and [ɪ]. Russian приходи́ть reduces vowels."
+        },
+        {
+          "lang": "pl",
+          "word": "przychodzić",
+          "ipa": "[ˈpʂɨxɔd͡ʑit͡ɕ]",
+          "meaning": "to come",
+          "note": "Polish przychodzić has [ɨ] and soft [d͡ʑ]."
+        }
+      ],
+      "example": {
+        "target": "Он прихо́дит в 8 часо́в.",
+        "translit": "On prikhódit v 8 chasóv.",
+        "source": "He comes at 8 o'clock."
+      },
+      "note": "Stress on the last syllable: приходи́ть."
+    },
+    {
+      "id": "d-see-видеть",
+      "target": "ви́деть",
+      "translit": "vídet'",
+      "ipa": "[ˈvʲidʲɪtʲ]",
+      "pos": "verb",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "to see",
+      "translations": {
+        "en": "to see",
+        "uk": "ба́чити",
+        "pl": "widzieć",
+        "de": "sehen",
+        "fr": "voir",
+        "es": "ver"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "ба́чити",
+          "ipa": "[ˈbat͡ʃɪte]",
+          "meaning": "to see",
+          "note": "Ukrainian ба́чити is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "widzieć",
+          "ipa": "[ˈvʲid͡ʑet͡ɕ]",
+          "meaning": "to see",
+          "note": "Polish widzieć has soft [d͡ʑ] and ends in [t͡ɕ]. Russian ви́деть has [dʲ] and [tʲ]."
+        }
+      ],
+      "example": {
+        "target": "Я ви́жу тебя́.",
+        "translit": "Ya vízhu tebyá.",
+        "source": "I see you."
+      },
+      "note": "Stress on the first syllable: ви́деть."
+    },
+    {
+      "id": "d-take-брать",
+      "target": "брать",
+      "translit": "brat'",
+      "ipa": "[bratʲ]",
+      "pos": "verb",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "to take",
+      "translations": {
+        "en": "to take",
+        "uk": "бра́ти",
+        "pl": "brać",
+        "de": "nehmen",
+        "fr": "prendre",
+        "es": "tomar/coger"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "бра́ти",
+          "ipa": "[ˈbratɪ]",
+          "meaning": "to take",
+          "note": "Ukrainian бра́ти has [ɪ]. Russian брать has [a] and [tʲ]."
+        },
+        {
+          "lang": "pl",
+          "word": "brać",
+          "ipa": "[brat͡ɕ]",
+          "meaning": "to take",
+          "note": "Polish brać ends in soft [t͡ɕ]. Russian брать ends in [tʲ]."
+        }
+      ],
+      "example": {
+        "target": "Возьми́ кни́гу.",
+        "translit": "Voz'mí knígu.",
+        "source": "Take the book."
+      },
+      "note": "Perfective: взять. Imperfective: брать."
+    },
+    {
+      "id": "d-give-давать",
+      "target": "дава́ть",
+      "translit": "davát'",
+      "ipa": "[dɐˈvatʲ]",
+      "pos": "verb",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "to give",
+      "translations": {
+        "en": "to give",
+        "uk": "дава́ти",
+        "pl": "dawać",
+        "de": "geben",
+        "fr": "donner",
+        "es": "dar"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "дава́ти",
+          "ipa": "[dɐˈvatɪ]",
+          "meaning": "to give",
+          "note": "Ukrainian дава́ти has [ɪ] at the end. Russian дава́ть has [tʲ]."
+        },
+        {
+          "lang": "pl",
+          "word": "dawać",
+          "ipa": "[ˈdavat͡ɕ]",
+          "meaning": "to give",
+          "note": "Polish dawać has [v] and ends in [t͡ɕ]."
+        }
+      ],
+      "example": {
+        "target": "Да́й мне воды́.",
+        "translit": "Dáy mne vodý.",
+        "source": "Give me some water."
+      },
+      "note": "Stress on the second syllable: дава́ть. Perfective: да́ть."
+    },
+    {
+      "id": "d-make-делать",
+      "target": "де́лать",
+      "translit": "délat'",
+      "ipa": "[ˈdʲelətʲ]",
+      "pos": "verb",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "to do, to make",
+      "translations": {
+        "en": "to do/make",
+        "uk": "ро́бити",
+        "pl": "robić",
+        "de": "machen/tun",
+        "fr": "faire",
+        "es": "hacer"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "ро́бити",
+          "ipa": "[ˈrɔbɪte]",
+          "meaning": "to do",
+          "note": "Ukrainian ро́бити is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "robić",
+          "ipa": "[ˈrɔbit͡ɕ]",
+          "meaning": "to do",
+          "note": "Polish robić is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Что ты де́лаешь?",
+        "translit": "Chto ty délaesh'?",
+        "source": "What are you doing?"
+      },
+      "note": "Stress on the first syllable: де́лать."
+    },
+    {
+      "id": "d-know-знать",
+      "target": "знать",
+      "translit": "znat'",
+      "ipa": "[znatʲ]",
+      "pos": "verb",
+      "level": "a1",
+      "topic": "culture",
+      "source": "to know",
+      "translations": {
+        "en": "to know",
+        "uk": "зна́ти",
+        "pl": "wiedzieć",
+        "de": "wissen/kennen",
+        "fr": "savoir/connaître",
+        "es": "saber/conocer"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "зна́ти",
+          "ipa": "[ˈznatɪ]",
+          "meaning": "to know",
+          "note": "Ukrainian зна́ти has [ɪ]. Russian знать has [a] and [tʲ]."
+        },
+        {
+          "lang": "pl",
+          "word": "wiedzieć",
+          "ipa": "[ˈvʲɛd͡ʑet͡ɕ]",
+          "meaning": "to know",
+          "note": "Polish wiedzieć is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Я зна́ю отве́т.",
+        "translit": "Ya znáyu otvét.",
+        "source": "I know the answer."
+      },
+      "note": "Stress on the first syllable in зна́ю."
+    },
+    {
+      "id": "d-think-думать",
+      "target": "ду́мать",
+      "translit": "dúmat'",
+      "ipa": "[ˈdumətʲ]",
+      "pos": "verb",
+      "level": "a1",
+      "topic": "society",
+      "source": "to think",
+      "translations": {
+        "en": "to think",
+        "uk": "ду́мати",
+        "pl": "myśleć",
+        "de": "denken",
+        "fr": "penser",
+        "es": "pensar"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "ду́мати",
+          "ipa": "[ˈdumate]",
+          "meaning": "to think",
+          "note": "Ukrainian ду́мати has [a] and [e]. Russian ду́мать has [u] and [ə]."
+        },
+        {
+          "lang": "pl",
+          "word": "myśleć",
+          "ipa": "[ˈmɨɕlɛt͡ɕ]",
+          "meaning": "to think",
+          "note": "Polish myśleć is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Я ду́маю о тебе́.",
+        "translit": "Ya dúmayu o tebé.",
+        "source": "I am thinking about you."
+      },
+      "note": "Stress on the first syllable: ду́мать."
+    },
+    {
+      "id": "d-want-хотеть",
+      "target": "хоте́ть",
+      "translit": "khotét'",
+      "ipa": "[xɐˈtʲetʲ]",
+      "pos": "verb",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "to want",
+      "translations": {
+        "en": "to want",
+        "uk": "хоті́ти",
+        "pl": "chcieć",
+        "de": "wollen",
+        "fr": "vouloir",
+        "es": "querer"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "хоті́ти",
+          "ipa": "[xɔˈtʲitɪ]",
+          "meaning": "to want",
+          "note": "Ukrainian хоті́ти has clear [ɔ] and [ɪ]. Russian хоте́ть reduces the first vowel to [ɐ] and has [e]."
+        },
+        {
+          "lang": "pl",
+          "word": "chcieć",
+          "ipa": "[ˈx t͡ɕɛt͡ɕ]",
+          "meaning": "to want",
+          "note": "Polish chcieć has a soft [x t͡ɕ] cluster."
+        }
+      ],
+      "example": {
+        "target": "Я хочу́ воды́.",
+        "translit": "Ya khochú vodý.",
+        "source": "I want some water."
+      },
+      "note": "Stress on the second syllable: хоте́ть."
+    },
+    {
+      "id": "d-say-говорить2",
+      "target": "сказа́ть",
+      "translit": "skazát'",
+      "ipa": "[skɐˈzatʲ]",
+      "pos": "verb",
+      "level": "a1",
+      "topic": "culture",
+      "source": "to say, to tell",
+      "translations": {
+        "en": "to say/tell",
+        "uk": "сказа́ти",
+        "pl": "powiedzieć",
+        "de": "sagen",
+        "fr": "dire",
+        "es": "decir"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "сказа́ти",
+          "ipa": "[skɐˈzatɪ]",
+          "meaning": "to say",
+          "note": "Ukrainian сказа́ти has [ɪ]. Russian сказа́ть has [a] and [tʲ]."
+        },
+        {
+          "lang": "pl",
+          "word": "powiedzieć",
+          "ipa": "[ˈpɔvʲɛd͡ʑet͡ɕ]",
+          "meaning": "to say",
+          "note": "Polish powiedzieć is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Что ты сказа́л?",
+        "translit": "Chto ty skazál?",
+        "source": "What did you say?"
+      },
+      "note": "Perfective. Imperfective: говори́ть."
+    },
+    {
+      "id": "d-help-помогать",
+      "target": "помога́ть",
+      "translit": "pomogát'",
+      "ipa": "[pəmɐˈɡatʲ]",
+      "pos": "verb",
+      "level": "a1",
+      "topic": "people",
+      "source": "to help",
+      "translations": {
+        "en": "to help",
+        "uk": "допомага́ти",
+        "pl": "pomagać",
+        "de": "helfen",
+        "fr": "aider",
+        "es": "ayudar"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "допомага́ти",
+          "ipa": "[dɔpɔmɐˈɦatɪ]",
+          "meaning": "to help",
+          "note": "Ukrainian допомага́ти is a longer compound."
+        },
+        {
+          "lang": "pl",
+          "word": "pomagać",
+          "ipa": "[pɔˈmaɡat͡ɕ]",
+          "meaning": "to help",
+          "note": "Polish pomagać has [ɔ] and ends in [t͡ɕ]. Russian помога́ть has [ɐ] and [tʲ]."
+        }
+      ],
+      "example": {
+        "target": "Помоги́ мне, пожа́луйста.",
+        "translit": "Pomogí mne, pozháluysta.",
+        "source": "Help me, please."
+      },
+      "note": "Stress on the last syllable: помога́ть. Perfective: помо́чь."
+    },
+    {
+      "id": "d-ask-спрашивать",
+      "target": "спра́шивать",
+      "translit": "spráshivat'",
+      "ipa": "[ˈsprɑʂɨvətʲ]",
+      "pos": "verb",
+      "level": "a1",
+      "topic": "culture",
+      "source": "to ask",
+      "translations": {
+        "en": "to ask",
+        "uk": "запитувати",
+        "pl": "pytać",
+        "de": "fragen",
+        "fr": "demander",
+        "es": "preguntar"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "запитувати",
+          "ipa": "[zɐpɪtʊˈʋatɪ]",
+          "meaning": "to ask",
+          "note": "Ukrainian запитувати is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "pytać",
+          "ipa": "[ˈpɨtat͡ɕ]",
+          "meaning": "to ask",
+          "note": "Polish pytać is short and unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Я спрошу́ учителя́.",
+        "translit": "Ya sprashú uchitelyá.",
+        "source": "I will ask the teacher."
+      },
+      "note": "Stress on the first syllable: спра́шивать. Perfective: спроси́ть."
+    },
+    {
+      "id": "d-hot-горячий",
+      "target": "горя́чий",
+      "translit": "goryáchíy",
+      "ipa": "[ɡərʲˈat͡ɕɪj]",
+      "pos": "adjective",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "hot",
+      "translations": {
+        "en": "hot",
+        "uk": "гаря́чий",
+        "pl": "gorący",
+        "de": "heiß",
+        "fr": "chaud",
+        "es": "caliente"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "гаря́чий",
+          "ipa": "[ɦɐrʲˈat͡ʃɪj]",
+          "meaning": "hot",
+          "note": "Ukrainian гаря́чий begins with [ɦ] and has [t͡ʃ]. Russian горя́чий has [ɡ] and [t͡ɕ]."
+        },
+        {
+          "lang": "pl",
+          "word": "gorący",
+          "ipa": "[ɡɔˈɾɔnt͡sɨ]",
+          "meaning": "hot",
+          "note": "Polish gorący has [ɾ] and [t͡s]."
+        }
+      ],
+      "example": {
+        "target": "Горя́чий чай.",
+        "translit": "Goryáchíy chay.",
+        "source": "Hot tea."
+      },
+      "note": "Stress on the second syllable: горя́чий."
+    },
+    {
+      "id": "d-cold-холодный",
+      "target": "холо́дный",
+      "translit": "kholódnyy",
+      "ipa": "[xɐˈlodnɨj]",
+      "pos": "adjective",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "cold",
+      "translations": {
+        "en": "cold",
+        "uk": "холодни́й",
+        "pl": "zimny",
+        "de": "kalt",
+        "fr": "froid",
+        "es": "frío"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "холодни́й",
+          "ipa": "[xɔˈlɔdnɪj]",
+          "meaning": "cold",
+          "note": "Ukrainian холодни́й has clear [ɔ]. Russian холо́дный has [ɐ] and [o]."
+        },
+        {
+          "lang": "pl",
+          "word": "zimny",
+          "ipa": "[ˈzimnɨ]",
+          "meaning": "cold",
+          "note": "Polish zimny is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Холо́дная вода́.",
+        "translit": "Kholódnaya vodá.",
+        "source": "Cold water."
+      },
+      "note": "Stress on the second syllable: холо́дный."
+    },
+    {
+      "id": "d-good-хороший2",
+      "target": "хоро́ший",
+      "translit": "khoróshiy",
+      "ipa": "[xɐˈroʂɨj]",
+      "pos": "adjective",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "good",
+      "translations": {
+        "en": "good",
+        "uk": "хоро́ший",
+        "pl": "dobry",
+        "de": "gut",
+        "fr": "bon",
+        "es": "bueno"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "хоро́ший",
+          "ipa": "[xɔˈrɔʂɪj]",
+          "meaning": "good",
+          "note": "Ukrainian хоро́ший has clear [ɔ]. Russian хоро́ший has [ɐ] and [o]."
+        },
+        {
+          "lang": "pl",
+          "word": "dobry",
+          "ipa": "[ˈdɔbrɨ]",
+          "meaning": "good",
+          "note": "Polish dobry is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Хоро́ший день.",
+        "translit": "Khoróshiy den'.",
+        "source": "A good day."
+      },
+      "note": "Stress on the second syllable: хоро́ший."
+    },
+    {
+      "id": "d-bad-плохой2",
+      "target": "плохо́й",
+      "translit": "plokhóy",
+      "ipa": "[plɐˈxoj]",
+      "pos": "adjective",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "bad",
+      "translations": {
+        "en": "bad",
+        "uk": "пога́ний",
+        "pl": "zły",
+        "de": "schlecht",
+        "fr": "mauvais",
+        "es": "malo"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "пога́ний",
+          "ipa": "[pɔˈɦanɪj]",
+          "meaning": "bad",
+          "note": "Ukrainian пога́ний is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "zły",
+          "ipa": "[zwɨ]",
+          "meaning": "bad",
+          "note": "Polish zły is short and unrelated."
+        }
+      ],
+      "example": {
+        "target": "Плоха́я пого́да.",
+        "translit": "Plokháya pogóda.",
+        "source": "Bad weather."
+      },
+      "note": "Stress on the second syllable: плохо́й."
+    },
+    {
+      "id": "d-big-большой2",
+      "target": "большо́й",
+      "translit": "bol'shóy",
+      "ipa": "[bəlʲˈʂoj]",
+      "pos": "adjective",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "big",
+      "translations": {
+        "en": "big",
+        "uk": "вели́кий",
+        "pl": "duży",
+        "de": "groß",
+        "fr": "grand",
+        "es": "grande"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "вели́кий",
+          "ipa": "[ʋɛˈlɪkɪj]",
+          "meaning": "big",
+          "note": "Ukrainian вели́кий is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "duży",
+          "ipa": "[ˈduʐɨ]",
+          "meaning": "big",
+          "note": "Polish duży is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Большо́й дом.",
+        "translit": "Bol'shóy dom.",
+        "source": "A big house."
+      },
+      "note": "Stress on the second syllable: большо́й."
+    },
+    {
+      "id": "d-small-маленький2",
+      "target": "ма́ленький",
+      "translit": "málen'kiy",
+      "ipa": "[ˈmalʲɪnʲkʲɪj]",
+      "pos": "adjective",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "small",
+      "translations": {
+        "en": "small",
+        "uk": "ма́ленький",
+        "pl": "mały",
+        "de": "klein",
+        "fr": "petit",
+        "es": "pequeño"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "ма́ленький",
+          "ipa": "[ˈmalɛnʲkɪj]",
+          "meaning": "small",
+          "note": "Ukrainian ма́ленький has clear [ɛ]. Russian ма́ленький has [ɪ]."
+        },
+        {
+          "lang": "pl",
+          "word": "mały",
+          "ipa": "[ˈmawɨ]",
+          "meaning": "small",
+          "note": "Polish mały has [aw] (written ał)."
+        }
+      ],
+      "example": {
+        "target": "Ма́ленький ребё́нок.",
+        "translit": "Málen'kiy rebyónok.",
+        "source": "A small child."
+      },
+      "note": "Stress on the first syllable: ма́ленький."
+    },
+    {
+      "id": "d-new-новый2",
+      "target": "но́вый",
+      "translit": "nóvyy",
+      "ipa": "[ˈnovɨj]",
+      "pos": "adjective",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "new",
+      "translations": {
+        "en": "new",
+        "uk": "но́вий",
+        "pl": "nowy",
+        "de": "neu",
+        "fr": "nouveau",
+        "es": "nuevo"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "но́вий",
+          "ipa": "[ˈnɔʋei̯]",
+          "meaning": "new",
+          "note": "Ukrainian но́вий has clear [ɔ] and [ʋ]. Russian но́вый has [o] and [v]."
+        },
+        {
+          "lang": "pl",
+          "word": "nowy",
+          "ipa": "[ˈnɔvɨ]",
+          "meaning": "new",
+          "note": "Polish nowy has [ɔ] and [v]."
+        }
+      ],
+      "example": {
+        "target": "Но́вый телефо́н.",
+        "translit": "Nóvyy telefón.",
+        "source": "A new phone."
+      },
+      "note": "Stress on the first syllable: но́вый."
+    },
+    {
+      "id": "d-old-старый2",
+      "target": "ста́рый",
+      "translit": "stáryy",
+      "ipa": "[ˈstarɨj]",
+      "pos": "adjective",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "old",
+      "translations": {
+        "en": "old",
+        "uk": "ста́рий",
+        "pl": "stary",
+        "de": "alt",
+        "fr": "vieux/vieil",
+        "es": "viejo"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "ста́рий",
+          "ipa": "[ˈstarɪj]",
+          "meaning": "old",
+          "note": "Ukrainian ста́рий has [ɪ]. Russian ста́рый has [ɨ]."
+        },
+        {
+          "lang": "pl",
+          "word": "stary",
+          "ipa": "[ˈstarɨ]",
+          "meaning": "old",
+          "note": "Polish stary has [ɨ] and no final glide."
+        }
+      ],
+      "example": {
+        "target": "Ста́рый дом.",
+        "translit": "Stáryy dom.",
+        "source": "An old house."
+      },
+      "note": "Stress on the first syllable: ста́рый."
+    },
+    {
+      "id": "d-here-здесь",
+      "target": "здесь",
+      "translit": "zdes'",
+      "ipa": "[zʲdesʲ]",
+      "pos": "adverb",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "here",
+      "translations": {
+        "en": "here",
+        "uk": "тут",
+        "pl": "tu/tutaj",
+        "de": "hier",
+        "fr": "ici",
+        "es": "aquí"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "тут",
+          "ipa": "[tut]",
+          "meaning": "here",
+          "note": "Ukrainian тут is a different word from Russian здесь."
+        },
+        {
+          "lang": "pl",
+          "word": "tu",
+          "ipa": "[tu]",
+          "meaning": "here",
+          "note": "Polish tu is short and unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Я живу́ здесь.",
+        "translit": "Ya zhivú zdes'.",
+        "source": "I live here."
+      },
+      "note": "Adverb of place. Stress on the single syllable."
+    },
+    {
+      "id": "d-there-там",
+      "target": "там",
+      "translit": "tam",
+      "ipa": "[tam]",
+      "pos": "adverb",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "there",
+      "translations": {
+        "en": "there",
+        "uk": "там",
+        "pl": "tam",
+        "de": "dort/da",
+        "fr": "là",
+        "es": "allí/ahí"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "там",
+          "ipa": "[tam]",
+          "meaning": "there",
+          "note": "Ukrainian там is identical in spelling and sound."
+        },
+        {
+          "lang": "pl",
+          "word": "tam",
+          "ipa": "[tam]",
+          "meaning": "there",
+          "note": "Polish tam is identical in spelling and sound."
+        }
+      ],
+      "example": {
+        "target": "Он там.",
+        "translit": "On tam.",
+        "source": "He is there."
+      },
+      "note": "Adverb of place."
+    },
+    {
+      "id": "d-now-сейчас2",
+      "target": "сейча́с",
+      "translit": "seychás",
+      "ipa": "[sʲɪˈt͡ɕas]",
+      "pos": "adverb",
+      "level": "a1",
+      "topic": "time",
+      "source": "now",
+      "translations": {
+        "en": "now",
+        "uk": "тепе́р",
+        "pl": "teraz",
+        "de": "jetzt",
+        "fr": "maintenant",
+        "es": "ahora"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "тепе́р",
+          "ipa": "[tɛˈpɛr]",
+          "meaning": "now",
+          "note": "Ukrainian тепе́р is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "teraz",
+          "ipa": "[ˈtɛraz]",
+          "meaning": "now",
+          "note": "Polish teraz is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Я сейча́с приду́.",
+        "translit": "Ya seychás pridú.",
+        "source": "I will come now."
+      },
+      "note": "Stress on the second syllable: сейча́с."
+    },
+    {
+      "id": "d-always-всегда2",
+      "target": "всегда́",
+      "translit": "vsegdá",
+      "ipa": "[fsʲɪɡˈda]",
+      "pos": "adverb",
+      "level": "a1",
+      "topic": "time",
+      "source": "always",
+      "translations": {
+        "en": "always",
+        "uk": "завжди́",
+        "pl": "zawsze",
+        "de": "immer",
+        "fr": "toujours",
+        "es": "siempre"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "завжди́",
+          "ipa": "[zɐu̯ˈʐdɪ]",
+          "meaning": "always",
+          "note": "Ukrainian завжди́ is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "zawsze",
+          "ipa": "[ˈzafʂɛ]",
+          "meaning": "always",
+          "note": "Polish zawsze is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Я всегда́ ра́д тебя́ ви́деть.",
+        "translit": "Ya vsegdá rád tebyá vídet'.",
+        "source": "I am always glad to see you."
+      },
+      "note": "Stress on the last syllable: всегда́."
+    },
+    {
+      "id": "d-never-никогда2",
+      "target": "никогда́",
+      "translit": "nikogdá",
+      "ipa": "[nʲɪkɐɡˈda]",
+      "pos": "adverb",
+      "level": "a1",
+      "topic": "time",
+      "source": "never",
+      "translations": {
+        "en": "never",
+        "uk": "ніколи́",
+        "pl": "nigdy",
+        "de": "nie/niemals",
+        "fr": "jamais",
+        "es": "nunca"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "ніколи́",
+          "ipa": "[nʲiˈkɔlɪ]",
+          "meaning": "never",
+          "note": "Ukrainian ніколи́ has [i] and [ɔ]. Russian никогда́ has [ɪ] and [ɐ]."
+        },
+        {
+          "lang": "pl",
+          "word": "nigdy",
+          "ipa": "[ˈnʲiɡdɨ]",
+          "meaning": "never",
+          "note": "Polish nigdy has [ɨ] and [ɡd]."
+        }
+      ],
+      "example": {
+        "target": "Я никогда́ не ку́рю.",
+        "translit": "Ya nikogdá ne kúryu.",
+        "source": "I never smoke."
+      },
+      "note": "Stress on the last syllable: никогда́."
+    },
+    {
+      "id": "d-very-очень",
+      "target": "о́чень",
+      "translit": "óchen'",
+      "ipa": "[ˈot͡ɕɪnʲ]",
+      "pos": "adverb",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "very",
+      "translations": {
+        "en": "very",
+        "uk": "дуже",
+        "pl": "bardzo",
+        "de": "sehr",
+        "fr": "très",
+        "es": "muy"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "дуже",
+          "ipa": "[ˈduʐɛ]",
+          "meaning": "very",
+          "note": "Ukrainian дуже is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "bardzo",
+          "ipa": "[ˈbard͡zɔ]",
+          "meaning": "very",
+          "note": "Polish bardzo is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "О́чень хоро́шо.",
+        "translit": "Óchen' khorósho.",
+        "source": "Very good."
+      },
+      "note": "Stress on the first syllable: о́чень."
+    },
+    {
+      "id": "d-too-тоже",
+      "target": "то́же",
+      "translit": "tózhe",
+      "ipa": "[ˈtoʐɨ]",
+      "pos": "adverb",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "too / also",
+      "translations": {
+        "en": "too/also",
+        "uk": "та́кож",
+        "pl": "też",
+        "de": "auch",
+        "fr": "aussi",
+        "es": "también"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "та́кож",
+          "ipa": "[ˈtakɔʂ]",
+          "meaning": "also",
+          "note": "Ukrainian та́кож is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "też",
+          "ipa": "[tɛʂ]",
+          "meaning": "also",
+          "note": "Polish też is short and unrelated."
+        }
+      ],
+      "example": {
+        "target": "Я то́же хочу́.",
+        "translit": "Ya tózhe khochú.",
+        "source": "I want too."
+      },
+      "note": "Stress on the first syllable: то́же."
+    },
+    {
+      "id": "d-head-голова",
+      "target": "голова́",
+      "translit": "golová",
+      "ipa": "[ɡəlɐˈva]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a1",
+      "topic": "health",
+      "source": "head",
+      "translations": {
+        "en": "head",
+        "uk": "голова́",
+        "pl": "głowa",
+        "de": "Kopf",
+        "fr": "tête",
+        "es": "cabeza"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "голова́",
+          "ipa": "[ɦɔlɔˈva]",
+          "meaning": "head",
+          "note": "Ukrainian голова́ has clear [ɔ]. Russian голова́ reduces the first vowel to [ɐ]."
+        },
+        {
+          "lang": "pl",
+          "word": "głowa",
+          "ipa": "[ˈɡwɔva]",
+          "meaning": "head",
+          "note": "Polish głowa has [w] (written ł) and clear [ɔ]."
+        }
+      ],
+      "example": {
+        "target": "У меня́ боли́т голова́.",
+        "translit": "U menyá bolít golová.",
+        "source": "My head hurts."
+      },
+      "note": "Stress on the last syllable: голова́."
+    },
+    {
+      "id": "d-hand-рука",
+      "target": "рука́",
+      "translit": "ruká",
+      "ipa": "[rʊˈka]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a1",
+      "topic": "health",
+      "source": "hand / arm",
+      "translations": {
+        "en": "hand/arm",
+        "uk": "рука́",
+        "pl": "ręka",
+        "de": "Hand/Arm",
+        "fr": "main/bras",
+        "es": "mano/brazo"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "рука́",
+          "ipa": "[rʊˈka]",
+          "meaning": "hand/arm",
+          "note": "Ukrainian рука́ is identical in spelling and sound."
+        },
+        {
+          "lang": "pl",
+          "word": "ręka",
+          "ipa": "[ˈrɛŋka]",
+          "meaning": "hand",
+          "note": "Polish ręka has a nasal [ɛŋ]."
+        }
+      ],
+      "example": {
+        "target": "Подай́ руку́.",
+        "translit": "Podáy rukú.",
+        "source": "Give me your hand."
+      },
+      "note": "Stress on the last syllable: рука́."
+    },
+    {
+      "id": "d-eye-глаз",
+      "target": "глаз",
+      "translit": "glaz",
+      "ipa": "[ɡlas]",
+      "pos": "noun",
+      "gender": "masculine",
+      "level": "a1",
+      "topic": "health",
+      "source": "eye",
+      "translations": {
+        "en": "eye",
+        "uk": "око́",
+        "pl": "oko",
+        "de": "Auge",
+        "fr": "œil",
+        "es": "ojo"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "око́",
+          "ipa": "[ɔˈkɔ]",
+          "meaning": "eye",
+          "note": "Ukrainian око́ is unrelated in form to Russian глаз."
+        },
+        {
+          "lang": "pl",
+          "word": "oko",
+          "ipa": "[ˈɔkɔ]",
+          "meaning": "eye",
+          "note": "Polish oko is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "У него́ карие́ глаза́.",
+        "translit": "U nevó káriye glazá.",
+        "source": "He has brown eyes."
+      },
+      "note": "Plural: глаза́. Stress moves: глаз, глаза́."
+    },
+    {
+      "id": "d-heart-сердце",
+      "target": "се́рдце",
+      "translit": "sérdtse",
+      "ipa": "[ˈsʲert͡sə]",
+      "pos": "noun",
+      "gender": "neuter",
+      "level": "a2",
+      "topic": "health",
+      "source": "heart",
+      "translations": {
+        "en": "heart",
+        "uk": "се́рце",
+        "pl": "serce",
+        "de": "Herz",
+        "fr": "cœur",
+        "es": "corazón"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "се́рце",
+          "ipa": "[ˈsɛrt͡sɛ]",
+          "meaning": "heart",
+          "note": "Ukrainian се́рце has clear [ɛ]. Russian се́рдце has [e] and [ə]."
+        },
+        {
+          "lang": "pl",
+          "word": "serce",
+          "ipa": "[ˈsɛrt͡sɛ]",
+          "meaning": "heart",
+          "note": "Polish serce is a true friend in spelling."
+        }
+      ],
+      "example": {
+        "target": "Моё́ се́рдце бьё́тся ча́сто.",
+        "translit": "Moyó sérdtse b'yótsya chastó.",
+        "source": "My heart beats fast."
+      },
+      "note": "Stress on the first syllable: се́рдце. The д is silent in pronunciation."
+    },
+    {
+      "id": "d-weather-погода",
+      "target": "пого́да",
+      "translit": "pogóda",
+      "ipa": "[pɐˈɡodə]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a1",
+      "topic": "nature",
+      "source": "weather",
+      "translations": {
+        "en": "weather",
+        "uk": "пого́да",
+        "pl": "pogoda",
+        "de": "Wetter",
+        "fr": "temps",
+        "es": "tiempo"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "пого́да",
+          "ipa": "[pɔˈɦɔdɐ]",
+          "meaning": "weather",
+          "note": "Ukrainian пого́да has clear [ɔ] and [ɦ]. Russian пого́да has [ɐ] and [ɡ]."
+        },
+        {
+          "lang": "pl",
+          "word": "pogoda",
+          "ipa": "[pɔˈɡɔda]",
+          "meaning": "weather",
+          "note": "Polish pogoda has clear [ɔ] and [ɡ]."
+        }
+      ],
+      "example": {
+        "target": "Хоро́шая пого́да.",
+        "translit": "Khoróshaya pogóda.",
+        "source": "Good weather."
+      },
+      "note": "Stress on the second syllable: пого́да."
+    },
+    {
+      "id": "d-winter-зима",
+      "target": "зима́",
+      "translit": "zimá",
+      "ipa": "[zʲɪˈma]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a1",
+      "topic": "nature",
+      "source": "winter",
+      "translations": {
+        "en": "winter",
+        "uk": "зима́",
+        "pl": "zima",
+        "de": "Winter",
+        "fr": "hiver",
+        "es": "invierno"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "зима́",
+          "ipa": "[zɪˈma]",
+          "meaning": "winter",
+          "note": "Ukrainian зима́ has [ɪ]. Russian зима́ has [ɪ] too, close."
+        },
+        {
+          "lang": "pl",
+          "word": "zima",
+          "ipa": "[ˈzima]",
+          "meaning": "winter",
+          "note": "Polish zima stresses the first syllable: ZI-ma, not zi-MÁ."
+        }
+      ],
+      "example": {
+        "target": "Зимо́й хо́лодно.",
+        "translit": "Zimóy khólodno.",
+        "source": "It is cold in winter."
+      },
+      "note": "Stress on the last syllable: зима́."
+    },
+    {
+      "id": "d-summer-лето",
+      "target": "ле́то",
+      "translit": "léto",
+      "ipa": "[ˈlʲetə]",
+      "pos": "noun",
+      "gender": "neuter",
+      "level": "a1",
+      "topic": "nature",
+      "source": "summer",
+      "translations": {
+        "en": "summer",
+        "uk": "лі́то",
+        "pl": "lato",
+        "de": "Sommer",
+        "fr": "été",
+        "es": "verano"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "лі́то",
+          "ipa": "[ˈlʲitɔ]",
+          "meaning": "summer",
+          "note": "Ukrainian лі́то has [i] and [ɔ]. Russian ле́то has [e] and [ə]."
+        },
+        {
+          "lang": "pl",
+          "word": "lato",
+          "ipa": "[ˈlatɔ]",
+          "meaning": "summer",
+          "note": "Polish lato has [a] and [ɔ]."
+        }
+      ],
+      "example": {
+        "target": "Ле́том тепло́.",
+        "translit": "Létom tepló.",
+        "source": "It is warm in summer."
+      },
+      "note": "Stress on the first syllable: ле́то."
+    },
+    {
+      "id": "d-spring-весна",
+      "target": "весна́",
+      "translit": "vesná",
+      "ipa": "[vʲɪsˈna]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a1",
+      "topic": "nature",
+      "source": "spring",
+      "translations": {
+        "en": "spring",
+        "uk": "весна́",
+        "pl": "wiosna",
+        "de": "Frühling",
+        "fr": "printemps",
+        "es": "primavera"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "весна́",
+          "ipa": "[ʋɛsˈna]",
+          "meaning": "spring",
+          "note": "Ukrainian весна́ has [ɛ] and [ʋ]. Russian весна́ has [ɪ] and [v]."
+        },
+        {
+          "lang": "pl",
+          "word": "wiosna",
+          "ipa": "[ˈvʲɔsna]",
+          "meaning": "spring",
+          "note": "Polish wiosna has [ɔ] and [s]."
+        }
+      ],
+      "example": {
+        "target": "Весно́й тепло́.",
+        "translit": "Vesnóy tepló.",
+        "source": "It is warm in spring."
+      },
+      "note": "Stress on the last syllable: весна́."
+    },
+    {
+      "id": "d-autumn-осень",
+      "target": "о́сень",
+      "translit": "ósen'",
+      "ipa": "[ˈosʲɪnʲ]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a1",
+      "topic": "nature",
+      "source": "autumn, fall",
+      "translations": {
+        "en": "autumn/fall",
+        "uk": "о́сінь",
+        "pl": "jesień",
+        "de": "Herbst",
+        "fr": "automne",
+        "es": "otoño"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "о́сінь",
+          "ipa": "[ˈɔsʲinʲ]",
+          "meaning": "autumn",
+          "note": "Ukrainian о́сінь has [ɔ] and [i]. Russian о́сень has [o] and [ɪ]."
+        },
+        {
+          "lang": "pl",
+          "word": "jesień",
+          "ipa": "[ˈjɛɕɛɲ]",
+          "meaning": "autumn",
+          "note": "Polish jesień has [ɛ] and [ɲ]."
+        }
+      ],
+      "example": {
+        "target": "О́сенью холодно.",
+        "translit": "Ósen'yu khólodno.",
+        "source": "It is cold in autumn."
+      },
+      "note": "Stress on the first syllable: о́сень."
+    },
+    {
+      "id": "d-dog-собака",
+      "target": "соба́ка",
+      "translit": "sobáka",
+      "ipa": "[sɐˈbakə]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a1",
+      "topic": "nature",
+      "source": "dog",
+      "translations": {
+        "en": "dog",
+        "uk": "соба́ка",
+        "pl": "pies",
+        "de": "Hund",
+        "fr": "chien",
+        "es": "perro"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "соба́ка",
+          "ipa": "[sɔˈbaka]",
+          "meaning": "dog",
+          "note": "Ukrainian соба́ка has clear [ɔ]. Russian соба́ка has [ɐ]."
+        },
+        {
+          "lang": "pl",
+          "word": "pies",
+          "ipa": "[pʲɛs]",
+          "meaning": "dog",
+          "note": "Polish pies is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "У меня́ есть соба́ка.",
+        "translit": "U menyá yest' sobáka.",
+        "source": "I have a dog."
+      },
+      "note": "Stress on the second syllable: соба́ка."
+    },
+    {
+      "id": "d-cat-кошка",
+      "target": "ко́шка",
+      "translit": "kóshka",
+      "ipa": "[ˈkoʂkə]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a1",
+      "topic": "nature",
+      "source": "cat",
+      "translations": {
+        "en": "cat",
+        "uk": "кі́шка",
+        "pl": "kot",
+        "de": "Katze",
+        "fr": "chat",
+        "es": "gato"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "кі́шка",
+          "ipa": "[ˈkʲiʂka]",
+          "meaning": "cat",
+          "note": "Ukrainian кі́шка has [i]. Russian ко́шка has [o]."
+        },
+        {
+          "lang": "pl",
+          "word": "kot",
+          "ipa": "[kɔt]",
+          "meaning": "cat",
+          "note": "Polish kot is short and unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Ко́шка спит на дива́не.",
+        "translit": "Kóshka spit na diváne.",
+        "source": "The cat is sleeping on the sofa."
+      },
+      "note": "Stress on the first syllable: ко́шка."
+    },
+    {
+      "id": "d-horse-лошадь",
+      "target": "ло́шадь",
+      "translit": "lóshad'",
+      "ipa": "[ˈloʂətʲ]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a2",
+      "topic": "nature",
+      "source": "horse",
+      "translations": {
+        "en": "horse",
+        "uk": "кінь",
+        "pl": "koń",
+        "de": "Pferd",
+        "fr": "cheval",
+        "es": "caballo"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "кінь",
+          "ipa": "[kʲinʲ]",
+          "meaning": "horse",
+          "note": "Ukrainian кінь is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "koń",
+          "ipa": "[kɔɲ]",
+          "meaning": "horse",
+          "note": "Polish koń is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Ло́шадь бежи́т по по́лю.",
+        "translit": "Lóshad' bezhít po pólyu.",
+        "source": "The horse runs across the field."
+      },
+      "note": "Stress on the first syllable: ло́шадь."
+    },
+    {
+      "id": "d-shirt-рубашка",
+      "target": "руба́шка",
+      "translit": "rubáshka",
+      "ipa": "[rʊˈbaʂkə]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "shirt",
+      "translations": {
+        "en": "shirt",
+        "uk": "сорочка́",
+        "pl": "koszula",
+        "de": "Hemd",
+        "fr": "chemise",
+        "es": "camisa"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "сорочка́",
+          "ipa": "[sɔrɔˈt͡ʃka]",
+          "meaning": "shirt",
+          "note": "Ukrainian сорочка́ is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "koszula",
+          "ipa": "[kɔˈʂula]",
+          "meaning": "shirt",
+          "note": "Polish koszula is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Я надева́ю руба́шку.",
+        "translit": "Ya nadeváyu rubáshku.",
+        "source": "I am putting on a shirt."
+      },
+      "note": "Stress on the second syllable: руба́шка."
+    },
+    {
+      "id": "d-shoes-обувь",
+      "target": "о́бувь",
+      "translit": "óbuv'",
+      "ipa": "[ˈobʊfʲ]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a1",
+      "topic": "everyday",
+      "source": "footwear, shoes",
+      "translations": {
+        "en": "footwear",
+        "uk": "взуття́",
+        "pl": "obuwie",
+        "de": "Schuhe",
+        "fr": "chaussures",
+        "es": "calzado"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "взуття́",
+          "ipa": "[vzʊˈtʲːa]",
+          "meaning": "footwear",
+          "note": "Ukrainian взуття́ is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "obuwie",
+          "ipa": "[ɔˈbufʲɛ]",
+          "meaning": "footwear",
+          "note": "Polish obuwie is a close cognate of Russian о́бувь."
+        }
+      ],
+      "example": {
+        "target": "Сними́ о́бувь.",
+        "translit": "Snimí óbuv'.",
+        "source": "Take off your shoes."
+      },
+      "note": "Stress on the first syllable: о́бувь."
+    },
+    {
+      "id": "d-plane-самолёт",
+      "target": "самолё́т",
+      "translit": "samolet",
+      "ipa": "[səmɐˈlʲot]",
+      "pos": "noun",
+      "gender": "masculine",
+      "level": "a2",
+      "topic": "time",
+      "source": "airplane",
+      "translations": {
+        "en": "airplane",
+        "uk": "літак",
+        "pl": "samolot",
+        "de": "Flugzeug",
+        "fr": "avion",
+        "es": "avión"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "літак",
+          "ipa": "[lʲiˈtak]",
+          "meaning": "airplane",
+          "note": "Ukrainian літак is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "samolot",
+          "ipa": "[saˈmɔlɔt]",
+          "meaning": "airplane",
+          "note": "Polish samolot is a true friend: same spelling."
+        }
+      ],
+      "example": {
+        "target": "Самолё́т приземля́ется.",
+        "translit": "Samolet prizemlyáetsya.",
+        "source": "The airplane is landing."
+      },
+      "note": "Stress on the last syllable: самолёт."
+    },
+    {
+      "id": "d-bus-автобус",
+      "target": "авто́бус",
+      "translit": "avtóbos",
+      "ipa": "[ɐfˈtobʊs]",
+      "pos": "noun",
+      "gender": "masculine",
+      "level": "a1",
+      "topic": "time",
+      "source": "bus",
+      "translations": {
+        "en": "bus",
+        "uk": "авто́бус",
+        "pl": "autobus",
+        "de": "Bus",
+        "fr": "bus",
+        "es": "autobús"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "авто́бус",
+          "ipa": "[ɐu̯ˈtɔbʊs]",
+          "meaning": "bus",
+          "note": "Ukrainian авто́бус has [ɔ]. Russian авто́бус has [o]."
+        },
+        {
+          "lang": "pl",
+          "word": "autobus",
+          "ipa": "[au̯ˈtɔbus]",
+          "meaning": "bus",
+          "note": "Polish autobus has [ɔ] and [u]."
+        }
+      ],
+      "example": {
+        "target": "Авто́бус прие́дет че́рез 5 мину́т.",
+        "translit": "Avtóbus priyédet chérez 5 minút.",
+        "source": "The bus will arrive in 5 minutes."
+      },
+      "note": "Stress on the second syllable: авто́бус."
+    },
+    {
+      "id": "d-passport-паспорт",
+      "target": "па́спорт",
+      "translit": "páspart",
+      "ipa": "[ˈpas.pərt]",
+      "pos": "noun",
+      "gender": "masculine",
+      "level": "a2",
+      "topic": "time",
+      "source": "passport",
+      "translations": {
+        "en": "passport",
+        "uk": "па́спорт",
+        "pl": "paszport",
+        "de": "Reisepass",
+        "fr": "passeport",
+        "es": "pasaporte"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "па́спорт",
+          "ipa": "[ˈpas.pɔrt]",
+          "meaning": "passport",
+          "note": "Ukrainian па́спорт has [ɔ]. Russian па́спорт has [ə]."
+        },
+        {
+          "lang": "pl",
+          "word": "paszport",
+          "ipa": "[ˈpaʂpɔrt]",
+          "meaning": "passport",
+          "note": "Polish paszport has [ʂ] and [ɔ]."
+        }
+      ],
+      "example": {
+        "target": "Пока́жите па́спорт.",
+        "translit": "Pokázhite páspart.",
+        "source": "Show your passport."
+      },
+      "note": "Stress on the first syllable: па́спорт."
+    },
+    {
+      "id": "d-office-офис",
+      "target": "о́фис",
+      "translit": "ófis",
+      "ipa": "[ˈofʲɪs]",
+      "pos": "noun",
+      "gender": "masculine",
+      "level": "a1",
+      "topic": "work",
+      "source": "office",
+      "translations": {
+        "en": "office",
+        "uk": "офіс",
+        "pl": "biuro",
+        "de": "Büro",
+        "fr": "bureau",
+        "es": "oficina"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "офіс",
+          "ipa": "[ˈɔfis]",
+          "meaning": "office",
+          "note": "Ukrainian офіс has [ɔ] and [i]. Russian о́фис has [o] and [ɪ]."
+        },
+        {
+          "lang": "pl",
+          "word": "biuro",
+          "ipa": "[ˈbʲurɔ]",
+          "meaning": "office",
+          "note": "Polish biuro is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Я рабо́таю в о́фисе.",
+        "translit": "Ya rabótayu v ófise.",
+        "source": "I work in an office."
+      },
+      "note": "Stress on the first syllable: о́фис."
+    },
+    {
+      "id": "d-boss-начальник",
+      "target": "нача́льник",
+      "translit": "nachál'nik",
+      "ipa": "[nɐˈt͡ɕalʲnʲɪk]",
+      "pos": "noun",
+      "gender": "masculine",
+      "level": "a2",
+      "topic": "work",
+      "source": "boss, chief",
+      "translations": {
+        "en": "boss/chief",
+        "uk": "нача́льник",
+        "pl": "szef",
+        "de": "Chef",
+        "fr": "chef",
+        "es": "jefe"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "нача́льник",
+          "ipa": "[nɐˈt͡ʃalʲnɪk]",
+          "meaning": "boss",
+          "note": "Ukrainian нача́льник has [t͡ʃ]. Russian нача́льник has [t͡ɕ]."
+        },
+        {
+          "lang": "pl",
+          "word": "szef",
+          "ipa": "[ʂɛf]",
+          "meaning": "boss",
+          "note": "Polish szef is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Нача́льник до́брый.",
+        "translit": "Nachál'nik dóbryy.",
+        "source": "The boss is kind."
+      },
+      "note": "Stress on the second syllable: нача́льник."
+    },
+    {
+      "id": "d-bread2-хлеб2",
+      "target": "хлеб",
+      "translit": "khleb",
+      "ipa": "[xlʲep]",
+      "pos": "noun",
+      "gender": "masculine",
+      "level": "a1",
+      "topic": "food",
+      "source": "bread",
+      "translations": {
+        "en": "bread",
+        "uk": "хліб",
+        "pl": "chleb",
+        "de": "Brot",
+        "fr": "pain",
+        "es": "pan"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "хліб",
+          "ipa": "[xlʲib]",
+          "meaning": "bread",
+          "note": "Ukrainian хліб keeps [i]. Russian хлеб has [e]."
+        },
+        {
+          "lang": "pl",
+          "word": "chleb",
+          "ipa": "[xlɛp]",
+          "meaning": "bread",
+          "note": "Polish chleb is a close cognate."
+        }
+      ],
+      "example": {
+        "target": "Хлеб све́жий.",
+        "translit": "Khleb svézhiy.",
+        "source": "The bread is fresh."
+      },
+      "note": "Final б is pronounced [p] due to devoicing."
+    },
+    {
+      "id": "d-vegetable-овощ",
+      "target": "о́вощ",
+      "translit": "óvoshch",
+      "ipa": "[ˈovəʂt͡ɕ]",
+      "pos": "noun",
+      "gender": "masculine",
+      "level": "a1",
+      "topic": "food",
+      "source": "vegetable",
+      "translations": {
+        "en": "vegetable",
+        "uk": "ова́ча",
+        "pl": "warzywo",
+        "de": "Gemüse",
+        "fr": "légume",
+        "es": "verdura"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "ова́ча",
+          "ipa": "[ɔˈvat͡ʃa]",
+          "meaning": "vegetable",
+          "note": "Ukrainian ова́ча is a different form."
+        },
+        {
+          "lang": "pl",
+          "word": "warzywo",
+          "ipa": "[ˈvaʐɨvɔ]",
+          "meaning": "vegetable",
+          "note": "Polish warzywo is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Я ем о́вощи.",
+        "translit": "Ya yem óvoshchi.",
+        "source": "I eat vegetables."
+      },
+      "note": "Stress on the first syllable: о́вощ. Plural: о́вощи."
+    },
+    {
+      "id": "d-fruit-фрукт",
+      "target": "фрукт",
+      "translit": "frukt",
+      "ipa": "[frukt]",
+      "pos": "noun",
+      "gender": "masculine",
+      "level": "a1",
+      "topic": "food",
+      "source": "fruit",
+      "translations": {
+        "en": "fruit",
+        "uk": "фрукт",
+        "pl": "owoc",
+        "de": "Obst",
+        "fr": "fruit",
+        "es": "fruta"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "фрукт",
+          "ipa": "[frukt]",
+          "meaning": "fruit",
+          "note": "Ukrainian фрукт is identical in spelling and sound."
+        },
+        {
+          "lang": "pl",
+          "word": "owoc",
+          "ipa": "[ˈɔvɔt͡s]",
+          "meaning": "fruit",
+          "note": "Polish owoc is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Я лю́блю фрукты́.",
+        "translit": "Ya lyúbl'yu fruktý.",
+        "source": "I like fruit."
+      },
+      "note": "Plural: фрукты́ with stress on the last syllable."
+    },
+    {
+      "id": "d-juice-сок",
+      "target": "сок",
+      "translit": "sok",
+      "ipa": "[sok]",
+      "pos": "noun",
+      "gender": "masculine",
+      "level": "a1",
+      "topic": "food",
+      "source": "juice",
+      "translations": {
+        "en": "juice",
+        "uk": "сік",
+        "pl": "sok",
+        "de": "Saft",
+        "fr": "jus",
+        "es": "jugo"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "сік",
+          "ipa": "[sik]",
+          "meaning": "juice",
+          "note": "Ukrainian сік has [i]. Russian сок has [o]."
+        },
+        {
+          "lang": "pl",
+          "word": "sok",
+          "ipa": "[sɔk]",
+          "meaning": "juice",
+          "note": "Polish sok has [ɔ]. Russian сок has [o]."
+        }
+      ],
+      "example": {
+        "target": "Апельси́новый сок.",
+        "translit": "Apel'sínovyy sok.",
+        "source": "Orange juice."
+      },
+      "note": "Final к is devoiced; single syllable."
+    },
+    {
+      "id": "d-bathroom-ванная",
+      "target": "ва́нная",
+      "translit": "vánnaya",
+      "ipa": "[ˈvannəjə]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a1",
+      "topic": "home",
+      "source": "bathroom",
+      "translations": {
+        "en": "bathroom",
+        "uk": "ва́нна",
+        "pl": "łazienka",
+        "de": "Badezimmer",
+        "fr": "salle de bain",
+        "es": "baño"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "ва́нна",
+          "ipa": "[ˈvannɐ]",
+          "meaning": "bathroom",
+          "note": "Ukrainian ва́нна has [ɐ]. Russian ва́нная has [ə] and [jə]."
+        },
+        {
+          "lang": "pl",
+          "word": "łazienka",
+          "ipa": "[waˈʑɛŋka]",
+          "meaning": "bathroom",
+          "note": "Polish łazienka is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Ва́нная комна́та больша́я.",
+        "translit": "Vánnaya komnáta bol'sháya.",
+        "source": "The bathroom is big."
+      },
+      "note": "Stress on the first syllable: ва́нная."
+    },
+    {
+      "id": "d-bed2-кровать2",
+      "target": "кро́вать",
+      "translit": "króvat'",
+      "ipa": "[ˈkrovətʲ]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a1",
+      "topic": "home",
+      "source": "bed",
+      "translations": {
+        "en": "bed",
+        "uk": "лі́жко",
+        "pl": "łóżko",
+        "de": "Bett",
+        "fr": "lit",
+        "es": "cama"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "лі́жко",
+          "ipa": "[ˈlʲiʐkɔ]",
+          "meaning": "bed",
+          "note": "Ukrainian лі́жко is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "łóżko",
+          "ipa": "[ˈwuʐkɔ]",
+          "meaning": "bed",
+          "note": "Polish łóżko is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Я ложу́сь в кро́вать.",
+        "translit": "Ya lozhús' v króvat'.",
+        "source": "I am going to bed."
+      },
+      "note": "Stress on the first syllable: кро́вать."
+    },
+    {
+      "id": "d-money-деньги",
+      "target": "де́ньги",
+      "translit": "dén'gi",
+      "ipa": "[ˈdʲenʲɡʲɪ]",
+      "pos": "noun",
+      "gender": "plural",
+      "level": "a1",
+      "topic": "society",
+      "source": "money",
+      "translations": {
+        "en": "money",
+        "uk": "гро́ші",
+        "pl": "pieniądze",
+        "de": "Geld",
+        "fr": "argent",
+        "es": "dinero"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "гро́ші",
+          "ipa": "[ˈɦrɔʂi]",
+          "meaning": "money",
+          "note": "Ukrainian гро́ші is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "pieniądze",
+          "ipa": "[pjɛˈɲɔnd͡zɛ]",
+          "meaning": "money",
+          "note": "Polish pieniądze has nasal vowels."
+        }
+      ],
+      "example": {
+        "target": "У меня́ нет де́нег.",
+        "translit": "U menyá net déneg.",
+        "source": "I have no money."
+      },
+      "note": "Plural noun. Genitive: де́нег."
+    },
+    {
+      "id": "d-country-страна",
+      "target": "страна́",
+      "translit": "straná",
+      "ipa": "[strɐˈna]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a1",
+      "topic": "society",
+      "source": "country",
+      "translations": {
+        "en": "country",
+        "uk": "краї́на",
+        "pl": "kraj",
+        "de": "Land",
+        "fr": "pays",
+        "es": "país"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "краї́на",
+          "ipa": "[krɐˈjinɐ]",
+          "meaning": "country",
+          "note": "Ukrainian краї́на has [i] and [j]. Russian страна́ has [r] and [a]."
+        },
+        {
+          "lang": "pl",
+          "word": "kraj",
+          "ipa": "[kraj]",
+          "meaning": "country",
+          "note": "Polish kraj is short and unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Моя́ страна́ больша́я.",
+        "translit": "Moyá straná bol'sháya.",
+        "source": "My country is big."
+      },
+      "note": "Stress on the last syllable: страна́."
+    },
+    {
+      "id": "d-city2-город2",
+      "target": "го́род",
+      "translit": "górod",
+      "ipa": "[ˈɡorət]",
+      "pos": "noun",
+      "gender": "masculine",
+      "level": "a1",
+      "topic": "home",
+      "source": "city",
+      "translations": {
+        "en": "city",
+        "uk": "мі́сто",
+        "pl": "miasto",
+        "de": "Stadt",
+        "fr": "ville",
+        "es": "ciudad"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "мі́сто",
+          "ipa": "[ˈmɪstɔ]",
+          "meaning": "city",
+          "note": "Ukrainian мі́сто is unrelated in form."
+        },
+        {
+          "lang": "pl",
+          "word": "miasto",
+          "ipa": "[ˈmʲastɔ]",
+          "meaning": "city",
+          "note": "Polish miasto is unrelated in form."
+        }
+      ],
+      "example": {
+        "target": "Го́род большо́й.",
+        "translit": "Górod bol'shóy.",
+        "source": "The city is big."
+      },
+      "note": "Stress on the first syllable: го́род."
+    },
+    {
+      "id": "d-music-музыка",
+      "target": "му́зыка",
+      "translit": "múzyka",
+      "ipa": "[ˈmuzɨkə]",
+      "pos": "noun",
+      "gender": "feminine",
+      "level": "a1",
+      "topic": "culture",
+      "source": "music",
+      "translations": {
+        "en": "music",
+        "uk": "му́зика",
+        "pl": "muzyka",
+        "de": "Musik",
+        "fr": "musique",
+        "es": "música"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "му́зика",
+          "ipa": "[ˈmuzɪkɐ]",
+          "meaning": "music",
+          "note": "Ukrainian му́зика has [ɪ] and [ɐ]. Russian му́зыка has [ɨ] and [ə]."
+        },
+        {
+          "lang": "pl",
+          "word": "muzyka",
+          "ipa": "[muˈzɨka]",
+          "meaning": "music",
+          "note": "Polish muzyka has stress on the second syllable."
+        }
+      ],
+      "example": {
+        "target": "Я слу́шаю му́зыку.",
+        "translit": "Ya slúshayu múzyku.",
+        "source": "I listen to music."
+      },
+      "note": "Stress on the first syllable: му́зыка."
+    },
+    {
+      "id": "d-film-фильм",
+      "target": "фильм",
+      "translit": "film",
+      "ipa": "[fʲilʲm]",
+      "pos": "noun",
+      "gender": "masculine",
+      "level": "a1",
+      "topic": "culture",
+      "source": "film, movie",
+      "translations": {
+        "en": "film/movie",
+        "uk": "фільм",
+        "pl": "film",
+        "de": "Film",
+        "fr": "film",
+        "es": "película"
+      },
+      "similar": [
+        {
+          "lang": "uk",
+          "word": "фільм",
+          "ipa": "[fʲilʲm]",
+          "meaning": "film",
+          "note": "Ukrainian фільм is identical in spelling and sound."
+        },
+        {
+          "lang": "pl",
+          "word": "film",
+          "ipa": "[filʲm]",
+          "meaning": "film",
+          "note": "Polish film is identical in spelling."
+        }
+      ],
+      "example": {
+        "target": "Я смотрю́ фильм.",
+        "translit": "Ya smotryú film.",
+        "source": "I am watching a film."
+      },
+      "note": "Final м is pronounced [m]."
     }
   ]
 }
