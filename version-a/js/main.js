@@ -1,0 +1,523 @@
+import { loadCurriculum } from './data-loader.js';
+import { createStore } from './core/store.js';
+import { buildIndex, levelStats, recommendedLesson } from './core/progress.js';
+import { buildDeck, DAY_MS } from './core/srs.js';
+import { icon } from './core/icons.js';
+import { $, $all, esc, stripStress } from './core/utils.js';
+import { initSpeech, setSpeechNotifier, speak } from './core/speech.js';
+import { initAudio, playTone } from './core/audio.js';
+import { renderDashboard } from './views/dashboard.js';
+import { renderLearn } from './views/learn.js';
+import { renderLesson } from './views/lesson.js';
+import { renderFlashcards } from './views/flashcards.js';
+import { renderPractice } from './views/practice.js';
+import { renderAlphabet } from './views/alphabet.js';
+import { renderGrammar } from './views/grammar.js';
+import { renderProgress } from './views/progress.js';
+import { renderPlacement, cleanupPlacement } from './views/placement.js';
+import { renderReading } from './views/reading.js';
+import { renderWriting } from './views/writing.js';
+import { renderSpeaking } from './views/speaking.js';
+import { renderListening } from './views/listening.js';
+import { renderDiscrimination } from './views/discrimination.js';
+import { renderDictionary } from './views/dictionary.js';
+
+const APP_VERSION = '1.1.0';
+const TITLES = {
+  dashboard: 'Dashboard',
+  learn: 'Learn',
+  lesson: 'Lesson',
+  flashcards: 'Flashcards',
+  practice: 'Practice',
+  alphabet: 'Alphabet',
+  grammar: 'Grammar',
+  progress: 'Progress',
+  placement: 'Placement',
+  reading: 'Reading',
+  writing: 'Writing',
+  speaking: 'Speaking',
+  listening: 'Listening',
+  distinguish: 'Distinguish',
+  dictionary: 'Dictionary'
+};
+
+const NAV_ITEMS = [
+  { section: 'Learn' },
+  { route: 'dashboard', label: 'Dashboard', icon: 'home', href: '#/dashboard' },
+  { route: 'learn', label: 'Course', icon: 'book', href: '#/learn' },
+  { route: 'flashcards', label: 'Flashcards', icon: 'cards', href: '#/flashcards' },
+  { route: 'practice', label: 'Practice', icon: 'target', href: '#/practice' },
+  { section: 'Skills' },
+  { route: 'reading', label: 'Reading', icon: 'book', href: '#/reading' },
+  { route: 'writing', label: 'Writing', icon: 'keyboard', href: '#/writing' },
+  { route: 'speaking', label: 'Speaking', icon: 'mic', href: '#/speaking' },
+  { route: 'listening', label: 'Listening', icon: 'headphones', href: '#/listening' },
+  { route: 'distinguish', label: 'Distinguish', icon: 'globe', href: '#/distinguish' },
+  { section: 'Reference' },
+  { route: 'dictionary', label: 'Dictionary', icon: 'dictionary', href: '#/dictionary' },
+  { route: 'alphabet', label: 'Alphabet', icon: 'type', href: '#/alphabet' },
+  { route: 'grammar', label: 'Grammar', icon: 'layers', href: '#/grammar' },
+  { route: 'placement', label: 'Placement', icon: 'flag', href: '#/placement' },
+  { route: 'progress', label: 'Progress', icon: 'chart', href: '#/progress' }
+];
+
+const ROUTES = {
+  dashboard: renderDashboard,
+  learn: renderLearn,
+  lesson: renderLesson,
+  flashcards: renderFlashcards,
+  practice: renderPractice,
+  alphabet: renderAlphabet,
+  grammar: renderGrammar,
+  progress: renderProgress,
+  placement: renderPlacement,
+  reading: renderReading,
+  writing: renderWriting,
+  speaking: renderSpeaking,
+  listening: renderListening,
+  distinguish: renderDiscrimination,
+  dictionary: renderDictionary
+};
+
+let app = null;
+let currentCleanup = null;
+let lastRouteName = null;
+let activeModalClose = null;
+let modalReturnFocus = null;
+let toastTimer = null;
+
+function showToast(message, duration = 3600) {
+  const region = $('#toast-region');
+  if (!region) return;
+  region.innerHTML = `<div class="toast">${icon('info')}<span>${esc(message)}</span></div>`;
+  region.classList.add('is-visible');
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    region.classList.remove('is-visible');
+  }, duration);
+}
+
+function closeModal() {
+  const root = $('#modal-root');
+  if (!root) return;
+  root.innerHTML = '';
+  document.body.classList.remove('modal-open');
+  activeModalClose = null;
+  if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') {
+    modalReturnFocus.focus({ preventScroll: true });
+  }
+  modalReturnFocus = null;
+}
+
+function openModal({ title, html, onMount }) {
+  const root = $('#modal-root');
+  modalReturnFocus = document.activeElement;
+  root.innerHTML = `<div class="modal-backdrop" data-modal-backdrop>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <header class="modal__head"><h2 id="modal-title">${esc(title)}</h2><button type="button" class="icon-btn" data-modal-close aria-label="Close dialog">${icon('x')}</button></header>
+      <div class="modal__body">${html}</div>
+    </div>
+  </div>`;
+  document.body.classList.add('modal-open');
+  const modal = root.querySelector('.modal');
+  const close = closeModal;
+  const closeButton = root.querySelector('[data-modal-close]');
+  const backdrop = root.querySelector('[data-modal-backdrop]');
+  closeButton.addEventListener('click', close);
+  backdrop.addEventListener('mousedown', (event) => {
+    if (event.target === backdrop) close();
+  });
+  activeModalClose = close;
+  onMount?.(modal, close);
+  modal.focus({ preventScroll: true });
+  modal.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    const focusable = $all('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', modal).filter((el) => !el.disabled && el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+}
+
+function bindingToggle(key, title, description) {
+  const checked = app.store.state.settings[key] ? 'checked' : '';
+  return `<label class="setting-row">
+    <span class="setting-row__copy"><strong>${title}</strong><small>${description}</small></span>
+    <span class="switch"><input type="checkbox" data-setting="${key}" ${checked} aria-label="${title}"><span class="switch__track" aria-hidden="true"></span></span>
+  </label>`;
+}
+
+function openSettings() {
+  const settings = app.store.state.settings;
+  const data = app.data;
+  const html = `
+    <section class="settings-section">
+      <h3>${icon('type')} Display</h3>
+      ${bindingToggle('stress', 'Stress marks', 'Show acute accents on target-language words: молоко́ becomes молоко when off.')}
+      ${bindingToggle('translit', 'Transliteration', 'Show the romanised reading under target-language text.')}
+      <label class="setting-row">
+        <span class="setting-row__copy"><strong>Theme</strong><small>Switch between light, dark, or your system setting.</small></span>
+        <select class="select select--sm" data-setting="theme" aria-label="Theme">
+          <option value="light" ${settings.theme === 'light' ? 'selected' : ''}>Light</option>
+          <option value="dark" ${settings.theme === 'dark' ? 'selected' : ''}>Dark</option>
+          <option value="auto" ${settings.theme === 'auto' ? 'selected' : ''}>System</option>
+        </select>
+      </label>
+      <label class="setting-row">
+        <span class="setting-row__copy"><strong>Daily XP goal</strong><small>Used for the ring on your dashboard.</small></span>
+        <select class="select select--sm" data-setting="dailyGoal" aria-label="Daily XP goal">
+          ${[30, 50, 75, 100].map((goal) => `<option value="${goal}" ${settings.dailyGoal === goal ? 'selected' : ''}>${goal} XP</option>`).join('')}
+        </select>
+      </label>
+    </section>
+
+    <section class="settings-section">
+      <h3>${icon('headphones')} Audio</h3>
+      ${bindingToggle('sound', 'Pronunciation audio', 'Use your browser’s speech voices. If a suitable offline voice is missing, the app tells you and transliteration stays visible.')}
+      ${bindingToggle('tones', 'Interface tones', 'Play short synthetic chimes for correct, incorrect and reveal feedback. Generated with the Web Audio API and works offline.')}
+      <label class="setting-row">
+        <span class="setting-row__copy"><strong>Speech rate</strong><small>Playback speed for words, dictation and dialogues. From 0.5× (slowest) to 1.0× (natural).</small></span>
+        <span class="range-wrap"><input type="range" class="range" min="0.5" max="1.0" step="0.05" value="${settings.rate}" data-setting="rate" aria-label="Speech rate"><output id="rate-output">${Number(settings.rate).toFixed(2)}×</output></span>
+      </label>
+    </section>
+
+    <section class="settings-section">
+      <h3>${icon('globe')} Course</h3>
+      <p class="settings-about">You are learning <strong>${esc(data.meta.targetLanguage.name)}</strong> from <strong>${esc(data.meta.sourceLanguage.name)}</strong> with the <strong>${esc(data.meta.name)}</strong> engine. Curriculum version ${esc(data.meta.contentVersion)} · App ${APP_VERSION}.</p>
+      <div class="modal-actions modal-actions--left">
+        <button type="button" class="btn btn--secondary btn--sm" data-open-progress>${icon('download')} Progress & backups</button>
+        <button type="button" class="btn btn--ghost btn--sm" data-open-alphabet>${icon('type')} Open alphabet guide</button>
+      </div>
+    </section>
+    <p class="modal-note">${icon('info')} Settings save automatically on this device. ${window.__SLOVO_SINGLE_FILE__ ? 'This standalone build works fully offline.' : 'The app works offline after the first visit.'}</p>
+  `;
+
+  openModal({
+    title: 'Settings',
+    html,
+    onMount(modal, close) {
+      modal.addEventListener('change', (event) => {
+        const input = event.target.closest('[data-setting]');
+        if (!input) return;
+        const key = input.dataset.setting;
+        let value = input.type === 'checkbox' ? input.checked : input.value;
+        if (key === 'dailyGoal' || key === 'rate') value = Number(value);
+        if (key === 'rate') {
+          const output = modal.querySelector('#rate-output');
+          if (output) output.textContent = `${Number(value).toFixed(2)}×`;
+        }
+        app.store.updateSettings({ [key]: value });
+        if (key === 'tones' && value) {
+          playTone('correct', Boolean(app.store.state.settings.sound));
+        }
+        if (key === 'sound' && value) {
+          speak(data.meta.targetLanguage.nativeName || 'Привет', { lang: data.meta.targetLanguage.speechLang, rate: app.store.state.settings.rate, enabled: true });
+        }
+      });
+      modal.querySelector('[data-open-progress]')?.addEventListener('click', () => {
+        close();
+        app.navigate('#/progress');
+      });
+      modal.querySelector('[data-open-alphabet]')?.addEventListener('click', () => {
+        close();
+        app.navigate('#/alphabet');
+      });
+    }
+  });
+}
+
+function applySettingsToDocument() {
+  const settings = app.store.state.settings;
+  const root = document.documentElement;
+  root.classList.toggle('stress-hidden', !settings.stress);
+  root.classList.toggle('translit-hidden', !settings.translit);
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = settings.theme === 'auto' ? (prefersDark ? 'dark' : 'light') : settings.theme;
+}
+
+function renderSidebar() {
+  const sidebar = $('#sidebar');
+  sidebar.innerHTML = `
+    <a class="brand" href="#/dashboard" aria-label="${esc(app.data.meta.name)} home">
+      <span class="brand__mark" aria-hidden="true">С</span>
+      <span class="brand__text"><strong>${esc(app.data.meta.name)}</strong><small>${esc(app.data.meta.tagline)}</small></span>
+    </a>
+    <div id="sidebar-level"></div>
+    <nav class="nav" aria-label="Main navigation">
+      ${NAV_ITEMS.map((item) => item.section ? `<p class="nav__label">${esc(item.section)}</p>` : `<a class="nav__link" href="${item.href}" data-nav="${item.route}">${icon(item.icon)}<span>${esc(item.label)}</span></a>`).join('')}
+    </nav>
+    <div class="sidebar__footer">
+      <span class="offline-badge">${icon('check')} Offline-ready</span>
+      <span class="sidebar__version">v${APP_VERSION} · ${esc(app.data.meta.contentVersion)}</span>
+    </div>
+  `;
+  sidebar.querySelectorAll('.nav__link').forEach((link) => {
+    link.addEventListener('click', closeSidebar);
+  });
+}
+
+function refreshChrome() {
+  if (!app) return;
+  const { store, data, index } = app;
+  const state = store.state;
+  const settings = state.settings;
+  const xpEl = $('#xp-val');
+  if (!xpEl) return;
+  $('#streak-val').textContent = String(state.streak.current);
+  xpEl.textContent = String(state.xp.total);
+  const stressBtn = $('#stress-toggle');
+  const translitBtn = $('#translit-toggle');
+  stressBtn.setAttribute('aria-pressed', String(settings.stress));
+  stressBtn.classList.toggle('is-on', settings.stress);
+  translitBtn.setAttribute('aria-pressed', String(settings.translit));
+  translitBtn.classList.toggle('is-on', settings.translit);
+
+  const level = data.levels.find((item) => item.id === state.profile.activeLevel) || data.levels[0];
+  const stats = levelStats(state, level);
+  const widget = $('#sidebar-level');
+  if (widget) {
+    widget.innerHTML = `<a class="sidebar-level" href="#/learn/${level.id}" style="--level-color:${level.color}">
+      <div class="sidebar-level__top"><span class="level-pill">${esc(level.cefr)}</span><span class="sidebar-level__label">Current level</span></div>
+      <strong class="sidebar-level__title">${esc(level.title)}</strong>
+      <div class="progress progress--sm"><span style="width:${stats.percent}%"></span></div>
+      <span class="sidebar-level__meta">${stats.completed}/${stats.total} lessons complete</span>
+    </a>`;
+  }
+}
+
+function setNavActive(routeName) {
+  const activeRoute = routeName === 'lesson' ? 'learn' : routeName;
+  $all('.nav__link').forEach((link) => {
+    const isActive = link.dataset.nav === activeRoute;
+    link.classList.toggle('is-active', isActive);
+    if (isActive) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+function openSidebar() {
+  document.body.classList.add('nav-open');
+  const button = $('#menu-btn');
+  if (button) button.setAttribute('aria-expanded', 'true');
+  const scrim = $('#sidebar-scrim');
+  if (scrim) scrim.hidden = false;
+}
+
+function closeSidebar() {
+  document.body.classList.remove('nav-open');
+  const button = $('#menu-btn');
+  if (button) button.setAttribute('aria-expanded', 'false');
+  const scrim = $('#sidebar-scrim');
+  if (scrim) scrim.hidden = true;
+}
+
+function updateNetworkStatus(announce = false) {
+  const online = navigator.onLine !== false;
+  const pill = $('#net-pill');
+  if (pill) {
+    pill.classList.toggle('is-offline', !online);
+    pill.title = online ? 'Online: speech recognition can run where the browser supports it.' : 'Offline: local lessons, trainers, dictionary and progress still work.';
+    const iconHost = pill.querySelector('[data-net-icon]');
+    if (iconHost) iconHost.innerHTML = icon(online ? 'wifi' : 'wifi-off');
+  }
+  const view = $('#view');
+  const existing = $('#net-banner');
+  if (!online && view && !existing) {
+    view.insertAdjacentHTML('afterbegin', `<div class="net-offline-banner" id="net-banner" role="status">${icon('wifi-off')}<span><strong>You are offline.</strong> Lessons, flashcards, trainers, the dictionary and progress keep working. Speech recognition pauses where it needs a network; the Speaking self-check stays available.</span></div>`);
+  } else if (online && existing) {
+    existing.remove();
+  }
+  if (announce) {
+    showToast(online ? 'Back online. Speech recognition is available again where your browser supports it.' : 'You are offline. Local features continue to work.');
+  }
+}
+
+function parseRoute() {
+  const raw = (window.location.hash || '#/dashboard').replace(/^#\/?/, '');
+  const [pathPart] = raw.split('?');
+  const parts = pathPart.split('/').filter(Boolean);
+  const name = parts[0] || 'dashboard';
+  let param = null;
+  if (parts[1]) {
+    try {
+      param = decodeURIComponent(parts[1]);
+    } catch {
+      param = parts[1];
+    }
+  }
+  return { name: ROUTES[name] ? name : 'dashboard', param };
+}
+
+function renderRoute() {
+  const route = parseRoute();
+  const view = $('#view');
+  if (lastRouteName === 'placement' && route.name !== 'placement') cleanupPlacement();
+  if (typeof currentCleanup === 'function') {
+    currentCleanup();
+    currentCleanup = null;
+  }
+  closeSidebar();
+  setNavActive(route.name);
+  $('#topbar-title').textContent = TITLES[route.name] || 'Dashboard';
+  document.title = `${TITLES[route.name] || 'Dashboard'} · ${app.data.meta.name} — ${app.data.meta.tagline}`;
+  const result = ROUTES[route.name](app, route.param);
+  currentCleanup = typeof result === 'function' ? result : null;
+  lastRouteName = route.name;
+  updateNetworkStatus(false);
+  window.scrollTo(0, 0);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    view.classList.remove('view-enter');
+    void view.offsetWidth;
+    view.classList.add('view-enter');
+  }
+}
+
+function createApp(data) {
+  const store = createStore(data);
+  const index = buildIndex(data);
+  const deck = buildDeck(data);
+  const application = {
+    data,
+    store,
+    index,
+    deck,
+    view: $('#view'),
+    version: APP_VERSION,
+    showToast,
+    openModal,
+    closeModal,
+    refreshChrome,
+    navigate(hash) {
+      if (window.location.hash === hash) renderRoute();
+      else window.location.hash = hash;
+    },
+    openSettings
+  };
+  return application;
+}
+
+function wireShell() {
+  $all('[data-icon]').forEach((placeholder) => {
+    placeholder.innerHTML = icon(placeholder.dataset.icon);
+  });
+  $('#skip-link')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    const view = $('#view');
+    if (view) {
+      view.focus({ preventScroll: true });
+      view.scrollIntoView({ block: 'start' });
+    }
+  });
+  $('#menu-btn').addEventListener('click', () => {
+    if (document.body.classList.contains('nav-open')) closeSidebar();
+    else openSidebar();
+  });
+  $('#sidebar-scrim').addEventListener('click', closeSidebar);
+  $('#settings-btn').addEventListener('click', openSettings);
+  $('#stress-toggle').addEventListener('click', () => {
+    const next = !app.store.state.settings.stress;
+    app.store.updateSettings({ stress: next });
+    showToast(`Stress marks ${next ? 'shown' : 'hidden'}.`);
+  });
+  $('#translit-toggle').addEventListener('click', () => {
+    const next = !app.store.state.settings.translit;
+    app.store.updateSettings({ translit: next });
+    showToast(`Transliteration ${next ? 'shown' : 'hidden'}.`);
+  });
+  document.addEventListener('click', (event) => {
+    const speakButton = event.target.closest('[data-speak]');
+    if (!speakButton) return;
+    const settings = app.store.state.settings;
+    speak(speakButton.dataset.speak, {
+      lang: speakButton.dataset.lang || app.data.meta.targetLanguage.speechLang,
+      rate: settings.rate,
+      enabled: settings.sound
+    });
+  });
+  document.addEventListener('pointerdown', () => initAudio(), { once: true, passive: true });
+  window.addEventListener('online', () => updateNetworkStatus(true));
+  window.addEventListener('offline', () => updateNetworkStatus(true));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      if (activeModalClose) {
+        activeModalClose();
+        return;
+      }
+      if (document.body.classList.contains('nav-open')) closeSidebar();
+    }
+  });
+  window.addEventListener('hashchange', renderRoute);
+  if (window.matchMedia) {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => {
+      if (app && app.store.state.settings.theme === 'auto') applySettingsToDocument();
+    };
+    if (media.addEventListener) media.addEventListener('change', onChange);
+    else if (media.addListener) media.addListener(onChange);
+  }
+}
+
+function registerServiceWorker() {
+  if (window.__SLOVO_SINGLE_FILE__) return;
+  if (!('serviceWorker' in navigator)) return;
+  const isLocalhost = ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname);
+  if (window.location.protocol !== 'https:' && !(window.location.protocol === 'http:' && isLocalhost)) return;
+  const register = () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // The app is still fully usable if registration is blocked.
+    });
+  };
+  // boot() awaits curriculum fetches, so the load event may already have fired by now.
+  if (document.readyState === 'complete') register();
+  else window.addEventListener('load', register, { once: true });
+}
+
+function showFatal(error) {
+  const view = $('#view');
+  if (!view) return;
+  const isFile = window.location.protocol === 'file:';
+  view.innerHTML = `<div class="empty-state fatal-state">
+    <div class="empty-state__icon">${icon('info', 'icon icon--lg')}</div>
+    <h1>The course could not load</h1>
+    <p class="lead">${isFile ? 'Version A loads its curriculum from separate JSON files, and browsers block that on a double-clicked file. Use Version B for a single-file experience, or serve this folder with a local web server.' : 'Check that the data files are present and reload the page.'}</p>
+    ${isFile ? '<p class="muted">Run <code>python3 -m http.server 8080</code> inside the Version A folder, then open <code>http://localhost:8080</code>. Or open <code>version-b/index.html</code> directly.</p>' : `<p class="muted">${esc(error?.message || 'Unknown loading error')}</p>`}
+  </div>`;
+}
+
+async function boot() {
+  if (window.__SLOVO_SINGLE_FILE__ && !window.__SLOVO_LOADED__) {
+    // In the standalone build the bootstrap is invoked after the embedded data script runs.
+  }
+  let data;
+  try {
+    data = await loadCurriculum();
+  } catch (error) {
+    console.error(error);
+    showFatal(error);
+    return;
+  }
+  app = createApp(data);
+  window.__slovo = app;
+  renderSidebar();
+  wireShell();
+  initSpeech();
+  setSpeechNotifier((message) => showToast(message, 4200));
+  app.store.subscribe(() => {
+    applySettingsToDocument();
+    refreshChrome();
+  });
+  applySettingsToDocument();
+  refreshChrome();
+  renderRoute();
+  updateNetworkStatus(false);
+  registerServiceWorker();
+}
+
+boot();

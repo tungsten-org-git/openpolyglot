@@ -1,0 +1,24 @@
+{
+  "name": "Slovo — Russian, step by step",
+  "short_name": "Slovo",
+  "description": "A complete offline-first Russian course for English speakers, from the first Cyrillic letter to C2 nuance.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2eee5",
+  "theme_color": "#1c2942",
+  "lang": "en",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Continue learning", "short_name": "Learn", "url": "./index.html#/learn", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Review flashcards", "short_name": "Cards", "url": "./index.html#/flashcards", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

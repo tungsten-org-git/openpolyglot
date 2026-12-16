@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slovo — Russian, step by step</title>
+  <meta name="description" content="Slovo is a complete offline-first Russian course for English speakers: lessons from A1 to C2, five skill trainers (read, write, speak, listen, distinguish), spaced-repetition flashcards, and a multi-language comparative dictionary.">
+  <meta name="theme-color" content="#1c2942">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+  <link rel="stylesheet" href="css/skills.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#view">Skip to main content</a>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Slovo navigation"></aside>
+    <button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="Close navigation" tabindex="-1" hidden></button>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="icon-btn topbar__menu" id="menu-btn" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span></button>
+        <div class="topbar__title" id="topbar-title">Dashboard</div>
+        <div class="topbar__actions">
+          <span class="net-pill" id="net-pill" role="status" aria-live="polite" title="Connection status">
+            <span data-net-icon></span><span class="net-pill__online-label">Online</span><span class="net-pill__offline-label">Offline</span>
+          </span>
+          <button class="chip-btn" id="stress-toggle" type="button" aria-pressed="true" title="Show or hide stress marks across the course">
+            <span class="chip-btn__glyph" aria-hidden="true">á</span><span class="chip-btn__label">Stress</span>
+          </button>
+          <button class="chip-btn" id="translit-toggle" type="button" aria-pressed="true" title="Show or hide transliteration across the course">
+            <span class="chip-btn__glyph chip-btn__glyph--text" aria-hidden="true">Aa</span><span class="chip-btn__label">Translit</span>
+          </button>
+          <span class="topbar__divider" aria-hidden="true"></span>
+          <div class="stat-pill" title="Current daily streak">
+            <span class="stat-pill__icon stat-pill__icon--flame" data-icon="flame"></span>
+            <span id="streak-val">0</span><span class="sr-only">day streak</span>
+          </div>
+          <div class="stat-pill" title="Total experience points">
+            <span class="stat-pill__icon stat-pill__icon--gold" data-icon="star"></span>
+            <span id="xp-val">0</span><span class="sr-only">total XP</span>
+          </div>
+          <button class="icon-btn icon-btn--settings" id="settings-btn" type="button" aria-label="Open settings" title="Settings"><span data-icon="settings"></span></button>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1">
+        <div class="app-loading" role="status">
+          <div class="loader" aria-hidden="true"></div>
+          <p>Loading your Russian course…</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Slovo needs JavaScript to run. Enable JavaScript in your browser and reload this page.</div>
+  </noscript>
+</body>
+</html>

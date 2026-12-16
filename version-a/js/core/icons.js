@@ -1,0 +1,60 @@
+// Inline SVG icon set. No network, no icon font, no external sprite.
+const PATHS = {
+  home: '<path d="M3 10.8 12 3.5l9 7.3"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.7 21v-6h4.6v6"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8 7.5h7M8 11h5"/>',
+  cards: '<rect x="3" y="7" width="13" height="13" rx="2.5"/><path d="M8 4.5h10a2.5 2.5 0 0 1 2.5 2.5v10"/><path d="M7 12.5h5M7 16h3.5"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
+  type: '<path d="M5 6V4h14v2"/><path d="M12 4v16"/><path d="M9 20h6"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.8 9 5 9-5"/>',
+  chart: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5M12.5 16V7.5M17 16v-3"/>',
+  settings: '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.55V21h-4v-.09A1.7 1.7 0 0 0 8.98 19.36a1.7 1.7 0 0 0-1.87.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.62 15 1.7 1.7 0 0 0 3.09 14H3v-4h.09A1.7 1.7 0 0 0 4.62 8.98a1.7 1.7 0 0 0-.34-1.87l-.06-.06 2.83-2.83.06.06a1.7 1.7 0 0 0 1.87.34A1.7 1.7 0 0 0 10.01 3.1V3h4v.09a1.7 1.7 0 0 0 1.03 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06 2.83 2.83-.06.06a1.7 1.7 0 0 0-.34 1.87A1.7 1.7 0 0 0 20.91 10H21v4h-.09a1.7 1.7 0 0 0-1.51 1z"/>',
+  flame: '<path d="M12 22c4 0 7-2.8 7-7 0-2.6-1.4-4.6-3.1-6.2-.5 1.1-1.3 1.9-2.1 2.2.3-2.8-1-5.6-3.6-7.5.2 3.2-1.4 5.1-3 7.1C5.8 12.3 5 14 5 16c0 3.4 2.8 6 7 6z"/><path d="M12 22c-1.8 0-3.2-1.3-3.2-3 0-1.5 1.1-2.4 1.7-3.7 1 1 1.3 1.8 1.3 2.6.5-.5.9-1.1 1.1-1.8 1.1.9 2.3 1.9 2.3 3.2 0 1.5-1.4 2.7-3.2 2.7z"/>',
+  star: '<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4 6.4 20.4l1.1-6.3L3 9.7l6.2-.9z"/>',
+  volume: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.4 4.4 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/>',
+  check: '<path d="m4.5 12.5 5 5 10-11"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  'arrow-right': '<path d="M4 12h16"/><path d="m14 6 6 6-6 6"/>',
+  'arrow-left': '<path d="M20 12H4"/><path d="m10 6-6 6 6 6"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10.5" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  download: '<path d="M12 3.5v12"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 20.5h15"/>',
+  upload: '<path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4.5 20.5h15"/>',
+  rotate: '<path d="M20 11a8 8 0 0 0-14.7-3.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.7 3.5L20 15"/><path d="M20 20v-5h-5"/>',
+  map: '<path d="m3 6.5 6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6 6.2 6.2M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  heart: '<path d="M12 20.5S4 15.8 4 9.8A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 8 2.4c0 6-8 10.7-8 10.7z"/>',
+  leaf: '<path d="M20 4C10 4.2 5 8.6 5 14.2A5.3 5.3 0 0 0 10.3 19.5C15.8 19.5 19.8 14 20 4z"/><path d="M4 21c2.5-6.2 6.7-10 12-12"/>',
+  hand: '<path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v7"/><path d="M17 10.5a1.5 1.5 0 0 1 3 0V15a6.5 6.5 0 0 1-6.5 6.5h-1.8a5 5 0 0 1-4.2-2.3L4 13.5a1.6 1.6 0 0 1 2.6-1.8L8 13.5"/>',
+  coffee: '<path d="M4 9h13v6.5A4.5 4.5 0 0 1 12.5 20h-4A4.5 4.5 0 0 1 4 15.5z"/><path d="M17 10.5h1.7a3 3 0 0 1 0 6H17"/><path d="M8 3.5c-1 1.3 1 2.2 0 3.5M12 3.5c-1 1.3 1 2.2 0 3.5"/>',
+  briefcase: '<rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3 12.5h18M10.5 12.5v2h3v-2"/>',
+  scale: '<path d="M12 3.5v17M7.5 20.5h9"/><path d="M5 6.5h14"/><path d="m6 6.5-3 6.5a3.2 3.2 0 0 0 6 0z"/><path d="m18 6.5-3 6.5a3.2 3.2 0 0 0 6 0z"/>',
+  palette: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2.3-.9 2.3-2.1 0-1.9 1.1-2.6 2.6-2.6h1.2a2.4 2.4 0 0 0 2.4-2.4A8.5 8.5 0 0 0 12 3.5z"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="11.5" cy="7.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="7.8" cy="14" r="1.1" fill="currentColor" stroke="none"/>',
+  mic: '<rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3M8.5 21h7"/>',
+  feather: '<path d="M19.5 4.5c-3.8-.5-8.2 1-11 3.8-2.3 2.3-3.3 5.2-3.5 9.2 4-.2 6.9-1.2 9.2-3.5 2.8-2.8 4.3-7.2 3.8-11z"/><path d="M4.5 20 15 9.5"/><path d="M8 16.5h5M11 13.5h5"/>',
+  play: '<path d="M8 5.5v13l10.5-6.5z"/>',
+  trophy: '<path d="M8 4h8v5.5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5v1.5a3.5 3.5 0 0 0 3.5 3.5M16 6h3.5v1.5A3.5 3.5 0 0 1 16 11"/><path d="M12 13.5V18M8.5 21h7M9.5 18h5"/>',
+  headphones: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4.5" height="7" rx="2"/><rect x="16.5" y="13" width="4.5" height="7" rx="2"/>',
+  sparkles: '<path d="m12 3 1.5 4.3L18 9l-4.5 1.7L12 15l-1.5-4.3L6 9l4.5-1.7z"/><path d="m18.5 14 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="m5 14 .6 1.6 1.6.6-1.6.6L5 18.4l-.6-1.6-1.6-.6 1.6-.6z"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.3"/>',
+  'chevron-right': '<path d="m9 5.5 6.5 6.5L9 18.5"/>',
+  'chevron-down': '<path d="m5.5 9 6.5 6.5L18.5 9"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.3 3.4 8.5S14.3 18.1 12 20.5c-2.3-2.4-3.4-5.3-3.4-8.5S9.7 5.9 12 3.5z"/>',
+  shuffle: '<path d="M3.5 7.5h3.2c4.5 0 6.2 9 10.8 9h3"/><path d="m17.5 13.5 3 3-3 3"/><path d="M3.5 16.5h3.2c1.3 0 2.3-.7 3.3-1.8M13.8 9.1c.9-1 2-1.6 3.7-1.6h3"/><path d="m17.5 4.5 3 3-3 3"/>',
+  zap: '<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/>',
+  circle: '<circle cx="12" cy="12" r="8.5"/>',
+  flag: '<path d="M5 21V4"/><path d="M5 4.5c5-3 9 3 14 0v9c-5 3-9-3-14 0"/>',
+  keyboard: '<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.2 10h.01M9.6 10h.01M13 10h.01M16.4 10h.01M7 14h10"/>',
+  dictionary: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8.5 7.5h7M8.5 11h4"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/>',
+  wifi: '<path d="M3.5 9.2a13 13 0 0 1 17 0"/><path d="M6.6 12.6a8.5 8.5 0 0 1 10.8 0"/><path d="M9.7 16a4 4 0 0 1 4.6 0"/><circle cx="12" cy="19.2" r=".9" fill="currentColor" stroke="none"/>',
+  'wifi-off': '<path d="m3 3 18 18"/><path d="M8.7 9.3a13 13 0 0 1 11.8-.1"/><path d="M6.6 12.6a8.5 8.5 0 0 1 3.4-1.8"/><path d="M14.3 13.2a8.5 8.5 0 0 1 3.1 1.3"/><path d="M9.7 16a4 4 0 0 1 4.6 0"/><circle cx="12" cy="19.2" r=".9" fill="currentColor" stroke="none"/>'
+};
+
+export function icon(name, className = 'icon') {
+  const path = PATHS[name] || PATHS.circle;
+  return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;
+}
+
+export const ICON_NAMES = Object.keys(PATHS);

@@ -1,0 +1,701 @@
+{
+  "schemaVersion": "1.0.0",
+  "_howToExtend": {
+    "addAnEntry": "Add an object to the entries array. Required fields: id (unique), target (word in the language being learned, with stress marks), translit, ipa, pos (key from partsOfSpeech), level (CEFR id), topic (key from topics), source (English gloss), translations (an object keyed by every code in translationOrder), similar (array of lookalike objects: lang, word, ipa, meaning, note) and example (target, translit, source). Notes are optional but recommended.",
+    "addALanguage": "Add the language code, name, nativeName and speechLang (BCP-47) to languages, add the code to translationOrder, then add a translation to every entries[].translations object. The dictionary engine reads every column from translationOrder, so no JavaScript change is needed.",
+    "similarWords": "The similar array is the comparative heart of each entry. List cognates, false friends, or phonetically close words in other languages. Each item needs lang (a code in languages), word, ipa, meaning and note. The UI shows a language badge, IPA and meaning, and plays the word with that language's speechLang so learners can compare it side by side with the target word."
+  },
+  "title": "Comparative dictionary",
+  "intro": "Every entry gives the stressed Russian word, IPA, transliteration, part of speech, an audio trigger, translations in six languages, and a list of lookalikes, cognates, and false friends with their own IPA and audio.",
+  "languages": {
+    "en": { "name": "English", "nativeName": "English", "speechLang": "en-US" },
+    "uk": { "name": "Ukrainian", "nativeName": "Українська", "speechLang": "uk-UA" },
+    "pl": { "name": "Polish", "nativeName": "Polski", "speechLang": "pl-PL" },
+    "de": { "name": "German", "nativeName": "Deutsch", "speechLang": "de-DE" },
+    "fr": { "name": "French", "nativeName": "Français", "speechLang": "fr-FR" },
+    "es": { "name": "Spanish", "nativeName": "Español", "speechLang": "es-ES" }
+  },
+  "translationOrder": ["en", "uk", "pl", "de", "fr", "es"],
+  "partsOfSpeech": {
+    "noun": "Noun",
+    "verb": "Verb",
+    "adjective": "Adjective",
+    "adverb": "Adverb",
+    "numeral": "Numeral",
+    "phrase": "Phrase",
+    "pronoun": "Pronoun",
+    "preposition": "Preposition"
+  },
+  "topics": {
+    "people": "People & family",
+    "food": "Food & drink",
+    "home": "Home & city",
+    "everyday": "Everyday life",
+    "nature": "Nature",
+    "time": "Time & travel",
+    "work": "Work & study",
+    "society": "Society & ideas",
+    "culture": "Language & culture"
+  },
+  "entries": [
+    {
+      "id": "d-milk", "target": "молоко́", "translit": "molokó", "ipa": "[məlɐˈko]", "pos": "noun", "gender": "neuter", "level": "a1", "topic": "food", "source": "milk",
+      "translations": { "en": "milk", "uk": "молоко́", "pl": "mleko", "de": "Milch", "fr": "lait", "es": "leche" },
+      "similar": [
+        { "lang": "uk", "word": "молоко́", "ipa": "[mɔlɔˈkɔ]", "meaning": "milk", "note": "Ukrainian keeps clear, unreduced o sounds in every syllable. Russian unstressed о becomes [ɐ] or [ə]." },
+        { "lang": "pl", "word": "mleko", "ipa": "[ˈmlɛkɔ]", "meaning": "milk", "note": "Polish mleko is a close cognate, but it has two syllables and stress on the first. Russian молоко́ has three syllables and final stress." },
+        { "lang": "de", "word": "Milch", "ipa": "[mɪlç]", "meaning": "milk", "note": "German Milch is a distant cousin from the same Indo-European root. Its soft ç at the end has no Russian equivalent." }
+      ],
+      "example": { "target": "Я пью молоко́ ка́ждый день.", "translit": "Ya p'yu molokó kázhdyy den'.", "source": "I drink milk every day." },
+      "note": "Neuter noun. The stress moves to the ending in some oblique forms: молока́ (genitive)."
+    },
+    {
+      "id": "d-bread", "target": "хлеб", "translit": "khleb", "ipa": "[xlʲep]", "pos": "noun", "gender": "masculine", "level": "a1", "topic": "food", "source": "bread",
+      "translations": { "en": "bread", "uk": "хліб", "pl": "chleb", "de": "Brot", "fr": "pain", "es": "pan" },
+      "similar": [
+        { "lang": "uk", "word": "хліб", "ipa": "[xlʲib]", "meaning": "bread", "note": "Ukrainian хліб keeps a clear [i], while Russian хлеб has [e]. The final consonant is devoiced to [p] in Russian." },
+        { "lang": "pl", "word": "chleb", "ipa": "[xlɛp]", "meaning": "bread", "note": "Polish chleb sounds almost like Russian хлеб, but Polish ch is a single [x] sound and the l is plain, not soft." },
+        { "lang": "de", "word": "Laib", "ipa": "[laɪp]", "meaning": "loaf", "note": "German Laib is a historical cousin of хлеб, not a translation. Both go back to an old Germanic borrowing into Slavic." }
+      ],
+      "example": { "target": "Хлеб лежи́т на столе́.", "translit": "Khleb lezhít na stolé.", "source": "The bread is on the table." },
+      "note": "The final б is pronounced [p] because voiced consonants devoice at the end of a Russian word."
+    },
+    {
+      "id": "d-water", "target": "вода́", "translit": "vodá", "ipa": "[vɐˈda]", "pos": "noun", "gender": "feminine", "level": "a1", "topic": "food", "source": "water",
+      "translations": { "en": "water", "uk": "вода́", "pl": "woda", "de": "Wasser", "fr": "eau", "es": "agua" },
+      "similar": [
+        { "lang": "uk", "word": "вода́", "ipa": "[wɔˈda]", "meaning": "water", "note": "Ukrainian вода́ has clear [ɔ] in the first syllable and a [w]-like в. Russian вода́ has [ɐ] there." },
+        { "lang": "pl", "word": "woda", "ipa": "[ˈvɔda]", "meaning": "water", "note": "Polish woda keeps a clear o, but its stress is fixed on the first syllable: WO-da, not wo-DA." }
+      ],
+      "example": { "target": "Вода́ в реке́ холо́дная.", "translit": "Vodá v reké kholódnaya.", "source": "The water in the river is cold." },
+      "note": "In unstressed syllables о sounds like [ɐ] or [ə]; this is called reduction or akan'ye."
+    },
+    {
+      "id": "d-house", "target": "дом", "translit": "dom", "ipa": "[dom]", "pos": "noun", "gender": "masculine", "level": "a1", "topic": "home", "source": "house, home",
+      "translations": { "en": "house", "uk": "дім", "pl": "dom", "de": "Haus", "fr": "maison", "es": "casa" },
+      "similar": [
+        { "lang": "uk", "word": "дім", "ipa": "[dʲim]", "meaning": "house", "note": "Ukrainian дім has [i] where Russian дом has [o]. The vowel i developed from an older o in a closed syllable." },
+        { "lang": "pl", "word": "dom", "ipa": "[dɔm]", "meaning": "house", "note": "Polish dom is a true friend: same spelling and meaning, with a clear [ɔ] and first-syllable stress." },
+        { "lang": "de", "word": "Dom", "ipa": "[doːm]", "meaning": "cathedral", "note": "German Dom looks like дом but means a cathedral, not a house. A house in German is Haus." },
+        { "lang": "fr", "word": "dôme", "ipa": "[dom]", "meaning": "dome", "note": "French dôme sounds close to дом but means a dome. Its circumflex shows a lost s, as in English dome." }
+      ],
+      "example": { "target": "Наш дом стои́т на у́лице.", "translit": "Nash dom stoít na úlitse.", "source": "Our house stands on the street." },
+      "note": "A false friend trap: German Dom and French dôme are not 'house'."
+    },
+    {
+      "id": "d-friend", "target": "друг", "translit": "drug", "ipa": "[druk]", "pos": "noun", "gender": "masculine", "level": "a1", "topic": "people", "source": "friend",
+      "translations": { "en": "friend", "uk": "друг", "pl": "przyjaciel", "de": "Freund", "fr": "ami", "es": "amigo" },
+      "similar": [
+        { "lang": "uk", "word": "друг", "ipa": "[druh]", "meaning": "friend", "note": "Ukrainian г is a voiced [ɦ] sound, not the Russian stop [ɡ]. Russian друг ends in devoiced [k]." },
+        { "lang": "pl", "word": "druh", "ipa": "[drux]", "meaning": "companion, comrade", "note": "Polish druh is archaic or means a companion. The everyday word for friend is przyjaciel. Final h is devoiced to [x]." },
+        { "lang": "de", "word": "Druck", "ipa": "[drʊk]", "meaning": "pressure; print", "note": "German Druck sounds close to Russian друг but has no connection to friendship. Russian друг ends in a devoiced [k], while German Druck has a clearly aspirated final k." }
+      ],
+      "example": { "target": "Мой друг живёт в Москве́.", "translit": "Moy drug zhivyót v Moskvé.", "source": "My friend lives in Moscow." },
+      "note": "In the genitive singular the г returns as [ɡ]: дру́га."
+    },
+    {
+      "id": "d-book", "target": "кни́га", "translit": "kníga", "ipa": "[ˈknʲiɡə]", "pos": "noun", "gender": "feminine", "level": "a1", "topic": "culture", "source": "book",
+      "translations": { "en": "book", "uk": "кни́га", "pl": "książka", "de": "Buch", "fr": "livre", "es": "libro" },
+      "similar": [
+        { "lang": "uk", "word": "кни́га", "ipa": "[ˈknɪɦɐ]", "meaning": "book", "note": "Ukrainian кни́га looks nearly the same, but и is [ɪ] and г is [ɦ]. Russian кни́га has [i] and a stop [ɡ]." },
+        { "lang": "pl", "word": "książka", "ipa": "[ˈkɕɔ̃ʂka]", "meaning": "book", "note": "Polish książka is not a lookalike, but it shares an old Slavic root with кни́га. It shows Polish nasal ą and the historical g to ż change." }
+      ],
+      "example": { "target": "Э́то интере́сная кни́га.", "translit": "Éto interésnaya kníga.", "source": "This is an interesting book." },
+      "note": "Stress is on the first syllable: кни́-га."
+    },
+    {
+      "id": "d-city", "target": "го́род", "translit": "górod", "ipa": "[ˈɡorət]", "pos": "noun", "gender": "masculine", "level": "a1", "topic": "home", "source": "city",
+      "translations": { "en": "city", "uk": "го́род", "pl": "miasto", "de": "Stadt", "fr": "ville", "es": "ciudad" },
+      "similar": [
+        { "lang": "uk", "word": "го́род", "ipa": "[ˈɦɔrɔd]", "meaning": "city", "note": "Ukrainian го́род has clear o's and [ɦ] for г. Russian го́род reduces the second o to [ə] and ends in [t]." },
+        { "lang": "pl", "word": "gród", "ipa": "[ɡrut]", "meaning": "stronghold, old town", "note": "Polish gród is a historical cousin. Polish fixed stress falls on the first syllable; final d becomes [t]." }
+      ],
+      "example": { "target": "Го́род о́чень большо́й.", "translit": "Górod óchen' bol'shóy.", "source": "The city is very big." },
+      "note": "Literally 'fenced place'; the same root appears in огород (vegetable garden)."
+    },
+    {
+      "id": "d-mama", "target": "ма́ма", "translit": "máma", "ipa": "[ˈmamə]", "pos": "noun", "gender": "feminine", "level": "a1", "topic": "people", "source": "mother, mom",
+      "translations": { "en": "mother", "uk": "ма́ма", "pl": "mama", "de": "Mama", "fr": "maman", "es": "madre" },
+      "similar": [
+        { "lang": "uk", "word": "ма́ма", "ipa": "[ˈmamɐ]", "meaning": "mother", "note": "Nearly identical to Russian ма́ма. The unstressed final а is [ɐ] in Ukrainian and [ə] in Russian." },
+        { "lang": "pl", "word": "mama", "ipa": "[ˈmama]", "meaning": "mom, mama", "note": "Polish mama keeps clear [a] in both syllables. Polish stress is on the first syllable, as in Russian." },
+        { "lang": "de", "word": "Mama", "ipa": "[ˈmama]", "meaning": "mom", "note": "German Mama is familiar and informal. Its stress is on the first syllable, like Russian ма́ма." },
+        { "lang": "es", "word": "mamá", "ipa": "[maˈma]", "meaning": "mom", "note": "Spanish mamá puts the stress on the second syllable, the opposite of Russian ма́ма. The accent mark shows the stress." }
+      ],
+      "example": { "target": "Ма́ма до́ма.", "translit": "Máma dóma.", "source": "Mom is at home." },
+      "note": "A word shared across many languages, but the stress and vowel quality still differ."
+    },
+    {
+      "id": "d-family", "target": "семья́", "translit": "sem'yá", "ipa": "[sʲɪˈmʲja]", "pos": "noun", "gender": "feminine", "level": "a1", "topic": "people", "source": "family",
+      "translations": { "en": "family", "uk": "сім'я́", "pl": "rodzina", "de": "Familie", "fr": "famille", "es": "familia" },
+      "similar": [
+        { "lang": "uk", "word": "сім'я́", "ipa": "[sʲimˈja]", "meaning": "family", "note": "Ukrainian сім'я́ is a close cognate. Ukrainian и is [ɪ], while Russian е here sounds [ɪ] too, but the spelling differs." },
+        { "lang": "es", "word": "familia", "ipa": "[faˈmilja]", "meaning": "family", "note": "Spanish familia and English family come from Latin familia. Russian семья́ is a native Slavic word with a different root." },
+        { "lang": "pl", "word": "rodzina", "ipa": "[rɔˈd͡ʑina]", "meaning": "family", "note": "Polish rodzina is unrelated to семья́; both come from different Slavic roots for kin and birth." }
+      ],
+      "example": { "target": "На́ша семья́ больша́я.", "translit": "Násha sem'yá bol'sháya.", "source": "Our family is big." },
+      "note": "The ь separates the soft м from я: семья́ has two syllables, not three."
+    },
+    {
+      "id": "d-day", "target": "день", "translit": "den'", "ipa": "[dʲenʲ]", "pos": "noun", "gender": "masculine", "level": "a1", "topic": "time", "source": "day",
+      "translations": { "en": "day", "uk": "день", "pl": "dzień", "de": "Tag", "fr": "jour", "es": "día" },
+      "similar": [
+        { "lang": "uk", "word": "день", "ipa": "[dɛnʲ]", "meaning": "day", "note": "The same word in Ukrainian, with a clear [ɛ] vowel and soft final н." },
+        { "lang": "pl", "word": "dzień", "ipa": "[d͡ʑɛɲ]", "meaning": "day", "note": "Polish dzień begins with a soft affricate [d͡ʑ] and ends with [ɲ]. Russian день begins with a soft stop [dʲ]." }
+      ],
+      "example": { "target": "Сего́дня хоро́ший день.", "translit": "Segódnya khoróshiy den'.", "source": "Today is a good day." },
+      "note": "Both д and н are soft. In the genitive: дня [dnʲa]."
+    },
+    {
+      "id": "d-kind", "target": "до́брый", "translit": "dóbryy", "ipa": "[ˈdobrɨj]", "pos": "adjective", "level": "a1", "topic": "people", "source": "kind, good",
+      "translations": { "en": "kind", "uk": "до́брий", "pl": "dobry", "de": "gut", "fr": "bon", "es": "bueno" },
+      "similar": [
+        { "lang": "uk", "word": "до́брий", "ipa": "[ˈdɔbrei̯]", "meaning": "kind, good", "note": "Ukrainian до́брий keeps clear [ɔ] and ends in a vowel-like [ei̯]. Russian до́брый ends in [ɨj]." },
+        { "lang": "pl", "word": "dobry", "ipa": "[ˈdɔbrɨ]", "meaning": "good, kind", "note": "Polish dobry is a true friend. Polish y is pronounced [ɨ], the same vowel as Russian ы." }
+      ],
+      "example": { "target": "Он до́брый челове́к.", "translit": "On dóbryy chelovék.", "source": "He is a kind person." },
+      "note": "The short form is добр, as in до́брое у́тро (good morning)."
+    },
+    {
+      "id": "d-new", "target": "но́вый", "translit": "nóvyy", "ipa": "[ˈnovɨj]", "pos": "adjective", "level": "a1", "topic": "everyday", "source": "new",
+      "translations": { "en": "new", "uk": "но́вий", "pl": "nowy", "de": "neu", "fr": "nouveau", "es": "nuevo" },
+      "similar": [
+        { "lang": "uk", "word": "но́вий", "ipa": "[ˈnɔʋei̯]", "meaning": "new", "note": "Ukrainian но́вий has clear [ɔ] and a [ʋ]-like в before the final vowel." },
+        { "lang": "pl", "word": "nowy", "ipa": "[ˈnɔvɨ]", "meaning": "new", "note": "Polish nowy is close to Russian но́вый; both stress the first syllable and have [ɨ] at the end." },
+        { "lang": "de", "word": "neu", "ipa": "[nɔʏ̯]", "meaning": "new", "note": "German neu and Russian но́вый are distant cousins from the same Indo-European word for 'new'." },
+        { "lang": "fr", "word": "nouveau", "ipa": "[nuvo]", "meaning": "new", "note": "French nouveau comes from Latin novellus and shows the same n-v skeleton as Russian но́вый." }
+      ],
+      "example": { "target": "У меня́ но́вый телефо́н.", "translit": "U menyá nóvyy telefón.", "source": "I have a new phone." },
+      "note": "The opposite is ста́рый (old)."
+    },
+    {
+      "id": "d-drink", "target": "пить", "translit": "pit'", "ipa": "[pʲitʲ]", "pos": "verb", "level": "a1", "topic": "food", "source": "to drink",
+      "translations": { "en": "to drink", "uk": "пи́ти", "pl": "pić", "de": "trinken", "fr": "boire", "es": "beber" },
+      "similar": [
+        { "lang": "uk", "word": "пи́ти", "ipa": "[ˈpɪte]", "meaning": "to drink", "note": "Ukrainian пи́ти has a clear [ɪ] and ends in a vowel. Russian пить ends in a soft [tʲ]." },
+        { "lang": "pl", "word": "pić", "ipa": "[pit͡ɕ]", "meaning": "to drink", "note": "Polish pić ends in a soft [t͡ɕ], written ć. Russian пить ends in a soft stop [tʲ]." }
+      ],
+      "example": { "target": "Я хочу́ пить.", "translit": "Ya khochú pit'.", "source": "I want to drink." },
+      "note": "Present tense: пью, пьёшь, пьёт, пьём, пьёте, пьют."
+    },
+    {
+      "id": "d-eat", "target": "есть", "translit": "yest'", "ipa": "[jesʲtʲ]", "pos": "verb", "level": "a1", "topic": "food", "source": "to eat",
+      "translations": { "en": "to eat", "uk": "ї́сти", "pl": "jeść", "de": "essen", "fr": "manger", "es": "comer" },
+      "similar": [
+        { "lang": "uk", "word": "ї́сти", "ipa": "[ˈjiste]", "meaning": "to eat", "note": "Ukrainian ї́сти begins with [ji], while Russian есть begins with a single [je]." },
+        { "lang": "pl", "word": "jeść", "ipa": "[jɛɕt͡ɕ]", "meaning": "to eat", "note": "Polish jeść ends in [ɕt͡ɕ]; Russian есть ends in [sʲtʲ]. Both soften the consonant cluster." },
+        { "lang": "de", "word": "essen", "ipa": "[ˈɛsn̩]", "meaning": "to eat", "note": "German essen and Russian есть are distant Indo-European cousins from the root *h₁ed-. German lost the initial y sound." }
+      ],
+      "example": { "target": "Мы лю́бим есть суп.", "translit": "My lyúbim yest' sup.", "source": "We like to eat soup." },
+      "note": "Do not confuse есть (to eat) with есть (there is), which has the same spelling but a different history."
+    },
+    {
+      "id": "d-speak", "target": "говори́ть", "translit": "govorít'", "ipa": "[ɡəvɐˈrʲitʲ]", "pos": "verb", "level": "a1", "topic": "culture", "source": "to speak, to talk",
+      "translations": { "en": "to speak", "uk": "говори́ти", "pl": "mówić", "de": "sprechen", "fr": "parler", "es": "hablar" },
+      "similar": [
+        { "lang": "uk", "word": "говори́ти", "ipa": "[ɦɔwɔˈrɪte]", "meaning": "to speak", "note": "Ukrainian говори́ти has clear o's and [ɦ] for г; Russian говори́ть reduces both о's to [ə] and [ɐ]." },
+        { "lang": "pl", "word": "gwarzyć", "ipa": "[ˈɡvaʐɨt͡ɕ]", "meaning": "to chat (colloquial)", "note": "Polish gwarzyć is a related, informal verb. The standard word for 'to speak' is mówić." }
+      ],
+      "example": { "target": "Я говорю́ по-ру́сски.", "translit": "Ya govoryú po-rússki.", "source": "I speak Russian." },
+      "note": "Stress falls on the final -и́ть in the infinitive and on the ending in the present: говорю́, говори́шь."
+    },
+    {
+      "id": "d-table", "target": "стол", "translit": "stol", "ipa": "[stol]", "pos": "noun", "gender": "masculine", "level": "a1", "topic": "home", "source": "table",
+      "translations": { "en": "table", "uk": "стіл", "pl": "stół", "de": "Tisch", "fr": "table", "es": "mesa" },
+      "similar": [
+        { "lang": "uk", "word": "стіл", "ipa": "[stʲil]", "meaning": "table", "note": "Ukrainian стіл has [i] from an older o in a closed syllable: стіл but стола́. Russian стол keeps o: стол, стола́." },
+        { "lang": "pl", "word": "stół", "ipa": "[stuw]", "meaning": "table", "note": "Polish stół shows the same historical o to ó change. The letter ł sounds like English w: [stuw]." },
+        { "lang": "de", "word": "Stuhl", "ipa": "[ʃtuːl]", "meaning": "chair", "note": "German Stuhl looks close to стол but means a chair. German Tisch is the table." },
+        { "lang": "en", "word": "stool", "ipa": "[stuːl]", "meaning": "a seat without a back", "note": "English stool and Russian стол may be related through Germanic and Slavic borrowing, but their meanings differ." }
+      ],
+      "example": { "target": "Кни́га лежи́т на столе́.", "translit": "Kníga lezhít na stolé.", "source": "The book is on the table." },
+      "note": "Locative case after на: на столе́."
+    },
+    {
+      "id": "d-window", "target": "окно́", "translit": "oknó", "ipa": "[ɐkˈno]", "pos": "noun", "gender": "neuter", "level": "a1", "topic": "home", "source": "window",
+      "translations": { "en": "window", "uk": "вікно́", "pl": "okno", "de": "Fenster", "fr": "fenêtre", "es": "ventana" },
+      "similar": [
+        { "lang": "uk", "word": "вікно́", "ipa": "[ʋikˈnɔ]", "meaning": "window", "note": "Ukrainian вікно́ inserts an i that Russian окно́ lacks. Both have stress on the last syllable." },
+        { "lang": "pl", "word": "okno", "ipa": "[ˈɔknɔ]", "meaning": "window", "note": "Polish okno is a true friend, but Polish stress falls on the first syllable: OK-no, not ok-NO." }
+      ],
+      "example": { "target": "Откро́й окно́, пожа́луйста.", "translit": "Otkrόy oknó, pozháluysta.", "source": "Open the window, please." },
+      "note": "The first о is reduced to [ɐ]. Plural: о́кна with stress on the first syllable."
+    },
+    {
+      "id": "d-coffee", "target": "ко́фе", "translit": "kófe", "ipa": "[ˈkofʲe]", "pos": "noun", "gender": "masculine (indeclinable)", "level": "a1", "topic": "food", "source": "coffee",
+      "translations": { "en": "coffee", "uk": "ка́ва", "pl": "kawa", "de": "Kaffee", "fr": "café", "es": "café" },
+      "similar": [
+        { "lang": "pl", "word": "kawa", "ipa": "[ˈkava]", "meaning": "coffee", "note": "Polish kawa comes from the same Turkish kahve, but it has no f sound. Polish stress is on the first syllable." },
+        { "lang": "de", "word": "Kaffee", "ipa": "[ˈkafe]", "meaning": "coffee", "note": "German Kaffee has a clear final [e], like Russian ко́фе; the first vowel is short." },
+        { "lang": "fr", "word": "café", "ipa": "[kafe]", "meaning": "coffee; café", "note": "French café sounds like Russian ко́фе, but the final é is pronounced clearly and the stress falls on it in French phrases." },
+        { "lang": "uk", "word": "ка́ва", "ipa": "[ˈkaʋɐ]", "meaning": "coffee", "note": "Ukrainian ка́ва, like Polish kawa, uses в instead of ф. Russian ко́фе keeps the ф." }
+      ],
+      "example": { "target": "Я пью ко́фе без са́хара.", "translit": "Ya p'yu kófe bez sákhara.", "source": "I drink coffee without sugar." },
+      "note": "Borrowed nouns ending in -е or -о are often indeclinable: ко́фе stays the same in every case."
+    },
+    {
+      "id": "d-train", "target": "по́езд", "translit": "póyezd", "ipa": "[ˈpojest]", "pos": "noun", "gender": "masculine", "level": "a2", "topic": "time", "source": "train",
+      "translations": { "en": "train", "uk": "по́їзд", "pl": "pociąg", "de": "Zug", "fr": "train", "es": "tren" },
+      "similar": [
+        { "lang": "uk", "word": "по́їзд", "ipa": "[ˈpɔjizd]", "meaning": "train", "note": "Ukrainian по́їзд shows the ї [ji] and keeps a clear final [d]. Russian по́езд ends in devoiced [t]." },
+        { "lang": "pl", "word": "pociąg", "ipa": "[ˈpɔt͡ɕɔŋk]", "meaning": "train", "note": "Polish pociąg is unrelated in form. It contains the nasal vowel ą [ɔ̃], which has no Russian equivalent." }
+      ],
+      "example": { "target": "По́езд прихо́дит в де́вять часо́в.", "translit": "Póyezd prikhódit v dévyat' chasóv.", "source": "The train arrives at nine o'clock." },
+      "note": "The е after о is [je]; the final д devoices to [t]."
+    },
+    {
+      "id": "d-car", "target": "маши́на", "translit": "mashína", "ipa": "[mɐˈʂɨnə]", "pos": "noun", "gender": "feminine", "level": "a2", "topic": "everyday", "source": "car",
+      "translations": { "en": "car", "uk": "маши́на", "pl": "samochód", "de": "Auto", "fr": "voiture", "es": "coche" },
+      "similar": [
+        { "lang": "uk", "word": "маши́на", "ipa": "[mɐˈʃɪnɐ]", "meaning": "car", "note": "Ukrainian маши́на has [ʃ] for ш and [ɪ] for и. Russian маши́на has a retroflex [ʂ] and [ɨ]." },
+        { "lang": "pl", "word": "maszyna", "ipa": "[maˈʂɨna]", "meaning": "machine", "note": "Polish maszyna is a false friend: it means a machine, not a car. Polish for car is samochód." },
+        { "lang": "de", "word": "Maschine", "ipa": "[maˈʃiːnə]", "meaning": "machine", "note": "German Maschine also means machine. Russian маши́на acquired the meaning 'car' in the twentieth century." },
+        { "lang": "fr", "word": "machine", "ipa": "[maʃin]", "meaning": "machine", "note": "French machine is another false friend. French voiture is a car; machine is a machine." },
+        { "lang": "es", "word": "máquina", "ipa": "[ˈmakina]", "meaning": "machine", "note": "Spanish máquina means machine, not car. The stress pattern ʹMA-qui-na is different from ma-SHI-na." }
+      ],
+      "example": { "target": "На́ша маши́на стои́т у до́ма.", "translit": "Násha mashína stoít u dóma.", "source": "Our car is standing near the house." },
+      "note": "A classic false friend family across Polish, German, French, and Spanish."
+    },
+    {
+      "id": "d-shop", "target": "магази́н", "translit": "magazín", "ipa": "[məɡɐˈzʲin]", "pos": "noun", "gender": "masculine", "level": "a2", "topic": "everyday", "source": "shop, store",
+      "translations": { "en": "shop", "uk": "магази́н", "pl": "sklep", "de": "Geschäft", "fr": "magasin", "es": "tienda" },
+      "similar": [
+        { "lang": "uk", "word": "магази́н", "ipa": "[mɐɦɐˈzɪn]", "meaning": "shop", "note": "Ukrainian магази́н is a true friend. Ukrainian г is [ɦ] and и is [ɪ]." },
+        { "lang": "fr", "word": "magasin", "ipa": "[maɡazɛ̃]", "meaning": "shop, store", "note": "French magasin is also a true friend. Its final -in is a nasal vowel [ɛ̃], not a clear [in] like Russian -и́н." },
+        { "lang": "pl", "word": "magazyn", "ipa": "[maˈɡazɨn]", "meaning": "warehouse; magazine", "note": "Polish magazyn is a false friend: it means a warehouse or a magazine. The shop is sklep." },
+        { "lang": "de", "word": "Magazin", "ipa": "[maɡaˈt͡siːn]", "meaning": "magazine; warehouse (dated)", "note": "German Magazin usually means a magazine or a storehouse. A shop is Geschäft or Laden." },
+        { "lang": "en", "word": "magazine", "ipa": "[ˈmæɡəziːn]", "meaning": "a periodical; also a cartridge holder", "note": "English magazine is a false friend. The English word descends from Arabic makhāzin, just like Russian магази́н." }
+      ],
+      "example": { "target": "Магази́н закрыва́ется в восемь часо́в.", "translit": "Magazín zakryváetsya v vósem' chasóv.", "source": "The shop closes at eight o'clock." },
+      "note": "Stress falls on the last syllable: ма-га-ЗИН."
+    },
+    {
+      "id": "d-hour", "target": "час", "translit": "chas", "ipa": "[t͡ɕas]", "pos": "noun", "gender": "masculine", "level": "a2", "topic": "time", "source": "hour; o'clock (in genitive plural)",
+      "translations": { "en": "hour", "uk": "годи́на", "pl": "godzina", "de": "Stunde", "fr": "heure", "es": "hora" },
+      "similar": [
+        { "lang": "pl", "word": "czas", "ipa": "[t͡ʂas]", "meaning": "time", "note": "Polish czas means time, not hour. Polish cz is a hard retroflex [t͡ʂ]; Russian ч is soft [t͡ɕ]." },
+        { "lang": "uk", "word": "час", "ipa": "[t͡ʃɑs]", "meaning": "time; hour (also годи́на)", "note": "Ukrainian час means time. Ukrainian ч is [t͡ʃ], between Russian soft [t͡ɕ] and Polish hard [t͡ʂ]." }
+      ],
+      "example": { "target": "Час — э́то шестьдеся́т мину́т.", "translit": "Chas — éto shestdesyát minút.", "source": "An hour is sixty minutes." },
+      "note": "After 2, 3, 4 use часа́; after 5 and above use часо́в: два часа́, пять часо́в."
+    },
+    {
+      "id": "d-work", "target": "рабо́та", "translit": "rabóta", "ipa": "[rɐˈbotə]", "pos": "noun", "gender": "feminine", "level": "a2", "topic": "work", "source": "work; job",
+      "translations": { "en": "work", "uk": "робо́та", "pl": "praca", "de": "Arbeit", "fr": "travail", "es": "trabajo" },
+      "similar": [
+        { "lang": "uk", "word": "робо́та", "ipa": "[rɔˈbɔtɐ]", "meaning": "work", "note": "Ukrainian робо́та has clear o's and [ɔ]. Russian рабо́та has an unstressed а in the first syllable and reduced [ə] at the end." },
+        { "lang": "pl", "word": "robota", "ipa": "[rɔˈbɔta]", "meaning": "work, hard labour (colloquial)", "note": "Polish robota is familiar or informal, and it can suggest hard or tedious work. The neutral word is praca." },
+        { "lang": "en", "word": "robot", "ipa": "[ˈɹoʊbɑt]", "meaning": "a machine that performs tasks", "note": "English robot comes from Czech robota, which shares the Slavic root of работать (to work)." }
+      ],
+      "example": { "target": "У меня́ мно́го рабо́ты.", "translit": "U menyá mnógo rabóty.", "source": "I have a lot of work." },
+      "note": "The verb is рабо́тать (to work). Stress stays on the second syllable in most forms."
+    },
+    {
+      "id": "d-letter", "target": "письмо́", "translit": "pis'mó", "ipa": "[pʲɪsʲˈmo]", "pos": "noun", "gender": "neuter", "level": "a2", "topic": "culture", "source": "letter",
+      "translations": { "en": "letter", "uk": "лист", "pl": "list", "de": "Brief", "fr": "lettre", "es": "carta" },
+      "similar": [
+        { "lang": "uk", "word": "лист", "ipa": "[lɪst]", "meaning": "letter; sheet; leaf", "note": "Ukrainian лист means a letter, a sheet of paper, or a leaf. Russian письмо́ is only a written message." },
+        { "lang": "pl", "word": "list", "ipa": "[lʲist]", "meaning": "letter; leaf", "note": "Polish list means a letter or a leaf. Polish l is soft before i: [lʲist]." }
+      ],
+      "example": { "target": "Я написа́л письмо́ дру́гу.", "translit": "Ya napisál pis'mó drúgu.", "source": "I wrote a letter to a friend." },
+      "note": "Plural: пи́сьма with stress on the first syllable."
+    },
+    {
+      "id": "d-key", "target": "ключ", "translit": "klyuch", "ipa": "[klʲut͡ɕ]", "pos": "noun", "gender": "masculine", "level": "a2", "topic": "everyday", "source": "key; spring (water source)",
+      "translations": { "en": "key", "uk": "ключ", "pl": "klucz", "de": "Schlüssel", "fr": "clé", "es": "llave" },
+      "similar": [
+        { "lang": "uk", "word": "ключ", "ipa": "[klʲut͡ʃ]", "meaning": "key; spring", "note": "Ukrainian ключ ends in [t͡ʃ], Russian ключ in softer [t͡ɕ]. Both words also mean a water spring." },
+        { "lang": "pl", "word": "klucz", "ipa": "[klut͡ʂ]", "meaning": "key", "note": "Polish klucz ends in hard [t͡ʂ]; the l is plain, not soft like Russian л before ю." }
+      ],
+      "example": { "target": "Где мой ключ от кварти́ры?", "translit": "Gde moy klyuch ot kvartíry?", "source": "Where is my apartment key?" },
+      "note": "The ю softens the preceding л: ключ sounds [klʲut͡ɕ]."
+    },
+    {
+      "id": "d-sky", "target": "не́бо", "translit": "nébo", "ipa": "[ˈnʲebə]", "pos": "noun", "gender": "neuter", "level": "a2", "topic": "nature", "source": "sky",
+      "translations": { "en": "sky", "uk": "не́бо", "pl": "niebo", "de": "Himmel", "fr": "ciel", "es": "cielo" },
+      "similar": [
+        { "lang": "uk", "word": "не́бо", "ipa": "[ˈnɛbɔ]", "meaning": "sky", "note": "Ukrainian не́бо is a true friend with clear [ɛ] and final [ɔ]. Russian не́бо ends in a reduced [ə]." },
+        { "lang": "pl", "word": "niebo", "ipa": "[ˈɲɛbɔ]", "meaning": "sky, heaven", "note": "Polish niebo begins with [ɲ], the same soft n sound as Russian н before е." },
+        { "lang": "de", "word": "Nebel", "ipa": "[ˈneːbl̩]", "meaning": "fog, mist", "note": "German Nebel is a distant cousin, not a translation: it means fog or mist. Himmel is the sky." }
+      ],
+      "example": { "target": "Не́бо сего́дня я́сное.", "translit": "Nébo segódnya yásnoe.", "source": "The sky is clear today." },
+      "note": "Plural небеса́ has a more literary or poetic feel."
+    },
+    {
+      "id": "d-sun", "target": "со́лнце", "translit": "sólntse", "ipa": "[ˈsont͡sə]", "pos": "noun", "gender": "neuter", "level": "a2", "topic": "nature", "source": "sun",
+      "translations": { "en": "sun", "uk": "со́нце", "pl": "słońce", "de": "Sonne", "fr": "soleil", "es": "sol" },
+      "similar": [
+        { "lang": "uk", "word": "со́нце", "ipa": "[ˈsɔnt͡sɛ]", "meaning": "sun", "note": "Ukrainian со́нце is pronounced almost like Russian со́лнце: the л is silent in both languages." },
+        { "lang": "pl", "word": "słońce", "ipa": "[ˈswɔɲt͡sɛ]", "meaning": "sun", "note": "Polish słońce writes the w-like sound with ł [w] and softens the n with ń [ɲ]. The vowel is clear [ɔ]." },
+        { "lang": "de", "word": "Sonne", "ipa": "[ˈzɔnə]", "meaning": "sun", "note": "German Sonne and Russian со́лнце descend from the same Indo-European root. German initial s is voiced [z]." }
+      ],
+      "example": { "target": "Со́лнце све́тит я́рко.", "translit": "Sólntse svétit yárko.", "source": "The sun shines brightly." },
+      "note": "Spelling trap: write the л in со́лнце, but do not pronounce it."
+    },
+    {
+      "id": "d-apple", "target": "я́блоко", "translit": "yábloko", "ipa": "[ˈjabləkə]", "pos": "noun", "gender": "neuter", "level": "a2", "topic": "food", "source": "apple",
+      "translations": { "en": "apple", "uk": "я́блуко", "pl": "jabłko", "de": "Apfel", "fr": "pomme", "es": "manzana" },
+      "similar": [
+        { "lang": "uk", "word": "я́блуко", "ipa": "[ˈjablʊkɔ]", "meaning": "apple", "note": "Ukrainian я́блуко keeps the old у in the second syllable: я-блу-ко. Russian я́блоко has о there." },
+        { "lang": "pl", "word": "jabłko", "ipa": "[ˈjapwko]", "meaning": "apple", "note": "Polish jabłko drops the vowel between ł and k. The ł sounds like [w], and the word has only two syllables." },
+        { "lang": "de", "word": "Apfel", "ipa": "[ˈapfl̩]", "meaning": "apple", "note": "German Apfel and Russian я́блоко are old cousins from the same Indo-European word. English apple is another cousin." }
+      ],
+      "example": { "target": "Я ем я́блоко ка́ждое у́тро.", "translit": "Ya em yábloko kázhdoe útro.", "source": "I eat an apple every morning." },
+      "note": "The plural is я́блоки. The stress stays on the first syllable."
+    },
+    {
+      "id": "d-fish", "target": "ры́ба", "translit": "rýba", "ipa": "[ˈrɨbə]", "pos": "noun", "gender": "feminine", "level": "a2", "topic": "food", "source": "fish",
+      "translations": { "en": "fish", "uk": "ри́ба", "pl": "ryba", "de": "Fisch", "fr": "poisson", "es": "pez" },
+      "similar": [
+        { "lang": "uk", "word": "ри́ба", "ipa": "[ˈrɪbɐ]", "meaning": "fish", "note": "Ukrainian ри́ба writes и where Russian writes ы. Ukrainian и is [ɪ], a vowel between Russian и [i] and ы [ɨ]." },
+        { "lang": "pl", "word": "ryba", "ipa": "[ˈrɨba]", "meaning": "fish", "note": "Polish ryba has the same [ɨ] vowel as Russian ры́ба, spelled y in Polish." }
+      ],
+      "example": { "target": "В реке́ пла́вает ры́ба.", "translit": "V reké plávaet rýba.", "source": "Fish swims in the river." },
+      "note": "ры́ба is the food or the animal in general; a live individual can also be ры́бка (little fish)."
+    },
+    {
+      "id": "d-meat", "target": "мя́со", "translit": "myáso", "ipa": "[ˈmʲasə]", "pos": "noun", "gender": "neuter", "level": "a2", "topic": "food", "source": "meat",
+      "translations": { "en": "meat", "uk": "м'я́со", "pl": "mięso", "de": "Fleisch", "fr": "viande", "es": "carne" },
+      "similar": [
+        { "lang": "uk", "word": "м'я́со", "ipa": "[ˈmjasɔ]", "meaning": "meat", "note": "Ukrainian м'я́со marks the soft m with an apostrophe. Russian мя́со marks it with the letter я alone." },
+        { "lang": "pl", "word": "mięso", "ipa": "[ˈmjɛnsɔ]", "meaning": "meat", "note": "Polish mięso has a nasal ę [ɛɲ] before s: [ˈmjɛnsɔ]. Russian мя́со has a plain [a] after the soft m." }
+      ],
+      "example": { "target": "Я не ем мя́со.", "translit": "Ya ne em myáso.", "source": "I do not eat meat." },
+      "note": "М before я is soft: [mʲ]. The final о is reduced to [ə] in Russian."
+    },
+    {
+      "id": "d-call", "target": "звони́ть", "translit": "zvonít'", "ipa": "[zvɐˈnʲitʲ]", "pos": "verb", "level": "a2", "topic": "everyday", "source": "to call, to ring",
+      "translations": { "en": "to call", "uk": "дзвони́ти", "pl": "dzwonić", "de": "anrufen", "fr": "appeler", "es": "llamar" },
+      "similar": [
+        { "lang": "uk", "word": "дзвони́ти", "ipa": "[d͡zwɔˈnɪte]", "meaning": "to call, to ring", "note": "Ukrainian дзвони́ти begins with [d͡z] and has clear [ɔ] and [ɪ]. Russian звони́ть begins with [z] and ends in soft [tʲ]." },
+        { "lang": "pl", "word": "dzwonić", "ipa": "[ˈd͡zvɔɲit͡ɕ]", "meaning": "to call, to ring", "note": "Polish dzwonić has stress on the first syllable and ends in [t͡ɕ]. Russian звони́ть stresses the ending." }
+      ],
+      "example": { "target": "Позвони́ мне ве́чером.", "translit": "Pozvoní mne vécherom.", "source": "Call me in the evening." },
+      "note": "The prefix по- makes a perfective: позвони́ть (to make a call)."
+    },
+    {
+      "id": "d-ticket", "target": "биле́т", "translit": "bilét", "ipa": "[bʲɪˈlʲet]", "pos": "noun", "gender": "masculine", "level": "a2", "topic": "time", "source": "ticket",
+      "translations": { "en": "ticket", "uk": "квито́к", "pl": "bilet", "de": "Fahrkarte", "fr": "billet", "es": "billete" },
+      "similar": [
+        { "lang": "pl", "word": "bilet", "ipa": "[ˈbʲilɛt]", "meaning": "ticket", "note": "Polish bilet is a true friend, with stress on the first syllable. Polish l is soft before i: [ˈbʲilɛt]." },
+        { "lang": "fr", "word": "billet", "ipa": "[bijɛ]", "meaning": "ticket; banknote", "note": "French billet is spelled almost like Russian биле́т. The final -et is silent, so it ends in a nasalized [jɛ]." },
+        { "lang": "es", "word": "billete", "ipa": "[biˈʎete]", "meaning": "ticket; banknote", "note": "Spanish billete has four syllables (bi-lle-te) and a clear final [e]. Russian биле́т has two syllables." },
+        { "lang": "uk", "word": "квито́к", "ipa": "[kʋeˈtɔk]", "meaning": "ticket", "note": "Ukrainian uses квито́к, not биле́т, for a transport ticket. The two Slavic languages chose different borrowings." }
+      ],
+      "example": { "target": "Ско́лько сто́ит биле́т?", "translit": "Skól'ko stóit bilét?", "source": "How much does the ticket cost?" },
+      "note": "Stress falls on the second syllable. Both л and б before е are soft."
+    },
+    {
+      "id": "d-tree", "target": "де́рево", "translit": "dérevo", "ipa": "[ˈdʲerʲɪvə]", "pos": "noun", "gender": "neuter", "level": "a2", "topic": "nature", "source": "tree",
+      "translations": { "en": "tree", "uk": "де́рево", "pl": "drzewo", "de": "Baum", "fr": "arbre", "es": "árbol" },
+      "similar": [
+        { "lang": "uk", "word": "де́рево", "ipa": "[ˈdɛrɛwɔ]", "meaning": "tree", "note": "Ukrainian де́рево has clear vowels [ɛ], [ɛ], [ɔ]. Russian де́рево reduces the last two vowels to [ɪ] and [ə]." },
+        { "lang": "pl", "word": "drzewo", "ipa": "[ˈdʐɛvɔ]", "meaning": "tree", "note": "Polish drzewo looks different because of the rz sound [ʐ] and dropped vowel, but it is a close Slavic cousin." }
+      ],
+      "example": { "target": "Во дворе́ растёт де́рево.", "translit": "Vo dvoré rastyót dérevo.", "source": "A tree grows in the yard." },
+      "note": "The plural дере́вья has stress on the second syllable and a special -ья ending."
+    },
+    {
+      "id": "d-restaurant", "target": "рестора́н", "translit": "restorán", "ipa": "[rʲɪstɐˈran]", "pos": "noun", "gender": "masculine", "level": "a2", "topic": "food", "source": "restaurant",
+      "translations": { "en": "restaurant", "uk": "рестора́н", "pl": "restauracja", "de": "Restaurant", "fr": "restaurant", "es": "restaurante" },
+      "similar": [
+        { "lang": "en", "word": "restaurant", "ipa": "[ˈɹɛstɹənt]", "meaning": "restaurant", "note": "English restaurant stresses the first syllable and often drops the middle vowel. Russian рестора́н stresses the last syllable." },
+        { "lang": "de", "word": "Restaurant", "ipa": "[ʁɛstoˈʁɑ̃ː]", "meaning": "restaurant", "note": "German Restaurant keeps French stress on the last syllable and a nasalized [ɑ̃]. Russian has a clear final [n]." },
+        { "lang": "fr", "word": "restaurant", "ipa": "[ʁɛstɔʁɑ̃]", "meaning": "restaurant", "note": "French restaurant has no pronounced n at the end: -ant is a nasal vowel [ɑ̃]. Russian рестора́н pronounces n clearly." },
+        { "lang": "es", "word": "restaurante", "ipa": "[restawˈɾante]", "meaning": "restaurant", "note": "Spanish restaurante adds a final -e. Russian рестора́н ends in a consonant." }
+      ],
+      "example": { "target": "Э́тот рестора́н откры́т до полу́ночи.", "translit": "Étot restorán otkrýt do polúnochi.", "source": "This restaurant is open until midnight." },
+      "note": "An international word whose stress and final consonant change from language to language."
+    },
+    {
+      "id": "d-freedom", "target": "свобо́да", "translit": "svobóda", "ipa": "[svɐˈbodə]", "pos": "noun", "gender": "feminine", "level": "b1", "topic": "society", "source": "freedom, liberty",
+      "translations": { "en": "freedom", "uk": "свобо́да", "pl": "wolność", "de": "Freiheit", "fr": "liberté", "es": "libertad" },
+      "similar": [
+        { "lang": "uk", "word": "свобо́да", "ipa": "[swɔˈbɔdɐ]", "meaning": "freedom", "note": "Ukrainian свобо́да has clear [ɔ] in both syllables. Russian свобо́да reduces the first о to [ɐ] and the last а to [ə]." },
+        { "lang": "pl", "word": "swoboda", "ipa": "[sfɔˈbɔda]", "meaning": "freedom; comfort (dated)", "note": "Polish swoboda is a true friend with clear [ɔ] and stress on the middle syllable. The everyday word for freedom is wolność." }
+      ],
+      "example": { "target": "Свобо́да слова́ — ва́жное пра́во.", "translit": "Svobóda slóva — vázhnoe právo.", "source": "Freedom of speech is an important right." },
+      "note": "Abstract noun in -а; the adjective is свобо́дный (free)."
+    },
+    {
+      "id": "d-nature", "target": "приро́да", "translit": "priróda", "ipa": "[prʲɪˈrodə]", "pos": "noun", "gender": "feminine", "level": "b1", "topic": "nature", "source": "nature",
+      "translations": { "en": "nature", "uk": "приро́да", "pl": "przyroda", "de": "Natur", "fr": "nature", "es": "naturaleza" },
+      "similar": [
+        { "lang": "uk", "word": "приро́да", "ipa": "[preˈrɔdɐ]", "meaning": "nature", "note": "Ukrainian приро́да keeps a clear [ɔ] in the stressed syllable and [ɐ] at the end. Russian приро́да has [o] and [ə]." },
+        { "lang": "pl", "word": "przyroda", "ipa": "[pʂɨˈrɔda]", "meaning": "nature (the natural world)", "note": "Polish przyroda is a close cognate, but it starts with [pʂ] because of rz. Stress falls on the middle syllable." },
+        { "lang": "de", "word": "Natur", "ipa": "[naˈtuːɐ̯]", "meaning": "nature", "note": "German Natur is a Latin borrowing, not a Slavic cousin. Compare Russian приро́да, which is native Slavic." }
+      ],
+      "example": { "target": "Мы лю́бим отдыха́ть на приро́де.", "translit": "My lyúbim otdykhát' na priróde.", "source": "We like to rest in nature." },
+      "note": "The phrase на приро́де uses the prepositional case and means 'outdoors, in the countryside'."
+    },
+    {
+      "id": "d-attention", "target": "внима́ние", "translit": "vnimánie", "ipa": "[vnʲɪˈmanʲɪje]", "pos": "noun", "gender": "neuter", "level": "b1", "topic": "society", "source": "attention",
+      "translations": { "en": "attention", "uk": "ува́га", "pl": "uwaga", "de": "Aufmerksamkeit", "fr": "attention", "es": "atención" },
+      "similar": [
+        { "lang": "uk", "word": "ува́га", "ipa": "[ʊˈʋaɦɐ]", "meaning": "attention; regard", "note": "Ukrainian ува́га and Polish uwaga are close cousins. Russian внима́ние is unrelated in form." },
+        { "lang": "pl", "word": "uwaga", "ipa": "[uˈvaɡa]", "meaning": "attention; Careful!", "note": "Polish uwaga has stress on the middle syllable. It is also a common warning: Uwaga! = Careful!" },
+        { "lang": "fr", "word": "attention", "ipa": "[atɑ̃sjɔ̃]", "meaning": "attention; Careful!", "note": "French attention is a false friend in shape: it looks like English attention but sounds nasal. Russian внима́ние does not resemble it." },
+        { "lang": "en", "word": "attention", "ipa": "[əˈtɛnʃən]", "meaning": "attention", "note": "English attention comes from Latin attendere. Russian внима́ние is a Slavic formation from внять (to heed)." }
+      ],
+      "example": { "target": "Обрати́те внима́ние на э́ту фо́рму.", "translit": "Obratíte vnimánie na étu fórmu.", "source": "Pay attention to this form." },
+      "note": "Common phrase: обраща́ть внима́ние на + accusative (to pay attention to)."
+    },
+    {
+      "id": "d-observe", "target": "наблюда́ть", "translit": "nablyudát'", "ipa": "[nəblʲʊˈdatʲ]", "pos": "verb", "level": "b1", "topic": "society", "source": "to observe, to watch",
+      "translations": { "en": "to observe", "uk": "спостеріга́ти", "pl": "obserwować", "de": "beobachten", "fr": "observer", "es": "observar" },
+      "similar": [
+        { "lang": "en", "word": "observe", "ipa": "[əbˈzɜːv]", "meaning": "to observe", "note": "English observe is a Latin borrowing. Russian наблюда́ть is native Slavic and has no Latin root." },
+        { "lang": "pl", "word": "obserwować", "ipa": "[ɔpsɛrˈvɔvat͡ɕ]", "meaning": "to observe", "note": "Polish obserwować, like English observe, comes from Latin observare. Notice the [ɔps] cluster at the start." },
+        { "lang": "uk", "word": "спостеріга́ти", "ipa": "[spɔsteˈrʲiɦɐte]", "meaning": "to observe", "note": "Ukrainian спостеріга́ти is the standard translation. Its stress falls on і, unlike Russian наблюда́ть with stress on -да́ть." }
+      ],
+      "example": { "target": "Учёный наблюда́ет за звёздами.", "translit": "Uchyónyy nablyudáet za zvyózdami.", "source": "The scientist observes the stars." },
+      "note": "наблюда́ть за + instrumental: наблюда́ть за детьми́ (to watch over the children)."
+    },
+    {
+      "id": "d-believe", "target": "ве́рить", "translit": "vérit'", "ipa": "[ˈvʲerʲɪtʲ]", "pos": "verb", "level": "b1", "topic": "society", "source": "to believe",
+      "translations": { "en": "to believe", "uk": "ві́рити", "pl": "wierzyć", "de": "glauben", "fr": "croire", "es": "creer" },
+      "similar": [
+        { "lang": "uk", "word": "ві́рити", "ipa": "[ˈʋirɪte]", "meaning": "to believe", "note": "Ukrainian ві́рити begins with a [ʋ]-like в and ends in a vowel. Russian ве́рить has soft [vʲ] and a soft [tʲ] at the end." },
+        { "lang": "pl", "word": "wierzyć", "ipa": "[ˈvʲɛʐɨt͡ɕ]", "meaning": "to believe", "note": "Polish wierzyć has [vʲ] and [ʐ], written rz, and ends in [t͡ɕ]. Russian ве́рить has a soft [rʲ]." }
+      ],
+      "example": { "target": "Я ве́рю тебе́.", "translit": "Ya véryu tebé.", "source": "I believe you." },
+      "note": "ве́рить takes the dative case for the person believed: ве́рить дру́гу (to believe a friend)."
+    },
+    {
+      "id": "d-familiar", "target": "знако́мый", "translit": "znakómyy", "ipa": "[znɐˈkomɨj]", "pos": "adjective", "level": "b1", "topic": "people", "source": "familiar; acquaintance",
+      "translations": { "en": "familiar", "uk": "знайо́мий", "pl": "znajomy", "de": "bekannt", "fr": "familier", "es": "conocido" },
+      "similar": [
+        { "lang": "uk", "word": "знайо́мий", "ipa": "[znɐˈjɔmei̯]", "meaning": "familiar; acquaintance", "note": "Ukrainian знайо́мий keeps an extra [j] sound: зна-йо-мий. Russian знако́мый has no й." },
+        { "lang": "pl", "word": "znajomy", "ipa": "[znaˈjɔmɨ]", "meaning": "familiar; acquaintance", "note": "Polish znajomy also contains [j] and ends in [ɨ]. Russian знако́мый has [k] where Polish and Ukrainian have [j]." }
+      ],
+      "example": { "target": "Э́то знако́мая ме́стность.", "translit": "Éto znakómaya méstnost'.", "source": "This is a familiar area." },
+      "note": "As a noun, знако́мый / знако́мая means 'acquaintance': Мой знако́мый живёт здесь."
+    },
+    {
+      "id": "d-health", "target": "здо́ровье", "translit": "zdoróv'ye", "ipa": "[ˈzdorəvʲje]", "pos": "noun", "gender": "neuter", "level": "b1", "topic": "nature", "source": "health",
+      "translations": { "en": "health", "uk": "здоро́в'я", "pl": "zdrowie", "de": "Gesundheit", "fr": "santé", "es": "salud" },
+      "similar": [
+        { "lang": "uk", "word": "здоро́в'я", "ipa": "[zdɔˈrɔʋjɐ]", "meaning": "health", "note": "Ukrainian здоро́в'я stresses the second syllable and keeps clear [ɔ] vowels. Russian здо́ровье stresses the first." },
+        { "lang": "pl", "word": "zdrowie", "ipa": "[ˈzdrɔvʲɛ]", "meaning": "health", "note": "Polish zdrowie is a true friend with stress on the first syllable. Polish [vʲ] before e is softer than Russian [vʲj]." }
+      ],
+      "example": { "target": "Здоро́вье — са́мое ва́жное.", "translit": "Zdoróv'e — sámoe vázhnoe.", "source": "Health is the most important thing." },
+      "note": "The ь separates the soft в from е: здо-ро-вье. Do not confuse with здо́рово (great, healthy)."
+    },
+    {
+      "id": "d-lesson", "target": "уро́к", "translit": "urók", "ipa": "[ʊˈrok]", "pos": "noun", "gender": "masculine", "level": "b1", "topic": "work", "source": "lesson",
+      "translations": { "en": "lesson", "uk": "уро́к", "pl": "lekcja", "de": "Unterrichtsstunde", "fr": "leçon", "es": "lección" },
+      "similar": [
+        { "lang": "uk", "word": "уро́к", "ipa": "[ʊˈrɔk]", "meaning": "lesson", "note": "Ukrainian уро́к is a true friend. The stressed о is clear [ɔ]; Russian has clear [o]." },
+        { "lang": "pl", "word": "urok", "ipa": "[ˈurɔk]", "meaning": "charm, spell", "note": "Polish urok is a false friend: it means charm or a spell, not a lesson. Polish for lesson is lekcja." }
+      ],
+      "example": { "target": "Уро́к начина́ется в де́вять часо́в.", "translit": "Urók nachináetsya v dévyat' chasóv.", "source": "The lesson begins at nine o'clock." },
+      "note": "The first у is reduced to [ʊ]. Plural: уро́ки."
+    },
+    {
+      "id": "d-wednesday", "target": "среда́", "translit": "sredá", "ipa": "[srʲɪˈda]", "pos": "noun", "gender": "feminine", "level": "b1", "topic": "time", "source": "Wednesday; environment",
+      "translations": { "en": "Wednesday", "uk": "середа́", "pl": "środa", "de": "Mittwoch", "fr": "mercredi", "es": "miércoles" },
+      "similar": [
+        { "lang": "uk", "word": "середа́", "ipa": "[sɛrɛˈdɐ]", "meaning": "Wednesday", "note": "Ukrainian середа́ has three syllables with clear [ɛ] sounds. Russian среда́ has two syllables and reduces the first е to [ɪ]." },
+        { "lang": "pl", "word": "środa", "ipa": "[ˈɕrɔda]", "meaning": "Wednesday", "note": "Polish środa begins with soft [ɕ] and stresses the first syllable. It also means 'middle', as does Russian среда́ in its old sense." }
+      ],
+      "example": { "target": "В сре́ду у меня́ экза́мен.", "translit": "V srɛ́du u menyá ekzámen.", "source": "On Wednesday I have an exam." },
+      "note": "Accusative of time: в сре́ду (on Wednesday). In the meaning 'environment': окружа́ющая среда́."
+    },
+    {
+      "id": "d-remember", "target": "по́мнить", "translit": "pómnit'", "ipa": "[ˈpomnʲɪtʲ]", "pos": "verb", "level": "b1", "topic": "society", "source": "to remember",
+      "translations": { "en": "to remember", "uk": "пам'ята́ти", "pl": "pamiętać", "de": "sich erinnern", "fr": "se souvenir", "es": "recordar" },
+      "similar": [
+        { "lang": "pl", "word": "pamiętać", "ipa": "[paˈmʲɛntat͡ɕ]", "meaning": "to remember", "note": "Polish pamiętać and Russian по́мнить share the root of па́мять (memory), but Polish uses a nasal ę [ɛɲ] and a different suffix." },
+        { "lang": "uk", "word": "пам'ята́ти", "ipa": "[pɐmˈjɐtɐte]", "meaning": "to remember", "note": "Ukrainian пам'ята́ти also comes from пам'ять and keeps [j] in the middle. Russian по́мнить has no [j]." },
+        { "lang": "fr", "word": "se souvenir", "ipa": "[sə suvniʁ]", "meaning": "to remember", "note": "French souvenir looks like English souvenir and comes from Latin subvenire. Russian по́мнить is a native Slavic verb." }
+      ],
+      "example": { "target": "Я хорошо́ по́мню э́тот день.", "translit": "Ya khoroshó pómnyu étot den'.", "source": "I remember that day well." },
+      "note": "по́мнить takes the accusative: по́мнить э́тот день. Compare забыва́ть (to forget)."
+    },
+    {
+      "id": "d-imagine", "target": "вообража́ть", "translit": "voobrazhát'", "ipa": "[vəəbrɐˈʐatʲ]", "pos": "verb", "level": "b2", "topic": "society", "source": "to imagine",
+      "translations": { "en": "to imagine", "uk": "уя́вля́ти", "pl": "wyobrażać", "de": "sich vorstellen", "fr": "imaginer", "es": "imaginar" },
+      "similar": [
+        { "lang": "pl", "word": "wyobrażać", "ipa": "[vɨɔbˈraʐat͡ɕ]", "meaning": "to imagine", "note": "Polish wyobrażać and Russian вообража́ть are built from the same root obraz (image) and prefix. Notice Polish [vɨ] against Russian [vəə]." },
+        { "lang": "uk", "word": "уя́вля́ти", "ipa": "[ʊˈjɐu̯lʲɐte]", "meaning": "to imagine", "note": "Ukrainian уя́вля́ти means 'to imagine' but does not use the образ root. Compare уя́ва (imagination)." },
+        { "lang": "fr", "word": "imaginer", "ipa": "[imaʒine]", "meaning": "to imagine", "note": "French imaginer is a Latin borrowing, like English imagine. Russian вообража́ть is a native Slavic formation." }
+      ],
+      "example": { "target": "Тру́дно вообрази́ть тако́е бу́дущее.", "translit": "Trúdno voobrazít' takóe búdushchee.", "source": "It is hard to imagine such a future." },
+      "note": "Perfective: вообрази́ть (to picture, to realize). The noun is воображе́ние (imagination)."
+    },
+    {
+      "id": "d-scientific", "target": "нау́чный", "translit": "naúchnyy", "ipa": "[nɐˈut͡ɕnɨj]", "pos": "adjective", "level": "b2", "topic": "work", "source": "scientific",
+      "translations": { "en": "scientific", "uk": "науко́вий", "pl": "naukowy", "de": "wissenschaftlich", "fr": "scientifique", "es": "científico" },
+      "similar": [
+        { "lang": "uk", "word": "науко́вий", "ipa": "[nɐʊˈkɔʋei̯]", "meaning": "scientific", "note": "Ukrainian науко́вий keeps the root vowel о and stresses it; Russian нау́чный drops о and stresses у." },
+        { "lang": "pl", "word": "naukowy", "ipa": "[naʊˈkɔvɨ]", "meaning": "scientific", "note": "Polish naukowy also keeps [ɔ] and uses the suffix -owy. Russian нау́чный uses -ный with a ч consonant." }
+      ],
+      "example": { "target": "Э́то нау́чное иссле́дование.", "translit": "Éto naúchnoe isslédovanie.", "source": "This is a scientific study." },
+      "note": "From нау́ка (science). The ч comes from к + н: наука + ный → нау́чный."
+    },
+    {
+      "id": "d-responsibility", "target": "отве́тственность", "translit": "otvétstvennost'", "ipa": "[ɐtˈvʲet͡stvʲɪnːəsʲtʲ]", "pos": "noun", "gender": "feminine", "level": "b2", "topic": "society", "source": "responsibility",
+      "translations": { "en": "responsibility", "uk": "відповіда́льність", "pl": "odpowiedzialność", "de": "Verantwortung", "fr": "responsabilité", "es": "responsabilidad" },
+      "similar": [
+        { "lang": "uk", "word": "відповіда́льність", "ipa": "[ʋʲidpɔʋʲiˈdalʲnʲisʲtʲ]", "meaning": "responsibility", "note": "Ukrainian відповіда́льність is built from відповідати (to answer). Russian отве́тственность comes from отве́т (answer)." },
+        { "lang": "pl", "word": "odpowiedzialność", "ipa": "[ɔdpɔvʲɛˈd͡ʑalnɔɕt͡ɕ]", "meaning": "responsibility", "note": "Polish odpowiedzialność is a close cousin of the Ukrainian word: both come from the verb 'to answer'. The stress falls on the third syllable." }
+      ],
+      "example": { "target": "Ответственность лежи́т на враче́.", "translit": "Otvétstvennost' lezhít na vraché.", "source": "The responsibility lies with the doctor." },
+      "note": "The cluster -тств- is pronounced [t͡stv]. The adjective is отве́тственный (responsible)."
+    },
+    {
+      "id": "d-impression", "target": "впечатле́ние", "translit": "vpechatlénie", "ipa": "[fpʲɪt͡ɕɪˈtlʲenʲɪje]", "pos": "noun", "gender": "neuter", "level": "b2", "topic": "society", "source": "impression",
+      "translations": { "en": "impression", "uk": "вра́ження", "pl": "wrażenie", "de": "Eindruck", "fr": "impression", "es": "impresión" },
+      "similar": [
+        { "lang": "pl", "word": "wrażenie", "ipa": "[vraˈʐɛɲɛ]", "meaning": "impression", "note": "Polish wrażenie comes from razić (to strike), like Ukrainian вра́ження. Russian впечатле́ние instead comes from печа́ть (seal): literally 'an imprint'." },
+        { "lang": "uk", "word": "вра́ження", "ipa": "[ˈwraʒenʲːɐ]", "meaning": "impression", "note": "Ukrainian вра́ження is shorter than Russian впечатле́ние. Both languages have the verb врази́ти / порази́ть (to strike)." },
+        { "lang": "fr", "word": "impression", "ipa": "[ɛ̃pʁɛsjɔ̃]", "meaning": "impression", "note": "French impression and English impression look like Russian впечатле́ние in meaning but share no visible root. French has a nasal vowel at the start." }
+      ],
+      "example": { "target": "У меня́ оста́лось хоро́шее впечатле́ние.", "translit": "U menyá ostálos' khoróshee vpechatlénie.", "source": "I came away with a good impression." },
+      "note": "Literally 'an imprint': from печа́ть (seal, print). The verb is впечатля́ть (to impress)."
+    },
+    {
+      "id": "d-preserve", "target": "сохраня́ть", "translit": "sokhranyát'", "ipa": "[səxrɐˈnʲatʲ]", "pos": "verb", "level": "b2", "topic": "society", "source": "to preserve, to keep",
+      "translations": { "en": "to preserve", "uk": "зберіга́ти", "pl": "zachowywać", "de": "bewahren", "fr": "préserver", "es": "preservar" },
+      "similar": [
+        { "lang": "pl", "word": "zachowywać", "ipa": "[zaˈxɔvɨvat͡ɕ]", "meaning": "to keep, to preserve", "note": "Polish zachowywać and Russian сохраня́ть both build on an old Slavic verb for keeping or hiding. Polish has [x] where Russian has [x] too, but the vowels differ." },
+        { "lang": "uk", "word": "зберіга́ти", "ipa": "[zberiˈɦate]", "meaning": "to preserve, to save", "note": "Ukrainian зберіга́ти is related to берегти́ (to protect). Russian сохраня́ть is related to храни́ть (to keep, store)." },
+        { "lang": "en", "word": "conserve", "ipa": "[kənˈsɜːv]", "meaning": "to preserve", "note": "English conserve is a Latin borrowing, while Russian сохраня́ть is native Slavic. The meanings overlap in careful use." }
+      ],
+      "example": { "target": "Ва́жно сохраня́ть приро́ду.", "translit": "Vázhno sokhranyát' priródu.", "source": "It is important to preserve nature." },
+      "note": "Imperfective сохраня́ть; perfective сохрани́ть. The noun is сохране́ние (preservation)."
+    },
+    {
+      "id": "d-obvious", "target": "очеви́дный", "translit": "ochevídnyy", "ipa": "[ɐt͡ɕɪˈvʲidnɨj]", "pos": "adjective", "level": "b2", "topic": "society", "source": "obvious, evident",
+      "translations": { "en": "obvious", "uk": "очеви́дний", "pl": "oczywisty", "de": "offensichtlich", "fr": "évident", "es": "obvio" },
+      "similar": [
+        { "lang": "uk", "word": "очеви́дний", "ipa": "[ɔt͡ʃeˈʋɪdnei̯]", "meaning": "obvious", "note": "Ukrainian очеви́дний is a true friend. Ukrainian ч is [t͡ʃ], Russian ч is soft [t͡ɕ], and Ukrainian и is [ɪ]." },
+        { "lang": "pl", "word": "oczywisty", "ipa": "[ɔt͡ʂɨˈvʲistɨ]", "meaning": "obvious", "note": "Polish oczywisty is a close cognate, but it starts with [ɔt͡ʂ] (hard cz sound) and changes в to w [v]." }
+      ],
+      "example": { "target": "Э́то очеви́дный факт.", "translit": "Éto ochevídnyy fakt.", "source": "This is an obvious fact." },
+      "note": "Literally 'before the eyes': очи (eyes, archaic) + видеть (to see)."
+    },
+    {
+      "id": "d-image", "target": "изображе́ние", "translit": "izobrazhénie", "ipa": "[ɪzəbrɐˈʐenʲɪje]", "pos": "noun", "gender": "neuter", "level": "b2", "topic": "culture", "source": "image, picture",
+      "translations": { "en": "image", "uk": "зобра́ження", "pl": "obraz", "de": "Bild", "fr": "image", "es": "imagen" },
+      "similar": [
+        { "lang": "uk", "word": "зобра́ження", "ipa": "[zɔˈbraʒenʲːɐ]", "meaning": "image, depiction", "note": "Ukrainian зобра́ження is closer to the root образ than the Russian form with the prefix из-. Stress falls earlier in Russian: изображе́ние." },
+        { "lang": "pl", "word": "wyobrażenie", "ipa": "[vɨɔbraˈʐɛɲɛ]", "meaning": "idea, notion, mental image", "note": "Polish wyobrażenie is a false friend: it usually means a mental idea, not a picture. A picture is obraz or zdjęcie." }
+      ],
+      "example": { "target": "На стене́ виси́т изображе́ние го́рода.", "translit": "Na stené visít izobrazhénie góroda.", "source": "An image of the city hangs on the wall." },
+      "note": "From изобрази́ть (to depict). The root is образ (image, way)."
+    },
+    {
+      "id": "d-dignity", "target": "досто́инство", "translit": "dostóinstvo", "ipa": "[dɐˈstoɪnstvə]", "pos": "noun", "gender": "neuter", "level": "c1", "topic": "society", "source": "dignity, merit",
+      "translations": { "en": "dignity", "uk": "гі́дність", "pl": "godność", "de": "Würde", "fr": "dignité", "es": "dignidad" },
+      "similar": [
+        { "lang": "uk", "word": "гі́дність", "ipa": "[ˈɦidnʲisʲtʲ]", "meaning": "dignity", "note": "Ukrainian гі́дність comes from гі́дний (worthy). Russian досто́инство comes from досто́йный (worthy); the two are parallel formations with different roots." },
+        { "lang": "pl", "word": "godność", "ipa": "[ˈɡɔdnɔɕt͡ɕ]", "meaning": "dignity", "note": "Polish godność is also built from an adjective meaning 'worthy' (godny). Polish final ść is a soft [ɕt͡ɕ] cluster." },
+        { "lang": "fr", "word": "dignité", "ipa": "[diɲite]", "meaning": "dignity", "note": "French dignité and English dignity come from Latin dignitas. Russian досто́инство is a Slavic calque of the same idea." }
+      ],
+      "example": { "target": "Он защища́л своё досто́инство.", "translit": "On zashchishchál svoyó dostóinstvo.", "source": "He defended his dignity." },
+      "note": "Stress falls on -сто́-: до-СТО-ин-ство. The adjective досто́йный means 'worthy'."
+    },
+    {
+      "id": "d-prejudice", "target": "предубежде́ние", "translit": "predubezhdénie", "ipa": "[prʲɪdʊbʲɪˈʐdʲenʲɪje]", "pos": "noun", "gender": "neuter", "level": "c1", "topic": "society", "source": "prejudice, bias",
+      "translations": { "en": "prejudice", "uk": "упере́дження", "pl": "uprzedzenie", "de": "Vorurteil", "fr": "préjugé", "es": "prejuicio" },
+      "similar": [
+        { "lang": "uk", "word": "упере́дження", "ipa": "[ʊpeˈrɛd͡ʒenʲːɐ]", "meaning": "prejudice, bias", "note": "Ukrainian упере́дження is closer to the root 'before' + 'judge' without the extra д. Russian предубежде́ние adds -убеж- from убеждать (to convince)." },
+        { "lang": "pl", "word": "uprzedzenie", "ipa": "[upʂɛˈd͡zɛɲɛ]", "meaning": "prejudice, bias", "note": "Polish uprzedzenie has stress on the middle syllable and a [t͡ʂ]-like rz sound at the start of the root." },
+        { "lang": "fr", "word": "préjugé", "ipa": "[pʁeʒyʒe]", "meaning": "prejudice", "note": "French préjugé literally means 'judged before'. Russian предубежде́ние has the same logic: 'belief formed before'." },
+        { "lang": "en", "word": "prejudice", "ipa": "[ˈpɹɛdʒədɪs]", "meaning": "prejudice", "note": "English prejudice comes from Latin praejudicium. Russian предубежде́ние is a native Slavic calque of the same concept." }
+      ],
+      "example": { "target": "Предубежде́ние меша́ет понима́нию.", "translit": "Predubezhdénie mesháet ponimániyu.", "source": "Prejudice gets in the way of understanding." },
+      "note": "The cluster -жд- is pronounced [ʐdʲ]: предубежде́ние. Compare убежде́ние (conviction)."
+    },
+    {
+      "id": "d-eloquence", "target": "красноре́чие", "translit": "krasnoréchie", "ipa": "[krəsnɐˈrʲet͡ɕɪje]", "pos": "noun", "gender": "neuter", "level": "c1", "topic": "culture", "source": "eloquence",
+      "translations": { "en": "eloquence", "uk": "красномо́вство", "pl": "elokwencja", "de": "Beredsamkeit", "fr": "éloquence", "es": "elocuencia" },
+      "similar": [
+        { "lang": "pl", "word": "elokwencja", "ipa": "[ɛlɔkˈfɛnt͡sja]", "meaning": "eloquence", "note": "Polish elokwencja and French éloquence share the Latin root eloquentia. Russian красноре́чие is a native calque meaning 'beautiful speech'." },
+        { "lang": "fr", "word": "éloquence", "ipa": "[elɔkɑ̃s]", "meaning": "eloquence", "note": "French éloquence has a nasal vowel [ɑ̃] before the final s. Russian красноре́чие ends in a clear syllable [ije]." },
+        { "lang": "uk", "word": "красномо́вство", "ipa": "[krɐsnɔˈmɔu̯stʋɔ]", "meaning": "eloquence", "note": "Ukrainian красномо́вство is also a calque: 'beautiful speaking'. Compare мо́ва (language) and промо́ва (speech)." }
+      ],
+      "example": { "target": "Его́ красноре́чие убеди́ло всех.", "translit": "Egó krasnoréchie ubedílo vsekh.", "source": "His eloquence convinced everyone." },
+      "note": "From кра́сный in its old meaning 'beautiful' + ре́чь (speech). Old кра́сный survives in Кра́сная пло́щадь."
+    },
+    {
+      "id": "d-interpret", "target": "истолко́вывать", "translit": "istolkóvyvat'", "ipa": "[ɪstɐlˈkovɨvətʲ]", "pos": "verb", "level": "c1", "topic": "culture", "source": "to interpret, to explain",
+      "translations": { "en": "to interpret", "uk": "тлума́чити", "pl": "interpretować", "de": "interpretieren", "fr": "interpréter", "es": "interpretar" },
+      "similar": [
+        { "lang": "pl", "word": "interpretować", "ipa": "[intɛrprɛˈtɔvat͡ɕ]", "meaning": "to interpret", "note": "Polish interpretować, German interpretieren, French interpréter, and English interpret all come from Latin interpretari. Russian истолко́вывать is native Slavic." },
+        { "lang": "de", "word": "interpretieren", "ipa": "[ɪntɛʁpʁeˈtiːʁən]", "meaning": "to interpret", "note": "German interpretieren has stress on -tie-. Russian истолко́вывать has stress on -ко́-." },
+        { "lang": "uk", "word": "тлума́чити", "ipa": "[tɫʊˈmat͡ʃete]", "meaning": "to interpret, to explain", "note": "Ukrainian тлума́чити is another native verb with no Latin root. Its stress falls on ма́." }
+      ],
+      "example": { "target": "Тру́дно истолко́вывать э́тот отры́вок.", "translit": "Trúdno istolkóvyvat' étot otrývok.", "source": "It is hard to interpret this passage." },
+      "note": "Imperfective истолко́вывать; perfective истолкова́ть. From толк (sense, interpretation)."
+    },
+    {
+      "id": "d-ambiguous", "target": "двусмы́сленный", "translit": "dvusmýslennyy", "ipa": "[dvʊˈsmɨslʲɪnːɨj]", "pos": "adjective", "level": "c1", "topic": "culture", "source": "ambiguous",
+      "translations": { "en": "ambiguous", "uk": "двозна́чний", "pl": "dwuznaczny", "de": "zweideutig", "fr": "ambigu", "es": "ambiguo" },
+      "similar": [
+        { "lang": "uk", "word": "двозна́чний", "ipa": "[dwɔˈznat͡ʃnei̯]", "meaning": "ambiguous", "note": "Ukrainian двозна́чний means 'two-meaning'. Russian двусмы́сленный uses the root смысл (sense) instead of зна́к (sign/meaning)." },
+        { "lang": "pl", "word": "dwuznaczny", "ipa": "[dvuˈznat͡ʂnɨ]", "meaning": "ambiguous", "note": "Polish dwuznaczny is a close calque of Ukrainian, with cz [t͡ʂ] for ч. Russian двусмы́сленный uses the root мысль (thought)." },
+        { "lang": "fr", "word": "ambigu", "ipa": "[ɑ̃biɡy]", "meaning": "ambiguous", "note": "French ambigu comes from Latin ambiguus and ends in a clear [y], not a nasal vowel. English ambiguous is a cousin." }
+      ],
+      "example": { "target": "Э́то двусмы́сленное выраже́ние.", "translit": "Éto dvusmýslennoe vyrazhénie.", "source": "This is an ambiguous expression." },
+      "note": "дву- (two) + смы́сл (sense) + -енный. The noun is двусмы́сленность (ambiguity)."
+    },
+    {
+      "id": "d-metaphor", "target": "мета́фора", "translit": "metáfora", "ipa": "[mʲɪˈtafərə]", "pos": "noun", "gender": "feminine", "level": "c2", "topic": "culture", "source": "metaphor",
+      "translations": { "en": "metaphor", "uk": "мета́фора", "pl": "metafora", "de": "Metapher", "fr": "métaphore", "es": "metáfora" },
+      "similar": [
+        { "lang": "pl", "word": "metafora", "ipa": "[mɛtaˈfɔra]", "meaning": "metaphor", "note": "Polish metafora stresses the penultimate syllable [fɔ], while Russian мета́фора stresses the second syllable [ta]." },
+        { "lang": "de", "word": "Metapher", "ipa": "[meˈtafɐ]", "meaning": "metaphor", "note": "German Metapher has a clear final [ɐ] vowel (vocalic r), unlike Russian мета́фора with reduced [ə]." },
+        { "lang": "fr", "word": "métaphore", "ipa": "[metafɔʁ]", "meaning": "metaphor", "note": "French métaphore stresses the last syllable and ends in a consonant. Russian мета́фора ends in -ра." }
+      ],
+      "example": { "target": "Э́то я́ркая мета́фора.", "translit": "Éto yárkaya metáfora.", "source": "This is a vivid metaphor." },
+      "note": "A Greek borrowing meaning 'transfer'. Stress falls on -та́- in Russian."
+    },
+    {
+      "id": "d-paradox", "target": "парадо́кс", "translit": "paradóks", "ipa": "[pərɐˈdoks]", "pos": "noun", "gender": "masculine", "level": "c2", "topic": "culture", "source": "paradox",
+      "translations": { "en": "paradox", "uk": "парадо́кс", "pl": "paradoks", "de": "Paradox(on)", "fr": "paradoxe", "es": "paradoja" },
+      "similar": [
+        { "lang": "en", "word": "paradox", "ipa": "[ˈpæɹədɒks]", "meaning": "paradox", "note": "English paradox stresses the first syllable. Russian парадо́кс stresses the last syllable." },
+        { "lang": "pl", "word": "paradoks", "ipa": "[paˈradɔks]", "meaning": "paradox", "note": "Polish paradoks has stress on the middle syllable and a clear [ɔ]. Russian парадо́кс has both unstressed а's reduced to [ə] and [ɐ]." },
+        { "lang": "es", "word": "paradoja", "ipa": "[paɾaˈðoxa]", "meaning": "paradox", "note": "Spanish paradoja ends in -ja, not -ks. Spanish j is a throaty [x] sound." }
+      ],
+      "example": { "target": "В э́том заключа́ется парадо́кс.", "translit": "V étom zaklyucháetsya paradóks.", "source": "The paradox lies in this." },
+      "note": "The adjective is парадокса́льный (paradoxical)."
+    },
+    {
+      "id": "d-originality", "target": "самобы́тность", "translit": "samobýtnost'", "ipa": "[səmɐˈbɨtnəsʲtʲ]", "pos": "noun", "gender": "feminine", "level": "c2", "topic": "culture", "source": "originality, distinctive character",
+      "translations": { "en": "originality", "uk": "самобу́тність", "pl": "oryginalność", "de": "Eigenständigkeit", "fr": "originalité", "es": "identidad propia" },
+      "similar": [
+        { "lang": "uk", "word": "самобу́тність", "ipa": "[sɐmɔˈbutnʲisʲtʲ]", "meaning": "originality, distinctive character", "note": "Ukrainian самобу́тність keeps the root vowel у: сам + бути (to be). Russian самобы́тность has ы because of a different old root." },
+        { "lang": "pl", "word": "oryginalność", "ipa": "[ɔrɨɡiˈnalnɔɕt͡ɕ]", "meaning": "originality", "note": "Polish oryginalność is a Latin borrowing, like French originalité. Russian самобы́тность is a native Slavic formation." },
+        { "lang": "fr", "word": "originalité", "ipa": "[ɔʁiʒinalite]", "meaning": "originality", "note": "French originalité stresses the last syllable and softens the g to [ʒ]. Russian самобы́тность has no g sound at all." }
+      ],
+      "example": { "target": "Он говори́л о самобы́тности ру́сской культу́ры.", "translit": "On govoríl o samobýtnosti rússkoy kul'túry.", "source": "He spoke about the distinctive character of Russian culture." },
+      "note": "сам (self) + бы́ть (to be) + -ность. Means a character that grows from one's own roots."
+    },
+    {
+      "id": "d-impartiality", "target": "беспристра́стность", "translit": "bespristrástnost'", "ipa": "[bʲɪsprʲɪˈstrasnəsʲtʲ]", "pos": "noun", "gender": "feminine", "level": "c2", "topic": "society", "source": "impartiality",
+      "translations": { "en": "impartiality", "uk": "безсторо́нність", "pl": "bezstronność", "de": "Unparteilichkeit", "fr": "impartialité", "es": "imparcialidad" },
+      "similar": [
+        { "lang": "pl", "word": "bezstronność", "ipa": "[bɛsˈstrɔnnɔɕt͡ɕ]", "meaning": "impartiality", "note": "Polish bezstronność and Russian беспристра́стность both literally mean 'without a side'. Polish strona = Russian сторона́ = 'side'." },
+        { "lang": "uk", "word": "безсторо́нність", "ipa": "[bɛzstɔˈrɔnʲːisʲtʲ]", "meaning": "impartiality", "note": "Ukrainian безсторо́нність is the same calque with без- and сторона́. Russian uses пристра́стие (partiality) as its base." },
+        { "lang": "fr", "word": "impartialité", "ipa": "[ɛ̃paʁsjalite]", "meaning": "impartiality", "note": "French impartialité begins with a nasal vowel [ɛ̃]. English impartiality is a close cousin of the French word." }
+      ],
+      "example": { "target": "Судья́ должны́ соблюда́ть беспристра́стность.", "translit": "Sud'yá dolzhný soblyudát' bespristrástnost'.", "source": "Judges must maintain impartiality." },
+      "note": "без- (without) + пристра́стие (partiality, passion). The adjective is беспристра́стный."
+    },
+    {
+      "id": "d-illusion", "target": "иллю́зия", "translit": "illyúziya", "ipa": "[ɪˈlʲuzʲɪjə]", "pos": "noun", "gender": "feminine", "level": "c2", "topic": "culture", "source": "illusion",
+      "translations": { "en": "illusion", "uk": "ілю́зія", "pl": "iluzja", "de": "Illusion", "fr": "illusion", "es": "ilusión" },
+      "similar": [
+        { "lang": "uk", "word": "ілю́зія", "ipa": "[iˈlʲuzʲijɐ]", "meaning": "illusion", "note": "Ukrainian ілю́зія begins with a clear [i], while Russian иллю́зия begins with a reduced [ɪ]." },
+        { "lang": "pl", "word": "iluzja", "ipa": "[iˈluzja]", "meaning": "illusion", "note": "Polish iluzja drops the second и sound: three syllables instead of four, with stress on [lu]." },
+        { "lang": "de", "word": "Illusion", "ipa": "[ɪluˈzi̯oːn]", "meaning": "illusion", "note": "German Illusion stresses the last syllable and has a long [oː]. Russian иллю́зия stresses the second syllable." },
+        { "lang": "fr", "word": "illusion", "ipa": "[ilyzjɔ̃]", "meaning": "illusion", "note": "French illusion ends in a nasal vowel [ɔ̃]; the final n is not pronounced as a consonant. Russian иллю́зия ends in an open [jə]." }
+      ],
+      "example": { "target": "Э́то была́ то́лько иллю́зия.", "translit": "Éto bylá tól'ko illyúziya.", "source": "It was only an illusion." },
+      "note": "The double л is pronounced as one long soft [lʲ:]. Stress falls on -лю́-."
+    }
+  ]
+}

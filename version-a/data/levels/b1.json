@@ -1,0 +1,137 @@
+{
+  "levelId": "b1",
+  "modules": [
+    {
+      "id": "b1-m1", "levelId": "b1", "title": "Past & Future", "subtitle": "Tell stories and make plans", "description": "Talk about yesterday, tell a short story, and describe what you will do next.", "icon": "clock",
+      "lessons": [
+        {
+          "id": "b1-l1", "title": "Yesterday", "nativeTitle": "Вчера́", "subtitle": "Tell a simple story in the past tense.", "minutes": 13,
+          "objective": "Talk about past events and notice the difference between process and result.",
+          "vocab": [
+            {"target":"вчера́","translit":"vchera","source":"yesterday","example":"Вчера́ я ходи́л в теа́тр.","exampleTranslit":"Vchera ya khodil v teatr.","exampleSource":"Yesterday I went to the theatre."},
+            {"target":"путеше́ствие","translit":"puteshestviye","source":"trip, journey","example":"Мы говори́ли о на́шем путеше́ствии.","exampleTranslit":"My govorili o nashem puteshestvii.","exampleSource":"We talked about our trip."},
+            {"target":"рабо́та","translit":"rabota","source":"work, job","example":"Я люблю́ свою́ рабо́ту.","exampleTranslit":"Ya lyublyu svoyu rabotu.","exampleSource":"I love my job."},
+            {"target":"встре́ча","translit":"vstrecha","source":"meeting","example":"Встре́ча была́ в пять часо́в.","exampleTranslit":"Vstrecha byla v pyat' chasov.","exampleSource":"The meeting was at five o'clock."},
+            {"target":"ви́деть","translit":"videt'","source":"to see (imperfective)","example":"Вчера́ я ви́дел дру́га в кафе́.","exampleTranslit":"Vchera ya videl druga v kafe.","exampleSource":"Yesterday I saw a friend at the café."},
+            {"target":"купи́ть","translit":"kupit'","source":"to buy (perfective)","example":"Она́ купи́ла биле́т.","exampleTranslit":"Ona kupila bilet.","exampleSource":"She bought a ticket."},
+            {"target":"пошёл","translit":"poshyol","source":"went (masculine past of пойти́)","example":"Он пошёл домо́й.","exampleTranslit":"On poshyol domoy.","exampleSource":"He went home.","note":"Feminine: пошла́; neuter: пошло́; plural: пошли́."},
+            {"target":"была́","translit":"byla","source":"was (feminine past of быть)","example":"Вчера́ была́ интере́сная встре́ча.","exampleTranslit":"Vchera byla interesnaya vstrecha.","exampleSource":"Yesterday there was an interesting meeting.","note":"Masculine был, feminine была́, neuter бы́ло, plural бы́ли."}
+          ],
+          "phrases": [
+            {"target":"Что ты де́лал вчера́?","translit":"Chto ty delal vchera?","source":"What did you do yesterday? (to a man)","note":"To a woman: Что ты де́лала вчера́?"},
+            {"target":"Я был в кино́ с друзья́ми.","translit":"Ya byl v kino s druz'yami.","source":"I was at the cinema with friends. (male speaker)","note":"A woman says: Я была́ в кино́ с друзья́ми."},
+            {"target":"Мы прекра́сно провели́ вре́мя.","translit":"My prekrasno proveli vremya.","source":"We had a wonderful time.","note":"Literally 'We spent the time beautifully'."}
+          ],
+          "grammar": [
+            {"title":"Past tense: endings for gender and number","summary":"The past tense agrees with the subject in gender and number, not person.","pattern":"он чита́л · она́ чита́ла · оно́ чита́ло · они́ чита́ли","explanation":"Form the past tense from the infinitive stem: чита́ть → чита́л. Add -а for feminine, -о for neuter, -и for plural. The form does not change for person: я чита́л / я чита́ла, ты чита́л / ты чита́ла, вы чита́ли.","examples":[{"target":"Вчера́ я рабо́тал. (male speaker)","translit":"Vchera ya rabotal.","source":"Yesterday I worked."},{"target":"Они́ купи́ли биле́ты.","translit":"Oni kupili bilety.","source":"They bought tickets."}],"tip":"Check who is speaking: a man says я был, я пошёл; a woman says я была́, я пошла́."},
+            {"title":"Imperfective or perfective? Two views of one action","summary":"Use imperfective for process or repetition, perfective for a completed result.","pattern":"чита́л (was reading) ↔ прочита́л (read and finished) · покупа́л (was buying) ↔ купи́л (bought)","explanation":"Most Russian verbs come in aspect pairs. The imperfective describes the activity, a habit, or an unfinished process: Вчера́ я чита́л. The perfective presents the action as a completed whole with a result: Вчера́ я прочита́л кни́гу.","examples":[{"target":"Я покупа́л хлеб.","translit":"Ya pokupal khleb.","source":"I was buying bread."},{"target":"Я купи́л хлеб.","translit":"Ya kupil khleb.","source":"I bought the bread."}],"tip":"Time words like вчера́ work with both aspects. Ask: was the action a process, or did it reach a result?"}
+          ],
+          "exercises": [
+            {"id":"b1-l1-e1","type":"multiple-choice","prompt":"Choose the correct form: Вчера́ А́нна ___ в теа́тр.","options":["пошёл","пошла́","пошли́","пошло́"],"answer":1,"explanation":"А́нна is feminine singular, so the past tense takes -а: пошла́."},
+            {"id":"b1-l1-e2","type":"fill-blank","prompt":"Complete with the past tense of быть.","sentence":"Вчера́ мы ___ в кино́.","answers":["бы́ли","были"],"hint":"The plural past of быть.","explanation":"Мы requires the plural past бы́ли. In the present tense the sentence would simply be Мы в кино́."},
+            {"id":"b1-l1-e3","type":"word-order","prompt":"Build a sentence: 'Yesterday I bought a ticket.' (male speaker)","answer":["Вчера́","я","купи́л","биле́т."],"distractors":["покупа́л","была́"],"explanation":"купи́ть is perfective, so купи́л presents the purchase as completed. A female speaker would say купи́ла."},
+            {"id":"b1-l1-e4","type":"multiple-choice","prompt":"Which sentence emphasizes the process of reading, not the result?","options":["Вчера́ она́ прочита́ла кни́гу.","Вчера́ она́ чита́ла кни́гу.","Вчера́ она́ купи́ла кни́гу.","Вчера́ она́ написа́ла кни́гу."],"answer":1,"explanation":"чита́ла is imperfective: she was reading / spent time reading. прочита́ла is perfective: she finished the book."}
+          ]
+        },
+        {
+          "id": "b1-l2", "title": "Plans & dreams", "nativeTitle": "Пла́ны и мечты́", "subtitle": "Talk about the future with two future forms.", "minutes": 13,
+          "objective": "Make plans with собира́ться, бу́ду + infinitive, and the perfective future.",
+          "vocab": [
+            {"target":"за́втра","translit":"zavtra","source":"tomorrow","example":"За́втра мы е́дем в Москву́.","exampleTranslit":"Zavtra my yedem v Moskvu.","exampleSource":"Tomorrow we are going to Moscow."},
+            {"target":"бу́дущее","translit":"budushcheye","source":"future","example":"Бу́дущее ка́жется светлым.","exampleTranslit":"Budushcheye kazhetsya svetlym.","exampleSource":"The future seems bright."},
+            {"target":"план","translit":"plan","source":"plan","example":"У меня́ есть план на ле́то.","exampleTranslit":"U menya yest' plan na leto.","exampleSource":"I have a plan for the summer."},
+            {"target":"мечта́","translit":"mechta","source":"dream","example":"Путеше́ствие по Росси́и — моя́ мечта́.","exampleTranslit":"Puteshestviye po Rossii — moya mechta.","exampleSource":"Travelling around Russia is my dream."},
+            {"target":"мечта́ть","translit":"mechtat'","source":"to dream (о + prepositional)","example":"Я мечта́ю о путеше́ствии.","exampleTranslit":"Ya mechtayu o puteshestvii.","exampleSource":"I dream about a trip."},
+            {"target":"собира́ться","translit":"sobirat'sya","source":"to plan, intend (reflexive)","example":"Я собира́юсь учи́ть ру́сский язы́к.","exampleTranslit":"Ya sobirajus' uchit' russkiy yazyk.","exampleSource":"I am planning to learn Russian.","note":"собира́ться + infinitive."},
+            {"target":"пое́хать","translit":"poyekhat'","source":"to go by transport (perfective)","example":"Ле́том мы пое́дем на мо́ре.","exampleTranslit":"Letom my poyedem na more.","exampleSource":"In summer we will go to the sea.","note":"Future: пое́ду, пое́дешь, пое́дет, пое́дем, пое́дете, пое́дут."},
+            {"target":"учи́ться","translit":"uchit'sya","source":"to study (at a school, reflexive)","example":"Она́ у́чится в университе́те.","exampleTranslit":"Ona uchitsya v universitete.","exampleSource":"She studies at university."},
+            {"target":"рабо́тать","translit":"rabotat'","source":"to work","example":"За́втра я бу́ду рабо́тать до́ма.","exampleTranslit":"Zavtra ya budu rabotat' doma.","exampleSource":"Tomorrow I will work at home."},
+            {"target":"наде́яться","translit":"nadeyat'sya","source":"to hope (на + accusative)","example":"Я наде́юсь на лу́чшее.","exampleTranslit":"Ya nadeyus' na luchsheye.","exampleSource":"I hope for the best."}
+          ],
+          "phrases": [
+            {"target":"Что ты бу́дешь де́лать за́втра?","translit":"Chto ty budesh' delat' zavtra?","source":"What will you do tomorrow? (informal)"},
+            {"target":"Я собира́юсь учи́ть ру́сский язы́к.","translit":"Ya sobirajus' uchit' russkiy yazyk.","source":"I am planning to learn Russian."},
+            {"target":"Наде́юсь, всё полу́чится!","translit":"Nadeyus', vsyo poluchitsya!","source":"I hope everything works out!","note":"полу́чится is the perfective future of получи́ться."}
+          ],
+          "grammar": [
+            {"title":"Future with бу́ду + infinitive","summary":"For future processes, habits, and plans, use the imperfective infinitive.","pattern":"я бу́ду чита́ть · ты бу́дешь чита́ть · он бу́дет чита́ть · мы бу́дем чита́ть · вы бу́дете чита́ть · они́ бу́дут чита́ть","explanation":"The future of imperfective verbs is compound: the future form of быть plus the infinitive. Use it for ongoing actions, repeated actions, and plans: За́втра я бу́ду рабо́тать до́ма. In the present tense, the same idea is simply Я рабо́таю до́ма.","examples":[{"target":"За́втра мы бу́дем гуля́ть в па́рке.","translit":"Zavtra my budem gulyat' v parke.","source":"Tomorrow we will walk in the park."},{"target":"Что ты бу́дешь де́лать в воскресе́нье?","translit":"Chto ty budesh' delat' v voskresen'ye?","source":"What will you do on Sunday?"}],"tip":"Do not say бу́ду + perfective infinitive. Use the perfective future by itself: Я прочита́ю."},
+            {"title":"Perfective future: one word, completed result","summary":"Perfective verbs have a simple future form.","pattern":"прочита́ть → я прочита́ю · сде́лать → я сде́лаю · пое́хать → я пое́ду · купи́ть → я куплю́","explanation":"Perfective verbs do not use бу́ду. Instead they conjugate like present-tense verbs, but the meaning is future and complete: Я прочита́ю кни́гу ('I will read/finish the book'). Compare imperfective Я бу́ду чита́ть кни́гу ('I will be reading / will spend time reading').","examples":[{"target":"За́втра я куплю́ биле́ты.","translit":"Zavtra ya kuplju bilety.","source":"I will buy the tickets tomorrow."},{"target":"Ле́том мы пое́дем в Росси́ю.","translit":"Letom my poyedem v Rossiyu.","source":"In summer we will go to Russia."}],"tip":"A perfective future answers 'what will be done?'. An imperfective compound future answers 'what will you be doing?'."}
+          ],
+          "exercises": [
+            {"id":"b1-l2-e1","type":"multiple-choice","prompt":"Choose the best sentence: 'Tomorrow I will be working at home.'","options":["За́втра я бу́ду рабо́тать до́ма.","За́втра я порабо́таю до́ма.","За́втра я рабо́таю до́ма.","За́втра я бу́ду рабо́тал до́ма."],"answer":0,"explanation":"Use бу́ду + imperfective infinitive (рабо́тать) for a future process. бу́ду рабо́тал is impossible."},
+            {"id":"b1-l2-e2","type":"fill-blank","prompt":"Complete with the future of пое́хать (мы).","sentence":"Ле́том мы ___ в Росси́ю.","answers":["пое́дем","поедем"],"hint":"The future is irregular: пое́ду, пое́дешь...","explanation":"Пое́хать is perfective, so its present-looking form пое́дем is future: 'we will go'. No бу́дем is needed."},
+            {"id":"b1-l2-e3","type":"word-order","prompt":"Build a sentence: 'I am planning to study Russian.'","answer":["Я","собира́юсь","учи́ть","ру́сский","язы́к."],"distractors":["бу́ду","учи́ться"],"explanation":"собира́ться + infinitive expresses an intention. учи́ть here means 'to study (a subject)'; учи́ться means 'to study at a school'."},
+            {"id":"b1-l2-e4","type":"multiple-choice","passage":"Ле́том Алексе́й и Мари́я собира́ются пое́хать в Санкт-Петербу́рг. Они́ бу́дут гуля́ть по го́роду и фотографи́ровать. Мари́я мечта́ет уви́деть Эрмита́ж.","prompt":"What are Alexey and Maria planning?","options":["To work in Saint Petersburg","To go to Saint Petersburg in summer","To study at university","To stay at home"],"answer":1,"explanation":"собира́ются пое́хать = are planning to go. Ле́том = in summer. They will walk around the city and take photos."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1-m2", "levelId": "b1", "title": "Health & Views", "subtitle": "Describe symptoms and share opinions", "description": "Handle a doctor's visit and agree or disagree politely.", "icon": "heart",
+      "lessons": [
+        {
+          "id": "b1-l3", "title": "At the doctor", "nativeTitle": "У врача́", "subtitle": "Health problems and polite advice.", "minutes": 12,
+          "objective": "Describe symptoms, say what hurts, and understand simple medical advice.",
+          "vocab": [
+            {"target":"здоро́вье","translit":"zdorov'ye","source":"health","example":"Здоро́вье — са́мое ва́жное.","exampleTranslit":"Zdorov'ye — samoye vazhnoye.","exampleSource":"Health is the most important thing."},
+            {"target":"врач","translit":"vrach","source":"doctor","example":"Мой брат — врач.","exampleTranslit":"Moy brat — vrach.","exampleSource":"My brother is a doctor.","note":"Врач can refer to a man or a woman: Она́ врач."},
+            {"target":"боле́ть","translit":"bolet'","source":"to be ill (imperfective)","example":"Я боле́ю уже́ два дня.","exampleTranslit":"Ya boleyу uzhe dva dnya.","exampleSource":"I have been ill for two days."},
+            {"target":"температу́ра","translit":"temperatura","source":"temperature; fever","example":"У меня́ высо́кая температу́ра.","exampleTranslit":"U menya vysokaya temperatura.","exampleSource":"I have a high fever."},
+            {"target":"лека́рство","translit":"lekarstvo","source":"medicine","example":"Принима́йте лека́рство по́сле еды́.","exampleTranslit":"Prinimayte lekarstvo posle yedy.","exampleSource":"Take the medicine after meals."},
+            {"target":"го́рло","translit":"gorlo","source":"throat","example":"У меня́ боли́т го́рло.","exampleTranslit":"U menya bolit gorlo.","exampleSource":"My throat hurts."},
+            {"target":"голова́","translit":"golova","source":"head","example":"У меня́ боли́т голова́.","exampleTranslit":"U menya bolit golova.","exampleSource":"I have a headache."},
+            {"target":"чу́вствовать себя́","translit":"chuvstvovat' sebya","source":"to feel (reflexive expression)","example":"Как вы себя́ чу́вствуете?","exampleTranslit":"Kak vy sebya chuvstvuyete?","exampleSource":"How do you feel?","note":"Literally 'How do you feel yourself?'"},
+            {"target":"ка́шель","translit":"kashel'","source":"cough","example":"У меня́ си́льный ка́шель.","exampleTranslit":"U menya sil'nyy kashel'.","exampleSource":"I have a bad cough."},
+            {"target":"боль","translit":"bol'","source":"pain","example":"У меня́ си́льная боль в спине́.","exampleTranslit":"U menya sil'naya bol' v spine.","exampleSource":"I have severe pain in my back."}
+          ],
+          "phrases": [
+            {"target":"Что вас беспоко́ит?","translit":"Chto vas bespokoit?","source":"What is troubling you? (doctor's question)","note":"Literally 'What troubles you?'"},
+            {"target":"У меня́ боли́т голова́.","translit":"U menya bolit golova.","source":"My head hurts. / I have a headache.","note":"For several parts use боля́т: У меня́ боля́т но́ги."},
+            {"target":"Принима́йте лека́рство два ра́за в день.","translit":"Prinimayte lekarstvo dva raza v den'.","source":"Take the medicine twice a day.","note":"два ра́за в день = twice a day."}
+          ],
+          "grammar": [
+            {"title":"У меня́ боли́т... / У меня́ боля́т...","summary":"Say what hurts with у + person and the verb боле́ть.","pattern":"У меня́ боли́т голова́. · У меня́ боля́т но́ги. · У него́ боли́т го́рло.","explanation":"Use the pattern 'У + person (genitive) + боли́т + singular body part' or 'боля́т + plural body part'. The body part is the subject, so the verb agrees with it, not with the person. For 'I have a headache', Russian literally says 'At me hurts the head'.","examples":[{"target":"У меня́ боли́т голова́.","translit":"U menya bolit golova.","source":"My head hurts."},{"target":"У него́ боля́т но́ги.","translit":"U nego bolyat nogi.","source":"His legs hurt."}],"tip":"Do not say Я боле́ю голова́. Use У меня́ боли́т голова́."},
+            {"title":"Polite advice with -те imperatives","summary":"Use -те for polite or plural commands.","pattern":"Принима́йте... · Пе́йте... · Отдыха́йте... · Не выходи́те...","explanation":"To give advice to an adult you do not know well, or to more than one person, use the imperative with -те. Compare informal пей ('drink') with polite пе́йте, or informal отдыха́й with polite отдыха́йте. The doctor uses these forms: принима́йте, пе́йте, отдыха́йте, не выходи́те.","examples":[{"target":"Принима́йте лека́рство по́сле еды́.","translit":"Prinimayte lekarstvo posle yedy.","source":"Take the medicine after meals."},{"target":"Пе́йте бо́льше воды́ и отдыха́йте.","translit":"Peyte bol'she vody i otdykhayte.","source":"Drink more water and rest."}],"tip":"The doctor often uses -те forms: Принима́йте, пе́йте, отдыха́йте."}
+          ],
+          "exercises": [
+            {"id":"b1-l3-e1","type":"multiple-choice","prompt":"You have a headache. What do you tell the doctor?","options":["Я боле́ю голова́.","У меня́ боли́т голова́.","У меня́ боля́т голова́.","Голова́ боли́т меня́."],"answer":1,"explanation":"The pattern is У меня́ + боли́т + singular body part: У меня́ боли́т голова́."},
+            {"id":"b1-l3-e2","type":"fill-blank","prompt":"Complete the doctor's instruction.","sentence":"Принима́йте лека́рство два ___ в день.","answers":["ра́за","раза"],"hint":"The form of раз after два.","explanation":"два ра́за = twice. After два, the noun takes a special singular form: ра́за."},
+            {"id":"b1-l3-e3","type":"word-order","prompt":"Build the polite question: 'How do you feel?'","answer":["Как","вы","себя́","чу́вствуете?"],"distractors":["он","чу́вствует"],"explanation":"чу́вствовать себя́ is a fixed reflexive expression. The polite/plural form is чу́вствуете."},
+            {"id":"b1-l3-e4","type":"multiple-choice","passage":"— До́брый день! Что вас беспоко́ит?\n— У меня́ боли́т го́рло и высо́кая температу́ра.\n— Принима́йте лека́рство, пе́йте бо́льше воды́ и отдыха́йте.\n— Спаси́бо, до́ктор!","prompt":"What does the doctor advise?","options":["To go to work","To take medicine, drink water, and rest","To buy medicine at the shop","To drink coffee"],"answer":1,"explanation":"The doctor says: Принима́йте лека́рство, пе́йте бо́льше воды́ и отдыха́йте = Take medicine, drink more water, and rest."}
+          ]
+        },
+        {
+          "id": "b1-l4", "title": "In my opinion", "nativeTitle": "По-мо́ему", "subtitle": "Share opinions, agree, and disagree politely.", "minutes": 12,
+          "objective": "Give opinions with я ду́маю and мне нра́вится, and link ideas with потому́ что and одна́ко.",
+          "vocab": [
+            {"target":"мне́ние","translit":"mneniye","source":"opinion","example":"Како́е у вас мне́ние?","exampleTranslit":"Kakoe u vas mneniye?","exampleSource":"What is your opinion?"},
+            {"target":"нра́виться","translit":"nravit'sya","source":"to please; to like (мне нра́вится)","example":"Мне нра́вится э́тот фильм.","exampleTranslit":"Mne nravitsya etot fil'm.","exampleSource":"I like this film.","note":"Literally 'This film pleases me'. The liked thing is the subject."},
+            {"target":"каза́ться","translit":"kazat'sya","source":"to seem","example":"Мне ка́жется, что он прав.","exampleTranslit":"Mne kazhetsya, chto on prav.","exampleSource":"It seems to me that he is right.","note":"Мне ка́жется... = It seems to me / I think..."},
+            {"target":"согла́сен","translit":"soglasen","source":"agree (masculine short adjective)","example":"Я согла́сен с тобо́й.","exampleTranslit":"Ya soglasen s toboy.","exampleSource":"I agree with you.","note":"Feminine: согла́сна; plural: согла́сны. After с, use the instrumental."},
+            {"target":"ду́маю","translit":"dumayu","source":"I think (1st singular of ду́мать)","example":"Я ду́маю, что э́то пра́вда.","exampleTranslit":"Ya dumayu, chto eto pravda.","exampleSource":"I think that this is true."},
+            {"target":"потому́ что","translit":"potomu chto","source":"because","example":"Я учу́ ру́сский, потому́ что э́то интере́сно.","exampleTranslit":"Ya uchu russkiy, potomu chto eto interesno.","exampleSource":"I study Russian because it is interesting."},
+            {"target":"одна́ко","translit":"odnako","source":"however","example":"Э́то сло́жно, одна́ко интере́сно.","exampleTranslit":"Eto slozhno, odnako interesno.","exampleSource":"It is difficult; however, it is interesting.","note":"More formal than но; usually separated by a comma."},
+            {"target":"интере́сный","translit":"interesnyy","source":"interesting","example":"Э́то интере́сная кни́га.","exampleTranslit":"Eto interesnaya kniga.","exampleSource":"This is an interesting book."},
+            {"target":"пра́вда","translit":"pravda","source":"truth; true","example":"Э́то пра́вда?","exampleTranslit":"Eto pravda?","exampleSource":"Is that true?"},
+            {"target":"ошиба́ться","translit":"oshibat'sya","source":"to be mistaken (reflexive)","example":"Я ча́сто ошиба́юсь.","exampleTranslit":"Ya chasto oshibayus'.","exampleSource":"I am often mistaken."}
+          ],
+          "phrases": [
+            {"target":"По-мо́ему, э́то отли́чная иде́я.","translit":"Po-moyemu, eto otlichnaya ideya.","source":"In my opinion, this is an excellent idea."},
+            {"target":"Я согла́сен с ва́ми.","translit":"Ya soglasen s vami.","source":"I agree with you. (polite, male speaker)","note":"A woman says: Я согла́сна с ва́ми."},
+            {"target":"Я так не ду́маю.","translit":"Ya tak ne dumayu.","source":"I don't think so.","note":"A polite way to disagree."}
+          ],
+          "grammar": [
+            {"title":"Мне нра́вится...: liking as a mirror","summary":"The thing you like is the subject of the sentence.","pattern":"Мне нра́вится э́тот фильм. · Мне нра́вятся э́ти фи́льмы.","explanation":"Russian expresses 'I like X' as 'X pleases me'. The person who likes is in the dative: мне, тебе́, ему́, ей, нам, вам, им. The liked thing is the nominative subject, so the verb agrees with it: нра́вится + singular, нра́вятся + plural.","examples":[{"target":"Мне нра́вится ру́сская му́зыка.","translit":"Mne nravitsya russkaya muzyka.","source":"I like Russian music."},{"target":"Нам нра́вятся э́ти места́.","translit":"Nam nravyatsya eti mesta.","source":"We like these places."}],"tip":"Never say Я нра́влюсь э́тот фильм. Start with the person in the dative: Мне нра́вится..."},
+            {"title":"Connecting opinions: потому́ что and одна́ко","summary":"Give a reason and show contrast.","pattern":"Я ду́маю, что... · ... потому́ что... · ... , одна́ко...","explanation":"Use потому́ что to give a reason for your opinion. Use одна́ко ('however') to balance two ideas. It is slightly more formal than но and normally has a comma before it.","examples":[{"target":"Я ду́маю, что э́то пра́вда, потому́ что я чита́л об э́том.","translit":"Ya dumayu, chto eto pravda, potomu chto ya chital ob etom.","source":"I think this is true because I read about it."},{"target":"Фильм дли́нный, одна́ко интере́сный.","translit":"Fil'm dlinnyy, odnako interesnyy.","source":"The film is long; however, it is interesting."}],"tip":"Вопро́с Почему́? asks for a reason; the answer often starts with Потому́ что..."}
+          ],
+          "exercises": [
+            {"id":"b1-l4-e1","type":"multiple-choice","prompt":"Which sentence correctly says 'I like Russian music'?","options":["Я нра́влюсь ру́сская му́зыка.","Мне нра́вится ру́сская му́зыка.","Мне нра́вятся ру́сская му́зыка.","Я люблю́сь ру́сской му́зыкой."],"answer":1,"explanation":"The liked thing (му́зыка, singular) is the subject, and the person is in the dative: Мне нра́вится ру́сская му́зыка. With plural things, use нра́вятся."},
+            {"id":"b1-l4-e2","type":"fill-blank","prompt":"Complete the sentence.","sentence":"Я ду́маю, ___ ру́сский язы́к о́чень краси́вый.","answers":["что"],"hint":"The conjunction 'that'.","explanation":"After verbs of thinking and saying, Russian normally keeps что: Я ду́маю, что..."},
+            {"id":"b1-l4-e3","type":"word-order","prompt":"Build a sentence: 'I study Russian because it is interesting.'","answer":["Я","учу́","ру́сский,","потому́","что","э́то","интере́сно."],"distractors":["одна́ко","нра́вится"],"explanation":"потому́ что introduces the reason. The comma comes before потому́ что. учу́ = I study/learn (a subject)."},
+            {"id":"b1-l4-e4","type":"multiple-choice","prompt":"A friend says: Э́то сло́жно, одна́ко интере́сно. What does she mean?","options":["It is easy and boring.","It is difficult, but interesting.","It is difficult because it is interesting.","It is not interesting at all."],"answer":1,"explanation":"одна́ко = however. The sentence means 'It is difficult; however, it is interesting.'"}
+          ]
+        }
+      ]
+    }
+  ]
+}

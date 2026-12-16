@@ -1,0 +1,51 @@
+{
+  "title": "The Cyrillic alphabet",
+  "intro": "Russian uses 33 letters: 10 vowels, 21 consonants, and 2 signs with no sound of their own. Many letters will look familiar, but a few are 'false friends'. Learn each letter with a real word, then press the sound button to hear it.",
+  "quickFacts": [
+    "33 letters: 10 vowels, 21 consonants, 2 silent signs",
+    "Most letters keep one sound. Four letters change a consonant's sound when they follow it: е, ё, и, ю, я (plus ь).",
+    "Stress can change a vowel's sound: unstressed о sounds like а in Москва́.",
+    "Ё always carries the stress. Russian often prints е for ё, so read carefully."
+  ],
+  "notes": [
+    { "title": "False friends", "text": "В is v (not b), Н is n (not h), Р is r (not p), С is s (not c), У is u (not y), Х is kh, and Я is ya." },
+    { "title": "Hard and soft consonants", "text": "The letters е, ё, и, ю, я soften the consonant before them. Compare мат (mat, hard) and мать (mat', soft)." },
+    { "title": "The two signs", "text": "Ъ (hard sign) and Ь (soft sign) have no sound. Ъ separates a prefix from a vowel (подъе́зд), and Ь softens the consonant before it (семь)." },
+    { "title": "Reading aloud", "text": "Say each example word slowly. Stress marks show the stressed vowel: молоко́ is mo-lo-KO." }
+  ],
+  "letters": [
+    { "upper": "А", "lower": "а", "name": "а", "translit": "a", "sound": "like a in father", "group": "vowel", "example": { "target": "а́рмия", "translit": "armiya", "source": "army" } },
+    { "upper": "Б", "lower": "б", "name": "бэ", "translit": "b", "sound": "like b in book", "group": "consonant", "example": { "target": "ба́бушка", "translit": "babushka", "source": "grandmother" } },
+    { "upper": "В", "lower": "в", "name": "вэ", "translit": "v", "sound": "like v in van", "group": "consonant", "example": { "target": "вода́", "translit": "voda", "source": "water" } },
+    { "upper": "Г", "lower": "г", "name": "гэ", "translit": "g", "sound": "like g in go", "group": "consonant", "example": { "target": "го́род", "translit": "gorod", "source": "city" } },
+    { "upper": "Д", "lower": "д", "name": "дэ", "translit": "d", "sound": "like d in dog", "group": "consonant", "example": { "target": "дом", "translit": "dom", "source": "house" } },
+    { "upper": "Е", "lower": "е", "name": "е", "translit": "ye / e", "sound": "ye as in yes at the start of a word; e as in met after a soft consonant", "group": "vowel", "example": { "target": "е́хать", "translit": "yekhat'", "source": "to go (by transport)" } },
+    { "upper": "Ё", "lower": "ё", "name": "ё", "translit": "yo", "sound": "yo as in your; always stressed", "group": "vowel", "example": { "target": "ёлка", "translit": "yolka", "source": "fir tree" } },
+    { "upper": "Ж", "lower": "ж", "name": "жэ", "translit": "zh", "sound": "like s in measure", "group": "consonant", "example": { "target": "журна́л", "translit": "zhurnal", "source": "magazine" } },
+    { "upper": "З", "lower": "з", "name": "зэ", "translit": "z", "sound": "like z in zoo", "group": "consonant", "example": { "target": "зима́", "translit": "zima", "source": "winter" } },
+    { "upper": "И", "lower": "и", "name": "и", "translit": "i", "sound": "like i in machine", "group": "vowel", "example": { "target": "и́мя", "translit": "imya", "source": "name" } },
+    { "upper": "Й", "lower": "й", "name": "и кра́ткое", "translit": "y", "sound": "like y in toy; a short glide, never a vowel", "group": "consonant", "example": { "target": "йо́гурт", "translit": "yogurt", "source": "yogurt" } },
+    { "upper": "К", "lower": "к", "name": "ка", "translit": "k", "sound": "like k in kite", "group": "consonant", "example": { "target": "кни́га", "translit": "kniga", "source": "book" } },
+    { "upper": "Л", "lower": "л", "name": "эль", "translit": "l", "sound": "like l in lamp, with the tongue further back", "group": "consonant", "example": { "target": "ла́мпа", "translit": "lampa", "source": "lamp" } },
+    { "upper": "М", "lower": "м", "name": "эм", "translit": "m", "sound": "like m in mother", "group": "consonant", "example": { "target": "ма́ма", "translit": "mama", "source": "mother" } },
+    { "upper": "Н", "lower": "н", "name": "эн", "translit": "n", "sound": "like n in nose", "group": "consonant", "example": { "target": "но́мер", "translit": "nomer", "source": "number; hotel room" } },
+    { "upper": "О", "lower": "о", "name": "о", "translit": "o", "sound": "like o in more when stressed; like a in father when unstressed", "group": "vowel", "example": { "target": "о́зеро", "translit": "ozero", "source": "lake" } },
+    { "upper": "П", "lower": "п", "name": "пэ", "translit": "p", "sound": "like p in park", "group": "consonant", "example": { "target": "па́па", "translit": "papa", "source": "father" } },
+    { "upper": "Р", "lower": "р", "name": "эр", "translit": "r", "sound": "a rolled r; the tongue vibrates", "group": "consonant", "example": { "target": "Росси́я", "translit": "Rossiya", "source": "Russia" } },
+    { "upper": "С", "lower": "с", "name": "эс", "translit": "s", "sound": "like s in sun", "group": "consonant", "example": { "target": "сестра́", "translit": "sestra", "source": "sister" } },
+    { "upper": "Т", "lower": "т", "name": "тэ", "translit": "t", "sound": "like t in table", "group": "consonant", "example": { "target": "тетра́дь", "translit": "tetrad'", "source": "notebook" } },
+    { "upper": "У", "lower": "у", "name": "у", "translit": "u", "sound": "like u in rule", "group": "vowel", "example": { "target": "у́лица", "translit": "ulitsa", "source": "street" } },
+    { "upper": "Ф", "lower": "ф", "name": "эф", "translit": "f", "sound": "like f in fish", "group": "consonant", "example": { "target": "фо́то", "translit": "foto", "source": "photo" } },
+    { "upper": "Х", "lower": "х", "name": "ха", "translit": "kh", "sound": "like ch in loch (Scottish); a rough h", "group": "consonant", "example": { "target": "хлеб", "translit": "khleb", "source": "bread" } },
+    { "upper": "Ц", "lower": "ц", "name": "цэ", "translit": "ts", "sound": "like ts in cats", "group": "consonant", "example": { "target": "цена́", "translit": "tsena", "source": "price" } },
+    { "upper": "Ч", "lower": "ч", "name": "че", "translit": "ch", "sound": "like ch in chair, usually soft", "group": "consonant", "example": { "target": "челове́к", "translit": "chelovek", "source": "person" } },
+    { "upper": "Ш", "lower": "ш", "name": "ша", "translit": "sh", "sound": "like sh in ship, but hard", "group": "consonant", "example": { "target": "шко́ла", "translit": "shkola", "source": "school" } },
+    { "upper": "Щ", "lower": "щ", "name": "ща", "translit": "shch", "sound": "like sh in sheep, but longer and softer", "group": "consonant", "example": { "target": "щено́к", "translit": "shchenok", "source": "puppy" } },
+    { "upper": "Ъ", "lower": "ъ", "name": "твёрдый знак", "translit": "ʺ", "sound": "no sound; separates a prefix from a vowel", "group": "sign", "example": { "target": "подъе́зд", "translit": "podyezd", "source": "building entrance" } },
+    { "upper": "Ы", "lower": "ы", "name": "ы", "translit": "y", "sound": "like i in bit, but with the tongue pulled back; no English equivalent", "group": "vowel", "example": { "target": "сыр", "translit": "syr", "source": "cheese" } },
+    { "upper": "Ь", "lower": "ь", "name": "мягкий знак", "translit": "ʹ", "sound": "no sound; softens the consonant before it", "group": "sign", "example": { "target": "семь", "translit": "sem'", "source": "seven" } },
+    { "upper": "Э", "lower": "э", "name": "э", "translit": "e", "sound": "like e in met", "group": "vowel", "example": { "target": "э́то", "translit": "eto", "source": "this; it is" } },
+    { "upper": "Ю", "lower": "ю", "name": "ю", "translit": "yu", "sound": "like u in use", "group": "vowel", "example": { "target": "юг", "translit": "yug", "source": "south" } },
+    { "upper": "Я", "lower": "я", "name": "я", "translit": "ya", "sound": "like ya in yard", "group": "vowel", "example": { "target": "я́блоко", "translit": "yabloko", "source": "apple" } }
+  ]
+}

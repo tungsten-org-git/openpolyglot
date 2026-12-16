@@ -1,0 +1,187 @@
+{
+  "title": "Grammar you can see",
+  "intro": "Three big ideas carry most of Russian grammar: gender, case, and aspect. Explore each diagram, then look at the examples to see how the idea works in a real sentence. These guides are reference pages: you can return to them from any lesson.",
+  "guides": [
+    {
+      "id": "gender", "label": "Gender", "title": "Three genders, one simple idea", "layout": "columns",
+      "intro": "Every Russian noun has a permanent gender: masculine, feminine, or neuter. The ending usually tells you which one. Gender matters because pronouns, adjectives, and past-tense verbs change to match the noun.",
+      "columns": [
+        {
+          "id": "masculine", "title": "Masculine", "pronoun": "он", "pronounTranslit": "on", "ending": "Consonant, -й, or -ь", "color": "#3b6fb0",
+          "examples": [
+            { "target": "стол", "translit": "stol", "source": "table" },
+            { "target": "музе́й", "translit": "muzey", "source": "museum" },
+            { "target": "слова́рь", "translit": "slovar'", "source": "dictionary" }
+          ]
+        },
+        {
+          "id": "feminine", "title": "Feminine", "pronoun": "она́", "pronounTranslit": "ona", "ending": "-а, -я, or -ь", "color": "#c44b63",
+          "examples": [
+            { "target": "кни́га", "translit": "kniga", "source": "book" },
+            { "target": "неде́ля", "translit": "nedelya", "source": "week" },
+            { "target": "тетра́дь", "translit": "tetrad'", "source": "notebook" }
+          ]
+        },
+        {
+          "id": "neuter", "title": "Neuter", "pronoun": "оно́", "pronounTranslit": "ono", "ending": "-о or -е", "color": "#218773",
+          "examples": [
+            { "target": "окно́", "translit": "okno", "source": "window" },
+            { "target": "мо́ре", "translit": "more", "source": "sea" },
+            { "target": "я́блоко", "translit": "yabloko", "source": "apple" }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "title": "Adjectives copy the noun",
+          "text": "Add the matching ending to the adjective: -ый/-ий for masculine, -ая for feminine, -ое for neuter.",
+          "examples": [
+            { "target": "Но́вый стол. Но́вая кни́га. Но́вое окно́.", "translit": "Novyy stol. Novaya kniga. Novoe okno.", "source": "A new table. A new book. A new window." }
+          ]
+        },
+        {
+          "title": "The past tense copies the subject too",
+          "text": "A masculine subject takes -л, a feminine subject -ла, and a neuter subject -ло. Plural subjects take -ли.",
+          "examples": [
+            { "target": "Он чита́л. Она́ чита́ла. Оно́ чита́ло. Они́ чита́ли.", "translit": "On chital. Ona chitala. Ono chitalo. Oni chitali.", "source": "He read. She read. It read. They read." }
+          ]
+        }
+      ],
+      "tip": "Ending in -ь? Check the pronoun. Слова́рь → он (masculine), тетра́дь → она́ (feminine). Learn the pronoun with the noun."
+    },
+    {
+      "id": "cases", "label": "Cases", "title": "Six cases, six jobs", "layout": "explorer", "diagramCenter": "6 cases",
+      "intro": "Russian nouns change their endings to show their job in the sentence. These jobs are called cases. Instead of relying on word order, Russian marks who does what to whom. Click a case to see its questions, forms, and a real example.",
+      "items": [
+        {
+          "id": "nom", "name": "Nominative", "nativeName": "Имени́тельный", "cue": "Кто? Что?", "cueTranslit": "Kto? Chto?", "color": "#3b6fb0",
+          "summary": "The subject: who or what the sentence is about.",
+          "signals": ["Subject of the verb", "After э́то ('this is')", "Dictionary form"],
+          "forms": [
+            { "label": "Masculine", "value": "— / -й / -ь", "example": "стол" },
+            { "label": "Feminine", "value": "-а / -я", "example": "кни́га" },
+            { "label": "Neuter", "value": "-о / -е", "example": "окно́" }
+          ],
+          "example": { "target": "Э́то но́вая кни́га. Кни́га лежи́т на столе́.", "translit": "Eto novaya kniga. Kniga lezhit na stole.", "source": "This is a new book. The book is lying on the table." },
+          "tip": "This is the form you see in a dictionary. Start here when you meet a new noun."
+        },
+        {
+          "id": "gen", "name": "Genitive", "nativeName": "Роди́тельный", "cue": "Кого́? Чего́?", "cueTranslit": "Kogo? Chego?", "color": "#c44b63",
+          "summary": "Of, absence, and origin: 'of X', 'no X', 'from X'.",
+          "signals": ["After нет, из, без, до, после, у", "Possession: кни́га бра́та", "After quantities: два, пять, много"],
+          "forms": [
+            { "label": "Masculine", "value": "-а / -я", "example": "стол → стола́" },
+            { "label": "Feminine", "value": "-ы / -и", "example": "кни́га → кни́ги" },
+            { "label": "Neuter", "value": "-а / -я", "example": "окно́ → окна́" }
+          ],
+          "example": { "target": "У меня́ нет вре́мени. Я из Росси́и.", "translit": "U menya net vremeni. Ya iz Rossii.", "source": "I have no time. I am from Russia." },
+          "tip": "Нет always calls for the genitive: нет вре́мени, нет хле́ба, нет кни́ги."
+        },
+        {
+          "id": "dat", "name": "Dative", "nativeName": "Да́тельный", "cue": "Кому́? Чему́?", "cueTranslit": "Komu? Chemu?", "color": "#d18b2c",
+          "summary": "To or for someone: the receiver, the experiencer, the person affected.",
+          "signals": ["After к ('towards') and по ('along, by')", "Мне нра́вится... ('I like...')", "Помога́ть дру́гу ('help a friend')"],
+          "forms": [
+            { "label": "Masculine", "value": "-у / -ю", "example": "друг → дру́гу" },
+            { "label": "Feminine", "value": "-е / -и", "example": "сестра́ → сестре́" },
+            { "label": "Neuter", "value": "-у / -ю", "example": "окно́ → окну́" }
+          ],
+          "example": { "target": "Я помога́ю дру́гу. Мне нра́вится ру́сская му́зыка.", "translit": "Ya pomogayu drugu. Mne nravitsya russkaya muzyka.", "source": "I help a friend. I like Russian music." },
+          "tip": "Think 'to whom?'. If someone receives something or feels something, the dative is close."
+        },
+        {
+          "id": "acc", "name": "Accusative", "nativeName": "Вини́тельный", "cue": "Кого́? Что?", "cueTranslit": "Kogo? Chto?", "color": "#218773",
+          "summary": "The direct object: what the action lands on.",
+          "signals": ["Direct object: чита́ю кни́гу", "After в / на for direction: иду́ в шко́лу", "After на ('for a time'): на неде́лю"],
+          "forms": [
+            { "label": "Masculine inanimate", "value": "same as nominative", "example": "стол → стол" },
+            { "label": "Masculine animate", "value": "-а / -я", "example": "брат → бра́та" },
+            { "label": "Feminine", "value": "-у / -ю", "example": "кни́га → кни́гу" },
+            { "label": "Neuter", "value": "same as nominative", "example": "окно́ → окно́" }
+          ],
+          "example": { "target": "Я чита́ю кни́гу и ви́жу бра́та.", "translit": "Ya chitayu knigu i vizhu brata.", "source": "I am reading a book and I see my brother." },
+          "tip": "Only feminine nouns get a new ending -у/-ю in the singular. Masculine nouns change only when they are animate (people and animals)."
+        },
+        {
+          "id": "inst", "name": "Instrumental", "nativeName": "Твори́тельный", "cue": "Кем? Чем?", "cueTranslit": "Kem? Chem?", "color": "#7353a6",
+          "summary": "With, by, or as: the tool, companion, or profession.",
+          "signals": ["After с ('with'), над, под, перед, за, между", "No preposition for tools: пишу́ ру́чкой", "Profession: рабо́таю врачо́м"],
+          "forms": [
+            { "label": "Masculine", "value": "-ом / -ем", "example": "врач → врачо́м" },
+            { "label": "Feminine", "value": "-ой / -ей", "example": "сестра́ → сестро́й" },
+            { "label": "Neuter", "value": "-ом / -ем", "example": "окно́ → окно́м" }
+          ],
+          "example": { "target": "Я пишу́ ру́чкой. Он рабо́тает врачо́м.", "translit": "Ya pishu ruchkoy. On rabotaet vrachom.", "source": "I write with a pen. He works as a doctor." },
+          "tip": "The question words кем? чем? are themselves in the instrumental. Use them as your memory hook."
+        },
+        {
+          "id": "prep", "name": "Prepositional", "nativeName": "Предло́жный", "cue": "О ком? О чём? Где?", "cueTranslit": "O kom? O chyom? Gde?", "color": "#a13a5b",
+          "summary": "Location and topic: always used after a preposition.",
+          "signals": ["After в / на for location: в Москве́", "After о / об for topic: о кни́ге", "After при: при университе́те"],
+          "forms": [
+            { "label": "Masculine", "value": "-е (or -и after -ий/-ие)", "example": "стол → на столе́" },
+            { "label": "Feminine", "value": "-е / -и", "example": "Москва́ → в Москве́" },
+            { "label": "Neuter", "value": "-е", "example": "окно́ → на окне́" }
+          ],
+          "example": { "target": "Кни́га лежи́т на столе́. Мы говори́м о Москве́.", "translit": "Kniga lezhit na stole. My govorim o Moskve.", "source": "The book is lying on the table. We are talking about Moscow." },
+          "tip": "This case never appears alone. Memorise the preposition with the form: в Москве́, на столе́, о кни́ге."
+        }
+      ],
+      "tip": "Do not try to memorise all six tables at once. Learn one common phrase for each case first, then notice the pattern in lessons."
+    },
+    {
+      "id": "aspect", "label": "Verb aspect", "title": "One action, two lenses", "layout": "contrast",
+      "intro": "Most Russian verbs come in pairs. The imperfective shows an action as a process, habit, or repeated event. The perfective shows it as a single completed whole with a result. English often uses different tenses or extra words to show this; Russian builds the difference into the verb.",
+      "sides": [
+        {
+          "id": "imperfective", "label": "Imperfective", "nativeName": "Несоверше́нный вид", "tagline": "Process · habit · repetition", "color": "#3b6fb0",
+          "description": "Answers 'what was happening?' or 'what did someone usually do?'. The action is open, repeated, or unfinished.",
+          "timeline": ["вчера́", "весь ве́чер", "чита́л", "…"]
+        },
+        {
+          "id": "perfective", "label": "Perfective", "nativeName": "Соверше́нный вид", "tagline": "Result · one complete act", "color": "#d4513b",
+          "description": "Answers 'what happened?' or 'what will be done?'. The action is seen as one whole, usually with a result.",
+          "timeline": ["вчера́", "наконе́ц", "прочита́л", "✓"]
+        }
+      ],
+      "pairs": [
+        {
+          "imperfective": { "target": "чита́ть", "translit": "chitat'" }, "perfective": { "target": "прочита́ть", "translit": "prochitat'" }, "meaning": "to read / to finish reading",
+          "example": { "target": "Вчера́ я чита́л кни́гу. — Вчера́ я прочита́л кни́гу.", "translit": "Vchera ya chital knigu. — Vchera ya prochital knigu.", "source": "Yesterday I was reading a book. — Yesterday I finished reading a book." },
+          "contrast": "The first describes the activity; the second reports the result."
+        },
+        {
+          "imperfective": { "target": "де́лать", "translit": "delat'" }, "perfective": { "target": "сде́лать", "translit": "sdelat'" }, "meaning": "to do / to get done",
+          "example": { "target": "Я де́лал дома́шнее зада́ние два часа́. — Я сде́лал дома́шнее зада́ние.", "translit": "Ya delal domashnee zadanie dva chasa. — Ya sdelal domashnee zadanie.", "source": "I was doing my homework for two hours. — I have done my homework." },
+          "contrast": "A prefix с- often turns a process into a completed result."
+        },
+        {
+          "imperfective": { "target": "писа́ть", "translit": "pisat'" }, "perfective": { "target": "написа́ть", "translit": "napisat'" }, "meaning": "to write / to write and finish",
+          "example": { "target": "Она́ писала́ письмо́. — Она́ написа́ла письмо́.", "translit": "Ona pisala pis'mo. — Ona napisala pis'mo.", "source": "She was writing a letter. — She wrote the letter." },
+          "contrast": "Use написа́ла when the letter is complete; use писала́ when the process matters."
+        },
+        {
+          "imperfective": { "target": "учи́ть", "translit": "uchit'" }, "perfective": { "target": "вы́учить", "translit": "vyuchit'" }, "meaning": "to learn / to memorise thoroughly",
+          "example": { "target": "Я учи́л слова́. — Я вы́учил слова́.", "translit": "Ya uchil slova. — Ya vyuchil slova.", "source": "I was learning the words. — I have memorised the words." },
+          "contrast": "вы́учить focuses on the final result: the words are now in your memory."
+        },
+        {
+          "imperfective": { "target": "покупа́ть", "translit": "pokupat'" }, "perfective": { "target": "купи́ть", "translit": "kupit'" }, "meaning": "to buy / to buy successfully",
+          "example": { "target": "Я покупа́л хлеб. — Я купи́л хлеб.", "translit": "Ya pokupal khleb. — Ya kupil khleb.", "source": "I was buying bread. — I bought the bread." },
+          "contrast": "A different stem: learn покупа́ть and купи́ть as a pair."
+        },
+        {
+          "imperfective": { "target": "смотре́ть", "translit": "smotret'" }, "perfective": { "target": "посмотре́ть", "translit": "posmotret'" }, "meaning": "to watch / to watch to the end",
+          "example": { "target": "Мы смотре́ли фильм. — Мы посмотре́ли фильм.", "translit": "My smotreli fil'm. — My posmotreli fil'm.", "source": "We were watching a film. — We watched the film (to the end)." },
+          "contrast": "The po- prefix often adds 'for a while' or 'to completion'."
+        }
+      ],
+      "rules": [
+        { "title": "One tense, two questions", "text": "Both aspects can be past, present-looking, or future. The imperfective has three tense forms (чита́л, чита́ю, бу́ду чита́ть). The perfective has only past and future (прочита́л, прочита́ю); its present-looking form is always future." },
+        { "title": "Choice is about meaning, not time", "text": "Вчера́ can go with both aspects. Ask: is the sentence about a process or repetition (imperfective), or about one completed result (perfective)?" },
+        { "title": "Negation often prefers imperfective", "text": "Я не чита́л э́ту кни́гу = I have not read this book / I was not reading it. Perfective negation is possible but more specific: Я не прочита́л кни́гу = I did not finish the book." }
+      ],
+      "tip": "Whenever you learn a new verb, write it with its partner: чита́ть / прочита́ть. Then ask what each one would mean in the sentence you want to say."
+    }
+  ]
+}

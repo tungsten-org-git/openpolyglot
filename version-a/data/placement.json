@@ -1,0 +1,67 @@
+{
+  "title": "Find your starting point",
+  "intro": "Twelve questions move from A1 to C2. Do your best without a dictionary. You can skip a question and choose your level manually at any time.",
+  "minutes": 6,
+  "questions": [
+    {
+      "id": "pl-1", "levelId": "a1", "prompt": "Which phrase means 'Thank you'?",
+      "options": ["Пожа́луйста", "Спаси́бо", "Здра́вствуйте", "Извини́те"], "answer": 1,
+      "explanation": "Спаси́бо means 'thank you'. Пожа́луйста means 'please' or 'you're welcome'."
+    },
+    {
+      "id": "pl-2", "levelId": "a1", "prompt": "Complete the sentence.", "target": "Я ___ Росси́и.",
+      "options": ["в", "из", "на", "к"], "answer": 1,
+      "explanation": "из + genitive means 'from': Я из Росси́и = I am from Russia."
+    },
+    {
+      "id": "pl-3", "levelId": "a2", "prompt": "A stranger asks: Где нахо́дится метро́? What do they want to know?",
+      "options": ["What time the metro opens", "Where the metro is", "How much the metro costs", "Who is at the metro"], "answer": 1,
+      "explanation": "Где нахо́дится...? means 'Where is ... located?' нахо́диться = to be located."
+    },
+    {
+      "id": "pl-4", "levelId": "a2", "prompt": "Choose the correct form: Я покупа́ю ___.",
+      "options": ["кни́га", "кни́гу", "кни́ге", "кни́гой"], "answer": 1,
+      "explanation": "The direct object of a verb takes the accusative. Feminine кни́га becomes кни́гу."
+    },
+    {
+      "id": "pl-5", "levelId": "b1", "prompt": "Choose the correct past form: Вчера́ А́нна ___ в теа́тр.",
+      "options": ["пошёл", "пошла́", "пошли́", "пошло́"], "answer": 1,
+      "explanation": "The past tense agrees with gender and number. А́нна is feminine singular, so пошла́."
+    },
+    {
+      "id": "pl-6", "levelId": "b1", "prompt": "Which sentence describes an ongoing process in the past?",
+      "options": ["Вчера́ она́ прочита́ла кни́гу.", "Вчера́ она́ чита́ла кни́гу.", "Вчера́ она́ купи́ла кни́гу.", "За́втра она́ бу́дет чита́ть кни́гу."], "answer": 1,
+      "explanation": "чита́ла is imperfective: she was reading / spent time reading. прочита́ла is perfective: she finished the book."
+    },
+    {
+      "id": "pl-7", "levelId": "b2", "prompt": "Complete the sentence with the correct relative pronoun.", "target": "Статья́, ___ я прочита́л, была́ интере́сной.",
+      "options": ["кото́рый", "кото́рая", "кото́рую", "кото́ром"], "answer": 2,
+      "explanation": "статья́ is feminine, and it is the direct object of прочита́л in the relative clause, so use accusative кото́рую."
+    },
+    {
+      "id": "pl-8", "levelId": "b2", "prompt": "Complete the sentence.", "target": "Он рабо́тает инженéром.",
+      "options": ["The sentence needs no change.", "инженéр should replace инженéром.", "рабо́тает should be рабо́тал.", "The sentence means 'He is an engineer's employee.'"], "answer": 0,
+      "explanation": "After рабо́тать, a profession takes the instrumental case: рабо́тает инженéром = works as an engineer."
+    },
+    {
+      "id": "pl-9", "levelId": "c1", "prompt": "Which connector best completes the sentence?", "target": "___ аргу́мент убеди́телен, доказа́тельств недоста́точно.",
+      "options": ["Хотя́", "Потому́ что", "Что́бы", "Благодаря́"], "answer": 0,
+      "explanation": "Хотя́ ('although') introduces a concession: the argument is convincing, yet there is not enough evidence."
+    },
+    {
+      "id": "pl-10", "levelId": "c1", "prompt": "Choose the correct passive form.", "target": "Ры́нок ___ госуда́рством.",
+      "options": ["регули́рует", "регули́руется", "регули́руют", "регули́роваться"], "answer": 1,
+      "explanation": "The market is regulated by the state. Imperfective passive takes -ся: регули́руется; the agent is instrumental: госуда́рством."
+    },
+    {
+      "id": "pl-11", "levelId": "c2", "prompt": "Which sentence means 'The more data is collected, the sharper the privacy question becomes'?",
+      "options": ["Чем бо́льше да́нных собира́ется, тем остре́е станови́тся вопро́с о конфиденциа́льности.", "Чем бо́льше да́нных собира́ется, так остре́е станови́тся вопро́с о конфиденциа́льности.", "Тем бо́льше да́нных собира́ется, чем остре́е станови́тся вопро́с.", "Бо́льше да́нных собира́ется, бо́льше о́стрее вопро́с."], "answer": 0,
+      "explanation": "Чем... тем... is the double comparative: 'the more... the more...'. The comparative follows тем directly."
+    },
+    {
+      "id": "pl-12", "levelId": "c2", "prompt": "A speaker writes: 'Он зна́ет го́род как свои́ пять па́льцев.' What does this mean?",
+      "options": ["He knows the city like the back of his hand.", "He has visited the city only five times.", "He counts the city's streets on his fingers.", "He knows five people in the city."], "answer": 0,
+      "explanation": "The idiom как свои́ пять па́льцев literally means 'like one's five fingers' and corresponds to 'like the back of one's hand'."
+    }
+  ]
+}

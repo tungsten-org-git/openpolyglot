@@ -1,0 +1,139 @@
+{
+  "levelId": "a2",
+  "modules": [
+    {
+      "id": "a2-m1", "levelId": "a2", "title": "Around Town", "subtitle": "Find your way and go shopping", "description": "Ask for directions, use transport, buy food, and ask prices.", "icon": "map",
+      "lessons": [
+        {
+          "id": "a2-l1", "title": "Finding your way", "nativeTitle": "Как пройти́?", "subtitle": "Directions, transport, and where things are.", "minutes": 12,
+          "objective": "Ask where a place is and understand simple directions.",
+          "vocab": [
+            {"target":"у́лица","translit":"ulitsa","source":"street","example":"Э́то ти́хая у́лица.","exampleTranslit":"Eto tikhaya ulitsa.","exampleSource":"This is a quiet street."},
+            {"target":"метро́","translit":"metro","source":"metro, subway","example":"Метро́ нахо́дится ря́дом.","exampleTranslit":"Metro nakhoditsya ryadom.","exampleSource":"The metro is nearby.","note":"Indeclinable: в метро́, из метро́."},
+            {"target":"авто́бус","translit":"avtobus","source":"bus","example":"Авто́бус но́мер пять идёт в центр.","exampleTranslit":"Avtobus nomer pyat' idyot v tsentr.","exampleSource":"Bus number five goes to the centre."},
+            {"target":"остано́вка","translit":"ostanovka","source":"stop (bus, tram)","example":"Остано́вка спра́ва.","exampleTranslit":"Ostanovka sprava.","exampleSource":"The stop is on the right."},
+            {"target":"вокза́л","translit":"vokzal","source":"railway station","example":"Вокза́л нахо́дится на пло́щади.","exampleTranslit":"Vokzal nakhoditsya na ploshchadi.","exampleSource":"The station is on the square."},
+            {"target":"нале́во","translit":"nalevo","source":"to the left","example":"Иди́те нале́во.","exampleTranslit":"Idite nalevo.","exampleSource":"Go left."},
+            {"target":"напра́во","translit":"napravo","source":"to the right","example":"Поверни́те напра́во.","exampleTranslit":"Povernite napravo.","exampleSource":"Turn right."},
+            {"target":"пря́мо","translit":"pryamo","source":"straight ahead","example":"Иди́те пря́мо две мину́ты.","exampleTranslit":"Idite pryamo dve minuty.","exampleSource":"Go straight for two minutes."},
+            {"target":"далеко́","translit":"daleko","source":"far (adverb)","example":"Вокза́л далеко́?","exampleTranslit":"Vokzal daleko?","exampleSource":"Is the station far?"},
+            {"target":"бли́зко","translit":"blizko","source":"near (adverb)","example":"Нет, совсе́м бли́зко.","exampleTranslit":"Net, sovsem blizko.","exampleSource":"No, very near."}
+          ],
+          "phrases": [
+            {"target":"Где нахо́дится метро́?","translit":"Gde nakhoditsya metro?","source":"Where is the metro?","note":"Informal: Где метро́?"},
+            {"target":"Как пройти́ к вокза́лу?","translit":"Kak proyti k vokzalu?","source":"How do I get to the station?","note":"к + dative: к вокза́лу."},
+            {"target":"Э́то далеко́ отсю́да?","translit":"Eto daleko otsyuda?","source":"Is it far from here?","note":"отсю́да = from here."}
+          ],
+          "grammar": [
+            {"title":"Где? в or на + prepositional","summary":"Say where something is with в or на and a changed ending.","pattern":"в Москве́ · в це́нтре · на у́лице · на вокза́ле","explanation":"To say where something is, use в ('in') or на ('on/at') with the prepositional case. Most masculine nouns add -е and feminine -а changes to -е: Москва́ → в Москве́, у́лица → на у́лице. Some common places take на: на вокза́ле, на остано́вке, на пло́щади.","examples":[{"target":"Магази́н на у́лице Ле́нина.","translit":"Magazin na ulitse Lenina.","source":"The shop is on Lenin Street."},{"target":"Вокза́л в це́нтре го́рода.","translit":"Vokzal v tsentre goroda.","source":"The station is in the city centre."}],"tip":"Learn в/на together with each place: в Москве́, в це́нтре, но на вокза́ле, на у́лице."},
+            {"title":"Идти́ or е́хать? Going on foot or by transport","summary":"Russian chooses the verb by how you travel.","pattern":"иду́ / идёшь / идёт (on foot) · е́ду / е́дешь / е́дет (by vehicle)","explanation":"Use идти́ for moving on foot and е́хать for moving by bus, car, train, or metro. For directions you will often hear иди́те ('go', polite) or the question Как пройти́? ('how to get there on foot').","examples":[{"target":"Я иду́ в метро́.","translit":"Ya idu v metro.","source":"I am walking to the metro."},{"target":"Мы е́дем на авто́бусе.","translit":"My yedem na avtobuse.","source":"We are going by bus."}],"tip":"For 'go straight' or 'go left' on foot, use иди́те. If a bus or car is involved, use е́хать."}
+          ],
+          "exercises": [
+            {"id":"a2-l1-e1","type":"multiple-choice","prompt":"A passer-by tells you: Иди́те пря́мо, пото́м нале́во. What should you do first?","options":["Turn left, then go straight.","Go straight, then turn left.","Turn right at the bus stop.","Take the metro."],"answer":1,"explanation":"пря́мо = straight ahead; пото́м = then; нале́во = to the left. So: go straight first, then turn left."},
+            {"id":"a2-l1-e2","type":"fill-blank","prompt":"Complete the sentence: 'The shop is located on the street.'","sentence":"Магази́н ___ на у́лице.","answers":["находи́тся","находится"],"hint":"One verb means 'is located'.","explanation":"находи́ться is used for location: Магази́н нахо́дится на у́лице. It agrees with магази́н: он нахо́дится."},
+            {"id":"a2-l1-e3","type":"word-order","prompt":"Build a sentence: 'The metro is far from here.'","answer":["Метро́","далеко́","отсю́да."],"distractors":["бли́зко","нахо́дится"],"explanation":"No verb is needed in the present tense: Метро́ далеко́ отсю́да."},
+            {"id":"a2-l1-e4","type":"multiple-choice","passage":"— Извини́те, где нахо́дится вокза́л?\n— Иди́те пря́мо, пото́м напра́во. Вокза́л недалеко́, мину́т пять.\n— Спаси́бо!\n— Пожа́луйста!","prompt":"How does the passer-by describe the station?","options":["It is very far.","It is about five minutes away.","It is to the left of the metro.","It is closed today."],"answer":1,"explanation":"мину́т пять = about five minutes. недалеко́ = not far."}
+          ]
+        },
+        {
+          "id": "a2-l2", "title": "At the shop", "nativeTitle": "В магази́не", "subtitle": "Food, prices, and direct objects.", "minutes": 12,
+          "objective": "Buy food, ask prices, and use the accusative for what you buy.",
+          "vocab": [
+            {"target":"магази́н","translit":"magazin","source":"shop","example":"Магази́н откры́т до десяти́ часо́в.","exampleTranslit":"Magazin otkryt do desyati chasov.","exampleSource":"The shop is open until ten o'clock."},
+            {"target":"цена́","translit":"tsena","source":"price","example":"Цена́ сли́шком высо́кая.","exampleTranslit":"Tsena slishkom vysokaya.","exampleSource":"The price is too high."},
+            {"target":"де́ньги","translit":"den'gi","source":"money","example":"У меня́ есть де́ньги.","exampleTranslit":"U menya yest' den'gi.","exampleSource":"I have money.","note":"Plural-only noun."},
+            {"target":"рубль","translit":"rubl'","source":"ruble","example":"У меня́ есть то́лько оди́н рубль.","exampleTranslit":"U menya yest' tol'ko odin rubl'.","exampleSource":"I have only one ruble."},
+            {"target":"хлеб","translit":"khleb","source":"bread","example":"Я покупа́ю хлеб ка́ждый день.","exampleTranslit":"Ya pokupayu khleb kazhdyy den'.","exampleSource":"I buy bread every day."},
+            {"target":"молоко́","translit":"moloko","source":"milk","example":"Молоко́ в холоди́льнике.","exampleTranslit":"Moloko v kholodil'nike.","exampleSource":"The milk is in the fridge."},
+            {"target":"сыр","translit":"syr","source":"cheese","example":"Э́то вку́сный сыр.","exampleTranslit":"Eto vkusnyy syr.","exampleSource":"This is tasty cheese."},
+            {"target":"я́блоко","translit":"yabloko","source":"apple","example":"Я беру́ два я́блока.","exampleTranslit":"Ya beru dva yabloka.","exampleSource":"I'll take two apples."},
+            {"target":"са́хар","translit":"sakhar","source":"sugar","example":"Ко́фе без са́хара, пожа́луйста.","exampleTranslit":"Kofe bez sakhara, pozhaluysta.","exampleSource":"Coffee without sugar, please."},
+            {"target":"купи́ть","translit":"kupit'","source":"to buy (perfective)","example":"Я хочу́ купи́ть хлеб и молоко́.","exampleTranslit":"Ya khochu kupit' khleb i moloko.","exampleSource":"I want to buy bread and milk.","note":"Perfective. The process 'to be buying' is покупа́ть."}
+          ],
+          "phrases": [
+            {"target":"Ско́лько э́то сто́ит?","translit":"Skol'ko eto stoit?","source":"How much does this cost?","note":"Point to the item. For several items use сто́ят."},
+            {"target":"Да́йте, пожа́луйста, килогра́мм я́блок.","translit":"Dayte, pozhaluysta, kilogramm yablok.","source":"Please give me a kilo of apples.","note":"After килогра́мм, use the genitive plural: я́блок."},
+            {"target":"У вас есть молоко́?","translit":"U vas yest' moloko?","source":"Do you have milk?","note":"Literally 'At you exists milk?' This is the standard shop question."}
+          ],
+          "grammar": [
+            {"title":"Accusative: what you buy","summary":"The direct object changes form.","pattern":"Я покупа́ю хлеб. · Я покупа́ю кни́гу. · Я беру́ я́блоко.","explanation":"The accusative marks the direct object of a verb. Masculine inanimate and neuter nouns look like the nominative: хлеб → хлеб, я́блоко → я́блоко. Feminine nouns ending in -а change to -у: кни́га → кни́гу, вода́ → во́ду. Masculine animate nouns add -а: брат → бра́та.","examples":[{"target":"Я покупа́ю сыр.","translit":"Ya pokupayu syr.","source":"I am buying cheese."},{"target":"Она́ берёт кни́гу.","translit":"Ona beryot knigu.","source":"She takes a book."}],"tip":"Look for -у/-ю on feminine nouns after a verb: Я ви́жу ма́му. Я пью во́ду."},
+            {"title":"Сто́ит vs сто́ят","summary":"Make the verb agree with the item.","pattern":"Ско́лько сто́ит сыр? · Ско́лько сто́ят я́блоки?","explanation":"For one item use сто́ит; for several items use сто́ят. The question Ско́лько э́то сто́ит? works when you point to something, even if you do not name it.","examples":[{"target":"Ско́лько сто́ит молоко́?","translit":"Skol'ko stoit moloko?","source":"How much is the milk?"},{"target":"Ско́лько сто́ят я́блоки?","translit":"Skol'ko stoyat yabloki?","source":"How much are the apples?"}],"tip":"Э́то сто́ит... literally means 'This costs...'."}
+          ],
+          "exercises": [
+            {"id":"a2-l2-e1","type":"multiple-choice","prompt":"Choose the correct form: Я покупа́ю ___.","options":["кни́га","кни́гу","кни́ге","кни́гой"],"answer":1,"explanation":"Кни́га is feminine; as a direct object it takes the accusative -у: кни́гу."},
+            {"id":"a2-l2-e2","type":"fill-blank","prompt":"Complete the question.","sentence":"Ско́лько ___ я́блоки?","answers":["сто́ят","стоят"],"hint":"The plural form of сто́ить.","explanation":"Я́блоки is plural, so use сто́ят."},
+            {"id":"a2-l2-e3","type":"word-order","prompt":"Build a sentence: 'I want to buy bread and milk.'","answer":["Я","хочу́","купи́ть","хлеб","и","молоко́."],"distractors":["покупа́ю","са́хар"],"explanation":"хочу́ + infinitive (купи́ть) expresses a wish. Хлеб is masculine inanimate, so its accusative form is the same as the nominative."},
+            {"id":"a2-l2-e4","type":"multiple-choice","passage":"В магази́не.\n— До́брый день! У вас есть сыр?\n— Да, есть. Сыр сто́ит четы́реста рубле́й за килогра́мм.\n— Хорошо́, да́йте, пожа́луйста, полкило́.\n— Пожа́луйста!","prompt":"How much cheese does the customer buy?","options":["One kilo","Half a kilo","Two kilos","Four hundred kilos"],"answer":1,"explanation":"полкило́ = half a kilogram. The price is 400 rubles per kilo."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2-m2", "levelId": "a2", "title": "Rhythm of Life", "subtitle": "Time, routines, weather, and seasons", "description": "Describe your day and the world around you.", "icon": "sun",
+      "lessons": [
+        {
+          "id": "a2-l3", "title": "What time is it?", "nativeTitle": "Кото́рый час?", "subtitle": "Time, daily routines, and reflexive verbs.", "minutes": 12,
+          "objective": "Ask and tell the time and describe when your day happens.",
+          "vocab": [
+            {"target":"вре́мя","translit":"vremya","source":"time","example":"У меня́ нет вре́мени сего́дня.","exampleTranslit":"U menya net vremeni segodnya.","exampleSource":"I have no time today.","note":"Irregular: genitive вре́мени."},
+            {"target":"час","translit":"chas","source":"hour; o'clock","example":"Сейча́с три часа́.","exampleTranslit":"Seychas tri chasa.","exampleSource":"It is three o'clock.","note":"After 2–4: часа́; after 5+: часо́в."},
+            {"target":"мину́та","translit":"minuta","source":"minute","example":"Э́то четы́ре мину́ты.","exampleTranslit":"Eto chetyre minuty.","exampleSource":"It is four minutes."},
+            {"target":"у́тро","translit":"utro","source":"morning","example":"До́брое у́тро!","exampleTranslit":"Dobroe utro!","exampleSource":"Good morning!"},
+            {"target":"день","translit":"den'","source":"day; afternoon","example":"До́брый день!","exampleTranslit":"Dobryy den'!","exampleSource":"Good afternoon!"},
+            {"target":"ве́чер","translit":"vecher","source":"evening","example":"До́брый ве́чер!","exampleTranslit":"Dobryy vecher!","exampleSource":"Good evening!"},
+            {"target":"ночь","translit":"noch'","source":"night","example":"До́брой но́чи!","exampleTranslit":"Dobroy nochi!","exampleSource":"Good night!","note":"Literally 'of a good night' (genitive)."},
+            {"target":"встава́ть","translit":"vstavat'","source":"to get up (imperfective)","example":"Я встаю́ в семь часо́в.","exampleTranslit":"Ya vstayu v sem' chasov.","exampleSource":"I get up at seven o'clock."},
+            {"target":"за́втракать","translit":"zavtrakat'","source":"to have breakfast","example":"Мы за́втракаем до́ма.","exampleTranslit":"My zavtrakayem doma.","exampleSource":"We have breakfast at home."},
+            {"target":"ложи́ться","translit":"lozhit'sya","source":"to go to bed (imperfective, reflexive)","example":"Де́ти ложа́тся спать в де́вять часо́в.","exampleTranslit":"Deti lozhatsya spat' v devyat' chasov.","exampleSource":"The children go to bed at nine o'clock."}
+          ],
+          "phrases": [
+            {"target":"Кото́рый час?","translit":"Kotoryy chas?","source":"What time is it?","note":"Literally 'Which hour?' Also common: Ско́лько вре́мени?"},
+            {"target":"Сейча́с во́семь часо́в утра́.","translit":"Seychas vosem' chasov utra.","source":"It is eight o'clock in the morning.","note":"Add утра́, дня, ве́чера, or но́чи to name the part of day."},
+            {"target":"Обы́чно я встаю́ ра́но.","translit":"Obychno ya vstayu rano.","source":"I usually get up early."}
+          ],
+          "grammar": [
+            {"title":"Reflexive verbs: the -ся / -сь ending","summary":"Some verbs carry -ся or -сь at the end.","pattern":"ложи́ться → я ложу́сь · ты ло́жишься · он ло́жится · мы ло́жимся","explanation":"Many daily-routine verbs are reflexive: ложи́ться ('to go to bed'), одева́ться ('to get dressed'), умыва́ться ('to wash oneself'). After a vowel use -сь: я ложу́сь, ты ло́жишься? (wait: ло́жишься ends with -ся after ш? yes). Use -ся after a consonant and -сь after a vowel: он ло́жится, я ложу́сь.","examples":[{"target":"Я ложу́сь спать в оди́ннадцать часо́в.","translit":"Ya lozhus' spat' v odinnadtsat' chasov.","source":"I go to bed at eleven o'clock."},{"target":"Когда́ ты ло́жишься спать?","translit":"Kogda ty lozhish'sya spat'?","source":"When do you go to bed?"}],"tip":"Do not confuse -ся with the English passive. Learn each reflexive verb as a whole."},
+            {"title":"Telling time: час, часа́, часо́в","summary":"The form of час depends on the number.","pattern":"оди́н час · два / три / четы́ре часа́ · пять–два́дцать часо́в","explanation":"After 1: час. After 2, 3, 4: часа́. After 5–20: часо́в. In everyday speech the hour is often left out in schedules: Я встаю́ в семь ('I get up at seven').","examples":[{"target":"Сейча́с оди́н час.","translit":"Seychas odin chas.","source":"It is one o'clock."},{"target":"Сейча́с пять часо́в.","translit":"Seychas pyat' chasov.","source":"It is five o'clock."}],"tip":"To say 'at what time', use в + time: в семь часо́в, в де́вять часо́в."}
+          ],
+          "exercises": [
+            {"id":"a2-l3-e1","type":"multiple-choice","prompt":"It is 8:00 in the morning. How do you say it?","options":["Сейча́с во́семь часо́в утра́.","Сейча́с во́семь час.","Сейча́с во́семь часа́.","Сейча́с во́семь у́тро."],"answer":0,"explanation":"After 5–20 use часо́в. Add утра́ to specify morning."},
+            {"id":"a2-l3-e2","type":"fill-blank","prompt":"Complete the sentence.","sentence":"Я встаю́ ___ семь часо́в.","answers":["в"],"hint":"The preposition used for 'at' a clock time.","explanation":"Use в + time: в семь часо́в = at seven o'clock."},
+            {"id":"a2-l3-e3","type":"word-order","prompt":"Build a sentence: 'We have breakfast at home.'","answer":["Мы","за́втракаем","до́ма."],"distractors":["ложи́мся","утра́"],"explanation":"Мы за́втракаем = We have breakfast. до́ма = at home."},
+            {"id":"a2-l3-e4","type":"multiple-choice","passage":"Меня́ зову́т И́горь. Обы́чно я встаю́ в шесть часо́в, за́втракаю и е́ду на рабо́ту на метро́. Ве́чером я чита́ю или смотрю́ фильм. Ложу́сь спать в оди́ннадцать часо́в.","prompt":"When does Igor get up?","options":["At six o'clock","At seven o'clock","At eleven o'clock","At eight o'clock"],"answer":0,"explanation":"He says я встаю́ в шесть часо́в = I get up at six. Eleven is when he goes to bed."}
+          ]
+        },
+        {
+          "id": "a2-l4", "title": "Weather & seasons", "nativeTitle": "Пого́да и вре́мена го́да", "subtitle": "Seasons, weather, and impersonal sentences.", "minutes": 11,
+          "objective": "Describe the weather and what happens in each season.",
+          "vocab": [
+            {"target":"пого́да","translit":"pogoda","source":"weather","example":"Сего́дня хоро́шая пого́да.","exampleTranslit":"Segodnya khoroshaya pogoda.","exampleSource":"The weather is good today."},
+            {"target":"зима́","translit":"zima","source":"winter","example":"Зима́ в Росси́и холо́дная.","exampleTranslit":"Zima v Rossii kholodnaya.","exampleSource":"Winter in Russia is cold."},
+            {"target":"весна́","translit":"vesna","source":"spring","example":"Весно́й тепло́.","exampleTranslit":"Vesnoy teplo.","exampleSource":"In spring it is warm."},
+            {"target":"ле́то","translit":"leto","source":"summer","example":"Ле́том мы е́дем на мо́ре.","exampleTranslit":"Letom my yedem na more.","exampleSource":"In summer we go to the sea."},
+            {"target":"о́сень","translit":"osen'","source":"autumn, fall","example":"О́сенью ча́сто идёт дождь.","exampleTranslit":"Osen'yu chasto idyot dozhd'.","exampleSource":"In autumn it often rains."},
+            {"target":"хо́лодно","translit":"kholodno","source":"cold (it is cold)","example":"Сего́дня хо́лодно.","exampleTranslit":"Segodnya kholodno.","exampleSource":"It is cold today."},
+            {"target":"тепло́","translit":"teplo","source":"warm (it is warm)","example":"Весно́й тепло́.","exampleTranslit":"Vesnoy teplo.","exampleSource":"It is warm in spring."},
+            {"target":"жа́рко","translit":"zharko","source":"hot (it is hot)","example":"Ле́том в Москве́ жа́рко.","exampleTranslit":"Letom v Moskve zharko.","exampleSource":"It is hot in Moscow in summer."},
+            {"target":"дождь","translit":"dozhd'","source":"rain","example":"Идёт дождь.","exampleTranslit":"Idyot dozhd'.","exampleSource":"It is raining.","note":"Literally 'rain is going'."},
+            {"target":"снег","translit":"sneg","source":"snow","example":"Зимо́й идёт снег.","exampleTranslit":"Zimoy idyot sneg.","exampleSource":"It snows in winter."}
+          ],
+          "phrases": [
+            {"target":"Кака́я сего́дня пого́да?","translit":"Kakaya segodnya pogoda?","source":"What is the weather like today?","note":"Literally 'What weather today?'"},
+            {"target":"Сего́дня со́лнечно и тепло́.","translit":"Segodnya solnechno i teplo.","source":"It is sunny and warm today."},
+            {"target":"Зимо́й здесь о́чень хо́лодно.","translit":"Zimoy zdes' ochen' kholodno.","source":"It is very cold here in winter."}
+          ],
+          "grammar": [
+            {"title":"Weather without a subject","summary":"Say 'it is cold' with one word.","pattern":"Хо́лодно. · Тепло́. · Жа́рко. · Сего́дня хо́лодно.","explanation":"Russian weather sentences often have no subject and no verb: Сего́дня хо́лодно ('Today it is cold'). The words хо́лодно, тепло́, жа́рко do not change for gender or number.","examples":[{"target":"Сего́дня хо́лодно.","translit":"Segodnya kholodno.","source":"It is cold today."},{"target":"Ле́том здесь жа́рко.","translit":"Letom zdes' zharko.","source":"It is hot here in summer."}],"tip":"For rain and snow, use идёт: Идёт дождь. Идёт снег."},
+            {"title":"Seasons that answer 'when?'","summary":"Use the instrumental form for 'in summer', 'in winter', and so on.","pattern":"зимо́й · весно́й · ле́том · о́сенью","explanation":"To say 'in summer' or 'in winter', Russian uses the instrumental case without a preposition: ле́то → ле́том, зима́ → зимо́й, весна́ → весно́й, о́сень → о́сенью. These forms answer the question когда́? ('when?').","examples":[{"target":"Зимо́й здесь хо́лодно.","translit":"Zimoy zdes' kholodno.","source":"It is cold here in winter."},{"target":"Ле́том мы е́дем на мо́ре.","translit":"Letom my yedem na more.","source":"In summer we go to the sea."}],"tip":"Learn the four seasons as a chant: зимо́й, весно́й, ле́том, о́сенью."}
+          ],
+          "exercises": [
+            {"id":"a2-l4-e1","type":"multiple-choice","prompt":"It is raining. Which sentence is correct?","options":["Идёт дождь.","Дождь идёт хо́лодно.","Сего́дня дождь жа́рко.","Дождь — э́то тепло́."],"answer":0,"explanation":"For rain and snow, Russian says идёт дождь / идёт снег ('rain/snow is going')."},
+            {"id":"a2-l4-e2","type":"fill-blank","prompt":"Complete the sentence: 'In summer in Moscow it is usually hot.'","sentence":"Ле́том в Москве́ обы́чно ___.","answers":["жа́рко","жарко"],"hint":"The word for 'hot' (it is hot).","explanation":"Жа́рко is an impersonal predicative word: it does not change. Use it for 'it is hot'."},
+            {"id":"a2-l4-e3","type":"word-order","prompt":"Build a sentence: 'In winter it is very cold here.'","answer":["Зимо́й","здесь","о́чень","хо́лодно."],"distractors":["ле́том","тепло́"],"explanation":"Зимо́й = in winter (instrumental). No verb 'is' is needed in the present tense."},
+            {"id":"a2-l4-e4","type":"multiple-choice","passage":"В Росси́и четы́ре вре́мени го́да. Зимо́й здесь хо́лодно и идёт снег. Ле́том тепло́, мы е́дем на мо́ре. О́сенью ча́сто идёт дождь.","prompt":"What happens in autumn, according to the text?","options":["It often rains.","It snows every day.","It is hot.","They go to the sea."],"answer":0,"explanation":"О́сенью ча́сто идёт дождь = In autumn it often rains."}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "levelId": "a1",
+  "modules": [
+    {
+      "id": "a1-m1", "levelId": "a1", "title": "First Contact", "subtitle": "Greet, introduce, and say where you are from", "description": "Your first real conversations: hello, your name, your country, and your city.", "icon": "hand",
+      "lessons": [
+        {
+          "id": "a1-l1", "title": "Hello & goodbye", "nativeTitle": "Здра́вствуйте!", "subtitle": "Greet people, say your name, and be polite.", "minutes": 10,
+          "objective": "Greet someone formally or informally, introduce yourself, and use three polite words.",
+          "vocab": [
+            {"target":"здра́вствуйте","translit":"zdravstvuyte","source":"hello (formal or to a group)","example":"Здра́вствуйте! Меня́ зову́т А́нна.","exampleTranslit":"Zdravstvuyte! Menya zovut Anna.","exampleSource":"Hello! My name is Anna.","note":"Use with strangers, older people, or more than one person."},
+            {"target":"приве́т","translit":"privet","source":"hi (informal)","example":"Приве́т! Как дела́?","exampleTranslit":"Privet! Kak dela?","exampleSource":"Hi! How are you?","note":"Use with friends, classmates, and people your age."},
+            {"target":"до свида́ния","translit":"do svidaniya","source":"goodbye","example":"До свида́ния! До за́втра!","exampleTranslit":"Do svidaniya! Do zavtra!","exampleSource":"Goodbye! See you tomorrow!","note":"Literally 'until meeting'."},
+            {"target":"пожа́луйста","translit":"pozhaluysta","source":"please; you're welcome","example":"Да́йте, пожа́луйста, во́ду. — Пожа́луйста!","exampleTranslit":"Dayte, pozhaluysta, vodu. — Pozhaluysta!","exampleSource":"Please give me some water. — You're welcome!","note":"One word covers both 'please' and 'you're welcome'."},
+            {"target":"спаси́бо","translit":"spasibo","source":"thank you","example":"Спаси́бо большо́е!","exampleTranslit":"Spasibo bol'shoe!","exampleSource":"Thank you very much!"},
+            {"target":"извини́те","translit":"izvinite","source":"excuse me; I'm sorry (formal)","example":"Извини́те, вы А́нна?","exampleTranslit":"Izvinite, vy Anna?","exampleSource":"Excuse me, are you Anna?"},
+            {"target":"да","translit":"da","source":"yes","example":"Да, я студе́нт.","exampleTranslit":"Da, ya student.","exampleSource":"Yes, I am a student."},
+            {"target":"нет","translit":"net","source":"no","example":"Нет, спаси́бо.","exampleTranslit":"Net, spasibo.","exampleSource":"No, thank you."}
+          ],
+          "phrases": [
+            {"target":"Меня́ зову́т А́нна.","translit":"Menya zovut Anna.","source":"My name is Anna.","note":"Literally 'They call me Anna'. Replace А́нна with your name."},
+            {"target":"Как вас зову́т?","translit":"Kak vas zovut?","source":"What is your name? (formal)","note":"Informal: Как тебя́ зову́т?"},
+            {"target":"О́чень прия́тно!","translit":"Ochen' priyatno!","source":"Nice to meet you!","note":"Literally 'Very pleasant!'"}
+          ],
+          "grammar": [
+            {"title":"Pronouns without 'am, is, are'","summary":"Russian usually leaves out the verb 'to be' in the present tense.","pattern":"Я А́нна. — I am Anna. · Э́то Ива́н. — This is Ivan.","explanation":"Where English says 'I am', Russian usually puts only я + the person or thing. The same happens with он, она́, мы, вы, они́.","examples":[{"target":"Я студе́нт.","translit":"Ya student.","source":"I am a student."},{"target":"Э́то А́нна.","translit":"Eto Anna.","source":"This is Anna."}],"tip":"Do not add есть in the present tense: Я студе́нт, not Я есть студе́нт."},
+            {"title":"Two ways to say 'you'","summary":"Use вы with strangers and groups; use ты with friends.","pattern":"Как вас зову́т? (formal) · Как тебя́ зову́т? (informal)","explanation":"Russian marks respect with pronouns. Use вы / вас with strangers, teachers, older people, and groups. Use ты / тебя with friends, children, and people who invite you to do so.","examples":[{"target":"Вы преподава́тель?","translit":"Vy prepodavatel'?","source":"Are you a teacher? (formal)"},{"target":"Ты из Москвы́?","translit":"Ty iz Moskvy?","source":"Are you from Moscow? (informal)"}],"tip":"When unsure, start with вы. The other person can invite you to use ты."}
+          ],
+          "exercises": [
+            {"id":"a1-l1-e1","type":"multiple-choice","prompt":"A stranger at a language school greets you. Which reply is the most natural?","options":["Приве́т!","Здра́вствуйте!","До свида́ния!","Нет, спаси́бо."],"answer":1,"explanation":"Здра́вствуйте is the polite greeting for strangers and groups. Приве́т is only for people you know well."},
+            {"id":"a1-l1-e2","type":"fill-blank","prompt":"Complete the polite introduction.","sentence":"Меня́ ___ А́нна.","answers":["зовут"],"hint":"The verb means 'they call'.","explanation":"Меня́ зову́т... is the standard way to say 'My name is...'. Use the same verb with вас or тебя́: Как вас зову́т?"},
+            {"id":"a1-l1-e3","type":"word-order","prompt":"Build a sentence: 'Hello! My name is Ivan.'","answer":["Здра́вствуйте!","Меня́","зову́т","Ива́н."],"distractors":["Как","пожа́луйста"],"explanation":"A neutral Russian sentence starts with the greeting, then the fixed phrase Меня́ зову́т + name."},
+            {"id":"a1-l1-e4","type":"multiple-choice","prompt":"Which phrase means 'Nice to meet you'?","options":["До свида́ния!","О́чень прия́тно!","Пожа́луйста!","Извини́те!"],"answer":1,"explanation":"О́чень прия́тно literally means 'very pleasant'. Use it when you meet someone for the first time."}
+          ]
+        },
+        {
+          "id": "a1-l2", "title": "Where are you from?", "nativeTitle": "Отку́да вы?", "subtitle": "Countries, cities, and the preposition из.", "minutes": 10,
+          "objective": "Ask and answer where someone is from, and say where they live.",
+          "vocab": [
+            {"target":"Росси́я","translit":"Rossiya","source":"Russia","example":"Росси́я — са́мая больша́я страна́ в ми́ре.","exampleTranslit":"Rossiya — samaya bol'shaya strana v mire.","exampleSource":"Russia is the largest country in the world."},
+            {"target":"Аме́рика","translit":"Amerika","source":"America (usually the USA)","example":"А́нна живёт в Аме́рике?","exampleTranslit":"Anna zhivyot v Amerike?","exampleSource":"Does Anna live in America?"},
+            {"target":"А́нглия","translit":"Angliya","source":"England","example":"Он из А́нглии.","exampleTranslit":"On iz Anglii.","exampleSource":"He is from England."},
+            {"target":"Кита́й","translit":"Kitay","source":"China","example":"Мы из Кита́я.","exampleTranslit":"My iz Kitaya.","exampleSource":"We are from China."},
+            {"target":"страна́","translit":"strana","source":"country","example":"Росси́я — огро́мная страна́.","exampleTranslit":"Rossiya — ogromnaya strana.","exampleSource":"Russia is a huge country."},
+            {"target":"го́род","translit":"gorod","source":"city","example":"Москва́ — о́чень большо́й го́род.","exampleTranslit":"Moskva — ochen' bol'shoy gorod.","exampleSource":"Moscow is a very big city."},
+            {"target":"Москва́","translit":"Moskva","source":"Moscow","example":"Москва́ — столи́ца Росси́и.","exampleTranslit":"Moskva — stolitsa Rossii.","exampleSource":"Moscow is the capital of Russia."},
+            {"target":"жить","translit":"zhit'","source":"to live","example":"Я живу́ в Москве́.","exampleTranslit":"Ya zhivu v Moskve.","exampleSource":"I live in Moscow."}
+          ],
+          "phrases": [
+            {"target":"Отку́да вы?","translit":"Otkuda vy?","source":"Where are you from? (formal or plural)","note":"Informal: Отку́да ты?"},
+            {"target":"Я из Росси́и.","translit":"Ya iz Rossii.","source":"I am from Russia.","note":"из + genitive."},
+            {"target":"Я живу́ в Москве́.","translit":"Ya zhivu v Moskve.","source":"I live in Moscow.","note":"в + prepositional."}
+          ],
+          "grammar": [
+            {"title":"Pronouns: the cast","summary":"Learn six pronouns and the two 'you' forms.","pattern":"я · ты · он / она́ / оно́ · мы · вы · они́","explanation":"The pronoun replaces a name or noun. Он is 'he', она́ is 'she', оно́ is 'it' for neuter nouns, and они́ is 'they'.","examples":[{"target":"Я из А́нглии, а он из Кита́я.","translit":"Ya iz Anglii, a on iz Kitaya.","source":"I am from England, and he is from China."},{"target":"Мы живём в Москве́.","translit":"My zhivyom v Moskve.","source":"We live in Moscow."}],"tip":"Оно́ is for neuter nouns like окно́. For people, use он or она́."},
+            {"title":"из + genitive: from somewhere","summary":"The ending of the place changes after из.","pattern":"из Росси́и · из Аме́рики · из Кита́я · из А́нглии","explanation":"The preposition из means 'from' and requires the genitive case. Learn each place name together with its ending: Росси́я → из Росси́и, Кита́й → из Кита́я, А́нглия → из А́нглии.","examples":[{"target":"Отку́да вы? — Я из Росси́и.","translit":"Otkuda vy? — Ya iz Rossii.","source":"Where are you from? — I am from Russia."},{"target":"Он из Кита́я, а она́ из А́нглии.","translit":"On iz Kitaya, a ona iz Anglii.","source":"He is from China, and she is from England."}],"tip":"For now, learn each phrase as a chunk. The full genitive system comes later."}
+          ],
+          "exercises": [
+            {"id":"a1-l2-e1","type":"multiple-choice","prompt":"Choose the polite question: 'Where are you from?'","options":["Как вас зову́т?","Отку́да вы?","Кто вы?","Где Москва́?"],"answer":1,"explanation":"Отку́да вы? literally asks 'from where are you?'. Use it with a stranger or a group."},
+            {"id":"a1-l2-e2","type":"fill-blank","prompt":"Complete the sentence.","sentence":"Я ___ Росси́и.","answers":["из"],"hint":"The preposition that means 'from'.","explanation":"из + genitive: Я из Росси́и = I am from Russia."},
+            {"id":"a1-l2-e3","type":"word-order","prompt":"Build a sentence: 'We live in Moscow.'","answer":["Мы","живём","в","Москве́."],"distractors":["из","живу́"],"explanation":"жить is an -ить verb: я живу́, ты живёшь, мы живём. After в, Москва́ becomes Москве́."},
+            {"id":"a1-l2-e4","type":"multiple-choice","prompt":"Which sentence is correct?","options":["Она́ из А́нглии.","Она́ из А́нглия.","Она́ в А́нглии из.","Она́ из А́нглию."],"answer":0,"explanation":"After из, А́нглия changes to А́нглии. The phrase 'from England' is из А́нглии."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-m2", "levelId": "a1", "title": "Coffee & Company", "subtitle": "Order, count, and talk about family", "description": "Useful language for a café and for the people closest to you.", "icon": "coffee",
+      "lessons": [
+        {
+          "id": "a1-l3", "title": "At the café", "nativeTitle": "В кафе́", "subtitle": "Numbers 1–10 and polite requests.", "minutes": 12,
+          "objective": "Count from one to ten, order a drink, and ask for the price.",
+          "vocab": [
+            {"target":"оди́н","translit":"odin","source":"one","example":"Оди́н ко́фе, пожа́луйста.","exampleTranslit":"Odin kofe, pozhaluysta.","exampleSource":"One coffee, please."},
+            {"target":"два","translit":"dva","source":"two","example":"Два ча́я, пожа́луйста.","exampleTranslit":"Dva chaya, pozhaluysta.","exampleSource":"Two teas, please.","note":"With feminine nouns use две: две кни́ги, две мину́ты."},
+            {"target":"три","translit":"tri","source":"three","example":"Три я́блока, пожа́луйста.","exampleTranslit":"Tri yabloka, pozhaluysta.","exampleSource":"Three apples, please.","note":"After 2–4, the noun has a special singular form: два ча́я, три я́блока."},
+            {"target":"четы́ре","translit":"chetyre","source":"four","example":"Четы́ре рубля́.","exampleTranslit":"Chetyre rublya.","exampleSource":"Four rubles."},
+            {"target":"пять","translit":"pyat'","source":"five","example":"Пять рубле́й.","exampleTranslit":"Pyat' rubley.","exampleSource":"Five rubles."},
+            {"target":"шесть","translit":"shest'","source":"six","example":"Сейча́с шесть часо́в.","exampleTranslit":"Seychas shest' chasov.","exampleSource":"It is six o'clock."},
+            {"target":"семь","translit":"sem'","source":"seven","example":"В неде́ле семь дней.","exampleTranslit":"V nedele sem' dney.","exampleSource":"There are seven days in a week."},
+            {"target":"во́семь","translit":"vosem'","source":"eight","example":"Во́семь рубле́й, пожа́луйста.","exampleTranslit":"Vosem' rubley, pozhaluysta.","exampleSource":"Eight rubles, please."},
+            {"target":"де́вять","translit":"devyat'","source":"nine","example":"Де́вять рубле́й.","exampleTranslit":"Devyat' rubley.","exampleSource":"Nine rubles."},
+            {"target":"де́сять","translit":"desyat'","source":"ten","example":"Де́сять рубле́й.","exampleTranslit":"Desyat' rubley.","exampleSource":"Ten rubles."},
+            {"target":"ко́фе","translit":"kofe","source":"coffee","example":"Я хочу́ ко́фе без са́хара.","exampleTranslit":"Ya khochu kofe bez sakhara.","exampleSource":"I want coffee without sugar.","note":"Masculine and indeclinable: чёрный ко́фе, два ко́фе, пять ко́фе."},
+            {"target":"чай","translit":"chay","source":"tea","example":"Ча́й с лимо́ном, пожа́луйста.","exampleTranslit":"Chay s limonom, pozhaluysta.","exampleSource":"Tea with lemon, please."}
+          ],
+          "phrases": [
+            {"target":"Да́йте, пожа́луйста, во́ду.","translit":"Dayte, pozhaluysta, vodu.","source":"Please give me some water.","note":"Literally 'Give, please, water'. Да́йте is the polite imperative of дать."},
+            {"target":"Ско́лько сто́ит хлеб?","translit":"Skol'ko stoit khleb?","source":"How much does the bread cost?","note":"Use сто́ит for one item and сто́ят for several."},
+            {"target":"Без са́хара, пожа́луйста.","translit":"Bez sakhara, pozhaluysta.","source":"Without sugar, please.","note":"са́хар → без са́хара (genitive)."}
+          ],
+          "grammar": [
+            {"title":"Хочу́ + noun: I want...","summary":"Name what you want, and add пожа́луйста to keep it polite.","pattern":"Я хочу́ чай. · Я хочу́ ко́фе, пожа́луйста. · Да́йте, пожа́луйста, во́ду.","explanation":"Use хочу́ with a noun to name what you want. It is direct and fine in a café, but adding пожа́луйста makes it polite. For a softer request, use Да́йте, пожа́луйста, + noun.","examples":[{"target":"Я хочу́ ко́фе.","translit":"Ya khochu kofe.","source":"I want coffee."},{"target":"Я хочу́ чай с лимо́ном.","translit":"Ya khochu chay s limonom.","source":"I want tea with lemon."}],"tip":"Russian nouns stand alone: no article and no word for 'some' is needed."},
+            {"title":"Counting 1–10: the noun changes after the number","summary":"After 2–4 use a special singular form; after 5–10 use the genitive plural.","pattern":"оди́н рубль · два рубля́ · пять рубле́й · оди́н ко́фе · два ко́фе · пять ко́фе","explanation":"After один, use the nominative singular. After два, три, четы́ре, use the genitive singular (два рубля́, три я́блока). From five upward, use the genitive plural (пять рубле́й, де́сять рубле́й). Some nouns, like ко́фе, never change.","examples":[{"target":"Оди́н ко́фе, два ко́фе, пять ко́фе.","translit":"Odin kofe, dva kofe, pyat' kofe.","source":"One coffee, two coffees, five coffees."},{"target":"Три я́блока, пять я́блок.","translit":"Tri yabloka, pyat' yablok.","source":"Three apples, five apples."}],"tip":"Learn the number and the noun as one phrase: два рубля́, пять рубле́й."}
+          ],
+          "exercises": [
+            {"id":"a1-l3-e1","type":"multiple-choice","prompt":"You want one coffee, politely. What do you say?","options":["Оди́н ко́фе, пожа́луйста.","Пять ко́фе, пожа́луйста.","Ко́фе — э́то вода́.","Ско́лько сто́ит ко́фе?"],"answer":0,"explanation":"Оди́н ко́фе, пожа́луйста = One coffee, please. Ко́фе is masculine and does not change."},
+            {"id":"a1-l3-e2","type":"fill-blank","prompt":"Complete the price question.","sentence":"Ско́лько ___ хлеб?","answers":["сто́ит","стоит"],"hint":"The verb 'costs' for one item.","explanation":"Ско́лько сто́ит...? = How much does ... cost? Use сто́ят with a plural subject."},
+            {"id":"a1-l3-e3","type":"word-order","prompt":"Build a sentence: 'Two teas, please.'","answer":["Два","ча́я,","пожа́луйста."],"distractors":["две","ко́фе"],"explanation":"After два, чай becomes ча́я (genitive singular). Пожа́луйста can go at the end."},
+            {"id":"a1-l3-e4","type":"multiple-choice","passage":"— До́брое у́тро! Ско́лько сто́ит чай?\n— Чай сто́ит во́семь рубле́й.","prompt":"How much is the tea?","options":["Three rubles","Five rubles","Eight rubles","Ten rubles"],"answer":2,"explanation":"The reply says во́семь рубле́й = eight rubles."}
+          ]
+        },
+        {
+          "id": "a1-l4", "title": "My family", "nativeTitle": "Моя́ семья́", "subtitle": "Talk about family and what you have.", "minutes": 11,
+          "objective": "Name family members, use мой and моя́, and say what you have with У меня́ есть...",
+          "vocab": [
+            {"target":"ма́ма","translit":"mama","source":"mother, mum","example":"Моя́ ма́ма — учи́тельница.","exampleTranslit":"Moya mama — uchitel'nitsa.","exampleSource":"My mother is a teacher."},
+            {"target":"па́па","translit":"papa","source":"father, dad","example":"Мой па́па мно́го рабо́тает.","exampleTranslit":"Moy papa mnogo rabotayet.","exampleSource":"My father works a lot."},
+            {"target":"брат","translit":"brat","source":"brother","example":"У меня́ есть ста́рший брат.","exampleTranslit":"U menya yest' starshiy brat.","exampleSource":"I have an older brother."},
+            {"target":"сестра́","translit":"sestra","source":"sister","example":"Моя́ сестра́ живёт в Москве́.","exampleTranslit":"Moya sestra zhivyot v Moskve.","exampleSource":"My sister lives in Moscow."},
+            {"target":"семья́","translit":"sem'ya","source":"family","example":"На́ша семья́ о́чень дру́жная.","exampleTranslit":"Nasha sem'ya ochen' druzhnaya.","exampleSource":"Our family is very close."},
+            {"target":"друг","translit":"drug","source":"friend (male)","example":"Э́то мой лу́чший друг.","exampleTranslit":"Eto moy luchshiy drug.","exampleSource":"This is my best friend."},
+            {"target":"сын","translit":"syn","source":"son","example":"У них есть сын.","exampleTranslit":"U nikh yest' syn.","exampleSource":"They have a son."},
+            {"target":"дочь","translit":"doch'","source":"daughter","example":"Их дочь уже́ студе́нтка.","exampleTranslit":"Ikh doch' uzhe studentka.","exampleSource":"Their daughter is already a student.","note":"Дочь ends in ь but is feminine."},
+            {"target":"ба́бушка","translit":"babushka","source":"grandmother","example":"Моя́ ба́бушка живёт в дере́вне.","exampleTranslit":"Moya babushka zhivyot v derevne.","exampleSource":"My grandmother lives in a village."},
+            {"target":"де́душка","translit":"dedushka","source":"grandfather","example":"Мой де́душка о́чень до́брый.","exampleTranslit":"Moy dedushka ochen' dobryy.","exampleSource":"My grandfather is very kind."}
+          ],
+          "phrases": [
+            {"target":"У меня́ есть брат.","translit":"U menya yest' brat.","source":"I have a brother.","note":"Literally 'By me there is a brother'. This pattern is very common."},
+            {"target":"Э́то моя́ сестра́, А́нна.","translit":"Eto moya sestra, Anna.","source":"This is my sister, Anna."},
+            {"target":"У тебя́ есть соба́ка?","translit":"U tebya yest' sobaka?","source":"Do you have a dog? (informal)","note":"Formal: У вас есть соба́ка?"}
+          ],
+          "grammar": [
+            {"title":"У меня́ есть: the 'have' pattern","summary":"Russian says 'by me there is' instead of 'I have'.","pattern":"У меня́ есть... · У тебя́ есть... · У него́ есть... · У неё есть...","explanation":"Use у + person in the genitive, then есть, then the thing you have. To ask a question, change your intonation: У тебя́ есть брат? Negation uses нет + genitive: У меня́ нет бра́та.","examples":[{"target":"У меня́ есть сестра́.","translit":"U menya yest' sestra.","source":"I have a sister."},{"target":"У него́ есть сын.","translit":"U nego yest' syn.","source":"He has a son."}],"tip":"For 'I have no...', say У меня́ нет + genitive: У меня́ нет вре́мени."},
+            {"title":"Мой or моя́? Possessives agree with the thing owned","summary":"Choose the possessive form that matches the noun after it.","pattern":"мой брат · моя́ сестра́ · мой друг · моя́ ма́ма","explanation":"Мой is used with masculine nouns and моя́ with feminine nouns. The noun decides the form, not the owner. Other pairs: твой / твоя́, наш / на́ша, ваш / ва́ша.","examples":[{"target":"Мой брат — студе́нт.","translit":"Moy brat — student.","source":"My brother is a student."},{"target":"Моя́ сестра́ — врач.","translit":"Moya sestra — vrach.","source":"My sister is a doctor."}],"tip":"Look at the noun after the possessive: брат → мой; сестра́ → моя́."}
+          ],
+          "exercises": [
+            {"id":"a1-l4-e1","type":"multiple-choice","prompt":"Choose the correct sentence: 'This is my sister.'","options":["Э́то мой сестра́.","Э́то моя́ сестра́.","Э́то моё сестра́.","Э́то мои́ сестра́."],"answer":1,"explanation":"Сестра́ is feminine, so use моя́: Э́то моя́ сестра́."},
+            {"id":"a1-l4-e2","type":"fill-blank","prompt":"Complete the sentence.","sentence":"У меня́ ___ два бра́та.","answers":["есть"],"hint":"The word that means 'there is / there are'.","explanation":"Use У меня́ есть + noun for 'I have'. With нет the noun would change: У меня́ нет бра́та."},
+            {"id":"a1-l4-e3","type":"word-order","prompt":"Build a sentence: 'My mother lives in Moscow.'","answer":["Моя́","ма́ма","живёт","в","Москве́."],"distractors":["мой","из"],"explanation":"Моя́ agrees with ма́ма. Живёт is the third-person singular of жить; в Москве́ uses the prepositional case."},
+            {"id":"a1-l4-e4","type":"multiple-choice","passage":"Меня́ зову́т Ле́на. У меня́ есть ма́ма, па́па и брат. Мой брат — студе́нт. На́ша семья́ живёт в Москве́.","prompt":"What do we learn about Lena's brother?","options":["He lives in Moscow.","He is a student.","He is a doctor.","He has a dog."],"answer":1,"explanation":"The text says Мой брат — студе́нт = My brother is a student. Their family lives in Moscow, not the brother specifically."}
+          ]
+        }
+      ]
+    }
+  ]
+}
