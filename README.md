@@ -20,7 +20,7 @@ The name of this repository is **OpenPolyglot**; the app inside keeps its origin
 | Location | [`version-a/`](version-a) | [`version-b/index.html`](version-b/index.html) |
 | Structure | Semantic HTML5, modular CSS3 with custom properties, vanilla ES6+ modules, JSON curriculum + dictionary + skills data | One self-contained HTML file: CSS, JS, SVG icons, curriculum and dictionary data inline |
 | How to run | Any local web server (needed for ES modules, `fetch`, and the service worker) | Double-click the file; zero external dependencies, CDNs, or network requests |
-| Offline | Service worker precaches the whole app shell (53 files, PWA) | Everything is already inside the file |
+| Offline | Service worker precaches the whole app shell (54 files, PWA) | Everything is already inside the file |
 | Speech / audio | Web Speech API (TTS + optional STT) with offline self-check fallback; Web Audio API tones | Same, inline |
 
 ## Run it
@@ -33,7 +33,7 @@ python3 -m http.server 8080
 # open http://localhost:8080
 ```
 
-Any static server works. The service worker installs on `localhost`, `127.0.0.1`, or HTTPS and caches the complete app shell (`slovo-shell-v1.2.0`), so later visits and route changes work offline. Opening `version-a/index.html` directly from the file system is blocked by browser module rules; the app detects this and points you to Version B instead.
+Any static server works. The service worker installs on `localhost`, `127.0.0.1`, or HTTPS and caches the complete app shell (`slovo-shell-v1.2.1`), so later visits and route changes work offline. Opening `version-a/index.html` directly from the file system is blocked by browser module rules; the app detects this and points you to Version B instead.
 
 ### Version B — single file
 
@@ -55,7 +55,7 @@ Push this repository to a **static** Space and [`index.html`](index.html) at the
 ├── version-a/
 │   ├── index.html                # HTML5 shell
 │   ├── manifest.json             # PWA metadata (icons + shortcuts)
-│   ├── sw.js                     # service worker: precache 53 files, offline navigation fallback
+│   ├── sw.js                     # service worker: precache 54 files, offline navigation fallback
 │   ├── css/
 │   │   ├── tokens.css            # colours, typography, spacing, themes as custom properties
 │   │   ├── base.css              # reset, base elements, stress/transliteration visibility
@@ -114,7 +114,8 @@ Push this repository to a **static** Space and [`index.html`](index.html) at the
 │           ├── discrimination.js # Spot the Language + audio contrasts + blind challenge
 │           └── dictionary.js     # searchable, filterable comparative dictionary
 └── version-b/
-    └── index.html                # standalone build (all CSS, JS, icons, data inline; ~1.7 MB)
+    ├── index.html                # standalone build (all CSS, JS, icons, data inline; ~1.7 MB)
+    └── README.md                 # Hugging Face Space card for the single-file build
 ```
 
 ## Features
@@ -257,8 +258,8 @@ The script uses the pinned bundler via `npx --yes esbuild@0.25.10` (the first ru
 
 Earlier builds passed full cloud-browser route and interaction checks, including all 14 Version A routes, reading, writing and keyboard flows, speaking self-check, listening, discrimination, progress backup/restore, offline reload and navigation with the service worker, single-file Version B boot, and horizontal-overflow checks at 390 px.
 
-For this revision (app 1.2.0, dictionary schema 2.0.0), the cloud browser confirmed against both builds:
+For app 1.2.1 (dictionary schema 2.0.0), the cloud browser confirmed against both builds:
 
-- Version A: the dictionary reports `520 of 520 entries`; sampled cards render definitions, grammar forms, six translations, examples and register badges. Search `нужен` resolves `ну́жный` through its short-form definition, search `свидание` returns the entry with the nested phrase `до свида́ния`, and tag/text searches update the count; the clear-filters button restores the full list. Service worker `sw.js` is registered with cache `slovo-shell-v1.2.0` active.
-- Version B: the rebuilt standalone file boots and reports `520 of 520 entries`; sampled cards render definitions, examples, six translations and tags, and search `slang` returns the two slang-tagged entries (`кру́то`, `та́чка`). The sidebar shows app version 1.2.0.
-- Not re-tested in this revision: full-route regression, offline reload/navigation, the 390 px mobile layout, real speech recognition with a microphone, real `file://` double-click of Version B (blocked by cloud-browser policy), and a real missing-voice condition for speech synthesis. The earlier build passed the corresponding checks listed above.
+- Version A: all 15 routes render without uncaught errors. The dictionary reports `520 of 520 entries`; sampled cards render definitions, grammar forms, six translations, examples and register badges. Search `нужен` resolves `ну́жный` through its short-form definition, search `свидание` returns the entry with the nested phrase `до свида́ния`, and tag/text searches update the count; the clear-filters button restores the full list. Simple Mode opens phrase cards and category tabs; the Study/Simple mode toggle switches routes and body state. Service worker `sw.js` is registered with cache `slovo-shell-v1.2.1` active; its precache list has 54 entries and includes `js/views/simple.js`.
+- Version B: the rebuilt standalone file boots and reports `520 of 520 entries`; all 15 routes render without uncaught errors. Sampled cards render definitions, examples, six translations and tags, and search `slang` returns the two slang-tagged entries (`кру́то`, `та́чка`). The sidebar shows app version 1.2.1; only the document and the preview proxy's own beacon load over the network.
+- Not re-tested in this revision: offline reload/navigation after the cache update, the 390 px mobile layout, real speech recognition with a microphone, real `file://` double-click of Version B (blocked by cloud-browser policy), and a real missing-voice condition for speech synthesis. The earlier build passed the corresponding checks listed above.
