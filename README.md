@@ -133,7 +133,7 @@ Push this repository to a **static** Space and [`index.html`](index.html) at the
 
 ### Multi-language comparative dictionary
 
-61 entries across A1–C2 and nine topics. Each entry includes:
+370 entries across A1–C2 and fifteen topics. Each entry includes:
 
 - stressed Russian word, IPA, transliteration, part of speech (and gender where relevant), CEFR level, topic, offline TTS trigger;
 - translations in **English, Ukrainian, Polish, German, French and Spanish**;
@@ -238,7 +238,7 @@ The script uses the pinned bundler via `npx --yes esbuild@0.25.10` (the first ru
 - Speaking: 14 pronunciation items with syllable breakdowns
 - Listening: 12 dictation items, 4 dialogues (18 lines, 8 questions), 12 minimal pairs (24 words)
 - Distinguish: 11 comparison languages in the data file, 20 Spot-the-Language items, 10 audio contrast groups (35 word entries)
-- Dictionary: 61 entries, 6 translation languages each, 171 lookalike/cognate/false-friend records with IPA and notes
+- Dictionary: 370 entries, 6 translation languages each, 524 lookalike/cognate/false-friend records with IPA and notes
 
 ## Credits, third-party code, and license
 
