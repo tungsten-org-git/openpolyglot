@@ -36,7 +36,7 @@ export function renderDictionary(app) {
     <section class="card dict-toolbar" aria-label="Dictionary search and filters">
       <div class="dict-search">
         ${icon('search')}
-        <input type="search" id="dict-query" placeholder="Search: молоко, milk, false friend, IPA, Ukrainian…" aria-label="Search the dictionary" autocomplete="off" spellcheck="false">
+        <input type="search" id="dict-query" placeholder="Search: молоко, milk, depend on, grammar, [slang]…" aria-label="Search the dictionary" autocomplete="off" spellcheck="false">
       </div>
       <div class="dict-filters">
         <label class="dict-filter"><span>Level</span><select class="select select--sm" id="dict-level">${optionList(levelOptions, filters.level)}</select></label>
@@ -75,6 +75,27 @@ export function renderDictionary(app) {
           <span class="dict-trans__lang">${esc(dict.languages[code]?.name || code)}</span>
           <span class="dict-trans__value">${esc(entry.translations?.[code] || '—')}</span>
         </div>`).join('');
+      const definitions = (entry.definitions || []).map((definition) => `<li>${esc(definition)}</li>`).join('');
+      const examples = (entry.examples || []).map((example) => `<div class="dict-example">
+          <p class="dict-example__target">${ru(example.target)}</p>
+          <p class="translit">${esc(example.translit)}</p>
+          <p class="dict-example__source">${esc(example.source)}</p>
+        </div>`).join('');
+      const phrases = (entry.phrases || []).map((phrase) => `<div class="dict-phrase">
+          <div class="dict-phrase__head">
+            <p class="dict-example__target">${ru(phrase.target)}</p>
+            <button class="audio-btn audio-btn--xs" type="button" data-speak="${esc(phrase.target)}" aria-label="Hear ${esc(phrase.target)}">${icon('volume')}</button>
+          </div>
+          <p class="translit">${esc(phrase.translit)}</p>
+          <p class="dict-example__source">${esc(phrase.source)}</p>
+          ${phrase.note ? `<p class="dict-phrase__note">${esc(phrase.note)}</p>` : ''}
+        </div>`).join('');
+      const grammar = [];
+      if (entry.aspect) grammar.push(`<span class="dict-grammar__item"><strong>${esc(entry.aspect)}</strong>${entry.aspectPartner ? ` ↔ ${esc(entry.aspectPartner)}` : ' · no exact aspect pair'}</span>`);
+      if (entry.gender) grammar.push(`<span class="dict-grammar__item">gender: <strong>${esc(entry.gender)}</strong></span>`);
+      if (entry.genitive) grammar.push(`<span class="dict-grammar__item">gen. sg.: <strong>${esc(entry.genitive)}</strong></span>`);
+      if (entry.plural) grammar.push(`<span class="dict-grammar__item">plural: <strong>${esc(entry.plural)}</strong></span>`);
+      const tagBadges = (entry.tags || []).map((tag) => `<span class="badge badge--register">[${esc(tag)}]</span>`).join('');
       const lookalikes = (entry.similar || []).map((item) => {
         const langInfo = dict.languages[item.lang] || { name: item.lang, speechLang: '' };
         const code = langInfo.speechLang || 'ru-RU';
@@ -102,22 +123,21 @@ export function renderDictionary(app) {
               <span class="badge badge--soft">${esc(posLabel)}${entry.gender ? ` · ${esc(entry.gender)}` : ''}</span>
               <span class="level-pill" style="--level-color:${level?.color || 'var(--primary)'}">${esc(level?.cefr || entry.level)}</span>
               <span class="badge">${esc(topicLabel)}</span>
+              ${tagBadges}
             </div>
           </div>
           <button class="btn btn--secondary btn--sm" type="button" data-compare="${esc(entry.id)}">${icon('volume')} Compare sounds</button>
         </header>
-        <p class="dict-card__source">${esc(entry.source)}</p>
+        ${grammar.length ? `<p class="dict-grammar">${grammar.join('')}</p>` : ''}
+        <ol class="dict-definitions">${definitions}</ol>
         <div class="dict-translations">${translations}</div>
-        <div class="dict-example">
-          <p class="dict-example__target">${ru(entry.example.target)}</p>
-          <p class="translit">${esc(entry.example.translit)}</p>
-          <p class="dict-example__source">${esc(entry.example.source)}</p>
-        </div>
+        ${examples}
+        ${phrases ? `<div class="dict-phrases"><h3 class="dict-phrases__title">${icon('book')} Set phrases</h3>${phrases}</div>` : ''}
         ${entry.note ? `<p class="dict-note">${icon('info')} <span>${esc(entry.note)}</span></p>` : ''}
-        <div class="dict-similar">
+        ${lookalikes ? `<div class="dict-similar">
           <h3 class="dict-similar__title">${icon('globe')} Similar sounding words in other languages</h3>
           <div class="dict-similar__list">${lookalikes}</div>
-        </div>
+        </div>` : ''}
       </article>`;
     }).join('');
   }

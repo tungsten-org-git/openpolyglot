@@ -23,7 +23,7 @@ import { renderDiscrimination } from './views/discrimination.js';
 import { renderDictionary } from './views/dictionary.js';
 import { renderSimple } from './views/simple.js';
 
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.2.0';
 const TITLES = {
   dashboard: 'Dashboard',
   learn: 'Learn',

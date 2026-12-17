@@ -5,7 +5,13 @@ import { stripStress } from './utils.js';
 const norm = (value = '') => stripStress(String(value ?? '')).toLowerCase();
 
 function searchText(entry, dict) {
-  const parts = [entry.target, entry.translit, entry.ipa, entry.source, entry.note || ''];
+  const parts = [
+    entry.target, entry.translit, entry.ipa, entry.note || '',
+    entry.gender || '', entry.genitive || '', entry.plural || '', entry.aspect || '', entry.aspectPartner || '',
+    ...(entry.definitions || []), ...(entry.tags || [])
+  ];
+  for (const example of entry.examples || []) parts.push(example.target, example.translit, example.source);
+  for (const phrase of entry.phrases || []) parts.push(phrase.target, phrase.translit, phrase.source, phrase.note || '');
   for (const code of dict.translationOrder || []) parts.push(entry.translations?.[code] || '');
   for (const similar of entry.similar || []) parts.push(similar.word, similar.meaning, similar.note, dict.languages?.[similar.lang]?.name || '');
   return norm(parts.join(' '));

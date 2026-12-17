@@ -11,7 +11,7 @@ short_description: Offline-first Russian course A1–C2 with five skill trainers
 
 # OpenPolyglot — Slovo
 
-**Learn Russian from English, from the first Cyrillic letter (A1) to C2 nuance.** OpenPolyglot is a complete, offline-first course with six CEFR levels, 12 modules, 24 lessons, 308 vocabulary and phrase cards, 96 exercises, a 33-letter interactive alphabet, three visual grammar guides, a 12-question placement check, an SM-2-style spaced-repetition deck, **five skill-pillar trainers**, and a **61-entry multi-language comparative dictionary**.
+**Learn Russian from English, from the first Cyrillic letter (A1) to C2 nuance.** OpenPolyglot is a complete, offline-first course with six CEFR levels, 12 modules, 24 lessons, 308 vocabulary and phrase cards, 96 exercises, a 33-letter interactive alphabet, three visual grammar guides, a 12-question placement check, an SM-2-style spaced-repetition deck, **five skill-pillar trainers**, and a **520-entry multi-language comparative dictionary**.
 
 The name of this repository is **OpenPolyglot**; the app inside keeps its original name **Slovo** (storage key `slovo.state.v1`). The root [`index.html`](index.html) is a small landing page for Hugging Face Spaces; the two full apps live in `version-a/` and `version-b/`.
 
@@ -33,7 +33,7 @@ python3 -m http.server 8080
 # open http://localhost:8080
 ```
 
-Any static server works. The service worker installs on `localhost`, `127.0.0.1`, or HTTPS and caches the complete app shell (`slovo-shell-v1.1.0`), so later visits and route changes work offline. Opening `version-a/index.html` directly from the file system is blocked by browser module rules; the app detects this and points you to Version B instead.
+Any static server works. The service worker installs on `localhost`, `127.0.0.1`, or HTTPS and caches the complete app shell (`slovo-shell-v1.2.0`), so later visits and route changes work offline. Opening `version-a/index.html` directly from the file system is blocked by browser module rules; the app detects this and points you to Version B instead.
 
 ### Version B — single file
 
@@ -72,7 +72,7 @@ Push this repository to a **static** Space and [`index.html`](index.html) at the
 │   │   ├── alphabet.json         # 33 letters + reading rules
 │   │   ├── grammar.json          # gender, cases, verb aspect guides
 │   │   ├── placement.json        # 12 placement questions
-│   │   ├── dictionary.json       # 61 comparative entries, 6 translation languages, lookalikes
+│   │   ├── dictionary.json       # 520 comparative lemmas, 6 translation languages, lookalikes
 │   │   ├── skills.json           # five pillars: passages, keyboard, drills, audio data
 │   │   └── levels/
 │   │       ├── a1.json           # 2 modules × 2 lessons
@@ -114,7 +114,7 @@ Push this repository to a **static** Space and [`index.html`](index.html) at the
 │           ├── discrimination.js # Spot the Language + audio contrasts + blind challenge
 │           └── dictionary.js     # searchable, filterable comparative dictionary
 └── version-b/
-    └── index.html                # standalone build (all CSS, JS, icons, data inline; ~1.2 MB)
+    └── index.html                # standalone build (all CSS, JS, icons, data inline; ~1.7 MB)
 ```
 
 ## Features
@@ -133,14 +133,18 @@ Push this repository to a **static** Space and [`index.html`](index.html) at the
 
 ### Multi-language comparative dictionary
 
-370 entries across A1–C2 and fifteen topics. Each entry includes:
+520 lemmas across A1–C2 and fifteen topics. Each entry includes:
 
-- stressed Russian word, IPA, transliteration, part of speech (and gender where relevant), CEFR level, topic, offline TTS trigger;
+- stressed canonical headword, IPA, transliteration, part of speech, CEFR level, topic, offline TTS trigger;
+- controlled register tags only when marked: `[formal]`, `[colloquial]`, `[slang]`, `[vulgar]`, `[ironic]`, `[literary]`, `[dated]`;
+- grammar at a glance: gender and genitive/plural forms for nouns, aspect and aspect partner for verbs, and masculine nominative singular for adjectives;
+- **1–4 distinct senses** ranked by frequency, with no placeholders or filler;
+- **1–2 natural examples** with stress marks, transliteration and English translation showing required prepositions and cases;
 - translations in **English, Ukrainian, Polish, German, French and Spanish**;
-- an example sentence with transliteration and translation, plus an optional note;
-- a **“Similar Sounding Words in Other Languages”** list with language badge, word, IPA, meaning, explanation, its own TTS button (`ru-RU`, `uk-UA`, `pl-PL`, `de-DE`, `fr-FR`, `es-ES`, `en-US`) and a **Compare sounds** button that plays the Russian word followed by every lookalike in sequence.
+- fixed formulae and idioms nested in `phrases[]` under their primary noun or verb, each with its own TTS button;
+- a **“Similar Sounding Words in Other Languages”** list with language badge, word, IPA, meaning, explanation, its own TTS button (`ru-RU`, `uk-UA`, `pl-PL`, `de-DE`, `fr-FR`, `es-ES`, `en-US`) and a **Compare sounds** button that plays the Russian word followed by every lookalike in sequence (shown only when lookalikes exist).
 
-Search covers target words, transliteration, IPA, English glosses, translations and lookalike text. Filters: CEFR level, part of speech, topic and “has lookalike in” language.
+Search covers headwords, transliteration, IPA, definitions, examples, nested phrases, grammar forms, tags, translations and lookalike text. Filters: CEFR level, part of speech, topic and “has lookalike in” language.
 
 ### Offline-first and graceful degradation
 
@@ -194,7 +198,8 @@ Nothing in `js/core/` or `js/main.js` mentions Russian letters, words, or gramma
 
 ### Add dictionary entries, lookalikes, or languages
 
-- Entry schema (`version-a/data/dictionary.json` → `_howToExtend`): `id`, `target`, `translit`, `ipa`, `pos`, `gender` (optional), `level`, `topic`, `source`, `translations` (all codes in `translationOrder`), `similar[]` (`lang`, `word`, `ipa`, `meaning`, `note`), `example { target, translit, source }`, `note`.
+- Entry schema (`version-a/data/dictionary.json` → `_howToExtend`): `id`, `target` (canonical stressed lemma), `translit`, `ipa`, `pos`, `level`, `topic`, `definitions[]` (1–4 senses ranked by frequency), `examples[]` (1–2 objects with `target`, `translit`, `source`), `translations` (all codes in `translationOrder`), `similar[]` (`lang`, `word`, `ipa`, `meaning`, `note`), optional `tags[]`, `note`, and `phrases[]` (`target`, `translit`, `source`, optional `note`).
+- Nouns add `gender` (`m.`, `f.`, `n.`, `pl.`, `m. indecl.`, `n. indecl.`, or `common`), `genitive` (gen. sg.) and `plural` (`nom.pl, gen.pl`) when the plural is irregular or the genitive is tricky or stress-shifting; pluralia tantum use `gender: "pl."` with the full pair in `plural`. Verbs add `aspect` (`impf.` or `pf.`) and `aspectPartner` (stressed partner or `null`). Adjectives are listed in the masculine nominative singular; the lexicalized short-form modal `до́лжен` carries a note, and the entry `ну́жный` documents its short predicative forms (ну́жен, нужна́, ну́жно, нужны́). Use the controlled tags `formal`, `colloquial`, `slang`, `vulgar`, `ironic`, `literary`, `dated` only for marked entries.
 - Add a language: add `{ name, nativeName, speechLang }` to `dictionary.languages`, append its code to `translationOrder`, then add the translation to every entry's `translations`. The dictionary UI creates the column automatically. Add the language to `skills.discrimination.languages` too if you want it in the text/audio discrimination pools.
 - Add a similar-sounding word: append `{ lang, word, ipa, meaning, note }` to the entry's `similar` array; badge, IPA, meaning, note and side-by-side audio appear automatically.
 
@@ -222,7 +227,7 @@ Nothing in `js/core/` or `js/main.js` mentions Russian letters, words, or gramma
 node scripts/build-single.mjs
 ```
 
-The script uses the pinned bundler via `npx --yes esbuild@0.25.10` (the first run fetches it; later runs reuse the cache). It bundles `version-a/js/main.js`, inlines all six stylesheets, embeds the normalized `{ meta, levels, modules, alphabet, grammar, placement, dictionary, skills }` object, replaces the manifest and icon links with a data-URI favicon, and sets `window.__SLOVO_SINGLE_FILE__ = true` so data loading returns the embedded object and service-worker registration is skipped. Output is written to `version-b/index.html` (about 1.2 MB).
+The script uses the pinned bundler via `npx --yes esbuild@0.25.10` (the first run fetches it; later runs reuse the cache). It bundles `version-a/js/main.js`, inlines all six stylesheets, embeds the normalized `{ meta, levels, modules, alphabet, grammar, placement, dictionary, skills }` object, replaces the manifest and icon links with a data-URI favicon, and sets `window.__SLOVO_SINGLE_FILE__ = true` so data loading returns the embedded object and service-worker registration is skipped. Output is written to `version-b/index.html` (about 1.7 MB).
 
 ## Content counts
 
@@ -238,7 +243,7 @@ The script uses the pinned bundler via `npx --yes esbuild@0.25.10` (the first ru
 - Speaking: 14 pronunciation items with syllable breakdowns
 - Listening: 12 dictation items, 4 dialogues (18 lines, 8 questions), 12 minimal pairs (24 words)
 - Distinguish: 11 comparison languages in the data file, 20 Spot-the-Language items, 10 audio contrast groups (35 word entries)
-- Dictionary: 370 entries, 6 translation languages each, 524 lookalike/cognate/false-friend records with IPA and notes
+- Dictionary: 520 lemmas, 6 translation languages each, 562 lookalike/cognate/false-friend records with IPA and notes; tags used: formal 3, literary 7, dated 5, colloquial 5, slang 2
 
 ## Credits, third-party code, and license
 
@@ -250,8 +255,10 @@ The script uses the pinned bundler via `npx --yes esbuild@0.25.10` (the first ru
 
 ## Verification notes
 
-Tested in the cloud browser against both builds:
+Earlier builds passed full cloud-browser route and interaction checks, including all 14 Version A routes, reading, writing and keyboard flows, speaking self-check, listening, discrimination, progress backup/restore, offline reload and navigation with the service worker, single-file Version B boot, and horizontal-overflow checks at 390 px.
 
-- Version A: all 14 routes render without runtime errors; reading glossary and question flow; virtual keyboard via physical key presses; sentence building; speaking self-check; dictation via physical keys; dialogue comprehension and minimal pairs; Spot-the-Language and blind audio challenge; dictionary search, filters, compare-sounds, clear filters; progress mastery rows; backup export/reset/import round-trip preserving XP and five pillars; settings rate clamps to 0.5–1.0; offline banner and Speaking fallback shown when `navigator.onLine` is false; service worker `slovo-shell-v1.1.0` active and an offline reload plus offline navigation to the dictionary succeeded; no horizontal overflow on the eight main/new routes at 390 px.
-- Version B: standalone single file boots with only the document request (apart from the preview proxy's own Cloudflare beacon), renders all new routes, and passes reading, dictionary search, keyboard typing, minimal-pair, discrimination and self-check interactions with persistence across reload.
-- Not verified here: real speech recognition with a microphone (no microphone in the cloud browser), real `file://` double-click of Version B (blocked by the cloud browser policy; verified over HTTP only), and a real missing-voice condition for speech synthesis. The fallback messaging for these paths is implemented and covered by code review.
+For this revision (app 1.2.0, dictionary schema 2.0.0), the cloud browser confirmed against both builds:
+
+- Version A: the dictionary reports `520 of 520 entries`; sampled cards render definitions, grammar forms, six translations, examples and register badges. Search `нужен` resolves `ну́жный` through its short-form definition, search `свидание` returns the entry with the nested phrase `до свида́ния`, and tag/text searches update the count; the clear-filters button restores the full list. Service worker `sw.js` is registered with cache `slovo-shell-v1.2.0` active.
+- Version B: the rebuilt standalone file boots and reports `520 of 520 entries`; sampled cards render definitions, examples, six translations and tags, and search `slang` returns the two slang-tagged entries (`кру́то`, `та́чка`). The sidebar shows app version 1.2.0.
+- Not re-tested in this revision: full-route regression, offline reload/navigation, the 390 px mobile layout, real speech recognition with a microphone, real `file://` double-click of Version B (blocked by cloud-browser policy), and a real missing-voice condition for speech synthesis. The earlier build passed the corresponding checks listed above.

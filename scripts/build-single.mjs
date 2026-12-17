@@ -63,8 +63,11 @@ const dataLiteral = `{
   "placement": ${indent(JSON.stringify(data.placement, null, 2), 2)},
 
   /* Comparative dictionary. HOW TO ADD AN ENTRY: append an object to "entries" with
-     id, target (with stress mark), translit, ipa, pos, level, topic, source,
-     translations (keyed by translationOrder) and similar[] (lang, word, ipa, meaning, note).
+     id, target (canonical stressed lemma), translit, ipa, pos, level, topic, definitions[]
+     (1-4 senses), examples[] (target, translit, source), translations (keyed by
+     translationOrder), similar[] (lang, word, ipa, meaning, note), plus gender/genitive/plural
+     for nouns, aspect/aspectPartner for verbs, and optional tags. Fixed multi-word formulae
+     go in phrases[] under their primary headword. See dictionary.json _howToExtend.
      HOW TO ADD A LANGUAGE: add it to "languages" with a BCP-47 speechLang and to "translationOrder". */
   "dictionary": ${indent(JSON.stringify(data.dictionary, null, 2), 2)},
 
