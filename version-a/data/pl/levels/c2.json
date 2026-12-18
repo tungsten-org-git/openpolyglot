@@ -1,0 +1,245 @@
+{
+  "levelId": "c2",
+  "modules": [
+    {
+      "id": "c2-m1",
+      "levelId": "c2",
+      "title": "Nuance & Rhetoric",
+      "subtitle": "Read between the lines and speak with precision",
+      "description": "Handle irony, idiom, and formal rhetoric at the highest level.",
+      "icon": "feather",
+      "lessons": [
+        {
+          "id": "c2-l1",
+          "title": "Irony & idiom",
+          "nativeTitle": "Ironia i idiomy",
+          "subtitle": "Recognise irony, idiom, and implied meaning.",
+          "minutes": 16,
+          "objective": "Recognise irony and idiomatic meaning and use them with care.",
+          "vocab": [
+            { "target": "ironia", "source": "irony", "example": "W jego głosie słychać ironię.", "exampleSource": "You can hear irony in his voice." },
+            { "target": "żart", "source": "joke", "example": "To był tylko żart.", "exampleSource": "It was only a joke." },
+            { "target": "aluzja", "source": "allusion", "example": "Tekst zawiera aluzję do klasyki.", "exampleSource": "The text contains an allusion to the classics." },
+            { "target": "przenośnia", "source": "metaphor", "example": "To piękna przenośnia.", "exampleSource": "That is a beautiful metaphor." },
+            { "target": "dosłownie", "source": "literally", "example": "Nie bierz tego dosłownie.", "exampleSource": "Do not take it literally." },
+            { "target": "przenośnie", "source": "figuratively", "example": "Mówię przenośnie.", "exampleSource": "I am speaking figuratively." },
+            { "target": "podtekst", "source": "subtext", "example": "W tym zdaniu jest ukryty podtekst.", "exampleSource": "There is a hidden subtext in this sentence." },
+            { "target": "dwuznaczny", "source": "ambiguous; double-edged", "example": "Jego odpowiedź była dwuznaczna.", "exampleSource": "His answer was ambiguous." },
+            { "target": "sarkazm", "source": "sarcasm", "example": "Sarkazm bywa bronią.", "exampleSource": "Sarcasm can be a weapon." },
+            { "target": "niedopowiedzenie", "source": "understatement, leaving things unsaid", "example": "W jego słowach było niedopowiedzenie.", "exampleSource": "There was an understatement in his words." }
+          ],
+          "phrases": [
+            { "target": "Nie bierz tego dosłownie.", "source": "Don't take it literally." },
+            { "target": "Mówię przenośnie.", "source": "I am speaking figuratively." },
+            { "target": "W tym zdaniu jest ukryty podtekst.", "source": "There is a hidden subtext in this sentence." }
+          ],
+          "grammar": [
+            {
+              "title": "Idioms: meaning is not built from parts",
+              "summary": "Learn idioms as whole units; literal translation fails.",
+              "pattern": "mieć muchy w nosie · robić z igły widły · bułka z masłem",
+              "explanation": "Polish idioms often use concrete images: mieć muchy w nosie (to be grumpy, literally 'to have flies in one's nose'), robić z igły widły (to make a mountain out of a molehill), bułka z masłem (a piece of cake).",
+              "examples": [
+                { "target": "Ten egzamin to bułka z masłem.", "source": "This exam is a piece of cake." },
+                { "target": "Nie rób z igły wideł.", "source": "Don't make a mountain out of a molehill." }
+              ],
+              "tip": "Use idioms sparingly in formal writing; they shine in conversation and journalism."
+            },
+            {
+              "title": "Irony and hedging: niby, rzekomo, jakoby",
+              "summary": "Signal distance from a claim with particles and reportative words.",
+              "pattern": "niby + noun/adjective · rzekomo + clause · jakoby + clause",
+              "explanation": "niby (supposedly, kind of) often carries irony: To niby nowoczesne rozwiązanie. rzekomo and jakoby (allegedly) report a claim without endorsing it: Rzekomo projekt jest gotowy.",
+              "examples": [
+                { "target": "To niby nowoczesne rozwiązanie, a działa jak w XIX wieku.", "source": "It is supposedly a modern solution, yet it works like in the 19th century." },
+                { "target": "Rzekomo podpisano umowę.", "source": "An agreement was allegedly signed." }
+              ],
+              "tip": "rzekomo and jakoby are journalistic; in speech, podobno is more common."
+            }
+          ],
+          "exercises": [
+            { "id": "c2-l1-e1", "type": "multiple-choice", "prompt": "A friend says: Ten egzamin to bułka z masłem. What does she mean?", "options": ["The exam is very difficult.", "The exam is very easy.", "The exam is about food.", "The exam was cancelled."], "answer": 1, "explanation": "bułka z masłem (literally 'a roll with butter') means 'a piece of cake'." },
+            { "id": "c2-l1-e2", "type": "fill-blank", "prompt": "Complete the warning: 'Don't take it literally.'", "sentence": "Nie bierz tego ___.", "answers": ["dosłownie"], "hint": "The adverb meaning 'literally'.", "explanation": "dosłownie = literally; przenośnie = figuratively." },
+            { "id": "c2-l1-e3", "type": "word-order", "prompt": "Build a sentence: 'There is a hidden subtext in this sentence.'", "answer": ["W", "tym", "zdaniu", "jest", "ukryty", "podtekst."], "distractors": ["przenośnia", "dosłownie"], "explanation": "w tym zdaniu = in this sentence; ukryty podtekst = hidden subtext." },
+            { "id": "c2-l1-e4", "type": "multiple-choice", "passage": "Redaktor napisał: „Nowa aplikacja rzekomo rozwiązuje wszystkie problemy edukacji”. Słowo rzekomo sygnalizuje, że autor nie potwierdza tej opinii, lecz jedynie ją przytacza. Czytelnik powinien więc zachować dystans wobec obietnic producenta.", "prompt": "What does the word rzekomo signal in the sentence?", "options": ["That the author fully confirms the claim", "That the author reports the claim without endorsing it", "That the app is definitely broken", "That the sentence is a metaphor"], "answer": 1, "explanation": "rzekomo means 'allegedly': the author reports the claim without confirming it." }
+          ]
+        },
+        {
+          "id": "c2-l2",
+          "title": "Rhetoric & persuasion",
+          "nativeTitle": "Retoryka i perswazja",
+          "subtitle": "Analyse how texts persuade.",
+          "minutes": 16,
+          "objective": "Identify rhetorical devices and evaluate persuasive language.",
+          "vocab": [
+            { "target": "retoryka", "source": "rhetoric", "example": "Retoryka polityczna bywa skuteczna.", "exampleSource": "Political rhetoric can be effective." },
+            { "target": "perswazja", "source": "persuasion", "example": "Reklama używa perswazji.", "exampleSource": "Advertising uses persuasion." },
+            { "target": "metafora", "source": "metaphor", "example": "Metafora buduje obraz w umyśle.", "exampleSource": "A metaphor builds an image in the mind." },
+            { "target": "hiperbola", "source": "hyperbole", "example": "To oczywista hiperbola.", "exampleSource": "That is an obvious hyperbole." },
+            { "target": "pytanie retoryczne", "source": "rhetorical question", "example": "Pytanie retoryczne nie wymaga odpowiedzi.", "exampleSource": "A rhetorical question does not require an answer." },
+            { "target": "powtórzenie", "source": "repetition", "example": "Powtórzenie wzmacnia przekaz.", "exampleSource": "Repetition strengthens the message." },
+            { "target": "kontrast", "source": "contrast", "example": "Autor buduje kontrast między przeszłością a teraźniejszością.", "exampleSource": "The author builds a contrast between the past and the present." },
+            { "target": "przesada", "source": "exaggeration", "example": "To czysta przesada.", "exampleSource": "That is pure exaggeration." },
+            { "target": "odbiorca", "source": "recipient, audience", "example": "Autor zwraca się do odbiorcy.", "exampleSource": "The author addresses the audience." },
+            { "target": "przekonać", "source": "to convince (perfective)", "example": "Trudno przekonać sceptyków.", "exampleSource": "It is hard to convince sceptics." }
+          ],
+          "phrases": [
+            { "target": "Autor buduje kontrast między przeszłością a teraźniejszością.", "source": "The author builds a contrast between the past and the present." },
+            { "target": "To pytanie retoryczne, nie prośba o odpowiedź.", "source": "It is a rhetorical question, not a request for an answer." },
+            { "target": "Powtórzenie wzmacnia przekaz.", "source": "Repetition strengthens the message." }
+          ],
+          "grammar": [
+            {
+              "title": "Rhetorical questions and exclamations",
+              "summary": "Questions and exclamations can state a point, not ask for information.",
+              "pattern": "Czyż można temu zaprzeczyć? · Ileż to razy…! · Któż by pomyślał?",
+              "explanation": "Particles czyż, któż, ileż add rhetorical force. A rhetorical question expects agreement: Czyż można temu zaprzeczyć? (Who could deny it?). Exclamations with jak, ile, jaki emphasise a quality.",
+              "examples": [
+                { "target": "Czyż można temu zaprzeczyć?", "source": "Who could deny it?" },
+                { "target": "Jakże inaczej można to wyjaśnić?", "source": "How else could one explain it?" }
+              ],
+              "tip": "Use these in speeches and essays, not in neutral reports."
+            },
+            {
+              "title": "Evaluative language: rzeczownik + ocena",
+              "summary": "Choose words that carry a judgement.",
+              "pattern": "rzekoma reforma · prawdziwa zmiana · jedynie pozorna poprawa",
+              "explanation": "Adjectives like rzekomy (alleged), pozorny (apparent), prawdziwy (real), and particles like jedynie (merely), wręcz (downright) carry evaluation. They show the author's stance without an explicit 'I think'.",
+              "examples": [
+                { "target": "To jedynie pozorna poprawa.", "source": "This is merely an apparent improvement." },
+                { "target": "To wręcz rewolucja.", "source": "This is downright a revolution." }
+              ],
+              "tip": "When analysing a text, name the evaluative words and explain their effect."
+            }
+          ],
+          "exercises": [
+            { "id": "c2-l2-e1", "type": "multiple-choice", "prompt": "Which sentence is a rhetorical question?", "options": ["Czy masz czas?", "Czyż można temu zaprzeczyć?", "Która jest godzina?", "Gdzie jest dworzec?"], "answer": 1, "explanation": "Czyż można temu zaprzeczyć? expects agreement and needs no answer." },
+            { "id": "c2-l2-e2", "type": "fill-blank", "prompt": "Complete the sentence: 'Repetition strengthens the message.'", "sentence": "Powtórzenie ___ przekaz.", "answers": ["wzmacnia"], "hint": "3rd person singular of wzmacniać.", "explanation": "wzmacniać = to strengthen: Powtórzenie wzmacnia przekaz." },
+            { "id": "c2-l2-e3", "type": "word-order", "prompt": "Build a sentence: 'The author builds a contrast between the past and the present.'", "answer": ["Autor", "buduje", "kontrast", "między", "przeszłością", "a", "teraźniejszością."], "distractors": ["przeszłość", "teraźniejszość"], "explanation": "między + instrumental: między przeszłością a teraźniejszością." },
+            { "id": "c2-l2-e4", "type": "multiple-choice", "passage": "„Czyż nie słyszeliśmy już tych obietnic? Nowy rząd obiecuje prawdziwą zmianę, ale po roku widzimy jedynie pozorną poprawę. Ileż to razy mówiono nam, że reforma wymaga czasu?”", "prompt": "What is the author's attitude towards the government's promises?", "options": ["Enthusiastic support", "Neutral reporting", "Sceptical and ironic", "Indifferent"], "answer": 2, "explanation": "The rhetorical questions, jedynie pozorną poprawę and Ileż to razy show scepticism and irony." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2-m2",
+      "levelId": "c2",
+      "title": "Mastery",
+      "subtitle": "Academic prose and literary reading",
+      "description": "Write academic Polish and read literature with attention to style.",
+      "icon": "book",
+      "lessons": [
+        {
+          "id": "c2-l3",
+          "title": "Academic Polish",
+          "nativeTitle": "Polszczyzna akademicka",
+          "subtitle": "Write and speak in an academic register.",
+          "minutes": 16,
+          "objective": "Use academic register, nominalisation, and hedging in a paper or presentation.",
+          "vocab": [
+            { "target": "badanie", "source": "study, research", "example": "Badanie potwierdza hipotezę.", "exampleSource": "The study confirms the hypothesis." },
+            { "target": "hipoteza", "source": "hypothesis", "example": "Hipoteza wymaga weryfikacji.", "exampleSource": "The hypothesis requires verification." },
+            { "target": "wniosek", "source": "conclusion", "example": "Z badania płynie jeden wniosek.", "exampleSource": "One conclusion follows from the study." },
+            { "target": "źródło", "source": "source", "example": "Autor powołuje się na źródła.", "exampleSource": "The author refers to sources." },
+            { "target": "przypuszczenie", "source": "assumption, supposition", "example": "To tylko przypuszczenie.", "exampleSource": "That is only an assumption." },
+            { "target": "udowodnić", "source": "to prove (perfective)", "example": "Trudno udowodnić tę tezę.", "exampleSource": "It is hard to prove this claim." },
+            { "target": "powoływać się", "source": "to refer to, cite (na + accusative)", "example": "Autor powołuje się na wcześniejsze badania.", "exampleSource": "The author refers to earlier studies." },
+            { "target": "zauważyć", "source": "to notice (perfective)", "example": "Warto zauważyć pewną prawidłowość.", "exampleSource": "It is worth noticing a certain regularity." },
+            { "target": "przeprowadzić", "source": "to carry out (perfective)", "example": "Przeprowadzono szczegółową analizę.", "exampleSource": "A detailed analysis was carried out." },
+            { "target": "wynikać", "source": "to follow, result (z + genitive)", "example": "Z danych wynika, że…", "exampleSource": "It follows from the data that…" }
+          ],
+          "phrases": [
+            { "target": "Z przeprowadzonych badań wynika, że…", "source": "From the research carried out it follows that…" },
+            { "target": "Autor powołuje się na wcześniejsze badania.", "source": "The author refers to earlier studies." },
+            { "target": "Warto zauważyć, że wyniki są niejednoznaczne.", "source": "It is worth noting that the results are ambiguous." }
+          ],
+          "grammar": [
+            {
+              "title": "Nominalisation: verbs become nouns",
+              "summary": "Academic style turns actions into nouns.",
+              "pattern": "przeprowadzić → przeprowadzenie · zbadać → zbadanie · udowodnić → udowodnienie",
+              "explanation": "Academic Polish prefers noun phrases: Przeprowadzenie badania zajęło rok (Carrying out the study took a year) instead of Przeprowadzili badanie. Nominalisation makes the text dense and impersonal.",
+              "examples": [
+                { "target": "Przeprowadzenie analizy wymagało wielu danych.", "source": "Carrying out the analysis required a lot of data." },
+                { "target": "Zbadanie problemu zajęło kilka miesięcy.", "source": "Investigating the problem took several months." }
+              ],
+              "tip": "Do not overuse it: one nominalisation per sentence is usually enough."
+            },
+            {
+              "title": "Hedging: wydaje się, można przypuszczać, prawdopodobnie",
+              "summary": "Soften claims to match the evidence.",
+              "pattern": "Wydaje się, że… · Można przypuszczać, że… · Prawdopodobnie…",
+              "explanation": "Academic writing avoids absolute claims. Use wydaje się, że (it seems that), można przypuszczać (one may suppose), prawdopodobnie (probably), and zwykle (usually) to hedge.",
+              "examples": [
+                { "target": "Wydaje się, że wyniki potwierdzają hipotezę.", "source": "It seems that the results confirm the hypothesis." },
+                { "target": "Można przypuszczać, że zjawisko ma szerszy zasięg.", "source": "One may suppose that the phenomenon is more widespread." }
+              ],
+              "tip": "Hedging is not weakness: it shows that you know the limits of your evidence."
+            }
+          ],
+          "exercises": [
+            { "id": "c2-l3-e1", "type": "multiple-choice", "prompt": "Which sentence is the most academic in register?", "options": ["Zrobiliśmy badanie i wyszło, że mamy rację.", "Przeprowadzone badanie potwierdza hipotezę.", "No i się okazało, że to prawda.", "Myślę, że to działa."], "answer": 1, "explanation": "Przeprowadzone badanie potwierdza hipotezę uses a participle and formal vocabulary." },
+            { "id": "c2-l3-e2", "type": "fill-blank", "prompt": "Complete the phrase: 'It follows from the data that…'", "sentence": "Z danych ___, że…", "answers": ["wynika"], "hint": "3rd person singular of wynikać.", "explanation": "Z danych wynika, że… is a standard academic formula." },
+            { "id": "c2-l3-e3", "type": "word-order", "prompt": "Build a sentence: 'The author refers to earlier studies.'", "answer": ["Autor", "powołuje", "się", "na", "wcześniejsze", "badania."], "distractors": ["przeprowadza", "hipotezę"], "explanation": "powoływać się na + accusative: na wcześniejsze badania." },
+            { "id": "c2-l3-e4", "type": "multiple-choice", "passage": "W artykule autor powołuje się na trzy wcześniejsze badania. Z przeprowadzonej analizy wynika, że zjawisko ma charakter lokalny, choć autor zaznacza, że wyniki mogą nie być reprezentatywne dla całego kraju. Wniosek jest więc ostrożny: potrzebne są dalsze badania.", "prompt": "Why is the conclusion cautious?", "options": ["Because the author did not cite any sources", "Because the results may not be representative for the whole country", "Because the phenomenon does not exist", "Because the study was never conducted"], "answer": 1, "explanation": "The author notes that wyniki mogą nie być reprezentatywne dla całego kraju." }
+          ]
+        },
+        {
+          "id": "c2-l4",
+          "title": "Reading literature",
+          "nativeTitle": "Lektura literatury",
+          "subtitle": "Read a literary text closely and discuss its style.",
+          "minutes": 16,
+          "objective": "Analyse a short literary passage and talk about narration, style, and interpretation.",
+          "vocab": [
+            { "target": "narracja", "source": "narration", "example": "Narracja jest pierwszoosobowa.", "exampleSource": "The narration is first-person." },
+            { "target": "narrator", "source": "narrator", "example": "Narrator nie jest wszechwiedzący.", "exampleSource": "The narrator is not omniscient." },
+            { "target": "metafora", "source": "metaphor", "example": "Metafora światła powraca w wierszu.", "exampleSource": "The metaphor of light returns in the poem." },
+            { "target": "nastrój", "source": "mood", "example": "Nastrój wiersza jest melancholijny.", "exampleSource": "The mood of the poem is melancholic." },
+            { "target": "wers", "source": "line (of verse)", "example": "Pierwszy wers jest kluczowy.", "exampleSource": "The first line is key." },
+            { "target": "interpretacja", "source": "interpretation", "example": "Każda interpretacja jest możliwa.", "exampleSource": "Every interpretation is possible." },
+            { "target": "symbol", "source": "symbol", "example": "Rzeka jest symbolem przemijania.", "exampleSource": "The river is a symbol of passing time." },
+            { "target": "przemijanie", "source": "passing, transience", "example": "Wiersz mówi o przemijaniu.", "exampleSource": "The poem speaks about transience." },
+            { "target": "wzruszyć", "source": "to move emotionally (perfective)", "example": "Ten fragment mnie wzruszył.", "exampleSource": "This passage moved me." },
+            { "target": "odczytać", "source": "to read, interpret (perfective)", "example": "Można odczytać ten wiersz na dwa sposoby.", "exampleSource": "This poem can be read in two ways." }
+          ],
+          "phrases": [
+            { "target": "Można odczytać ten wiersz na dwa sposoby.", "source": "This poem can be read in two ways." },
+            { "target": "Nastrój tekstu jest melancholijny.", "source": "The mood of the text is melancholic." },
+            { "target": "Rzeka jest symbolem przemijania.", "source": "The river is a symbol of passing time." }
+          ],
+          "grammar": [
+            {
+              "title": "Literary past: imperfective for scene, perfective for event",
+              "summary": "Set the scene with imperfective verbs and move the plot with perfective verbs.",
+              "pattern": "Słońce zachodziło… Nagle ktoś wszedł.",
+              "explanation": "In narrative, imperfective past verbs describe background and ongoing states (świeciło słońce, padał deszcz), while perfective verbs push the story forward (wszedł, usiadł, powiedział).",
+              "examples": [
+                { "target": "Padał deszcz, gdy wróciła do domu.", "source": "It was raining when she came back home." },
+                { "target": "Nagle drzwi się otworzyły.", "source": "Suddenly the door opened." }
+              ],
+              "tip": "Mix the two aspects deliberately: background in the imperfective, events in the perfective."
+            },
+            {
+              "title": "Interpreting a text: można odczytać jako…",
+              "summary": "Offer interpretations without claiming certainty.",
+              "pattern": "Można odczytać X jako Y. · X można interpretować jako… · Wydaje się, że…",
+              "explanation": "To interpret, use można odczytać / interpretować jako + accusative: Rzekę można odczytać jako symbol przemijania. Add hedging (wydaje się, być może) to leave room for other readings.",
+              "examples": [
+                { "target": "Rzekę można odczytać jako symbol przemijania.", "source": "The river can be read as a symbol of passing time." },
+                { "target": "Być może autor mówi o samotności.", "source": "Perhaps the author is speaking about loneliness." }
+              ],
+              "tip": "Support each interpretation with a detail from the text: w wersie trzecim…, w opisie…"
+            }
+          ],
+          "exercises": [
+            { "id": "c2-l4-e1", "type": "multiple-choice", "prompt": "Which sentence sets a background scene in a story?", "options": ["Nagle ktoś wszedł.", "Padał deszcz.", "Zamknął książkę.", "Powiedziała: „Do widzenia”."], "answer": 1, "explanation": "Padał deszcz is an imperfective past form describing background." },
+            { "id": "c2-l4-e2", "type": "fill-blank", "prompt": "Complete the interpretation: 'The river can be read as a symbol of passing time.'", "sentence": "Rzekę można odczytać ___ symbol przemijania.", "answers": ["jako"], "hint": "The word meaning 'as'.", "explanation": "odczytać jako + accusative: jako symbol przemijania." },
+            { "id": "c2-l4-e3", "type": "word-order", "prompt": "Build a sentence: 'The mood of the text is melancholic.'", "answer": ["Nastrój", "tekstu", "jest", "melancholijny."], "distractors": ["nastroje", "wiersz"], "explanation": "nastrój tekstu = the mood of the text; jest melancholijny agrees with nastrój." },
+            { "id": "c2-l4-e4", "type": "multiple-choice", "passage": "Padał deszcz, gdy wróciła do pustego domu. Na stole leżał list. Nie otworzyła go od razu. Patrzyła przez okno na rzekę, która płynęła spokojnie, jakby nic się nie stało.", "prompt": "Which interpretation is best supported by the passage?", "options": ["The woman is happy to be home.", "The river symbolises calm continuity while her life has changed.", "The letter contains good news.", "The woman has never seen the river before."], "answer": 1, "explanation": "The river flows calmly 'as if nothing had happened', contrasting with the empty house and the unopened letter." }
+          ]
+        }
+      ]
+    }
+  ]
+}

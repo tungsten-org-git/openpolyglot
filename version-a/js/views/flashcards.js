@@ -185,7 +185,7 @@ function summaryMarkup(app) {
     <div class="session-summary card">
       <div class="session-summary__icon">${icon('trophy', 'icon icon--xl')}</div>
       <p class="eyebrow">Session complete</p>
-      <h1>Хоро́шая рабо́та! <span class="session-summary__en">Good work!</span></h1>
+      <h1>${esc(app.data.meta.workPraise || 'Хоро́шая рабо́та!')} <span class="session-summary__en">Good work!</span></h1>
       <p class="lead">You reviewed ${total} ${total === 1 ? 'card' : 'cards'} and earned ${session.xpEarned} XP. ${remembered} ${remembered === 1 ? 'card felt' : 'cards felt'} solid; the rest will return sooner.</p>
       <div class="summary-grid">
         ${['again', 'hard', 'good', 'easy'].map((rating) => `<div class="summary-tile summary-tile--${rating}"><strong>${session.stats[rating]}</strong><span>${RATING_LABELS[rating]}</span></div>`).join('')}

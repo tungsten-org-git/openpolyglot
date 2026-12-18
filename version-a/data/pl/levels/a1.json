@@ -1,0 +1,243 @@
+{
+  "levelId": "a1",
+  "modules": [
+    {
+      "id": "a1-m1",
+      "levelId": "a1",
+      "title": "First Contact",
+      "subtitle": "Greet, introduce, and say where you are from",
+      "description": "Your first real conversations: hello, your name, your country, and your city.",
+      "icon": "hand",
+      "lessons": [
+        {
+          "id": "a1-l1",
+          "title": "Hello & goodbye",
+          "nativeTitle": "Dzień dobry!",
+          "subtitle": "Greet people, say your name, and be polite.",
+          "minutes": 10,
+          "objective": "Greet someone formally or informally, introduce yourself, and use three polite words.",
+          "vocab": [
+            { "target": "dzień dobry", "source": "hello; good morning (formal)", "example": "Dzień dobry! Nazywam się Anna.", "exampleSource": "Good morning! My name is Anna.", "note": "Use with strangers, older people, or more than one person." },
+            { "target": "cześć", "source": "hi (informal)", "example": "Cześć! Jak się masz?", "exampleSource": "Hi! How are you?", "note": "Use with friends, classmates, and people your age." },
+            { "target": "do widzenia", "source": "goodbye", "example": "Do widzenia! Do jutra!", "exampleSource": "Goodbye! See you tomorrow!", "note": "Literally 'until seeing'." },
+            { "target": "proszę", "source": "please; here you are; you're welcome", "example": "Proszę bardzo! — Dziękuję!", "exampleSource": "Here you are! — Thank you!", "note": "One word covers 'please', 'here you are' and 'you're welcome'." },
+            { "target": "dziękuję", "source": "thank you", "example": "Dziękuję bardzo!", "exampleSource": "Thank you very much!" },
+            { "target": "przepraszam", "source": "excuse me; I'm sorry", "example": "Przepraszam, czy pani Anna?", "exampleSource": "Excuse me, are you Anna?" },
+            { "target": "tak", "source": "yes", "example": "Tak, jestem studentką.", "exampleSource": "Yes, I am a student." },
+            { "target": "nie", "source": "no", "example": "Nie, dziękuję.", "exampleSource": "No, thank you." }
+          ],
+          "phrases": [
+            { "target": "Nazywam się Anna.", "source": "My name is Anna.", "note": "Literally 'I call myself Anna'. Replace Anna with your name." },
+            { "target": "Jak się pan nazywa?", "source": "What is your name? (formal, to a man)", "note": "To a woman: Jak się pani nazywa? Informal: Jak się nazywasz?" },
+            { "target": "Bardzo mi miło!", "source": "Nice to meet you!", "note": "Literally 'Very pleasant to me!'" }
+          ],
+          "grammar": [
+            {
+              "title": "Jestem, jesteś, jest: the present tense of być",
+              "summary": "Polish keeps the verb być (to be) in the present tense; the pronoun is often dropped.",
+              "pattern": "Jestem Anna. — I am Anna. · To jest Jan. — This is Jan.",
+              "explanation": "Use jestem, jesteś, jest for 'I am, you are, he/she/it is'. The pronoun ja, ty, on is optional because the verb ending already shows the person.",
+              "examples": [
+                { "target": "Jestem studentem.", "source": "I am a student." },
+                { "target": "To jest Anna.", "source": "This is Anna." }
+              ],
+              "tip": "Keep the pronoun only for emphasis: Jestem studentem is neutral; Ja jestem studentem stresses 'I'."
+            },
+            {
+              "title": "Two ways to say 'you'",
+              "summary": "Use pan and pani with strangers and groups; use ty with friends.",
+              "pattern": "Jak się pan nazywa? (formal) · Jak się nazywasz? (informal)",
+              "explanation": "Polish marks respect with pan (to a man), pani (to a woman) and państwo (to a group), with third-person verbs. Use ty with friends, children, and people who invite you to do so.",
+              "examples": [
+                { "target": "Czy pan jest nauczycielem?", "source": "Are you a teacher? (formal, to a man)" },
+                { "target": "Skąd jesteś?", "source": "Where are you from? (informal)" }
+              ],
+              "tip": "When unsure, start with pan or pani. The other person can invite you to use ty."
+            }
+          ],
+          "exercises": [
+            { "id": "a1-l1-e1", "type": "multiple-choice", "prompt": "A stranger at a language school greets you. Which reply is the most natural?", "options": ["Cześć!", "Dzień dobry!", "Do widzenia!", "Nie, dziękuję."], "answer": 1, "explanation": "Dzień dobry is the polite greeting for strangers and groups. Cześć is only for people you know well." },
+            { "id": "a1-l1-e2", "type": "fill-blank", "prompt": "Complete the polite introduction.", "sentence": "Nazywam ___ Anna.", "answers": ["się"], "hint": "The reflexive particle that goes with nazywać.", "explanation": "Nazywam się... is the standard way to say 'My name is...'. Ask: Jak się pan nazywa?" },
+            { "id": "a1-l1-e3", "type": "word-order", "prompt": "Build a sentence: 'Hello! My name is Jan.'", "answer": ["Dzień dobry!", "Nazywam", "się", "Jan."], "distractors": ["Jak", "proszę"], "explanation": "Start with the greeting, then the fixed phrase Nazywam się + name." },
+            { "id": "a1-l1-e4", "type": "multiple-choice", "prompt": "Which phrase means 'Nice to meet you'?", "options": ["Do widzenia!", "Bardzo mi miło!", "Proszę!", "Przepraszam!"], "answer": 1, "explanation": "Bardzo mi miło literally means 'very pleasant to me'. Use it when you meet someone for the first time." }
+          ]
+        },
+        {
+          "id": "a1-l2",
+          "title": "Where are you from?",
+          "nativeTitle": "Skąd pan jest?",
+          "subtitle": "Countries, cities, and the preposition z.",
+          "minutes": 10,
+          "objective": "Ask and answer where someone is from, and say where they live.",
+          "vocab": [
+            { "target": "Polska", "source": "Poland", "example": "Polska leży w Europie.", "exampleSource": "Poland is in Europe." },
+            { "target": "Ameryka", "source": "America (usually the USA)", "example": "Anna mieszka w Ameryce?", "exampleSource": "Does Anna live in America?" },
+            { "target": "Anglia", "source": "England", "example": "On jest z Anglii.", "exampleSource": "He is from England." },
+            { "target": "Chiny", "source": "China (plural)", "example": "Jesteśmy z Chin.", "exampleSource": "We are from China." },
+            { "target": "kraj", "source": "country", "example": "Polska to piękny kraj.", "exampleSource": "Poland is a beautiful country." },
+            { "target": "miasto", "source": "city", "example": "Warszawa to duże miasto.", "exampleSource": "Warsaw is a big city." },
+            { "target": "Warszawa", "source": "Warsaw", "example": "Mieszkam w Warszawie.", "exampleSource": "I live in Warsaw." },
+            { "target": "mieszkać", "source": "to live (somewhere)", "example": "Gdzie pan mieszka?", "exampleSource": "Where do you live?" }
+          ],
+          "phrases": [
+            { "target": "Skąd pan jest?", "source": "Where are you from? (formal, to a man)", "note": "To a woman: Skąd pani jest? Informal: Skąd jesteś?" },
+            { "target": "Jestem z Polski.", "source": "I am from Poland." },
+            { "target": "Mieszkam w Warszawie.", "source": "I live in Warsaw." }
+          ],
+          "grammar": [
+            {
+              "title": "Personal pronouns: the cast",
+              "summary": "Learn the pronouns and the polite forms pan, pani, państwo.",
+              "pattern": "ja, ty, on, ona, ono, my, wy, oni, one · pan, pani, państwo",
+              "explanation": "Polish has separate pronouns for masculine and non-masculine groups: oni for a group with at least one man, one for everyone else. The polite forms pan, pani and państwo use third-person verbs.",
+              "examples": [
+                { "target": "Ona jest z Anglii.", "source": "She is from England." },
+                { "target": "Oni mieszkają w Krakowie.", "source": "They live in Krakow." }
+              ],
+              "tip": "Pronouns are often dropped: Mieszkam... already means 'I live...'."
+            },
+            {
+              "title": "z + genitive: from somewhere",
+              "summary": "The ending of the place changes after z.",
+              "pattern": "z Polski · z Anglii · z Chin · z Warszawy",
+              "explanation": "To say 'from', use z (or ze before some consonant clusters, for example ze Stanów) plus the genitive. Cities use a different ending: z Warszawy, z Krakowa.",
+              "examples": [
+                { "target": "Jestem z Polski.", "source": "I am from Poland." },
+                { "target": "Wracam z Warszawy.", "source": "I am returning from Warsaw." }
+              ],
+              "tip": "Learn each place name together with its z + genitive form."
+            }
+          ],
+          "exercises": [
+            { "id": "a1-l2-e1", "type": "multiple-choice", "prompt": "Choose the polite question: 'Where are you from?'", "options": ["Jak się pan nazywa?", "Skąd pan jest?", "Kto pan jest?", "Gdzie jest Warszawa?"], "answer": 1, "explanation": "Skąd means 'from where': Skąd pan jest? is the polite question to a man." },
+            { "id": "a1-l2-e2", "type": "fill-blank", "prompt": "Complete the sentence.", "sentence": "Jestem ___ Polski.", "answers": ["z"], "hint": "The preposition that means 'from'.", "explanation": "Use z + genitive for origin: z Polski, z Anglii, z Warszawy." },
+            { "id": "a1-l2-e3", "type": "word-order", "prompt": "Build a sentence: 'We live in Warsaw.'", "answer": ["Mieszkamy", "w", "Warszawie."], "distractors": ["z", "Warszawa"], "explanation": "mieszkać + w + locative: mieszkamy w Warszawie." },
+            { "id": "a1-l2-e4", "type": "multiple-choice", "prompt": "Which sentence is correct?", "options": ["Ona jest z Anglii.", "Ona jest z Anglia.", "Ona w Anglii z.", "Ona jest z Anglię."], "answer": 0, "explanation": "After z the noun takes the genitive: Anglia → z Anglii." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-m2",
+      "levelId": "a1",
+      "title": "Coffee & Company",
+      "subtitle": "Order, count, and talk about family",
+      "description": "Useful Polish for a café and for the people closest to you.",
+      "icon": "coffee",
+      "lessons": [
+        {
+          "id": "a1-l3",
+          "title": "At the café",
+          "nativeTitle": "W kawiarni",
+          "subtitle": "Numbers 1–10 and polite requests.",
+          "minutes": 12,
+          "objective": "Count from one to ten, order a drink, and ask for the price.",
+          "vocab": [
+            { "target": "jeden", "source": "one", "example": "Mam jeden bilet.", "exampleSource": "I have one ticket." },
+            { "target": "dwa", "source": "two", "example": "Dwa bilety, proszę.", "exampleSource": "Two tickets, please." },
+            { "target": "trzy", "source": "three", "example": "Trzy herbaty, proszę.", "exampleSource": "Three teas, please." },
+            { "target": "cztery", "source": "four", "example": "Stolik dla czterech osób.", "exampleSource": "A table for four people." },
+            { "target": "pięć", "source": "five", "example": "To kosztuje pięć złotych.", "exampleSource": "It costs five złoty." },
+            { "target": "sześć", "source": "six", "example": "Sześć kaw, proszę.", "exampleSource": "Six coffees, please." },
+            { "target": "siedem", "source": "seven", "example": "Otwieramy o siódmej.", "exampleSource": "We open at seven." },
+            { "target": "osiem", "source": "eight", "example": "To osiem złotych.", "exampleSource": "That is eight złoty." },
+            { "target": "dziewięć", "source": "nine", "example": "Pociąg odjeżdża o dziewiątej.", "exampleSource": "The train leaves at nine." },
+            { "target": "dziesięć", "source": "ten", "example": "Dziesięć minut, proszę.", "exampleSource": "Ten minutes, please." },
+            { "target": "kawa", "source": "coffee", "example": "Lubię kawę bez cukru.", "exampleSource": "I like coffee without sugar." },
+            { "target": "herbata", "source": "tea", "example": "Herbata z cytryną, proszę.", "exampleSource": "Tea with lemon, please." }
+          ],
+          "phrases": [
+            { "target": "Poproszę wodę.", "source": "Please give me some water.", "note": "Poproszę + accusative is the most natural way to order." },
+            { "target": "Ile kosztuje chleb?", "source": "How much does the bread cost?" },
+            { "target": "Bez cukru, proszę.", "source": "Without sugar, please." }
+          ],
+          "grammar": [
+            {
+              "title": "Poproszę + noun: I'd like…",
+              "summary": "Name what you want, and add proszę to keep it polite.",
+              "pattern": "Poproszę kawę. — I'd like a coffee. · Poproszę herbatę. — I'd like a tea.",
+              "explanation": "Poproszę is literally 'I will ask for'. It is softer and more natural in a café than chcę (I want).",
+              "examples": [
+                { "target": "Poproszę kawę i ciasto.", "source": "I'd like a coffee and a cake." },
+                { "target": "Poproszę rachunek.", "source": "The bill, please." }
+              ],
+              "tip": "Chcę... sounds blunt. Use poproszę for orders and requests."
+            },
+            {
+              "title": "Counting 1–10: the noun changes after the number",
+              "summary": "After 2–4 use the plural form; after 5–10 use the genitive plural.",
+              "pattern": "jedna kawa · dwie kawy · pięć kaw",
+              "explanation": "Polish nouns have different forms after numbers. After 2, 3, 4 (and 22–24) they look like the nominative plural: dwie kawy. After 5–10 (and 12–14) they take the genitive plural: pięć kaw.",
+              "examples": [
+                { "target": "Dwie kawy, proszę.", "source": "Two coffees, please." },
+                { "target": "Pięć kaw, proszę.", "source": "Five coffees, please." }
+              ],
+              "tip": "Learn the three forms together: kawa, kawy, kaw."
+            }
+          ],
+          "exercises": [
+            { "id": "a1-l3-e1", "type": "multiple-choice", "prompt": "You want one coffee, politely. What do you say?", "options": ["Chcę kawę!", "Poproszę jedną kawę.", "Pięć kaw, proszę.", "Kawa to woda."], "answer": 1, "explanation": "Poproszę + accusative (jedną kawę) is the polite way to order." },
+            { "id": "a1-l3-e2", "type": "fill-blank", "prompt": "Complete the price question.", "sentence": "Ile ___ chleb?", "answers": ["kosztuje"], "hint": "The 3rd person singular of kosztować.", "explanation": "Ile kosztuje...? asks the price of one thing. For several things: Ile kosztują...?" },
+            { "id": "a1-l3-e3", "type": "word-order", "prompt": "Build a sentence: 'Two teas, please.'", "answer": ["Dwie", "herbaty,", "proszę."], "distractors": ["Dwa", "herbata"], "explanation": "herbata is feminine, so 'two' is dwie and the noun becomes herbaty: dwie herbaty." },
+            { "id": "a1-l3-e4", "type": "multiple-choice", "prompt": "You see a menu: kawa 8 złotych, herbata 6 złotych. What is the price of the tea?", "options": ["Three złoty", "Five złoty", "Six złoty", "Eight złoty"], "answer": 2, "explanation": "Herbata kosztuje sześć złotych: six złoty." }
+          ]
+        },
+        {
+          "id": "a1-l4",
+          "title": "My family",
+          "nativeTitle": "Moja rodzina",
+          "subtitle": "Talk about family and what you have.",
+          "minutes": 11,
+          "objective": "Name family members, use mój and moja, and say what you have with Mam...",
+          "vocab": [
+            { "target": "mama", "source": "mother, mum", "example": "Moja mama mieszka w Krakowie.", "exampleSource": "My mother lives in Krakow." },
+            { "target": "tata", "source": "father, dad", "example": "Mój tata pracuje w banku.", "exampleSource": "My dad works at a bank." },
+            { "target": "brat", "source": "brother", "example": "Mam starszego brata.", "exampleSource": "I have an older brother." },
+            { "target": "siostra", "source": "sister", "example": "To moja siostra Anna.", "exampleSource": "This is my sister Anna." },
+            { "target": "rodzina", "source": "family", "example": "Moja rodzina jest duża.", "exampleSource": "My family is big." },
+            { "target": "przyjaciel", "source": "friend (male)", "example": "Jan to mój przyjaciel.", "exampleSource": "Jan is my friend." },
+            { "target": "syn", "source": "son", "example": "To mój syn.", "exampleSource": "This is my son." },
+            { "target": "córka", "source": "daughter", "example": "To moja córka.", "exampleSource": "This is my daughter." },
+            { "target": "babcia", "source": "grandmother", "example": "Babcia robi pyszne ciasto.", "exampleSource": "Grandma makes delicious cake." },
+            { "target": "dziadek", "source": "grandfather", "example": "Dziadek lubi herbatę.", "exampleSource": "Grandpa likes tea." }
+          ],
+          "phrases": [
+            { "target": "Mam brata.", "source": "I have a brother." },
+            { "target": "To moja siostra, Anna.", "source": "This is my sister, Anna." },
+            { "target": "Masz psa?", "source": "Do you have a dog? (informal)" }
+          ],
+          "grammar": [
+            {
+              "title": "Mam, masz, ma: the verb mieć",
+              "summary": "Polish says 'I have' with one verb and no 'at mine'.",
+              "pattern": "Mam brata. — I have a brother. · Masz psa? — Do you have a dog?",
+              "explanation": "Use mieć (to have) in the present: mam, masz, ma, mamy, macie, mają. The object after mam is in the accusative: Mam brata, Mam siostrę.",
+              "examples": [
+                { "target": "Mam dużo pracy.", "source": "I have a lot of work." },
+                { "target": "Masz czas?", "source": "Do you have time?" }
+              ],
+              "tip": "Negate with nie: Nie mam czasu (I don't have time). After a negation the object often takes the genitive: czasu."
+            },
+            {
+              "title": "Mój or moja? Possessives agree with the thing owned",
+              "summary": "Choose the possessive form that matches the noun after it.",
+              "pattern": "mój brat · moja siostra · moje dziecko",
+              "explanation": "Mój is masculine, moja feminine, moje neuter. With plural nouns: moi for a group with a man, moje for other groups.",
+              "examples": [
+                { "target": "To mój brat.", "source": "This is my brother." },
+                { "target": "To moja siostra.", "source": "This is my sister." }
+              ],
+              "tip": "The possessive never changes for the speaker's gender, only for the noun it describes."
+            }
+          ],
+          "exercises": [
+            { "id": "a1-l4-e1", "type": "multiple-choice", "prompt": "Choose the correct sentence: 'This is my sister.'", "options": ["To mój siostra.", "To moja siostra.", "To moje siostra.", "To moi siostra."], "answer": 1, "explanation": "siostra is feminine, so the possessive is moja: To moja siostra." },
+            { "id": "a1-l4-e2", "type": "fill-blank", "prompt": "Complete the question: 'Do you have time?'", "sentence": "___ czas?", "answers": ["Masz"], "hint": "2nd person singular of mieć.", "explanation": "mieć in the present: mam, masz, ma. Masz czas? = Do you have time?" },
+            { "id": "a1-l4-e3", "type": "word-order", "prompt": "Build a sentence: 'My mother lives in Warsaw.'", "answer": ["Moja", "mama", "mieszka", "w", "Warszawie."], "distractors": ["mieszkać", "z"], "explanation": "mama is feminine → moja mama; mieszkać + w + locative → w Warszawie." },
+            { "id": "a1-l4-e4", "type": "multiple-choice", "passage": "Cześć! Mam na imię Lena. Mam starszego brata Piotra. Piotr studiuje informatykę i mieszka w Warszawie. Mamy też psa, Burka.", "prompt": "What do we learn about Lena's brother?", "options": ["He lives in Krakow.", "He is a student.", "He is a doctor.", "He has a dog."], "answer": 1, "explanation": "Piotr studiuje informatykę: he studies computer science, so he is a student." }
+          ]
+        }
+      ]
+    }
+  ]
+}

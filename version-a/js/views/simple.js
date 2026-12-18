@@ -3,14 +3,24 @@ import { esc, ru } from '../core/utils.js';
 import { speak } from '../core/speech.js';
 import { getRecognitionCtor, isRecognitionSupported, isOnline, startRecognition, normalizeSpeech as normalizeRecognition } from '../core/recognition.js';
 
+function speechLangs(app) {
+  const meta = app.data.meta;
+  return {
+    target: meta.targetLanguage.speechLang || 'ru-RU',
+    source: meta.sourceLanguage.ttsLocale || meta.sourceLanguage.speechLang || 'en-US'
+  };
+}
+
 function phraseParts(app, phrase) {
   const direction = app.store.state.settings.direction === 'ru-en' ? 'ru-en' : 'en-ru';
-  const ruText = phrase.ru;
-  const enText = phrase.en;
+  // target/source are the neutral keys; ru/en are the older Russian-only keys.
+  const targetText = phrase.target ?? phrase.ru ?? '';
+  const sourceText = phrase.source ?? phrase.en ?? '';
+  const langs = speechLangs(app);
   if (direction === 'ru-en') {
-    return { sourceText: ruText, targetText: enText, sourceLang: 'ru-RU', targetLang: 'en-US', translit: phrase.translit, sourceIsRussian: true };
+    return { sourceText: targetText, targetText: sourceText, sourceLang: langs.target, targetLang: langs.source, translit: phrase.translit || '', sourceIsTarget: true };
   }
-  return { sourceText: enText, targetText: ruText, sourceLang: 'en-US', targetLang: 'ru-RU', translit: phrase.translit, sourceIsRussian: false };
+  return { sourceText, targetText, sourceLang: langs.source, targetLang: langs.target, translit: phrase.translit || '', sourceIsTarget: false };
 }
 
 function showCard(app, parts) {
@@ -106,7 +116,8 @@ export function renderSimple(app) {
         }
         listening = true;
         render();
-        const sourceLang = app.store.state.settings.direction === 'ru-en' ? 'ru-RU' : 'en-US';
+        const langs = speechLangs(app);
+        const sourceLang = app.store.state.settings.direction === 'ru-en' ? langs.target : langs.source;
         recognitionController = startRecognition({
           lang: sourceLang,
           onResult(transcript) {

@@ -1,0 +1,245 @@
+{
+  "levelId": "b2",
+  "modules": [
+    {
+      "id": "b2-m1",
+      "levelId": "b2",
+      "title": "Work & Media",
+      "subtitle": "Professional life, news, and technology",
+      "description": "Talk about your job, follow the news, and discuss how technology shapes society.",
+      "icon": "briefcase",
+      "lessons": [
+        {
+          "id": "b2-l1",
+          "title": "Working life",
+          "nativeTitle": "Praca i zawód",
+          "subtitle": "Jobs, experience, and professional communication.",
+          "minutes": 14,
+          "objective": "Describe jobs and experience and talk about a job interview.",
+          "vocab": [
+            { "target": "zawód", "source": "profession", "example": "Jaki wykonuje pan zawód?", "exampleSource": "What is your profession?" },
+            { "target": "doświadczenie", "source": "experience", "example": "Mam trzy lata doświadczenia.", "exampleSource": "I have three years of experience." },
+            { "target": "rozmowa kwalifikacyjna", "source": "job interview", "example": "Rozmowa kwalifikacyjna jest w piątek.", "exampleSource": "The job interview is on Friday." },
+            { "target": "firma", "source": "company", "example": "Pracuję w małej firmie.", "exampleSource": "I work at a small company." },
+            { "target": "stanowisko", "source": "position, post", "example": "To stanowisko wymaga doświadczenia.", "exampleSource": "This position requires experience." },
+            { "target": "wynagrodzenie", "source": "salary, pay", "example": "Wynagrodzenie jest atrakcyjne.", "exampleSource": "The salary is attractive." },
+            { "target": "umiejętność", "source": "skill", "example": "Umiejętność pracy w zespole jest ważna.", "exampleSource": "The ability to work in a team is important." },
+            { "target": "rozwijać", "source": "to develop (transitive, imperfective)", "example": "Firma rozwija nowe produkty.", "exampleSource": "The company develops new products." },
+            { "target": "wymagać", "source": "to require, demand", "example": "Ta praca wymaga znajomości angielskiego.", "exampleSource": "This job requires knowledge of English." },
+            { "target": "osiągnięcie", "source": "achievement", "example": "To moje największe osiągnięcie.", "exampleSource": "This is my greatest achievement." }
+          ],
+          "phrases": [
+            { "target": "Jakie ma pan doświadczenie zawodowe?", "source": "What work experience do you have?" },
+            { "target": "Pracuję jako inżynier.", "source": "I work as an engineer." },
+            { "target": "Przygotowuję się do rozmowy kwalifikacyjnej.", "source": "I am preparing for the job interview." }
+          ],
+          "grammar": [
+            {
+              "title": "Pracować jako + nominative; być + instrumental",
+              "summary": "Name a profession after pracować jako, or after być in the instrumental.",
+              "pattern": "Pracuję jako inżynier. · Jestem inżynierem. · Ona pracuje jako lekarka.",
+              "explanation": "jako (as) is followed by the nominative: pracuję jako nauczyciel, jako programistka. Być names a profession with the instrumental: Jestem inżynierem, Jestem lekarką.",
+              "examples": [
+                { "target": "Pracuję jako programista.", "source": "I work as a programmer." },
+                { "target": "Jestem lekarką.", "source": "I am a doctor. (woman speaking)" }
+              ],
+              "tip": "After być use the instrumental; after pracować jako keep the nominative."
+            },
+            {
+              "title": "Verbal nouns: -anie / -enie (-cie)",
+              "summary": "Turn actions into nouns to sound analytical at work.",
+              "pattern": "wymagać → wymaganie · przygotować → przygotowanie · osiągnąć → osiągnięcie",
+              "explanation": "Neuter nouns ending in -anie or -enie name an action: wymaganie (a requirement), przygotowanie (preparation), doświadczenie (experience). They help formal writing and job interviews.",
+              "examples": [
+                { "target": "Przygotowanie do rozmowy zajmuje czas.", "source": "Preparation for the interview takes time." },
+                { "target": "To stanowisko wymaga doświadczenia.", "source": "This position requires experience." }
+              ],
+              "tip": "Formal emails often prefer these nouns: Dziękuję za zaproszenie (Thank you for the invitation)."
+            }
+          ],
+          "exercises": [
+            { "id": "b2-l1-e1", "type": "multiple-choice", "prompt": "Choose the correct form: Ona pracuje ___ programistka.", "options": ["jako", "programistką", "programistki", "jest"] , "answer": 0, "explanation": "pracować jako + nominative: Ona pracuje jako programistka." },
+            { "id": "b2-l1-e2", "type": "fill-blank", "prompt": "Complete with the 3rd person singular of wymagać.", "sentence": "Ta praca ___ znajomości angielskiego.", "answers": ["wymaga"], "hint": "3rd person singular of wymagać.", "explanation": "wymagać + genitive: Ta praca wymaga znajomości angielskiego." },
+            { "id": "b2-l1-e3", "type": "word-order", "prompt": "Build a sentence: 'I am preparing for the job interview.'", "answer": ["Przygotowuję", "się", "do", "rozmowy", "kwalifikacyjnej."], "distractors": ["przygotowanie", "na"], "explanation": "przygotowywać się do + genitive: do rozmowy kwalifikacyjnej." },
+            { "id": "b2-l1-e4", "type": "multiple-choice", "passage": "Firma poszukuje programisty. Od kandydata wymaga się dwóch lat doświadczenia w pracy z bazami danych oraz znajomości języka angielskiego. Stanowisko oferuje udział w międzynarodowych projektach.", "prompt": "What does the company require from the candidate?", "options": ["Two years of experience with databases and English", "A driver's licence", "Experience in medicine", "Only a university diploma"], "answer": 0, "explanation": "Od kandydata wymaga się dwóch lat doświadczenia w pracy z bazami danych oraz znajomości języka angielskiego." }
+          ]
+        },
+        {
+          "id": "b2-l2",
+          "title": "News & technology",
+          "nativeTitle": "Wiadomości i technologie",
+          "subtitle": "Discuss media, sources, and influence.",
+          "minutes": 14,
+          "objective": "Talk about news and technology and use który clauses and impersonal reports.",
+          "vocab": [
+            { "target": "wiadomości", "source": "news (plural)", "example": "Wiadomości są bardzo ważne.", "exampleSource": "The news is very important." },
+            { "target": "artykuł", "source": "article", "example": "Przeczytałem ciekawy artykuł.", "exampleSource": "I read an interesting article." },
+            { "target": "źródło", "source": "source", "example": "Zawsze sprawdzaj źródła.", "exampleSource": "Always check the sources." },
+            { "target": "sieć", "source": "network; the Net", "example": "Informacje krążą po sieci.", "exampleSource": "Information circulates on the Net." },
+            { "target": "aplikacja", "source": "app, application", "example": "Ta aplikacja zbiera dane.", "exampleSource": "This app collects data." },
+            { "target": "dane", "source": "data (plural)", "example": "Moje dane są chronione.", "exampleSource": "My data is protected." },
+            { "target": "wpływać", "source": "to influence (na + accusative)", "example": "Media wpływają na nasze opinie.", "exampleSource": "The media influence our opinions." },
+            { "target": "ufać", "source": "to trust (dative)", "example": "Nie ufam tej gazecie.", "exampleSource": "I do not trust this newspaper." },
+            { "target": "omawiać", "source": "to discuss (imperfective)", "example": "Dyskutanci omawiają nową ustawę.", "exampleSource": "The panellists discuss the new law." },
+            { "target": "wiarygodny", "source": "reliable, credible", "example": "To wiarygodne źródło informacji.", "exampleSource": "That is a credible source of information." }
+          ],
+          "phrases": [
+            { "target": "Uważa się, że…", "source": "It is believed that…" },
+            { "target": "Nie ufam temu artykułowi.", "source": "I don't trust this article." },
+            { "target": "Ta aplikacja zbiera dane.", "source": "This app collects data." }
+          ],
+          "grammar": [
+            {
+              "title": "Który: the relative connector",
+              "summary": "Use który to add a clause about a noun.",
+              "pattern": "Artykuł, który przeczytałem, był ciekawy. · Osoba, która napisała tekst…",
+              "explanation": "który behaves like an adjective and agrees with its noun in gender and number: który (masculine), która (feminine), które (neuter and plural non-masculine), którzy (masculine personal). Its case comes from its role in the clause: Artykuł, który przeczytałem (accusative).",
+              "examples": [
+                { "target": "To aplikacja, która zbiera dane.", "source": "This is an app that collects data." },
+                { "target": "Ludzie, których znam, czytają prasę.", "source": "The people whom I know read the press." }
+              ],
+              "tip": "Choose the gender from the noun before który; choose the case from its role inside the clause."
+            },
+            {
+              "title": "Impersonal reporting: Uważa się, że…",
+              "summary": "Report common opinion without naming who thinks it.",
+              "pattern": "Uważa się, że… · Mówi się, że… · Wiadomo, że…",
+              "explanation": "się + 3rd person singular makes a report impersonal: Uważa się, że (It is believed that), Mówi się, że (It is said that). Wiadomo, że means 'It is known that'.",
+              "examples": [
+                { "target": "Mówi się, że media mają duży wpływ.", "source": "It is said that the media have a big influence." },
+                { "target": "Uważa się, że to prawda.", "source": "It is believed that this is true." }
+              ],
+              "tip": "In formal writing, impersonal reports sound objective: Uważa się, że… rather than Myślę, że…"
+            }
+          ],
+          "exercises": [
+            { "id": "b2-l2-e1", "type": "multiple-choice", "prompt": "Choose the correct relative pronoun: Artykuł, ___ przeczytałem, był ciekawy.", "options": ["który", "która", "które", "którym"], "answer": 0, "explanation": "artykuł is masculine inanimate and is the object of the clause → Accusative który." },
+            { "id": "b2-l2-e2", "type": "fill-blank", "prompt": "Complete with the dative feminine of ten: 'I don't trust this app.'", "sentence": "Nie ufam ___ aplikacji.", "answers": ["tej"], "hint": "Dative feminine of ten is tej.", "explanation": "ufać + dative: ufam tej aplikacji." },
+            { "id": "b2-l2-e3", "type": "word-order", "prompt": "Build a sentence: 'This app collects data.'", "answer": ["Ta", "aplikacja", "zbiera", "dane."], "distractors": ["zbierają", "aplikację"], "explanation": "aplikacja is feminine → ta aplikacja; zbiera is 3rd person singular." },
+            { "id": "b2-l2-e4", "type": "multiple-choice", "passage": "W internecie każdy może opublikować wiadomość. Dlatego warto sprawdzić, kto ją napisał, skąd pochodzą dane i kto ją udostępnia. Wiarygodność źródła jest ważniejsza niż szybkość.", "prompt": "What is the text's main recommendation?", "options": ["To avoid all technology", "To check who published the news and where the data comes from", "To trust every source", "To read only one newspaper"], "answer": 1, "explanation": "The text says: warto sprawdzić, kto ją napisał, skąd pochodzą dane i kto ją udostępnia." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2-m2",
+      "levelId": "b2",
+      "title": "Culture & Planet",
+      "subtitle": "Review art and discuss the environment",
+      "description": "Review books and films, and talk about environmental choices.",
+      "icon": "leaf",
+      "lessons": [
+        {
+          "id": "b2-l3",
+          "title": "Books & cinema",
+          "nativeTitle": "Książki i kino",
+          "subtitle": "Review and recommend works of art.",
+          "minutes": 14,
+          "objective": "Describe a book or film, express impressions, and talk about adaptations.",
+          "vocab": [
+            { "target": "powieść", "source": "novel", "example": "Ta powieść jest znana na całym świecie.", "exampleSource": "This novel is known all over the world." },
+            { "target": "autor", "source": "author", "example": "Autor otrzymał nagrodę.", "exampleSource": "The author received an award." },
+            { "target": "fabuła", "source": "plot", "example": "Fabuła filmu jest zaskakująca.", "exampleSource": "The film's plot is surprising." },
+            { "target": "bohater", "source": "hero, main character", "example": "Główny bohater mieszka w Krakowie.", "exampleSource": "The main character lives in Krakow." },
+            { "target": "reżyser", "source": "director", "example": "Reżyser znany jest z dramatów.", "exampleSource": "The director is known for dramas." },
+            { "target": "scena", "source": "scene; stage", "example": "Pierwsza scena jest wzruszająca.", "exampleSource": "The first scene is moving." },
+            { "target": "wrażenie", "source": "impression", "example": "Film zrobił na mnie duże wrażenie.", "exampleSource": "The film made a big impression on me." },
+            { "target": "ekranizacja", "source": "film adaptation", "example": "Ekranizacja różni się od książki.", "exampleSource": "The adaptation differs from the book." },
+            { "target": "dzieło", "source": "work (of art or literature)", "example": "To dzieło sztuki.", "exampleSource": "This is a work of art." },
+            { "target": "oryginalny", "source": "original", "example": "Oryginalny tytuł brzmi inaczej.", "exampleSource": "The original title sounds different." }
+          ],
+          "phrases": [
+            { "target": "To dzieło zrobiło na mnie duże wrażenie.", "source": "This work made a strong impression on me." },
+            { "target": "Film nakręcono na podstawie powieści.", "source": "The film was based on the novel." },
+            { "target": "Ekranizacja jest równie dobra jak oryginał.", "source": "The adaptation is as good as the original." }
+          ],
+          "grammar": [
+            {
+              "title": "Short passive participles: napisany, nakręcony, przetłumaczony",
+              "summary": "Say what was done to a work with a short participle.",
+              "pattern": "Książka została przetłumaczona… · Film jest nakręcony… · Powieść przetłumaczono…",
+              "explanation": "Short participles behave like adjectives and agree with the noun: napisany (m), napisana (f), napisane (n), napisani / napisane (pl). The agent takes przez + accusative: napisana przez autora.",
+              "examples": [
+                { "target": "Książka została przetłumaczona na polski.", "source": "The book was translated into Polish." },
+                { "target": "Film jest nakręcony na podstawie powieści.", "source": "The film is based on a novel." }
+              ],
+              "tip": "Książkę przetłumaczono (impersonal) is common and shorter; both forms are correct."
+            },
+            {
+              "title": "Comparatives: lepszy / gorszy + od + genitive",
+              "summary": "Compare works and name the second item after od.",
+              "pattern": "Film jest lepszy od książki. · Książka jest gorsza od filmu.",
+              "explanation": "lepszy (better) and gorszy (worse) are adjectives and agree with the compared noun. The second item is in the genitive after od.",
+              "examples": [
+                { "target": "Książka jest lepsza od filmu.", "source": "The book is better than the film." },
+                { "target": "Ekranizacja nie jest gorsza od oryginału.", "source": "The adaptation is not worse than the original." }
+              ],
+              "tip": "Equality: tak … jak (as … as): Film jest tak dobry jak książka."
+            }
+          ],
+          "exercises": [
+            { "id": "b2-l3-e1", "type": "multiple-choice", "prompt": "Choose the correct form: Książka ___ na wiele języków.", "options": ["przetłumaczony", "przetłumaczona", "przetłumaczone", "przetłumaczeni"], "answer": 1, "explanation": "książka is feminine → przetłumaczona." },
+            { "id": "b2-l3-e2", "type": "fill-blank", "prompt": "Complete with the genitive: 'The adaptation is not worse than the original.'", "sentence": "Ekranizacja nie jest gorsza od ___.", "answers": ["oryginału"], "hint": "Genitive singular of oryginał.", "explanation": "od + genitive: od oryginału." },
+            { "id": "b2-l3-e3", "type": "word-order", "prompt": "Build a sentence: 'The film is based on the novel.'", "answer": ["Film", "jest", "nakręcony", "na", "podstawie", "powieści."], "distractors": ["powieść", "ekranizacja"], "explanation": "na podstawie + genitive: na podstawie powieści." },
+            { "id": "b2-l3-e4", "type": "multiple-choice", "passage": "Przeczytałam powieść i obejrzałam jej ekranizację. Film jest dobry, jednak książka zrobiła na mnie większe wrażenie: bohaterowie są lepiej opisani, a fabuła bardziej wciągająca.", "prompt": "What is the speaker's opinion?", "options": ["The film is better than the book.", "The book is better than the film.", "The book is boring.", "The film has a completely different plot."], "answer": 1, "explanation": "książka zrobiła na mnie większe wrażenie: the book made a bigger impression." }
+          ]
+        },
+        {
+          "id": "b2-l4",
+          "title": "Protecting the planet",
+          "nativeTitle": "Ochrona przyrody",
+          "subtitle": "Environment, causes, and consequences.",
+          "minutes": 14,
+          "objective": "Discuss environmental problems and solutions using cause and purpose connectors.",
+          "vocab": [
+            { "target": "środowisko", "source": "environment", "example": "Musimy chronić środowisko.", "exampleSource": "We must protect the environment." },
+            { "target": "zmiana", "source": "change", "example": "Zmiana klimatu to wielki problem.", "exampleSource": "Climate change is a big problem." },
+            { "target": "klimat", "source": "climate", "example": "Klimat się ociepla.", "exampleSource": "The climate is warming." },
+            { "target": "zasoby", "source": "resources", "example": "Zasoby wody są ograniczone.", "exampleSource": "Water resources are limited." },
+            { "target": "zanieczyszczenie", "source": "pollution", "example": "Zanieczyszczenie powietrza jest groźne.", "exampleSource": "Air pollution is dangerous." },
+            { "target": "chronić", "source": "to protect (imperfective)", "example": "Chronimy przyrodę.", "exampleSource": "We protect nature." },
+            { "target": "ograniczać", "source": "to reduce (imperfective)", "example": "Trzeba ograniczać emisję dwutlenku węgla.", "exampleSource": "We need to reduce carbon dioxide emissions." },
+            { "target": "zrównoważony", "source": "sustainable; balanced", "example": "To zrównoważony rozwój.", "exampleSource": "This is sustainable development." },
+            { "target": "odpady", "source": "waste (plural)", "example": "Segregujemy odpady.", "exampleSource": "We separate waste." },
+            { "target": "emisje", "source": "emissions (plural)", "example": "Emisje trzeba zmniejszyć.", "exampleSource": "Emissions must be reduced." }
+          ],
+          "phrases": [
+            { "target": "Musimy ograniczać emisje.", "source": "We must reduce emissions." },
+            { "target": "Z powodu zanieczyszczenia cierpi przyroda.", "source": "Nature suffers because of pollution." },
+            { "target": "Aby chronić klimat, trzeba działać razem.", "source": "To protect the climate, we need to act together." }
+          ],
+          "grammar": [
+            {
+              "title": "Cause and result: z powodu, dzięki, dlatego że",
+              "summary": "Choose the connector that shows the logic.",
+              "pattern": "z powodu + genitive · dzięki + dative · dlatego, że + clause",
+              "explanation": "z powodu (because of, usually negative) takes the genitive: z powodu zanieczyszczenia. dzięki (thanks to, positive) takes the dative: dzięki nowym technologiom. dlatego, że introduces a reason with a full clause.",
+              "examples": [
+                { "target": "Z powodu suszy brakuje wody.", "source": "Because of the drought there is a water shortage." },
+                { "target": "Dzięki recyklingowi mamy mniej odpadów.", "source": "Thanks to recycling we have less waste." }
+              ],
+              "tip": "z powodu is for problems; dzięki is for positive causes. Do not mix their cases."
+            },
+            {
+              "title": "Aby / żeby + infinitive: purpose",
+              "summary": "Say why an action is done.",
+              "pattern": "Aby chronić klimat… · Żeby zmniejszyć emisje…",
+              "explanation": "Aby and żeby mean 'in order to' and take an infinitive when the subject is the same: Aby chronić klimat, trzeba działać razem. Aby is neutral and slightly formal; żeby is more common in speech.",
+              "examples": [
+                { "target": "Segregujemy odpady, aby chronić środowisko.", "source": "We separate waste in order to protect the environment." },
+                { "target": "Żeby oszczędzać wodę, bierzemy krótkie prysznice.", "source": "To save water, we take short showers." }
+              ],
+              "tip": "Aby and żeby are interchangeable before an infinitive; aby sounds a little more formal."
+            }
+          ],
+          "exercises": [
+            { "id": "b2-l4-e1", "type": "multiple-choice", "prompt": "Choose the correct connector: ___ zanieczyszczenia powietrza ludzie częściej chorują.", "options": ["Dzięki", "Z powodu", "Aby", "Dlatego"], "answer": 1, "explanation": "z powodu + genitive marks a negative cause: z powodu zanieczyszczenia." },
+            { "id": "b2-l4-e2", "type": "fill-blank", "prompt": "Complete the sentence: 'To protect the climate, we need to act together.'", "sentence": "Aby ___ klimat, trzeba działać razem.", "answers": ["chronić"], "hint": "Imperfective infinitive of 'to protect'.", "explanation": "aby + infinitive: aby chronić klimat." },
+            { "id": "b2-l4-e3", "type": "word-order", "prompt": "Build a sentence: 'We must reduce emissions.'", "answer": ["Musimy", "ograniczać", "emisje."], "distractors": ["ograniczymy", "emisji"], "explanation": "musieć + imperfective infinitive: Musimy ograniczać emisje." },
+            { "id": "b2-l4-e4", "type": "multiple-choice", "passage": "Odpady plastikowe rozkładają się setki lat. Dlatego coraz więcej krajów ogranicza produkcję plastiku. Dzięki recyklingowi część odpadów wraca do obiegu, ale najważniejsza jest zmiana nawyków konsumentów.", "prompt": "What is the most important solution, according to the text?", "options": ["Producing more plastic", "Recycling alone", "A change in consumer habits", "Waiting for waste to decompose"], "answer": 2, "explanation": "The text says recycling helps, but najważniejsza jest zmiana nawyków konsumentów: the most important thing is a change in consumer habits." }
+          ]
+        }
+      ]
+    }
+  ]
+}

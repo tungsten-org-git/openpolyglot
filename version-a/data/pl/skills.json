@@ -1,0 +1,420 @@
+{
+  "schemaVersion": "1.0.0",
+  "pillars": [
+    { "id": "read", "title": "Read", "icon": "book", "route": "reading", "color": "#d4513b", "trainer": "reading.passages", "description": "Polish spelling, digraphs, nasal vowels and graded passages with clickable vocabulary." },
+    { "id": "write", "title": "Write", "icon": "keyboard", "route": "writing", "color": "#d18b2c", "trainer": "writing", "description": "A virtual Polish keyboard with diacritics, spelling drills and sentence construction." },
+    { "id": "speak", "title": "Speak", "icon": "mic", "route": "speaking", "color": "#218773", "trainer": "speaking.items", "description": "Listen and repeat with adjustable speed, browser speech recognition, and an offline phonetic self-check." },
+    { "id": "listen", "title": "Listen", "icon": "headphones", "route": "listening", "color": "#3b6fb0", "trainer": "listening", "description": "Audio-first dictation, dialogue comprehension and tricky sound pairs." },
+    { "id": "distinguish", "title": "Distinguish", "icon": "globe", "route": "distinguish", "color": "#7353a6", "trainer": "discrimination", "description": "Spot Polish among similar languages by sight and by ear, with phonetic explanations." }
+  ],
+  "reading": {
+    "intro": "Read a short passage at your level. Click any underlined word to see its meaning and pronunciation, then answer the questions.",
+    "passages": [
+      {
+        "id": "rd-a1",
+        "level": "a1",
+        "title": "Mój dzień",
+        "titleTranslit": "Mooy dzhen",
+        "titleSource": "My day",
+        "topic": "Daily routine",
+        "minutes": 4,
+        "text": "Nazywam się Anna. Mieszkam w Warszawie. Rano wstaję o siódmej i piję kawę. Jem śniadanie: chleb z serem i jabłko. Potem jadę metrem do pracy. Pracuję w małej firmie. Wieczorem wracam do domu, czytam książkę i idę spać o jedenastej. Lubię moje spokojne dni.",
+        "translit": "Na-ZY-vam sye AN-na. MYESH-kam v var-SHA-vye. RA-no FSTA-ye o SYOD-mey i PEE-ye KA-ve. yem SHNYA-da-nye: khlep s SE-rem i YAP-ko. PO-tem YA-de ME-trem do PRA-tsy. pra-TSOO-ye v MA-wey FEER-mye. VYE-cho-rem VRA-tsam do DO-moo, CHY-tam KSHONZH-ke i EE-de spach o ye-de-NAS-tey. LOO-bye MO-ye spo-KOY-ne dnye.",
+        "translation": "My name is Anna. I live in Warsaw. In the morning I get up at seven and drink coffee. I eat breakfast: bread with cheese and an apple. Then I go to work by metro. I work at a small company. In the evening I come home, read a book and go to sleep at eleven. I like my quiet days.",
+        "glossary": [
+          { "word": "wstaję", "translit": "FSTA-ye", "ipa": "[ˈfstajɛ]", "source": "I get up", "note": "First person of wstawać (to get up): wstaję, wstajesz, wstaje." },
+          { "word": "piję", "translit": "PEE-ye", "ipa": "[ˈpijɛ]", "source": "I drink", "note": "First person of pić (to drink)." },
+          { "word": "śniadanie", "translit": "SHNYA-da-nye", "ipa": "[ɕɲaˈdaɲɛ]", "source": "breakfast", "note": "Jem śniadanie = I eat breakfast." },
+          { "word": "serem", "translit": "SE-rem", "ipa": "[ˈsɛrɛm]", "source": "cheese (instrumental)", "note": "After z ('with') the noun takes the instrumental: z serem." },
+          { "word": "metrem", "translit": "ME-trem", "ipa": "[ˈmɛtrɛm]", "source": "by metro (instrumental)", "note": "Means of transport use the instrumental: metrem, autobusem." },
+          { "word": "wracam", "translit": "VRA-tsam", "ipa": "[ˈvrat͡sam]", "source": "I come back, return", "note": "First person of wracać (to return)." },
+          { "word": "spokojne", "translit": "spo-KOY-ne", "ipa": "[spɔˈkɔjnɛ]", "source": "quiet, calm (plural)", "note": "spokojny agrees with dni (plural non-masculine personal): spokojne dni." }
+        ],
+        "glossaryNote": "Click an underlined word to inspect it.",
+        "questions": [
+          { "prompt": "What does Anna drink in the morning?", "options": ["Tea", "Coffee", "Milk", "Water"], "answer": 1, "explanation": "Rano wstaję o siódmej i piję kawę: in the morning she drinks coffee." },
+          { "prompt": "How does Anna go to work?", "options": ["By bus", "On foot", "By metro", "By car"], "answer": 2, "explanation": "Potem jadę metrem do pracy: she goes by metro." },
+          { "prompt": "What does Anna do in the evening?", "options": ["She works in a firm.", "She reads a book and goes to sleep at eleven.", "She goes to a café.", "She gets up at seven."], "answer": 1, "explanation": "Wieczorem wracam do domu, czytam książkę i idę spać o jedenastej." }
+        ]
+      },
+      {
+        "id": "rd-a2",
+        "level": "a2",
+        "title": "W Krakowie",
+        "titleTranslit": "V Kra-ko-vye",
+        "titleSource": "In Krakow",
+        "topic": "Travel",
+        "minutes": 5,
+        "text": "W sobotę Marek pojechał do Krakowa. Dworzec jest blisko centrum, więc poszedł na spacer na Rynek Główny. Kupił obwarzanek i kawę, a potem zwiedził Wawel. Zamek stoi na wzgórzu nad Wisłą. Marek zrobił dużo zdjęć. Wieczorem zjadł obiad w małej restauracji i wrócił do hotelu autobusem. To był udany dzień.",
+        "translit": "f SO-bo-te MA-rek po-YE-khaw do kra-KO-va. DVO-zhets yest BLEE-sko TSEN-troom, vyents PO-shed na SPA-ger na RY-nek GWOV-ny. KOO-peew ob-va-ZHA-nek i KA-ve, a PO-tem ZVYE-dzeew VA-vel. ZA-mek stoy na VZGO-zhoo nad VEE-swo. MA-rek ZRO-beew DOO-zho ZDYENCH. VYE-cho-rem ZYA-daw O-bee-ad v MA-wey res-taw-RA-tsy i VROO-cheew do kho-TE-loo aw-to-BOO-sem. to byw OO-da-ny dzhen.",
+        "translation": "On Saturday Marek went to Krakow. The station is close to the centre, so he went for a walk to the Main Square. He bought a bread ring and a coffee, and then visited Wawel. The castle stands on a hill above the Vistula. Marek took a lot of photos. In the evening he ate dinner in a small restaurant and returned to the hotel by bus. It was a successful day.",
+        "glossary": [
+          { "word": "pojechał", "translit": "po-YE-khaw", "ipa": "[pɔˈjɛxaw]", "source": "he went (by vehicle)", "note": "Past tense of perfective pojechać: a completed trip." },
+          { "word": "poszedł", "translit": "PO-shed", "ipa": "[ˈpɔʂɛt]", "source": "he went (on foot)", "note": "Past tense of perfective pójść; final d sounds like [t]." },
+          { "word": "zwiedził", "translit": "ZVYE-dzeew", "ipa": "[ˈzvʲɛd͡ʑiw]", "source": "he visited, sightseeing", "note": "Perfective zwiedzić: to see the sights." },
+          { "word": "wzgórzu", "translit": "VZGO-zhoo", "ipa": "[ˈvzɡuʐu]", "source": "hill (locative)", "note": "na wzgórzu = on a hill." },
+          { "word": "zrobił", "translit": "ZRO-beew", "ipa": "[ˈzrɔbʲiw]", "source": "he made, took", "note": "zrobić zdjęcie = to take a photo." },
+          { "word": "zjadł", "translit": "ZYADW", "ipa": "[zjatt]", "source": "he ate", "note": "Perfective zjeść: zjadłem, zjadłeś, zjadł." },
+          { "word": "wrócił", "translit": "VROO-cheew", "ipa": "[ˈvrut͡ɕiw]", "source": "he returned", "note": "Perfective wrócić: to come back." },
+          { "word": "udany", "translit": "oo-DA-ny", "ipa": "[uˈdanɨ]", "source": "successful", "note": "udany dzień = a successful day." }
+        ],
+        "glossaryNote": "Click an underlined word to inspect it.",
+        "questions": [
+          { "prompt": "Where did Marek go on Saturday?", "options": ["To Warsaw", "To Krakow", "To Gdańsk", "To Wrocław"], "answer": 1, "explanation": "W sobotę Marek pojechał do Krakowa." },
+          { "prompt": "What did he buy on the Main Square?", "options": ["A book and a tea", "A bread ring and a coffee", "A ticket and a map", "A cake and milk"], "answer": 1, "explanation": "Kupił obwarzanek i kawę: a bread ring (obwarzanek) and a coffee." },
+          { "prompt": "How did he return to the hotel?", "options": ["By taxi", "On foot", "By bus", "By tram"], "answer": 2, "explanation": "wrócił do hotelu autobusem: he returned by bus." }
+        ]
+      },
+      {
+        "id": "rd-b1",
+        "level": "b1",
+        "title": "List z Warszawy",
+        "titleTranslit": "List z var-SHA-vy",
+        "titleSource": "A letter from Warsaw",
+        "topic": "Past experiences",
+        "minutes": 6,
+        "text": "Kochana Aniu, piszę do ciebie z Warszawy. Przyjechałam tu w poniedziałek, bo dostałam pracę w nowej firmie. Na początku było mi trochę trudno: nie znałam miasta i nie rozumiałam szybkiej mowy. Ale poznałam miłych ludzi. Wczoraj kolega z pracy pokazał mi Stare Miasto, a wieczorem poszliśmy razem do teatru. Mieszkam w małym mieszkaniu blisko metra. W przyszłym tygodniu zaczynam kurs polskiego. Mam nadzieję, że wkrótce napiszę do ciebie po polsku. Ściskam, Marta.",
+        "translit": "ko-KHA-na A-nyoo, PEE-she do CHE-bye z var-SHA-vy. pshy-ye-KHA-wam too v po-nye-DZHA-wak, bo do-STA-wam PRA-tse v NO-vey FEER-mye. na po-CHON-tkoo BY-wo mi TRO-khe TRUD-no: nye ZNA-wam MEES-ta i nye roz-oo-MYA-wam SHIP-kie MO-vy. a-le po-ZNA-wam MEE-whkh LOO-dzee. VCHO-ray KO-le-ga s PRA-tsy po-KA-zaw mi STA-re MYAS-to, a VYE-cho-rem PO-shleesh-my RA-zem do TE-a-troo. MYESH-kam v MA-wim myesh-KA-nyoo BLEE-sko ME-tra. f pshy-SHWIM TY-go-dnyoo ZA-chy-nam koors POL-skye-go. mam na-DZHE-ye, zhe VKROT-tse na-PEE-she do CHE-bye po POL-skoo. SHCHEES-kam, MAR-ta.",
+        "translation": "Dear Ania, I am writing to you from Warsaw. I arrived here on Monday because I got a job at a new company. At first it was a bit difficult for me: I did not know the city and did not understand fast speech. But I met nice people. Yesterday a colleague from work showed me the Old Town, and in the evening we went to the theatre together. I live in a small flat near the metro. Next week I am starting a Polish course. I hope that I will soon write to you in Polish. Hugs, Marta.",
+        "glossary": [
+          { "word": "przyjechałam", "translit": "pshy-ye-KHA-wam", "ipa": "[pʂɨjɛˈxawam]", "source": "I arrived (woman speaking)", "note": "Feminine past form of przyjechać; a man would say przyjechałem." },
+          { "word": "dostałam", "translit": "do-STA-wam", "ipa": "[dɔˈstawam]", "source": "I got, received (woman speaking)", "note": "dostać pracę = to get a job." },
+          { "word": "trudno", "translit": "TRUD-no", "ipa": "[ˈtrudnɔ]", "source": "difficult, hard (adverb)", "note": "Było mi trudno = it was difficult for me; mi is dative." },
+          { "word": "poznałam", "translit": "po-ZNA-wam", "ipa": "[pɔˈznawam]", "source": "I met, got to know (woman speaking)", "note": "Perfective poznać: to meet someone for the first time." },
+          { "word": "pokazał", "translit": "po-KA-zaw", "ipa": "[pɔˈkazaw]", "source": "he showed", "note": "pokazać komuś coś = to show someone something." },
+          { "word": "poszliśmy", "translit": "PO-shleesh-my", "ipa": "[ˈpɔʂlʲiɕmɨ]", "source": "we went (on foot, with a man)", "note": "Masculine-personal past form of pójść; a group of women would be poszłyśmy." },
+          { "word": "mieszkaniu", "translit": "myesh-KA-nyoo", "ipa": "[mʲɛʂˈkaɲu]", "source": "flat (locative)", "note": "mieszkać w mieszkaniu = to live in a flat." },
+          { "word": "nadzieję", "translit": "na-DZHE-ye", "ipa": "[naˈd͡ʑɛjɛ]", "source": "hope (accusative)", "note": "Mam nadzieję, że… = I hope that…" }
+        ],
+        "glossaryNote": "Click an underlined word to inspect it.",
+        "questions": [
+          { "prompt": "Why did Marta come to Warsaw?", "options": ["To study", "To visit friends", "Because she got a job at a new company", "To go to the theatre"], "answer": 2, "explanation": "bo dostałam pracę w nowej firmie: because she got a job at a new company." },
+          { "prompt": "What was difficult for her at first?", "options": ["The weather and the food", "She did not know the city and did not understand fast speech", "Her new colleagues", "The metro"], "answer": 1, "explanation": "nie znałam miasta i nie rozumiałam szybkiej mowy." },
+          { "prompt": "What will Marta start next week?", "options": ["A new job", "A Polish course", "A theatre group", "A new flat"], "answer": 1, "explanation": "W przyszłym tygodniu zaczynam kurs polskiego." }
+        ]
+      },
+      {
+        "id": "rd-b2",
+        "level": "b2",
+        "title": "Praca zdalna",
+        "titleTranslit": "PRA-tsa ZDAL-na",
+        "titleSource": "Remote work",
+        "topic": "Work & technology",
+        "minutes": 7,
+        "text": "Praca zdalna zmieniła życie wielu firm. Z jednej strony pracownicy zyskali elastyczność: nie muszą codziennie dojeżdżać do biura i mogą lepiej planować swój czas. Z drugiej strony pojawiły się nowe problemy. Granica między pracą a życiem prywatnym stała się mniej wyraźna, a niektórzy czują się osamotnieni. Badania pokazują, że najlepiej sprawdza się model hybrydowy, w którym zespół spotyka się w biurze dwa lub trzy razy w tygodniu. Dzięki temu ludzie zachowują równowagę między wygodą a kontaktem z innymi.",
+        "translit": "PRA-tsa ZDAL-na ZMYE-nee-wa ZHEE-tsye VYE-loo FEERM. z YED-ney STRON-nye pra-TSOV-nee-tsi zis-KA-lee e-las-TICH-noshch: nye MOO-shon tso-DZHEN-nye do-YEZH-dzhach do BYOO-ra i MOGOM LEP-shey pla-NO-vach svooy chas. z DRU-ghey STRON-nye po-YA-vee-wee sye NO-ve pro-BLE-my. GRA-nee-tsa MYEN-dzee PRA-tso a ZHYE-tsem pri-VAT-nim STA-wa sye mnyey VY-razh-na, a nye-KTO-rzy CHOO-yo sye o-sa-MOT-nye-nee. ba-DA-nya po-ka-ZOO-yo, zhe nay-LEP-shey SPRA-vdza sye MO-del hy-BRY-do-vy, v KTO-rim ZE-spow spo-TY-ka sye v BYOO-rze dva lub tshi RA-zy v TY-go-dnyoo. DZHEE-kee TE-moo LOO-dze za-KHO-voo-yo RUV-no-va-ge MYEN-dzee VIGO-do a kon-TAK-tem z IN-ny-mee.",
+        "translation": "Remote work has changed the life of many companies. On the one hand, employees gained flexibility: they do not have to commute to the office every day and can plan their time better. On the other hand, new problems appeared. The border between work and private life has become less clear, and some people feel lonely. Research shows that the hybrid model works best, in which the team meets in the office two or three times a week. Thanks to this, people keep a balance between convenience and contact with others.",
+        "glossary": [
+          { "word": "zyskali", "translit": "zis-KA-lee", "ipa": "[zɨˈskalʲi]", "source": "they gained", "note": "Masculine-personal past of zyskać (to gain)." },
+          { "word": "dojeżdżać", "translit": "do-YEZH-dzhach", "ipa": "[dɔˈjɛʐd͡ʐat͡ɕ]", "source": "to commute", "note": "dojeżdżać do pracy = to commute to work." },
+          { "word": "pojawiły", "translit": "po-YA-vee-wee", "ipa": "[pɔˈjavʲiwɨ]", "source": "they appeared", "note": "pojawić się = to appear; plural non-masculine-personal past." },
+          { "word": "granica", "translit": "GRA-nee-tsa", "ipa": "[ˈɡranʲit͡sa]", "source": "border, boundary", "note": "granica między X a Y = the border between X and Y." },
+          { "word": "osamotnieni", "translit": "o-sa-MOT-nye-nee", "ipa": "[ɔsamɔtˈɲɛɲi]", "source": "lonely (masculine personal plural)", "note": "From osamotniony; czuć się osamotnionym = to feel lonely." },
+          { "word": "sprawdza", "translit": "SPRA-vdza", "ipa": "[ˈspravd͡za]", "source": "works, checks out", "note": "sprawdzać się = to work well, to prove itself." },
+          { "word": "równowagę", "translit": "RUV-no-va-ge", "ipa": "[ruvnɔˈvaɡɛ]", "source": "balance (accusative)", "note": "zachowywać równowagę = to keep a balance." }
+        ],
+        "glossaryNote": "Click an underlined word to inspect it.",
+        "questions": [
+          { "prompt": "What advantage of remote work does the text mention?", "options": ["Higher salaries", "Flexibility and no daily commute", "Longer holidays", "Free lunches"], "answer": 1, "explanation": "pracownicy zyskali elastyczność: nie muszą codziennie dojeżdżać do biura." },
+          { "prompt": "What problem does the text mention?", "options": ["Too many meetings", "The border between work and private life is less clear and some feel lonely", "Slow internet", "Expensive offices"], "answer": 1, "explanation": "Granica między pracą a życiem prywatnym stała się mniej wyraźna, a niektórzy czują się osamotnieni." },
+          { "prompt": "Which model works best, according to research?", "options": ["Fully remote", "Fully in the office", "Hybrid: the team meets in the office two or three times a week", "Working only at weekends"], "answer": 2, "explanation": "najlepiej sprawdza się model hybrydowy, w którym zespół spotyka się w biurze dwa lub trzy razy w tygodniu." }
+        ]
+      },
+      {
+        "id": "rd-c1",
+        "level": "c1",
+        "title": "Edukacja i społeczeństwo",
+        "titleTranslit": "e-doo-KA-tsya i spo-we-CHEN-stvo",
+        "titleSource": "Education and society",
+        "topic": "Society & ideas",
+        "minutes": 8,
+        "text": "Edukacja nie tylko przekazuje wiedzę, lecz także kształtuje postawy obywatelskie. Gdyby wszyscy mieli równy dostęp do dobrych szkół, społeczeństwo byłoby bardziej sprawiedliwe. W praktyce o wynikach uczniów wciąż decyduje pochodzenie społeczne i miejsce zamieszkania. Z jednej strony państwo powinno inwestować w nauczycieli i nowoczesne pomoce, z drugiej strony nie można pomijać roli rodziny. Zdaniem wielu badaczy sama reforma programów nie wystarczy: potrzebne jest wsparcie dla szkół w mniejszych miejscowościach oraz programy wyrównujące szanse. Mimo że zmiany wymagają czasu, warto je rozpocząć jak najszybciej.",
+        "translit": "e-doo-KA-tsya nye TIL-ko pshe-ka-ZOO-ye VYE-dze, letsh TAK-zhe kshTAW-too-ye po-STA-vy o-by-va-TEL-skye. GDI-by FSHIS-tsee MYE-lee RUV-ny DOS-temp do DO-brikh SHKOW, spo-we-CHEN-stvo BY-wo-by BAR-dzey spra-vye-DLEE-ve. f PRAK-ti-tse o vi-NEE-kakh oo-CHE-nyof FTSHON de-TSY-doo-ye po-KHO-dze-nye spo-we-CHEN-ne i MYES-tse za-myesh-KA-nya. z YED-ney STRON-nye PAY-stvo po-VEE-no in-ves-TO-vach v na-oo-CHEE-tsye-lee i no-vo-CHES-ne po-MO-tse, z DRU-ghey STRON-nye nye MOSH-na po-MEE-yach RO-lee ro-DZEE-ny. ZDA-nyem VYE-loo ba-DA-chof SA-ma re-FOR-ma pro-GRA-mof nye vystar-CHEE: po-TSHEB-ne yest FSPAR-tsye dla SHKOW v MYEY-nyesh-ikh myes-tso-VOSH-chakh o-raz pro-GRA-my vy-ROV-noo-yo-tshe SHAN-se. MYE-mo zhe ZMYA-ny vyma-GA-yo CHA-soo, VAR-to ye roz-po-CHONCH yak nay-SHIP-tshey.",
+        "translation": "Education not only passes on knowledge, but also shapes civic attitudes. If everyone had equal access to good schools, society would be more just. In practice, pupils' results are still decided by social origin and place of residence. On the one hand, the state should invest in teachers and modern teaching aids; on the other hand, the role of the family cannot be ignored. According to many researchers, curriculum reform alone is not enough: support is needed for schools in smaller towns and programmes that even out opportunities. Although the changes take time, it is worth starting them as soon as possible.",
+        "glossary": [
+          { "word": "przekazuje", "translit": "pshe-ka-ZOO-ye", "ipa": "[pʂɛkaˈzujɛ]", "source": "passes on, transmits", "note": "przekazywać wiedzę = to pass on knowledge." },
+          { "word": "obywatelskie", "translit": "o-by-va-TEL-skye", "ipa": "[ɔbɨvaˈtɛlskʲɛ]", "source": "civic (plural)", "note": "postawy obywatelskie = civic attitudes." },
+          { "word": "sprawiedliwe", "translit": "spra-vye-DLEE-ve", "ipa": "[spravʲɛdˈlʲivɛ]", "source": "just, fair (neuter)", "note": "społeczeństwo is neuter, so the adjective ends in -e." },
+          { "word": "pochodzenie", "translit": "po-KHO-dze-nye", "ipa": "[pɔxɔˈd͡zɛɲɛ]", "source": "origin, background", "note": "pochodzenie społeczne = social background." },
+          { "word": "pomijać", "translit": "po-MEE-yach", "ipa": "[pɔˈmʲijat͡ɕ]", "source": "to omit, ignore", "note": "nie można pomijać = one cannot ignore." },
+          { "word": "wyrównujące", "translit": "vy-ROV-noo-yo-tshe", "ipa": "[vɨruvnujɔnt͡sɛ]", "source": "equalising, levelling (participle)", "note": "programy wyrównujące szanse = programmes that even out opportunities." },
+          { "word": "wymagają", "translit": "vyma-GA-yo", "ipa": "[vɨmaˈɡajɔ̃]", "source": "they require, take", "note": "zmiany wymagają czasu = changes take time." }
+        ],
+        "glossaryNote": "Click an underlined word to inspect it.",
+        "questions": [
+          { "prompt": "What does the author say about pupils' results?", "options": ["They depend only on effort.", "They are still decided by social origin and place of residence.", "They are the same in every school.", "They depend only on modern teaching aids."], "answer": 1, "explanation": "W praktyce o wynikach uczniów wciąż decyduje pochodzenie społeczne i miejsce zamieszkania." },
+          { "prompt": "What is needed, according to many researchers?", "options": ["Only a new curriculum", "Support for schools in smaller towns and programmes that even out opportunities", "Fewer teachers", "Closing schools in villages"], "answer": 1, "explanation": "potrzebne jest wsparcie dla szkół w mniejszych miejscowościach oraz programy wyrównujące szanse." },
+          { "prompt": "What is the author's attitude to change?", "options": ["It is impossible.", "It takes time, but it is worth starting as soon as possible.", "It is unnecessary.", "It has already been completed."], "answer": 1, "explanation": "Mimo że zmiany wymagają czasu, warto je rozpocząć jak najszybciej." }
+        ]
+      },
+      {
+        "id": "rd-c2",
+        "level": "c2",
+        "title": "Rzeka",
+        "titleTranslit": "ZHE-ka",
+        "titleSource": "The river",
+        "topic": "Literature",
+        "minutes": 8,
+        "text": "Padał deszcz, gdy wróciła do pustego domu. Na stole leżał list, którego nie otworzyła od razu. Patrzyła przez okno na rzekę, która płynęła spokojnie, jakby nic się nie stało. Woda niosła ze sobą odbicia latarni i cienie drzew, a jednak wydawała się obojętna na wszystko, co działo się na brzegu. „Rzeka nie pamięta” — pomyślała. — „A może pamięta lepiej niż my?” W końcu wzięła kopertę do ręki. Nie bała się już tego, co znajdzie w środku; bała się tylko, że po przeczytaniu nic nie będzie takie samo.",
+        "translit": "PA-daw deshch, gdze VROO-chee-wa do POOS-te-go DO-moo. na STO-le LE-zhow list, KTO-re-go nye o-tfo-ZHY-wa ot RA-zoo. pa-TSHY-wa pshez OK-no na ZHE-ke, KTO-ra PLY-ne-wa spo-KOY-nye, YAK-by nits sye nye STA-wo. VO-da NYO-swa ze SO-boy od-BEE-tsya la-TAR-nye i CHE-nye DZHEF, a YED-nak vy-DA-wa-wa sye o-boy-ENT-na na FSHIST-ko, tso DZHA-wo sye na BZHE-goo. ZHE-ka nye pa-MYEN-ta — po-MYSH-la-wa. — a MO-zhe pa-MYEN-ta LEP-shey nizh my? f KON-tsoo VZHYE-wa ko-PER-te do REN-kye. nye BA-wa sye yoosh TE-go, tso ZNAY-dze v SHROT-koo; BA-wa sye TIL-ko, zhe po pshe-chy-TA-nyoo nits nye BYEN-dze TA-kye SA-mo.",
+        "translation": "It was raining when she came back to the empty house. On the table lay a letter that she did not open straight away. She looked through the window at the river, which flowed calmly, as if nothing had happened. The water carried reflections of street lamps and shadows of trees, and yet it seemed indifferent to everything that was happening on the bank. 'The river does not remember,' she thought. 'Or perhaps it remembers better than we do?' At last she took the envelope in her hand. She was no longer afraid of what she would find inside; she was only afraid that after reading it nothing would be the same.",
+        "glossary": [
+          { "word": "pustego", "translit": "POOS-te-go", "ipa": "[ˈpustɛɡɔ]", "source": "empty (genitive)", "note": "pusty dom → do pustego domu; the genitive after do." },
+          { "word": "którego", "translit": "KTO-re-go", "ipa": "[ˈkturɛɡɔ]", "source": "which (genitive, masculine)", "note": "list is masculine, and the relative pronoun is the object of nie otworzyła: genitive którego." },
+          { "word": "jakby", "translit": "YAK-by", "ipa": "[ˈjaɡbɨ]", "source": "as if", "note": "jakby nic się nie stało = as if nothing had happened." },
+          { "word": "obojętna", "translit": "o-boy-ENT-na", "ipa": "[ɔbɔˈjɛntna]", "source": "indifferent (feminine)", "note": "obojętny na + accusative = indifferent to." },
+          { "word": "pamięta", "translit": "pa-MYEN-ta", "ipa": "[paˈmʲɛnta]", "source": "remembers", "note": "pamiętać = to remember; the ę before t sounds like [ɛn]." },
+          { "word": "kopertę", "translit": "ko-PER-te", "ipa": "[kɔˈpɛrtɛ]", "source": "envelope (accusative)", "note": "koperta → kopertę in the accusative." },
+          { "word": "przeczytaniu", "translit": "pshe-chy-TA-nyoo", "ipa": "[pʂɛt͡ʂɨˈtaɲu]", "source": "reading (locative verbal noun)", "note": "po przeczytaniu = after reading." }
+        ],
+        "glossaryNote": "Click an underlined word to inspect it.",
+        "questions": [
+          { "prompt": "Which interpretation is best supported by the passage?", "options": ["The woman is happy to be home.", "The river symbolises calm continuity while her life has changed.", "The letter contains good news.", "The woman has never seen the river before."], "answer": 1, "explanation": "The river flows calmly 'as if nothing had happened', contrasting with the empty house and the unopened letter." },
+          { "prompt": "Why does the narrator use the imperfective padał deszcz?", "options": ["To show a completed event", "To set the background scene", "To give a command", "To ask a question"], "answer": 1, "explanation": "Imperfective past verbs describe background and ongoing states; perfective verbs move the plot forward." },
+          { "prompt": "What is the woman afraid of at the end?", "options": ["That the letter is empty", "That after reading nothing will be the same", "That the river will flood the house", "That someone will come in"], "answer": 1, "explanation": "bała się tylko, że po przeczytaniu nic nie będzie takie samo." }
+        ]
+      }
+    ]
+  },
+  "writing": {
+    "intro": "Practise the Polish alphabet on a virtual keyboard, then build spelling and sentence skills. Every drill uses real Polish words with diacritics.",
+    "keyboard": {
+      "note": "Physical key hints appear under each letter. Use Shift for capitals. The last row holds the Polish letters ą, ć, ę, ł, ń, ó, ś, ź, ż: click them or type them with your own keyboard layout.",
+      "label": "Polish on-screen keyboard",
+      "tabLabel": "Polish keyboard",
+      "spaceLabel": "Spacja",
+      "physicalHint": "Use the on-screen keys or your physical keyboard. The small hint under each key shows the physical key that types it. Polish letters with diacritics are in the last row.",
+      "rows": [
+        { "keys": [
+          { "lower": "q", "upper": "Q", "code": "KeyQ" }, { "lower": "w", "upper": "W", "code": "KeyW" }, { "lower": "e", "upper": "E", "code": "KeyE" }, { "lower": "r", "upper": "R", "code": "KeyR" }, { "lower": "t", "upper": "T", "code": "KeyT" }, { "lower": "y", "upper": "Y", "code": "KeyY" }, { "lower": "u", "upper": "U", "code": "KeyU" }, { "lower": "i", "upper": "I", "code": "KeyI" }, { "lower": "o", "upper": "O", "code": "KeyO" }, { "lower": "p", "upper": "P", "code": "KeyP" }
+        ] },
+        { "keys": [
+          { "lower": "a", "upper": "A", "code": "KeyA" }, { "lower": "s", "upper": "S", "code": "KeyS" }, { "lower": "d", "upper": "D", "code": "KeyD" }, { "lower": "f", "upper": "F", "code": "KeyF" }, { "lower": "g", "upper": "G", "code": "KeyG" }, { "lower": "h", "upper": "H", "code": "KeyH" }, { "lower": "j", "upper": "J", "code": "KeyJ" }, { "lower": "k", "upper": "K", "code": "KeyK" }, { "lower": "l", "upper": "L", "code": "KeyL" }
+        ] },
+        { "keys": [
+          { "lower": "z", "upper": "Z", "code": "KeyZ" }, { "lower": "x", "upper": "X", "code": "KeyX" }, { "lower": "c", "upper": "C", "code": "KeyC" }, { "lower": "v", "upper": "V", "code": "KeyV" }, { "lower": "b", "upper": "B", "code": "KeyB" }, { "lower": "n", "upper": "N", "code": "KeyN" }, { "lower": "m", "upper": "M", "code": "KeyM" }
+        ] },
+        { "keys": [
+          { "lower": "ą", "upper": "Ą", "code": "" }, { "lower": "ć", "upper": "Ć", "code": "" }, { "lower": "ę", "upper": "Ę", "code": "" }, { "lower": "ł", "upper": "Ł", "code": "" }, { "lower": "ń", "upper": "Ń", "code": "" }, { "lower": "ó", "upper": "Ó", "code": "" }, { "lower": "ś", "upper": "Ś", "code": "" }, { "lower": "ź", "upper": "Ź", "code": "" }, { "lower": "ż", "upper": "Ż", "code": "" }
+        ] }
+      ]
+    },
+    "spelling": [
+      { "id": "sp-1", "level": "a1", "prompt": "coffee", "hint": "Two syllables: ka-wa. No diacritics.", "audio": "kawa", "answer": "kawa", "explanation": "kawa = coffee. Stress falls on the first syllable: KA-wa." },
+      { "id": "sp-2", "level": "a1", "prompt": "bread", "hint": "One syllable. ch is pronounced [x], and the final b sounds like [p].", "audio": "chleb", "answer": "chleb", "explanation": "chleb = bread. The final b is devoiced: [xlɛp]." },
+      { "id": "sp-3", "level": "a1", "prompt": "water", "hint": "Two syllables: wo-da. w is pronounced like v.", "audio": "woda", "answer": "woda", "explanation": "woda = water. Polish w is [v], not [w]." },
+      { "id": "sp-4", "level": "a1", "prompt": "thank you", "hint": "Contains ę and ę before k sounds like [ɛn]: dzien-ku-ję.", "audio": "dziękuję", "answer": "dziękuję", "explanation": "dziękuję = thank you. Both ę letters are nasal; the final ę is usually plain [ɛ]." },
+      { "id": "sp-5", "level": "a1", "prompt": "sorry; excuse me", "hint": "Starts with prz- (pronounced psh-). Ends in -am.", "audio": "przepraszam", "answer": "przepraszam", "explanation": "przepraszam = sorry / excuse me. rz is pronounced [ʐ], like ż." },
+      { "id": "sp-6", "level": "a1", "prompt": "city", "hint": "Contains the letters ia and st: mias-to.", "audio": "miasto", "answer": "miasto", "explanation": "miasto = city. The ia is pronounced [a] with a soft m: MYAS-to." },
+      { "id": "sp-7", "level": "a1", "prompt": "book", "hint": "Contains ą, ż and sz: książ-ka.", "audio": "książka", "answer": "książka", "explanation": "książka = book. ą before ż is nasal [ɔ̃], and sz is [ʂ]." },
+      { "id": "sp-8", "level": "a1", "prompt": "friend (male)", "hint": "Starts with przy- (pshy-) and ends in -ciel.", "audio": "przyjaciel", "answer": "przyjaciel", "explanation": "przyjaciel = friend. The female friend is przyjaciółka." },
+      { "id": "sp-9", "level": "b1", "prompt": "health", "hint": "Starts with zdr- and ends in -ie.", "audio": "zdrowie", "answer": "zdrowie", "explanation": "zdrowie = health. Genitive: zdrowia." },
+      { "id": "sp-10", "level": "a2", "prompt": "weather", "hint": "Three syllables: po-go-da.", "audio": "pogoda", "answer": "pogoda", "explanation": "pogoda = weather. Stress falls on the penultimate syllable: po-GO-da." },
+      { "id": "sp-11", "level": "b2", "prompt": "experience", "hint": "Contains św, ia, cz and ę: do-świad-cze-nie.", "audio": "doświadczenie", "answer": "doświadczenie", "explanation": "doświadczenie = experience. The ę before n sounds like [ɛn]." },
+      { "id": "sp-12", "level": "c1", "prompt": "society", "hint": "Contains ł, cz, ń and stw: spo-łe-czeń-stwo.", "audio": "społeczeństwo", "answer": "społeczeństwo", "explanation": "społeczeństwo = society. ł is [w], and ń before s sounds like [ɲ]." }
+    ],
+    "sentences": [
+      { "id": "st-1", "level": "a1", "prompt": "I am from Poland.", "answer": ["Jestem", "z", "Polski."], "distractors": ["w", "Polska"], "explanation": "Use z + genitive to say where you are from: Jestem z Polski." },
+      { "id": "st-2", "level": "a1", "prompt": "I live in Warsaw.", "answer": ["Mieszkam", "w", "Warszawie."], "distractors": ["z", "Warszawa"], "explanation": "mieszkać + w + locative: Mieszkam w Warszawie." },
+      { "id": "st-3", "level": "a1", "prompt": "I'd like a coffee, please.", "answer": ["Poproszę", "kawę."], "distractors": ["kawa", "Chcę"], "explanation": "Poproszę + accusative (kawę) is the polite way to order." },
+      { "id": "st-4", "level": "a1", "prompt": "This is my sister.", "answer": ["To", "moja", "siostra."], "distractors": ["mój", "brat"], "explanation": "siostra is feminine, so the possessive is moja." },
+      { "id": "st-5", "level": "a2", "prompt": "How much does the bread cost?", "answer": ["Ile", "kosztuje", "chleb?"], "distractors": ["kosztują", "jabłka"], "explanation": "Use kosztuje with one thing: Ile kosztuje chleb?" },
+      { "id": "st-6", "level": "a2", "prompt": "In the evening I read a book.", "answer": ["Wieczorem", "czytam", "książkę."], "distractors": ["rano", "książka"], "explanation": "wieczorem = in the evening; czytać + accusative: czytam książkę." },
+      { "id": "st-7", "level": "b1", "prompt": "Yesterday I was at the cinema. (man speaking)", "answer": ["Wczoraj", "byłem", "w", "kinie."], "distractors": ["byłam", "kino"], "explanation": "A male speaker uses byłem; w + locative: w kinie." },
+      { "id": "st-8", "level": "b1", "prompt": "I think you are right.", "answer": ["Myślę,", "że", "masz", "rację."], "distractors": ["ponieważ", "prawdę"], "explanation": "Myślę, że + clause: Myślę, że masz rację." },
+      { "id": "st-9", "level": "b2", "prompt": "The film is based on the novel.", "answer": ["Film", "jest", "nakręcony", "na", "podstawie", "powieści."], "distractors": ["powieść", "ekranizacja"], "explanation": "na podstawie + genitive: na podstawie powieści." },
+      { "id": "st-10", "level": "c1", "prompt": "Although I live abroad, I speak Polish.", "answer": ["Mimo", "że", "mieszkam", "za", "granicą,", "mówię", "po", "polsku."], "distractors": ["podczas", "gdy"], "explanation": "mimo że + clause; za granicą = abroad; po polsku = in Polish." }
+    ]
+  },
+  "speaking": {
+    "intro": "Listen, repeat, and compare. Speech recognition is a bonus when your browser supports it online; the phonetic self-check works everywhere, offline.",
+    "items": [
+      { "id": "spk-1", "level": "a1", "target": "Dzień dobry", "translit": "dzhen DO-bry", "ipa": "[d͡ʑɛɲ ˈdɔbrɨ]", "en": "Good morning", "focus": "Soft dź and final ń", "syllables": [{ "text": "Dzień", "ipa": "[d͡ʑɛɲ]", "note": "dzie is a soft dz-like sound [d͡ʑ], and ń is a soft n." }, { "text": "dobry", "ipa": "[ˈdɔbrɨ]", "note": "Stress falls on the first syllable: DO-bry." }], "tip": "Start with a soft 'dzh' sound, then a clear DO-bry." },
+      { "id": "spk-2", "level": "a1", "target": "Dziękuję", "translit": "dzhen-KOO-ye", "ipa": "[d͡ʑɛŋˈkujɛ]", "en": "Thank you", "focus": "Nasal ę before k", "syllables": [{ "text": "Dzię", "ipa": "[d͡ʑɛŋ]", "note": "ę before k sounds like [ɛn] with a nasal vowel." }, { "text": "ku", "ipa": "[ku]", "note": "Clear [u], like oo in boot." }, { "text": "ję", "ipa": "[jɛ]", "note": "Final ę is usually plain [ɛ], not nasal." }], "tip": "Stress the middle syllable: dzhen-KOO-ye." },
+      { "id": "spk-3", "level": "a1", "target": "Poproszę kawę", "translit": "po-PRO-she KA-ve", "ipa": "[pɔˈprɔʂɛ ˈkavɛ]", "en": "I'd like a coffee", "focus": "sz and nasal ę", "syllables": [{ "text": "Po", "ipa": "[pɔ]", "note": "Clear [ɔ]." }, { "text": "pro", "ipa": "[prɔ]", "note": "Stress falls here." }, { "text": "szę", "ipa": "[ʂɛ]", "note": "sz is a hard sh [ʂ]; final ę is plain [ɛ]." }, { "text": "kawę", "ipa": "[ˈkavɛ]", "note": "kawę ends in -ę, pronounced [ɛ]." }], "tip": "Keep both vowels clear; Polish has no vowel reduction." },
+      { "id": "spk-4", "level": "a1", "target": "Gdzie jest metro?", "translit": "gdze yest ME-tro", "ipa": "[ɡd͡ʑɛ jɛst ˈmɛtrɔ]", "en": "Where is the metro?", "focus": "dz sound and question melody", "syllables": [{ "text": "Gdzie", "ipa": "[ɡd͡ʑɛ]", "note": "g + soft dź: one syllable." }, { "text": "jest", "ipa": "[jɛst]", "note": "Final st is fully pronounced." }, { "text": "metro", "ipa": "[ˈmɛtrɔ]", "note": "Stress on the first syllable." }], "tip": "Use a rising melody at the end for a yes/no question; for gdzie questions the melody falls." },
+      { "id": "spk-5", "level": "a1", "target": "Mieszkam w Warszawie", "translit": "MYESH-kam v var-SHA-vye", "ipa": "[ˈmʲɛʂkam v varˈʂavʲɛ]", "en": "I live in Warsaw", "focus": "sz, rz and w", "syllables": [{ "text": "Miesz", "ipa": "[mʲɛʂ]", "note": "sz is [ʂ]; m is soft before ie." }, { "text": "kam", "ipa": "[kam]", "note": "Stress falls on the first syllable." }, { "text": "w", "ipa": "[v]", "note": "Polish w is [v]." }, { "text": "War", "ipa": "[var]", "note": "w is [v]." }, { "text": "sza", "ipa": "[ʂa]", "note": "sz is [ʂ]." }, { "text": "wie", "ipa": "[vʲɛ]", "note": "w is soft [vʲ] before ie." }], "tip": "Warszawa = var-SHA-va; in Warszawie the stress stays on SHA." },
+      { "id": "spk-6", "level": "b1", "target": "Wczoraj byłem w kinie", "translit": "VCHO-ray BY-wem v KEE-nye", "ipa": "[ˈft͡ʂɔraj ˈbɨwɛm f ˈkʲiɲɛ]", "en": "Yesterday I was at the cinema", "focus": "cz and ł", "syllables": [{ "text": "Wczo", "ipa": "[ft͡ʂɔ]", "note": "w devoices to [f] before cz." }, { "text": "raj", "ipa": "[raj]", "note": "Stress on the first syllable." }, { "text": "by", "ipa": "[bɨ]", "note": "y is a short i as in bit." }, { "text": "łem", "ipa": "[wɛm]", "note": "ł is [w], like w in water." }, { "text": "w kinie", "ipa": "[f ˈkʲiɲɛ]", "note": "w devoices to [f] before k." }], "tip": "Do not pronounce wczoraj as 'vchoray' with a soft ch; cz is hard [t͡ʂ]." },
+      { "id": "spk-7", "level": "b1", "target": "Jutro zadzwonię do ciebie", "translit": "YOO-tro za-DZVO-nye do CHE-bye", "ipa": "[ˈjutrɔ zaˈd͡zvɔɲɛ dɔ ˈt͡ɕɛbʲɛ]", "en": "I will call you tomorrow", "focus": "dz and soft ć", "syllables": [{ "text": "Jutro", "ipa": "[ˈjutrɔ]", "note": "j is [j], like y in yes." }, { "text": "za", "ipa": "[za]", "note": "Clear [a]." }, { "text": "dzwo", "ipa": "[d͡zvɔ]", "note": "dz is [d͡z], like ds in beds." }, { "text": "nię", "ipa": "[ɲɛ]", "note": "Final ę is plain [ɛ]; ni is soft [ɲ]." }, { "text": "do ciebie", "ipa": "[dɔ ˈt͡ɕɛbʲɛ]", "note": "ci is soft [t͡ɕ]." }], "tip": "Stress the penultimate syllable in each word: za-DZVO-nye, do CHE-bye." },
+      { "id": "spk-8", "level": "b1", "target": "Moim zdaniem to dobry pomysł", "translit": "MO-im ZDA-nyem to DO-bry PO-mysw", "ipa": "[ˈmɔim ˈzdaɲɛm tɔ ˈdɔbrɨ ˈpɔmɨsw]", "en": "In my opinion, it is a good idea", "focus": "ł at the end of a word", "syllables": [{ "text": "Moim", "ipa": "[ˈmɔim]", "note": "Stress on the first syllable." }, { "text": "zdaniem", "ipa": "[ˈzdaɲɛm]", "note": "ni is soft [ɲ]." }, { "text": "pomysł", "ipa": "[ˈpɔmɨsw]", "note": "Final ł is [w], so the word ends in a w-like sound." }], "tip": "pomysł sounds like PO-mysw, not PO-misl." },
+      { "id": "spk-9", "level": "b2", "target": "Przeprowadzone badanie potwierdza hipotezę", "translit": "pshe-pra-VO-dzo-ne ba-DA-nye po-TFYER-dza hy-po-TE-ze", "ipa": "[pʂɛpravɔˈd͡zɔnɛ baˈdaɲɛ pɔˈtfʲɛrd͡za xɨpɔˈtɛzɛ]", "en": "The study carried out confirms the hypothesis", "focus": "rz, dz and final ę", "syllables": [{ "text": "Prze", "ipa": "[pʂɛ]", "note": "prz is [pʂ], like psh." }, { "text": "prowadzone", "ipa": "[pravɔˈd͡zɔnɛ]", "note": "Stress on the penultimate syllable." }, { "text": "badanie", "ipa": "[baˈdaɲɛ]", "note": "ni is soft [ɲ]." }, { "text": "hipotezę", "ipa": "[xɨpɔˈtɛzɛ]", "note": "Final ę is plain [ɛ]." }], "tip": "Keep the stress on the penultimate syllable in each long word." },
+      { "id": "spk-10", "level": "c2", "target": "Czyż można temu zaprzeczyć?", "translit": "chish MOSH-na TE-moo za-pshe-CHE-chich", "ipa": "[t͡ʂɨʂ ˈmɔʐna ˈtɛmu zapʂɛˈt͡ʂɨt͡ɕ]", "en": "Who could deny it?", "focus": "cz, ż and final ć", "syllables": [{ "text": "Czyż", "ipa": "[t͡ʂɨʂ]", "note": "cz is [t͡ʂ], ż is [ʐ]." }, { "text": "można", "ipa": "[ˈmɔʐna]", "note": "ż is [ʐ], like s in measure." }, { "text": "temu", "ipa": "[ˈtɛmu]", "note": "Clear vowels." }, { "text": "zaprzeczyć", "ipa": "[zapʂɛˈt͡ʂɨt͡ɕ]", "note": "Final ć is a soft ch [t͡ɕ]." }], "tip": "This rhetorical question expects agreement; let the melody fall at the end." }
+    ]
+  },
+  "listening": {
+    "intro": "Start with your ears. Play the audio first, answer from what you hear, then reveal the text and explanation.",
+    "dictation": [
+      { "id": "dic-1", "level": "a1", "target": "dom", "translit": "dom", "source": "house", "hint": "Three letters, one syllable. Final d is not devoiced here; m is clear.", "focus": "Short words" },
+      { "id": "dic-2", "level": "a1", "target": "kawa", "translit": "KA-va", "source": "coffee", "hint": "Two syllables, stress on the first. w sounds like v.", "focus": "w = [v]" },
+      { "id": "dic-3", "level": "a1", "target": "dziękuję", "translit": "dzhen-KOO-ye", "source": "thank you", "hint": "Contains ę twice. The first ę before k sounds like [ɛn].", "focus": "Nasal vowels" },
+      { "id": "dic-4", "level": "a1", "target": "dzień dobry", "translit": "dzhen DO-bry", "source": "good morning", "hint": "Two words. The first starts with a soft dz-like sound and ends in ń.", "focus": "Soft consonants" },
+      { "id": "dic-5", "level": "a1", "target": "gdzie jest metro", "translit": "gdze yest ME-tro", "source": "where is the metro", "hint": "Three words. The first is one syllable with a soft dź.", "focus": "Question phrases" },
+      { "id": "dic-6", "level": "a2", "target": "poproszę herbatę", "translit": "po-PRO-she her-BA-te", "source": "I'd like a tea", "hint": "Two words. Both end in ę, pronounced [ɛ].", "focus": "Final ę" },
+      { "id": "dic-7", "level": "a2", "target": "wczoraj byłem w kinie", "translit": "VCHO-ray BY-wem v KEE-nye", "source": "yesterday I was at the cinema", "hint": "Four words. cz is hard [t͡ʂ], ł is [w].", "focus": "cz and ł" },
+      { "id": "dic-8", "level": "b1", "target": "jutro zadzwonię do ciebie", "translit": "YOO-tro za-DZVO-nye do CHE-bye", "source": "tomorrow I will call you", "hint": "Four words. Look for dz in zadzwonię and ci in ciebie.", "focus": "dz and ć" },
+      { "id": "dic-9", "level": "b1", "target": "moim zdaniem to dobry pomysł", "translit": "MO-im ZDA-nyem to DO-bry PO-mysw", "source": "in my opinion it is a good idea", "hint": "Five words. The last word ends in ł, pronounced [w].", "focus": "Final ł" },
+      { "id": "dic-10", "level": "b2", "target": "przeprowadzone badanie potwierdza hipotezę", "translit": "pshe-pra-VO-dzo-ne ba-DA-nye po-TFYER-dza hy-po-TE-ze", "source": "the study carried out confirms the hypothesis", "hint": "Four words. Look for rz, dz and the final ę.", "focus": "Long words and stress" }
+    ],
+    "dialogues": [
+      {
+        "id": "dlg-1",
+        "level": "a1",
+        "title": "W kawiarni",
+        "titleTranslit": "V ka-VYAR-nye",
+        "titleSource": "At the café",
+        "setting": "A customer orders breakfast in a small café.",
+        "lines": [
+          { "speaker": "Kelner", "target": "Dzień dobry! Co podać?", "translit": "dzhen DO-bry! tso PO-dach?", "source": "Good morning! What can I get you?" },
+          { "speaker": "Klient", "target": "Dzień dobry. Poproszę kawę i rogalika.", "translit": "dzhen DO-bry. po-PRO-she KA-ve i ro-ga-LEE-ka.", "source": "Good morning. I'd like a coffee and a croissant." },
+          { "speaker": "Kelner", "target": "Dużą czy małą kawę?", "translit": "DOO-zho tshi MA-wo KA-ve?", "source": "A large or a small coffee?" },
+          { "speaker": "Klient", "target": "Małą, proszę. Ile to kosztuje?", "translit": "MA-wo, PRO-she. EE-le to kosh-TOO-ye?", "source": "A small one, please. How much is it?" },
+          { "speaker": "Kelner", "target": "Dwanaście złotych. Płaci pan kartą?", "translit": "dva-NASH-che ZWO-tikh. PWA-tsi pan KAR-to?", "source": "Twelve złoty. Are you paying by card?" },
+          { "speaker": "Klient", "target": "Tak, kartą. Dziękuję!", "translit": "tak, KAR-to. dzhen-KOO-ye!", "source": "Yes, by card. Thank you!" }
+        ],
+        "questions": [
+          { "prompt": "What does the customer order?", "options": ["Tea and a cake", "Coffee and a croissant", "Water and a sandwich", "Coffee and bread"], "answer": 1, "explanation": "Poproszę kawę i rogalika: a coffee and a croissant (rogalik)." },
+          { "prompt": "How much does it cost?", "options": ["Five złoty", "Ten złoty", "Twelve złoty", "Twenty złoty"], "answer": 2, "explanation": "Dwanaście złotych = twelve złoty." },
+          { "prompt": "How does the customer pay?", "options": ["By card", "In cash", "By phone", "With a voucher"], "answer": 0, "explanation": "Tak, kartą: yes, by card." }
+        ]
+      },
+      {
+        "id": "dlg-2",
+        "level": "a2",
+        "title": "Na ulicy",
+        "titleTranslit": "Na oo-LEE-tsy",
+        "titleSource": "In the street",
+        "setting": "A tourist asks a passer-by for directions to the station.",
+        "lines": [
+          { "speaker": "Turysta", "target": "Przepraszam, gdzie jest dworzec?", "translit": "pshe-PRA-sham, gdze yest DVO-zhets?", "source": "Excuse me, where is the station?" },
+          { "speaker": "Przechodzień", "target": "Idź pan prosto, a potem skręć w lewo.", "translit": "eetch pan PRO-sto, a PO-tem skrench v LE-vo.", "source": "Go straight ahead, and then turn left." },
+          { "speaker": "Turysta", "target": "Czy to daleko?", "translit": "tshi to da-LE-ko?", "source": "Is it far?" },
+          { "speaker": "Przechodzień", "target": "Nie, to jakieś dziesięć minut pieszo.", "translit": "nye, to YA-kyesh DZHE-shench MEE-noot PYE-sho.", "source": "No, it is about ten minutes on foot." },
+          { "speaker": "Turysta", "target": "Dziękuję bardzo!", "translit": "dzhen-KOO-ye BAR-dzo!", "source": "Thank you very much!" },
+          { "speaker": "Przechodzień", "target": "Nie ma za co. Dobrego dnia!", "translit": "nye ma za tso. do-BRE-go DNYA!", "source": "You're welcome. Have a good day!" }
+        ],
+        "questions": [
+          { "prompt": "What is the tourist looking for?", "options": ["A café", "The station", "A pharmacy", "The metro"], "answer": 1, "explanation": "Gdzie jest dworzec? = Where is the station?" },
+          { "prompt": "Which way should the tourist turn?", "options": ["Right", "Left", "Back", "Straight only"], "answer": 1, "explanation": "potem skręć w lewo: then turn left." },
+          { "prompt": "How far is it?", "options": ["About ten minutes on foot", "About an hour by bus", "Five minutes by taxi", "Very far"], "answer": 0, "explanation": "jakieś dziesięć minut pieszo = about ten minutes on foot." }
+        ]
+      },
+      {
+        "id": "dlg-3",
+        "level": "b1",
+        "title": "Rozmowa kwalifikacyjna",
+        "titleTranslit": "roz-MO-va kva-lee-fee-ka-TSY-na",
+        "titleSource": "Job interview",
+        "setting": "A candidate talks to a manager about experience and skills.",
+        "lines": [
+          { "speaker": "Menedżer", "target": "Dzień dobry. Proszę opowiedzieć o swoim doświadczeniu.", "translit": "dzhen DO-bry. PRO-she o-po-VYE-dzhech o SVO-im do-shvyad-CHE-nyoo.", "source": "Good morning. Please tell me about your experience." },
+          { "speaker": "Kandydat", "target": "Pracowałem trzy lata jako programista w małej firmie.", "translit": "pra-tso-VA-wem tshi LA-ta YA-ko pro-gram-EES-ta v MA-wey FEER-mye.", "source": "I worked for three years as a programmer at a small company." },
+          { "speaker": "Menedżer", "target": "Jakie ma pan umiejętności?", "translit": "YA-kye ma pan oo-mye-YENT-nosh-chee?", "source": "What skills do you have?" },
+          { "speaker": "Kandydat", "target": "Dobrze znam angielski i lubię pracować w zespole.", "translit": "DO-bzhe znam an-GYEL-skye i LOO-bye pra-tso-VACH v ZE-spo-le.", "source": "I know English well and I like working in a team." },
+          { "speaker": "Menedżer", "target": "Dlaczego chce pan zmienić pracę?", "translit": "dla-CHE-go khtse pan ZMYE-nyech PRA-tse?", "source": "Why do you want to change jobs?" },
+          { "speaker": "Kandydat", "target": "Chcę rozwijać się i pracować nad ciekawszymi projektami.", "translit": "khtse roz-VEE-yach sye i pra-tso-VACH nad che-KAF-shy-mee pro-YEK-ta-mee.", "source": "I want to develop and work on more interesting projects." }
+        ],
+        "questions": [
+          { "prompt": "How long did the candidate work as a programmer?", "options": ["One year", "Two years", "Three years", "Five years"], "answer": 2, "explanation": "Pracowałem trzy lata jako programista: three years." },
+          { "prompt": "What skill does the candidate mention?", "options": ["Driving", "English and teamwork", "Cooking", "Accounting"], "answer": 1, "explanation": "Dobrze znam angielski i lubię pracować w zespole." },
+          { "prompt": "Why does the candidate want to change jobs?", "options": ["To earn less", "To develop and work on more interesting projects", "To move abroad", "To stop working"], "answer": 1, "explanation": "Chcę rozwijać się i pracować nad ciekawszymi projektami." }
+        ]
+      }
+    ],
+    "minimalPairs": [
+      { "id": "mp-1", "level": "a1", "focus": "cz [t͡ʂ] vs ć [t͡ɕ]", "options": [{ "target": "czy", "translit": "chish", "ipa": "[t͡ʂɨ]", "meaning": "whether; or (question particle)", "note": "cz is a hard [t͡ʂ], with the tongue pulled back." }, { "target": "ci", "translit": "chee", "ipa": "[t͡ɕi]", "meaning": "these (masculine personal)", "note": "ć/ci is a soft [t͡ɕ], with the middle of the tongue raised." }] },
+      { "id": "mp-2", "level": "a1", "focus": "sz [ʂ] vs ś [ɕ]", "options": [{ "target": "kasza", "translit": "KA-sha", "ipa": "[ˈkaʂa]", "meaning": "porridge, groats", "note": "sz is a hard sh [ʂ]." }, { "target": "Kasia", "translit": "KA-sha (soft)", "ipa": "[ˈkaɕa]", "meaning": "Kasia (a name)", "note": "si is a soft sh [ɕ], lighter and higher." }] },
+      { "id": "mp-3", "level": "a1", "focus": "sz [ʂ] vs ś [ɕ] in a common word", "options": [{ "target": "proszę", "translit": "PRO-she", "ipa": "[ˈprɔʂɛ]", "meaning": "please; here you are", "note": "sz is hard [ʂ]." }, { "target": "prosię", "translit": "PRO-she (soft)", "ipa": "[ˈprɔɕɛ]", "meaning": "piglet", "note": "si is soft [ɕ]; the word means 'piglet'." }] },
+      { "id": "mp-4", "level": "a1", "focus": "ł [w] vs l [l]", "options": [{ "target": "łuk", "translit": "wook", "ipa": "[wuk]", "meaning": "arch, bow", "note": "ł is [w], like w in water." }, { "target": "luk", "translit": "look", "ipa": "[luk]", "meaning": "gaps (genitive plural of luka)", "note": "l is a clear [l], with the tongue touching the teeth." }] },
+      { "id": "mp-5", "level": "a1", "focus": "y [ɨ] vs i [i]", "options": [{ "target": "być", "translit": "bich", "ipa": "[bɨt͡ɕ]", "meaning": "to be", "note": "y is a short i as in bit, with the tongue pulled back." }, { "target": "bić", "translit": "beech", "ipa": "[bit͡ɕ]", "meaning": "to beat, hit", "note": "i is a clear [i] as in see, and it softens b." }] },
+      { "id": "mp-6", "level": "a2", "focus": "ą [ɔ̃] vs a [a]", "options": [{ "target": "sąd", "translit": "sont", "ipa": "[sɔnt]", "meaning": "court", "note": "ą before d is nasal [ɔ̃], and final d is devoiced to [t]." }, { "target": "sad", "translit": "sat", "ipa": "[sat]", "meaning": "orchard", "note": "a is a plain [a]; final d is devoiced to [t]." }] },
+      { "id": "mp-7", "level": "a2", "focus": "ę [ɛ̃] vs e [ɛ]", "options": [{ "target": "pięć", "translit": "pyench", "ipa": "[pʲɛɲt͡ɕ]", "meaning": "five", "note": "ę before ć is nasal [ɛ̃], with a soft n-like glide." }, { "target": "piec", "translit": "pyets", "ipa": "[pʲɛt͡s]", "meaning": "oven; to bake", "note": "e is plain [ɛ], and final c is [t͡s]." }] },
+      { "id": "mp-8", "level": "b1", "focus": "ś [ɕ] vs ź [ʑ]", "options": [{ "target": "wieś", "translit": "vyesh", "ipa": "[vʲɛɕ]", "meaning": "village", "note": "Final ś is voiceless [ɕ]." }, { "target": "wieź", "translit": "vyesh (voiced)", "ipa": "[vʲɛʑ]", "meaning": "transport! (imperative of wieźć)", "note": "Final ź is voiced [ʑ], with vibration in the throat." }] }
+    ]
+  },
+  "discrimination": {
+    "intro": "Train your ear and eye to separate Polish from languages that look or sound close: Czech, Slovak, Ukrainian, Russian, German and more.",
+    "languages": {
+      "pl": { "name": "Polish", "nativeName": "Polski", "speechLang": "pl-PL", "family": "West Slavic", "markers": ["ł", "ą", "ę", "ś", "ż", "ć", "ń", "ź"], "note": "Latin script with ł, ą, ę, ś, ż, ć, ń, ź; fixed stress on the penultimate syllable; nasal vowels ą and ę." },
+      "cs": { "name": "Czech", "nativeName": "Čeština", "speechLang": "cs-CZ", "family": "West Slavic", "markers": ["ř", "ě", "ů", "á", "č"], "note": "Latin script with ř, ě, ů, č and long vowels; fixed stress on the first syllable." },
+      "sk": { "name": "Slovak", "nativeName": "Slovenčina", "speechLang": "sk-SK", "family": "West Slavic", "markers": ["ľ", "ĺ", "ŕ", "ô", "ä"], "note": "Latin script with ľ, ĺ, ŕ, ô and ä; stress on the first syllable; long vowels are marked with an acute accent." },
+      "uk": { "name": "Ukrainian", "nativeName": "Українська", "speechLang": "uk-UA", "family": "East Slavic", "markers": ["і", "ї", "є", "ґ"], "note": "Cyrillic with і, ї, є and ґ; unstressed vowels stay clear; г is [ɦ]." },
+      "ru": { "name": "Russian", "nativeName": "Русский", "speechLang": "ru-RU", "family": "East Slavic", "markers": ["ы", "э", "ъ", "ё"], "note": "Cyrillic with ы, э, ъ and ё; unstressed о is reduced (akan'ye)." },
+      "be": { "name": "Belarusian", "nativeName": "Беларуская", "speechLang": "be-BY", "family": "East Slavic", "markers": ["ў", "і", "ё"], "note": "Cyrillic with ў (short u) and і; д and т are soft before е and і, written дз and ц." },
+      "de": { "name": "German", "nativeName": "Deutsch", "speechLang": "de-DE", "family": "Germanic", "markers": ["ß", "ä", "ö", "ü"], "note": "Latin script with ß, ä, ö, ü; final consonants are devoiced." },
+      "bg": { "name": "Bulgarian", "nativeName": "Български", "speechLang": "bg-BG", "family": "South Slavic", "markers": ["ъ", "щ"], "note": "Cyrillic where ъ stands for a vowel similar to [ɐ]; no case endings on nouns." },
+      "sr": { "name": "Serbian", "nativeName": "Српски", "speechLang": "sr-RS", "family": "South Slavic", "markers": ["ј", "љ", "њ", "ћ", "ђ", "џ"], "note": "Cyrillic with ј, љ, њ, ћ, ђ and џ; pitch accent; also written in Latin." },
+      "en": { "name": "English", "nativeName": "English", "speechLang": "en-US", "family": "Germanic", "markers": ["w", "th", "sh"], "note": "Latin script with th, w, sh; no diacritics in ordinary spelling." }
+    },
+    "text": [
+      { "id": "dt-1", "snippet": "Dzień dobry, poproszę kawę i herbatę.", "language": "pl", "highlight": ["ń", "ę"], "meaning": "Good morning, I'd like a coffee and a tea.", "explanation": "Polish: ń, ę and the digraph sz mark this as Polish. Czech would say dobrý den and prosím, and Ukrainian would use Cyrillic." },
+      { "id": "dt-2", "snippet": "Dobrý den, prosím kávu a čaj.", "language": "cs", "highlight": ["ý", "í", "á", "č"], "meaning": "Good day, a coffee and a tea, please.", "explanation": "Czech: long vowels ý, í, á and č are typical, and prosím means 'please'. Polish would be Dzień dobry, poproszę kawę i herbatę." },
+      { "id": "dt-3", "snippet": "Dobrý deň, prosím kávu a čaj.", "language": "sk", "highlight": ["ň", "á", "č"], "meaning": "Good day, a coffee and a tea, please.", "explanation": "Slovak: deň with ň and the long vowels á, ý mark Slovak. Czech writes den without ň." },
+      { "id": "dt-4", "snippet": "Добрий день, будь ласка, каву й чай.", "language": "uk", "highlight": ["и", "й"], "meaning": "Good day, coffee and tea, please.", "explanation": "Ukrainian: и and й are typical, and будь ласка means 'please'. Russian would be Добрый день, пожалуйста, кофе и чай." },
+      { "id": "dt-5", "snippet": "Добрый день, пожалуйста, кофе и чай.", "language": "ru", "highlight": ["ы", "й"], "meaning": "Good day, coffee and tea, please.", "explanation": "Russian: ы and пожалуйста are Russian, and кофе is indeclinable. Ukrainian uses и and будь ласка." },
+      { "id": "dt-6", "snippet": "Guten Tag, ich möchte einen Kaffee und einen Tee.", "language": "de", "highlight": ["ö", "ch"], "meaning": "Good day, I would like a coffee and a tea.", "explanation": "German: ich möchte with ö and ch, and the articles einen. Polish has no articles." },
+      { "id": "dt-7", "snippet": "Dzień dobry, gdzie jest dworzec? Nie wiem, czy to daleko.", "language": "pl", "highlight": ["ń", "ż", "cz", "ć"], "meaning": "Good morning, where is the station? I don't know whether it is far.", "explanation": "Polish: dzień, gdzie, ż, cz and ć are all Polish markers. Czech would use kde and nádraží." },
+      { "id": "dt-8", "snippet": "Dobrý den, kde je nádraží? Nevím, jestli je to daleko.", "language": "cs", "highlight": ["ý", "í", "á", "ř"], "meaning": "Good day, where is the station? I don't know whether it is far.", "explanation": "Czech: kde, nádraží with ř, and jestli mark Czech. Polish uses gdzie, dworzec and czy." },
+      { "id": "dt-9", "snippet": "Доброго дня, де залізничний вокзал?", "language": "uk", "highlight": ["і", "ї"], "meaning": "Good day, where is the railway station?", "explanation": "Ukrainian: і and ї are Ukrainian letters, and де means 'where'. Russian would be Где находится вокзал?" },
+      { "id": "dt-10", "snippet": "Dzień dobry, mam na imię Marta i mieszkam w Polsce.", "language": "pl", "highlight": ["ń", "ę", "ż"], "meaning": "Good morning, my name is Marta and I live in Poland.", "explanation": "Polish: imię with ę, mieszkam with sz, and Polsce with sz. Czech would say jmenuji se and bydlím." },
+      { "id": "dt-11", "snippet": "Dobrý deň, volám sa Marta a bývam na Slovensku.", "language": "sk", "highlight": ["ň", "ý", "á"], "meaning": "Good day, my name is Marta and I live in Slovakia.", "explanation": "Slovak: deň, volám sa and bývam are Slovak. Polish says nazywam się and mieszkam." },
+      { "id": "dt-12", "snippet": "Dzień dobry, nazywam się Marta i mieszkam w Polsce. Mówię po polsku.", "language": "pl", "highlight": ["ń", "ż", "ę", "ó"], "meaning": "Good morning, my name is Marta and I live in Poland. I speak Polish.", "explanation": "Polish: nazywam się, mieszkam and mówię are Polish. Ukrainian would write Cyrillic and use мене звати." }
+    ],
+    "audio": [
+      { "id": "da-1", "level": "a1", "concept": "Nasal vowels ą and ę", "explanation": "Polish ą and ę are nasal, but before stops they break into a vowel plus nasal consonant: ą before b/p sounds like 'om', ę before b/p like 'em', and before other consonants like 'on'/'en'. Czech and Slovak have no nasal vowels.", "tip": "Listen for the nasal glide in dziękuję and książka. At the end of a word, ę is usually plain [ɛ].", "words": [{ "lang": "pl", "word": "książka", "ipa": "[ˈkɕɔ̃ʂka]", "meaning": "book", "note": "ą before ż is nasal [ɔ̃]." }, { "lang": "pl", "word": "dziękuję", "ipa": "[d͡ʑɛŋˈkujɛ]", "meaning": "thank you", "note": "ę before k sounds like [ɛn]; final ę is plain [ɛ]." }, { "lang": "cs", "word": "kniha", "ipa": "[ˈknɪɦa]", "meaning": "book", "note": "Czech has no nasal vowels; kniha is 'book'." }] },
+      { "id": "da-2", "level": "a1", "concept": "Stress on the penultimate syllable", "explanation": "Polish stress is regular: it falls on the penultimate syllable of most words. Czech and Slovak stress the first syllable, and Russian stress is free.", "tip": "Listen for the stressed syllable: ko-BIE-ta, her-BA-ta, pra-co-VAĆ. In Czech the first syllable is strong.", "words": [{ "lang": "pl", "word": "kobieta", "ipa": "[kɔˈbʲɛta]", "meaning": "woman", "note": "Stress on the penultimate syllable: ko-BIE-ta." }, { "lang": "cs", "word": "kavárna", "ipa": "[ˈkavaːrna]", "meaning": "café", "note": "Czech stresses the first syllable: KA-vár-na." }, { "lang": "ru", "word": "молоко", "ipa": "[məlɐˈko]", "meaning": "milk", "note": "Russian stresses the last syllable." }] },
+      { "id": "da-3", "level": "a1", "concept": "cz [t͡ʂ] vs ć [t͡ɕ]", "explanation": "Polish has hard and soft hushing sounds. cz is hard [t͡ʂ], like ch in church with the tongue pulled back; ć/ci is soft [t͡ɕ], like ch in cheek. Czech has č [tʃ] and Ukrainian has ч [tʃ], both softer than Polish cz.", "tip": "Compare czy (hard) and ci (soft). Listen to the tongue position, not only the spelling.", "words": [{ "lang": "pl", "word": "czy", "ipa": "[t͡ʂɨ]", "meaning": "whether", "note": "Hard [t͡ʂ]." }, { "lang": "pl", "word": "ci", "ipa": "[t͡ɕi]", "meaning": "these", "note": "Soft [t͡ɕ]." }, { "lang": "cs", "word": "čaj", "ipa": "[tʃaj]", "meaning": "tea", "note": "Czech č is [tʃ], between Polish cz and ć." }] },
+      { "id": "da-4", "level": "a1", "concept": "sz [ʂ] vs ś [ɕ]", "explanation": "sz is a hard sh [ʂ]; ś/si is a soft sh [ɕ]. Polish proszę (please) and prosię (piglet) differ only in this contrast.", "tip": "Listen for the higher, lighter sound of ś. Ukrainian ш is [ʃ], softer than Polish sz.", "words": [{ "lang": "pl", "word": "proszę", "ipa": "[ˈprɔʂɛ]", "meaning": "please", "note": "Hard sz [ʂ]." }, { "lang": "pl", "word": "prosię", "ipa": "[ˈprɔɕɛ]", "meaning": "piglet", "note": "Soft si [ɕ]." }, { "lang": "uk", "word": "прошу", "ipa": "[prɔˈʃu]", "meaning": "I ask", "note": "Ukrainian ш is [ʃ], softer than Polish sz." }] },
+      { "id": "da-5", "level": "a2", "concept": "ł [w] vs l [l]", "explanation": "Polish ł is pronounced [w], like w in water, while l is a clear [l]. Ukrainian в is also [w]-like, but Polish w is [v].", "tip": "Listen for the w-like sound in łuk, szkoła and byłem. Do not confuse ł with l.", "words": [{ "lang": "pl", "word": "łuk", "ipa": "[wuk]", "meaning": "arch", "note": "ł is [w]." }, { "lang": "pl", "word": "luk", "ipa": "[luk]", "meaning": "gaps", "note": "l is [l]." }, { "lang": "uk", "word": "лук", "ipa": "[luk]", "meaning": "onion; bow", "note": "Ukrainian л is [l], like Polish l." }] },
+      { "id": "da-6", "level": "a2", "concept": "Final devoicing", "explanation": "Polish devoices voiced consonants at the end of a word: chleb [xlɛp], Bóg [buk], już [juʂ]. Russian and Czech also devoice final consonants, but German devoices more broadly.", "tip": "Listen to the last consonant: chleb ends in [p], not [b].", "words": [{ "lang": "pl", "word": "chleb", "ipa": "[xlɛp]", "meaning": "bread", "note": "Final b is devoiced to [p]." }, { "lang": "ru", "word": "хлеб", "ipa": "[xlʲep]", "meaning": "bread", "note": "Russian also devoices final б to [p]." }, { "lang": "de", "word": "Brot", "ipa": "[bʁoːt]", "meaning": "bread", "note": "German Brot ends in [t] and has a long o." }] },
+      { "id": "da-7", "level": "b1", "concept": "Digraphs: rz, ż, sz, cz", "explanation": "Polish rz and ż sound the same: [ʐ], like s in measure. sz is [ʂ], cz is [t͡ʂ]. Czech ř is a unique sound with a trill plus a fricative, unlike Polish rz.", "tip": "Compare Polish rzeka [ʐɛka] with Czech řeka [r̝ɛka]: Czech ř has a trill, Polish rz does not.", "words": [{ "lang": "pl", "word": "rzeka", "ipa": "[ˈʐɛka]", "meaning": "river", "note": "rz is [ʐ], no trill." }, { "lang": "cs", "word": "řeka", "ipa": "[ˈr̝ɛka]", "meaning": "river", "note": "Czech ř is a raised trill with friction." }, { "lang": "pl", "word": "żona", "ipa": "[ˈʐɔna]", "meaning": "wife", "note": "ż is [ʐ], the same sound as rz." }] },
+      { "id": "da-8", "level": "b1", "concept": "Nasal vowels vs plain vowels", "explanation": "Polish sąd (court) and sad (orchard) differ only in the nasal vowel. Czech and Slovak have no nasal vowels, and Ukrainian keeps clear oral vowels.", "tip": "Listen for the nasal glide in sąd [sɔnt] and the plain [a] in sad [sat].", "words": [{ "lang": "pl", "word": "sąd", "ipa": "[sɔnt]", "meaning": "court", "note": "ą is nasal [ɔ̃], final d devoices to [t]." }, { "lang": "pl", "word": "sad", "ipa": "[sat]", "meaning": "orchard", "note": "Plain [a], final d devoices to [t]." }, { "lang": "cs", "word": "soud", "ipa": "[sou̯t]", "meaning": "court", "note": "Czech soud has a diphthong [ou̯], not a nasal vowel." }] }
+    ]
+  },
+  "simple": {
+    "intro": "Large-print phrases for quick everyday communication. Tap a phrase to hear it and to show a full-screen card.",
+    "categories": [
+      { "id": "health", "icon": "heart", "title": "Health & medical", "phrases": [
+        { "id": "h-1", "target": "Potrzebuję lekarza.", "translit": "po-tshe-BOO-ye le-KA-zha", "source": "I need a doctor." },
+        { "id": "h-2", "target": "Boli mnie głowa.", "translit": "BO-lee mnye GWO-va", "source": "I have a headache." },
+        { "id": "h-3", "target": "Gdzie jest najbliższa apteka?", "translit": "gdze yest nay-BLEESH-sha ap-TE-ka", "source": "Where is the nearest pharmacy?" },
+        { "id": "h-4", "target": "Mam alergię na penicylinę.", "translit": "mam a-LER-gye na pe-ni-tsy-LEE-ne", "source": "I am allergic to penicillin." },
+        { "id": "h-5", "target": "Proszę wezwać pogotowie.", "translit": "PRO-she VEZ-vach po-go-TO-vye", "source": "Please call an ambulance." }
+      ] },
+      { "id": "everyday", "icon": "coffee", "title": "Everyday needs", "phrases": [
+        { "id": "e-1", "target": "Dzień dobry.", "translit": "dzhen DO-bry", "source": "Good morning." },
+        { "id": "e-2", "target": "Dziękuję bardzo.", "translit": "dzhen-KOO-ye BAR-dzo", "source": "Thank you very much." },
+        { "id": "e-3", "target": "Przepraszam, nie rozumiem.", "translit": "pshe-PRA-sham, nye ro-ZOO-myyem", "source": "Sorry, I don't understand." },
+        { "id": "e-4", "target": "Czy mówi pan po angielsku?", "translit": "tshi MOO-vee pan po an-GYEL-skoo", "source": "Do you speak English? (to a man)" },
+        { "id": "e-5", "target": "Poproszę wodę.", "translit": "po-PRO-she VO-de", "source": "I'd like some water." }
+      ] },
+      { "id": "emergency", "icon": "zap", "title": "Emergency & help", "phrases": [
+        { "id": "em-1", "target": "Pomocy!", "translit": "po-MO-tsy", "source": "Help!" },
+        { "id": "em-2", "target": "Proszę wezwać policję.", "translit": "PRO-she VEZ-vach po-LEE-tsye", "source": "Please call the police." },
+        { "id": "em-3", "target": "Zgubiłem się.", "translit": "zgoo-BEE-wem sye", "source": "I am lost. (man speaking)" },
+        { "id": "em-4", "target": "Potrzebuję pomocy.", "translit": "po-tshe-BOO-ye po-MO-tsy", "source": "I need help." },
+        { "id": "em-5", "target": "Pożar!", "translit": "PO-zhar", "source": "Fire!" }
+      ] },
+      { "id": "family", "icon": "home", "title": "Family", "phrases": [
+        { "id": "f-1", "target": "To moja córka.", "translit": "to MO-ya TSOOR-ka", "source": "This is my daughter." },
+        { "id": "f-2", "target": "To mój syn.", "translit": "to mooy sin", "source": "This is my son." },
+        { "id": "f-3", "target": "Mam dwoje dzieci.", "translit": "mam DVO-ye DZHE-tsee", "source": "I have two children." },
+        { "id": "f-4", "target": "Moja żona nie mówi po angielsku.", "translit": "MO-ya ZHO-na nye MOO-vee po an-GYEL-skoo", "source": "My wife does not speak English." },
+        { "id": "f-5", "target": "Mój mąż pracuje tutaj.", "translit": "mooy MONSH pra-TSOO-ye TOO-tay", "source": "My husband works here." }
+      ] },
+      { "id": "shopping", "icon": "briefcase", "title": "Shopping", "phrases": [
+        { "id": "sh-1", "target": "Czy mogę to zobaczyć?", "translit": "tshi MO-ge to zo-BA-chich", "source": "May I look at this?" },
+        { "id": "sh-2", "target": "To jest za drogie.", "translit": "to yest za DRO-gye", "source": "That is too expensive." },
+        { "id": "sh-3", "target": "Czy jest zniżka?", "translit": "tshi yest ZNEESH-ka", "source": "Is there a discount?" },
+        { "id": "sh-4", "target": "Wezmę to.", "translit": "VEZ-me to", "source": "I will take this." },
+        { "id": "sh-5", "target": "Gdzie jest kasa?", "translit": "gdze yest KA-sa", "source": "Where is the checkout?" }
+      ] },
+      { "id": "directions", "icon": "map", "title": "Directions", "phrases": [
+        { "id": "d-1", "target": "Gdzie jest dworzec?", "translit": "gdze yest DVO-zhets", "source": "Where is the station?" },
+        { "id": "d-2", "target": "Czy to daleko?", "translit": "tshi to da-LE-ko", "source": "Is it far?" },
+        { "id": "d-3", "target": "Proszę skręcić w lewo.", "translit": "PRO-she SKREN-chich v LE-vo", "source": "Please turn left." },
+        { "id": "d-4", "target": "Proszę iść prosto.", "translit": "PRO-she eeshch PRO-sto", "source": "Please go straight ahead." },
+        { "id": "d-5", "target": "Gdzie jest przystanek autobusowy?", "translit": "gdze yest pshy-STA-nek aw-to-BOO-so-vy", "source": "Where is the bus stop?" }
+      ] }
+    ]
+  }
+}

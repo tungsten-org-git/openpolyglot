@@ -1,0 +1,245 @@
+{
+  "levelId": "c1",
+  "modules": [
+    {
+      "id": "c1-m1",
+      "levelId": "c1",
+      "title": "Ideas & Argument",
+      "subtitle": "Discuss society and argue a position",
+      "description": "Talk about education and social change, and build a structured argument.",
+      "icon": "scale",
+      "lessons": [
+        {
+          "id": "c1-l1",
+          "title": "Education & society",
+          "nativeTitle": "Edukacja i społeczeństwo",
+          "subtitle": "Discuss schooling, access, and social change.",
+          "minutes": 15,
+          "objective": "Discuss education and social issues using advanced connectors and the conditional.",
+          "vocab": [
+            { "target": "edukacja", "source": "education", "example": "Edukacja jest kluczem do rozwoju.", "exampleSource": "Education is the key to development." },
+            { "target": "społeczeństwo", "source": "society", "example": "Społeczeństwo się zmienia.", "exampleSource": "Society is changing." },
+            { "target": "dostęp", "source": "access", "example": "Dostęp do edukacji jest nierówny.", "exampleSource": "Access to education is unequal." },
+            { "target": "nierówność", "source": "inequality", "example": "Nierówności społeczne rosną.", "exampleSource": "Social inequalities are growing." },
+            { "target": "szansa", "source": "chance, opportunity", "example": "Każdy powinien mieć szansę.", "exampleSource": "Everyone should have a chance." },
+            { "target": "wymagać", "source": "to require, demand", "example": "Reforma wymaga czasu.", "exampleSource": "The reform requires time." },
+            { "target": "wpływ", "source": "influence", "example": "Edukacja ma wpływ na gospodarkę.", "exampleSource": "Education has an influence on the economy." },
+            { "target": "podkreślać", "source": "to emphasise (imperfective)", "example": "Autor podkreśla rolę nauczycieli.", "exampleSource": "The author emphasises the role of teachers." },
+            { "target": "zjawisko", "source": "phenomenon", "example": "To nowe zjawisko społeczne.", "exampleSource": "This is a new social phenomenon." },
+            { "target": "rozwiązywać", "source": "to solve (imperfective)", "example": "Trzeba rozwiązywać problemy systemowo.", "exampleSource": "Problems must be solved systemically." }
+          ],
+          "phrases": [
+            { "target": "Gdyby wszyscy mieli równy dostęp do edukacji, społeczeństwo byłoby bardziej sprawiedliwe.", "source": "If everyone had equal access to education, society would be more just." },
+            { "target": "Z jednej strony…, z drugiej strony…", "source": "On the one hand…, on the other hand…" },
+            { "target": "Warto podkreślić, że…", "source": "It is worth emphasising that…" }
+          ],
+          "grammar": [
+            {
+              "title": "Conditional: gdyby + past form",
+              "summary": "Use gdyby for unreal or hypothetical conditions.",
+              "pattern": "Gdybym miał czas, uczyłbym się więcej. · Gdybyśmy mieszkali w Polsce…",
+              "explanation": "The conditional is made from the past-tense form plus bym, byś, by, byśmy, byście, by. After gdyby (if) the by-forms attach to gdy: gdybym, gdybyś, gdyby, gdybyśmy, gdybyście, gdyby. The main clause also takes by-forms: zrobiłbym, poszlibyśmy.",
+              "examples": [
+                { "target": "Gdybym znał polski lepiej, pracowałbym w Polsce.", "source": "If I knew Polish better, I would work in Poland." },
+                { "target": "Gdyby rząd zwiększył wydatki na szkoły, jakość nauczania by się poprawiła.", "source": "If the government increased spending on schools, the quality of teaching would improve." }
+              ],
+              "tip": "The by-particle is mobile: zrobiłbym = bym zrobił. Keep it near the verb in writing."
+            },
+            {
+              "title": "Formal connectors: mimo że, chociaż, podczas gdy",
+              "summary": "Link clauses with contrast and simultaneity.",
+              "pattern": "mimo że + clause · chociaż + clause · podczas gdy + clause",
+              "explanation": "mimo że (despite the fact that) and chociaż (although) introduce concessions; podczas gdy (while, whereas) contrasts two situations. These connectors make an argument sound precise.",
+              "examples": [
+                { "target": "Mimo że system się zmienia, nierówności pozostają.", "source": "Although the system is changing, inequalities remain." },
+                { "target": "Podczas gdy miasta się rozwijają, wsie tracą mieszkańców.", "source": "While cities are developing, villages are losing inhabitants." }
+              ],
+              "tip": "mimo że takes a full clause; mimo + genitive takes a noun: mimo trudności."
+            }
+          ],
+          "exercises": [
+            { "id": "c1-l1-e1", "type": "multiple-choice", "prompt": "Choose the correct conditional form: Gdybym ___ czas, uczyłbym się więcej.", "options": ["miał", "mam", "będę miał", "mieć"], "answer": 0, "explanation": "The conditional uses the past-tense form: gdybym miał." },
+            { "id": "c1-l1-e2", "type": "fill-blank", "prompt": "Complete with the correct form of mieć in the conditional: 'If we lived in Poland, we would speak Polish every day.'", "sentence": "Gdybyśmy mieszkali w Polsce, ___ po polsku codziennie.", "answers": ["mówilibyśmy", "mówiłybyśmy"], "hint": "1st person plural conditional of mówić (masculine-personal or non-masculine-personal).", "explanation": "The main clause takes the conditional: mówilibyśmy (mixed/masculine group) or mówiłybyśmy (women only)." },
+            { "id": "c1-l1-e3", "type": "word-order", "prompt": "Build a sentence: 'Although the system is changing, inequalities remain.'", "answer": ["Mimo", "że", "system", "się", "zmienia,", "nierówności", "pozostają."], "distractors": ["podczas", "gdy"], "explanation": "mimo że introduces a concession with a full clause." },
+            { "id": "c1-l1-e4", "type": "multiple-choice", "passage": "Edukacja nie tylko przekazuje wiedzę, lecz także kształtuje postawy obywatelskie. Badania pokazują, że w krajach o lepszym dostępie do szkolnictwa społeczeństwa są bardziej zaangażowane w życie publiczne. Autor podkreśla jednak, że sama reforma programów nie wystarczy bez wsparcia dla nauczycieli.", "prompt": "What does the author emphasise in the last sentence?", "options": ["That curriculum reform alone is not enough without support for teachers", "That teachers should be replaced by technology", "That education has no effect on society", "That access to education is equal everywhere"], "answer": 0, "explanation": "Autor podkreśla jednak, że sama reforma programów nie wystarczy bez wsparcia dla nauczycieli." }
+          ]
+        },
+        {
+          "id": "c1-l2",
+          "title": "Building an argument",
+          "nativeTitle": "Sztuka argumentacji",
+          "subtitle": "Structure a debate and respond to counterarguments.",
+          "minutes": 15,
+          "objective": "Present a position, concede a point, and refute a counterargument.",
+          "vocab": [
+            { "target": "argument", "source": "argument", "example": "To mocny argument.", "exampleSource": "That is a strong argument." },
+            { "target": "teza", "source": "thesis, claim", "example": "Teza autora jest jasna.", "exampleSource": "The author's thesis is clear." },
+            { "target": "dowód", "source": "evidence, proof", "example": "Brakuje dowodów na tę tezę.", "exampleSource": "There is a lack of evidence for this claim." },
+            { "target": "zarzut", "source": "objection, charge", "example": "To poważny zarzut.", "exampleSource": "That is a serious objection." },
+            { "target": "przeciwnik", "source": "opponent", "example": "Przeciwnik przedstawił kontrargument.", "exampleSource": "The opponent presented a counterargument." },
+            { "target": "podsumować", "source": "to summarise (perfective)", "example": "Podsumuję moje stanowisko.", "exampleSource": "I will summarise my position." },
+            { "target": "stanowisko", "source": "position, stance", "example": "Moje stanowisko jest jasne.", "exampleSource": "My position is clear." },
+            { "target": "wątpliwość", "source": "doubt", "example": "Mam wątpliwości co do tej propozycji.", "exampleSource": "I have doubts about this proposal." },
+            { "target": "odrzucić", "source": "to reject (perfective)", "example": "Odrzucam ten argument.", "exampleSource": "I reject this argument." },
+            { "target": "uzasadnić", "source": "to justify (perfective)", "example": "Trzeba uzasadnić decyzję.", "exampleSource": "The decision must be justified." }
+          ],
+          "phrases": [
+            { "target": "Po pierwsze…, po drugie…", "source": "Firstly…, secondly…" },
+            { "target": "Zgadzam się co do zasady, ale…", "source": "I agree in principle, but…" },
+            { "target": "Podsumowując, uważam, że…", "source": "In summary, I believe that…" }
+          ],
+          "grammar": [
+            {
+              "title": "Concessive clauses: choćby, nawet jeśli, aczkolwiek",
+              "summary": "Concede a point before you answer it.",
+              "pattern": "Nawet jeśli…, to… · Choćby… · Aczkolwiek…",
+              "explanation": "nawet jeśli (even if) and choćby (even if) introduce a concession; aczkolwiek (although, formal) contrasts two clauses. In a debate, concede first, then refute: Nawet jeśli koszty są wysokie, korzyści są większe.",
+              "examples": [
+                { "target": "Nawet jeśli koszty są wysokie, korzyści są większe.", "source": "Even if the costs are high, the benefits are greater." },
+                { "target": "Aczkolwiek zgadzam się z celem, nie popieram metody.", "source": "Although I agree with the goal, I do not support the method." }
+              ],
+              "tip": "Aczkolwiek is formal and bookish; w speech use chociaż or ale."
+            },
+            {
+              "title": "Impersonal and passive argument: uważa się, można, należy",
+              "summary": "Keep the argument objective with impersonal forms.",
+              "pattern": "Uważa się, że… · Można zauważyć, że… · Należy podkreślić, że…",
+              "explanation": "Formal Polish prefers impersonal constructions: można (one can), należy (one should), trzeba (it is necessary), and się + 3rd person. They avoid 'I' and make the argument sound neutral.",
+              "examples": [
+                { "target": "Można zauważyć, że problem narasta.", "source": "One can notice that the problem is growing." },
+                { "target": "Należy podkreślić, że dane są niepełne.", "source": "It should be emphasised that the data is incomplete." }
+              ],
+              "tip": "Pair these with a clear thesis: Należy podkreślić, że… + your main point."
+            }
+          ],
+          "exercises": [
+            { "id": "c1-l2-e1", "type": "multiple-choice", "prompt": "Which phrase concedes a point before refuting it?", "options": ["Po pierwsze…", "Nawet jeśli…", "Podsumowując…", "Dlatego…"], "answer": 1, "explanation": "Nawet jeśli… (even if…) introduces a concession before the main claim." },
+            { "id": "c1-l2-e2", "type": "fill-blank", "prompt": "Complete the formal sentence: 'It should be emphasised that the data is incomplete.'", "sentence": "___ podkreślić, że dane są niepełne.", "answers": ["Należy"], "hint": "The impersonal verb meaning 'one should'.", "explanation": "Należy podkreślić, że… is a standard formal phrase." },
+            { "id": "c1-l2-e3", "type": "word-order", "prompt": "Build a sentence: 'I agree in principle, but I have doubts.'", "answer": ["Zgadzam", "się", "co", "do", "zasady,", "ale", "mam", "wątpliwości."], "distractors": ["jednak", "zarzut"], "explanation": "Zgadzam się co do zasady, ale mam wątpliwości: concede, then state the doubt." },
+            { "id": "c1-l2-e4", "type": "multiple-choice", "passage": "Krytyk twierdzi, że nowa ustawa ograniczy wolność słowa. Zwolennicy odpowiadają, że ustawa dotyczy wyłącznie mowy nienawiści. Nawet jeśli intencja ustawodawcy jest słuszna, trzeba jasno zdefiniować granice pojęć, aby uniknąć nadużyć.", "prompt": "What does the author suggest at the end?", "options": ["That the law should be abolished", "That the terms in the law must be clearly defined to avoid abuse", "That free speech does not matter", "That the critics are right about everything"], "answer": 1, "explanation": "trzeba jasno zdefiniować granice pojęć, aby uniknąć nadużyć: the terms must be clearly defined to avoid abuse." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1-m2",
+      "levelId": "c1",
+      "title": "Language & Identity",
+      "subtitle": "Explore style, translation, and belonging",
+      "description": "Talk about language, translation, and cultural identity.",
+      "icon": "globe",
+      "lessons": [
+        {
+          "id": "c1-l3",
+          "title": "Language & style",
+          "nativeTitle": "Język i styl",
+          "subtitle": "Register, nuance, and translation choices.",
+          "minutes": 15,
+          "objective": "Talk about language and style and use advanced word formation and register.",
+          "vocab": [
+            { "target": "język", "source": "language; tongue", "example": "Język polski jest językiem słowiańskim.", "exampleSource": "Polish is a Slavic language." },
+            { "target": "znaczenie", "source": "meaning", "example": "To słowo ma dwa znaczenia.", "exampleSource": "This word has two meanings." },
+            { "target": "tłumaczenie", "source": "translation", "example": "Tłumaczenie poezji jest trudne.", "exampleSource": "Translating poetry is difficult." },
+            { "target": "odpowiednik", "source": "equivalent", "example": "Brak tu dokładnego odpowiednika.", "exampleSource": "There is no exact equivalent here." },
+            { "target": "styl", "source": "style", "example": "Styl autora jest bardzo osobisty.", "exampleSource": "The author's style is very personal." },
+            { "target": "rejestr", "source": "register (of language)", "example": "Rejestr formalny różni się od potocznego.", "exampleSource": "The formal register differs from the colloquial one." },
+            { "target": "potoczny", "source": "colloquial", "example": "To wyrażenie potoczne.", "exampleSource": "That is a colloquial expression." },
+            { "target": "dosłowny", "source": "literal", "example": "Dosłowne tłumaczenie brzmi dziwnie.", "exampleSource": "A literal translation sounds strange." },
+            { "target": "oddać", "source": "to render, convey (perfective)", "example": "Trudno oddać sens tego zdania.", "exampleSource": "It is hard to convey the meaning of this sentence." },
+            { "target": "wieloznaczny", "source": "ambiguous", "example": "Ten termin jest wieloznaczny.", "exampleSource": "This term is ambiguous." }
+          ],
+          "phrases": [
+            { "target": "Trudno oddać sens tego wyrażenia po angielsku.", "source": "It is hard to convey the meaning of this expression in English." },
+            { "target": "To zależy od kontekstu.", "source": "It depends on the context." },
+            { "target": "W języku potocznym mówimy inaczej.", "source": "In colloquial language we speak differently." }
+          ],
+          "grammar": [
+            {
+              "title": "Word formation: prefixes and suffixes",
+              "summary": "Build new words from roots with prefixes and suffixes.",
+              "pattern": "czytać → czytelnik · pisać → pisarz · tłumaczyć → tłumaczenie",
+              "explanation": "Suffixes build people and things: -nik (czytelnik, pracownik), -arz (pisarz, lekarz), -anie/-enie (tłumaczenie, czytanie). Prefixes change meaning: prze- (przetłumaczyć), od- (oddać), pod- (podkreślić).",
+              "examples": [
+                { "target": "Tłumacz oddał sens oryginału.", "source": "The translator conveyed the meaning of the original." },
+                { "target": "Czytelnik może inaczej zrozumieć tekst.", "source": "The reader may understand the text differently." }
+              ],
+              "tip": "Recognising suffixes helps you guess the meaning of new words: -nik often means a person."
+            },
+            {
+              "title": "Register: formal vs colloquial",
+              "summary": "Choose the form that fits the situation.",
+              "pattern": "formal: Czy mógłby pan…? · colloquial: Możesz…?",
+              "explanation": "Formal Polish uses pan/pani, conditional politeness (Czy mógłby pan…?), and impersonal forms. Colloquial Polish uses ty, short questions, and particles like no, przecież, w sumie.",
+              "examples": [
+                { "target": "Czy mógłby pan powtórzyć?", "source": "Could you repeat that? (formal)" },
+                { "target": "Możesz powtórzyć? (colloquial)", "source": "Can you repeat that? (informal)" }
+              ],
+              "tip": "In writing, avoid colloquial particles (no, w sumie) unless you are writing dialogue."
+            }
+          ],
+          "exercises": [
+            { "id": "c1-l3-e1", "type": "multiple-choice", "prompt": "Which word is the person who translates?", "options": ["tłumaczenie", "tłumacz", "tłumaczyć", "przetłumaczony"], "answer": 1, "explanation": "tłumacz means 'translator'; tłumaczenie is the translation or the act of translating." },
+            { "id": "c1-l3-e2", "type": "fill-blank", "prompt": "Complete the sentence: 'It depends on the context.'", "sentence": "To zależy od ___.", "answers": ["kontekstu"], "hint": "Genitive singular of kontekst.", "explanation": "zależeć od + genitive: od kontekstu." },
+            { "id": "c1-l3-e3", "type": "word-order", "prompt": "Build a sentence: 'It is hard to convey the meaning of this expression.'", "answer": ["Trudno", "oddać", "sens", "tego", "wyrażenia."], "distractors": ["znaczenie", "tłumaczenie"], "explanation": "oddać sens: to convey the meaning; tego wyrażenia is genitive after sens." },
+            { "id": "c1-l3-e4", "type": "multiple-choice", "passage": "Tłumaczenie dosłowne często zawodzi, ponieważ każde słowo ma własny zakres znaczeń. Dobry tłumacz nie kopiuje struktury zdania, lecz szuka odpowiednika, który w danym rejestrze brzmi naturalnie. Czasem trzeba oddać sens całego fragmentu, a nie pojedynczego wyrazu.", "prompt": "What does a good translator do, according to the text?", "options": ["Copies the sentence structure exactly", "Looks for an equivalent that sounds natural in the given register", "Translates every word literally", "Avoids the context"], "answer": 1, "explanation": "Dobry tłumacz nie kopiuje struktury zdania, lecz szuka odpowiednika, który w danym rejestrze brzmi naturalnie." }
+          ]
+        },
+        {
+          "id": "c1-l4",
+          "title": "Identity & belonging",
+          "nativeTitle": "Tożsamość i przynależność",
+          "subtitle": "Talk about roots, migration, and home.",
+          "minutes": 15,
+          "objective": "Discuss identity and migration with nuanced vocabulary and participle clauses.",
+          "vocab": [
+            { "target": "tożsamość", "source": "identity", "example": "Tożsamość kulturowa jest złożona.", "exampleSource": "Cultural identity is complex." },
+            { "target": "przynależność", "source": "belonging, membership", "example": "Poczucie przynależności jest ważne.", "exampleSource": "A sense of belonging is important." },
+            { "target": "korzenie", "source": "roots (plural)", "example": "Moja rodzina ma polskie korzenie.", "exampleSource": "My family has Polish roots." },
+            { "target": "ojczyzna", "source": "homeland, fatherland", "example": "Ojczyzna to nie tylko miejsce.", "exampleSource": "Homeland is not only a place." },
+            { "target": "migracja", "source": "migration", "example": "Migracja zmienia miasta.", "exampleSource": "Migration changes cities." },
+            { "target": "obcy", "source": "foreign; stranger", "example": "Czułem się obco w nowym mieście.", "exampleSource": "I felt foreign in the new city." },
+            { "target": "oswoić się", "source": "to get used to, become familiar (perfective)", "example": "Trzeba oswoić się z nową kulturą.", "exampleSource": "One has to get used to a new culture." },
+            { "target": "wspólnota", "source": "community", "example": "To wspólnota ludzi z różnych krajów.", "exampleSource": "It is a community of people from different countries." },
+            { "target": "dziedzictwo", "source": "heritage", "example": "Dziedzictwo kulturowe łączy pokolenia.", "exampleSource": "Cultural heritage connects generations." },
+            { "target": "poczucie", "source": "sense, feeling", "example": "Mam poczucie, że tu należę.", "exampleSource": "I have a feeling that I belong here." }
+          ],
+          "phrases": [
+            { "target": "Czuję się związany z tym miejscem.", "source": "I feel connected to this place." },
+            { "target": "Tożsamość kształtuje się przez całe życie.", "source": "Identity is shaped throughout life." },
+            { "target": "Mimo że mieszkam za granicą, mówię po polsku.", "source": "Although I live abroad, I speak Polish." }
+          ],
+          "grammar": [
+            {
+              "title": "Active participles: mieszkający, mówiący",
+              "summary": "Describe people by what they do with -ący adjectives.",
+              "pattern": "ludzie mieszkający za granicą · osoba mówiąca po polsku",
+              "explanation": "The active participle ends in -ący (m), -ąca (f), -ące (n/pl non-masculine), -ący (pl masculine personal). It behaves like an adjective: Polacy mieszkający w Anglii.",
+              "examples": [
+                { "target": "Ludzie mieszkający za granicą często wracają na święta.", "source": "People living abroad often come back for the holidays." },
+                { "target": "Osoba mówiąca po polsku ma przewagę.", "source": "A person speaking Polish has an advantage." }
+              ],
+              "tip": "The participle agrees with the noun it describes, not with the verb."
+            },
+            {
+              "title": "Poczucie, wrażenie, nadzieja: nouns with że-clauses",
+              "summary": "Use abstract nouns with że to express inner states.",
+              "pattern": "Mam poczucie, że… · Mam wrażenie, że… · Mam nadzieję, że…",
+              "explanation": "Nouns like poczucie (sense), wrażenie (impression), nadzieja (hope) combine with że + clause: Mam poczucie, że tu należę. These phrases are more formal than myślę, że.",
+              "examples": [
+                { "target": "Mam wrażenie, że to miejsce się zmienia.", "source": "I have the impression that this place is changing." },
+                { "target": "Mam nadzieję, że wkrótce wrócę.", "source": "I hope that I will return soon." }
+              ],
+              "tip": "Mam nadzieję, że… is the standard way to say 'I hope that…'."
+            }
+          ],
+          "exercises": [
+            { "id": "c1-l4-e1", "type": "multiple-choice", "prompt": "Choose the correct participle: Ludzie ___ za granicą często wracają na święta.", "options": ["mieszkający", "mieszkająca", "mieszkające", "mieszkają"], "answer": 0, "explanation": "ludzie is masculine personal plural → mieszkający." },
+            { "id": "c1-l4-e2", "type": "fill-blank", "prompt": "Complete the phrase: 'I have a feeling that I belong here.'", "sentence": "Mam ___, że tu należę.", "answers": ["poczucie"], "hint": "The noun meaning 'sense, feeling'.", "explanation": "Mam poczucie, że… is a standard phrase for 'I have a feeling that…'." },
+            { "id": "c1-l4-e3", "type": "word-order", "prompt": "Build a sentence: 'Although I live abroad, I speak Polish.'", "answer": ["Mimo", "że", "mieszkam", "za", "granicą,", "mówię", "po", "polsku."], "distractors": ["podczas", "gdy"], "explanation": "mimo że + clause; za granicą = abroad; po polsku = in Polish." },
+            { "id": "c1-l4-e4", "type": "multiple-choice", "passage": "Tożsamość nie jest czymś stałym. Kształtują ją język, rodzina i miejsca, do których wracamy. Osoby mieszkające za granicą często łączą dwie kultury: zachowują korzenie, ale tworzą też nową wspólnotę w kraju, w którym żyją.", "prompt": "What do people living abroad often do, according to the text?", "options": ["They reject their roots completely.", "They combine two cultures: keep their roots and build a new community.", "They forget their language.", "They never return home."], "answer": 1, "explanation": "Osoby mieszkające za granicą często łączą dwie kultury: zachowują korzenie, ale tworzą też nową wspólnotę." }
+          ]
+        }
+      ]
+    }
+  ]
+}

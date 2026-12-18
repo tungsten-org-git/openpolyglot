@@ -3,6 +3,7 @@ import { esc, dayKey, shiftDayKey, prettyDate, pluralize } from '../core/utils.j
 import { overallStats, levelStats, isLevelUnlocked } from '../core/progress.js';
 import { dueCards, newCards } from '../core/srs.js';
 import { allPillarStats, overallPillarMastery, masteryLabel } from '../core/skills.js';
+import { exportBackupFile } from '../core/backup.js';
 
 export function renderProgress(app) {
   const { data, store, index, deck, view } = app;
@@ -118,16 +119,8 @@ export function renderProgress(app) {
 
   view.querySelector('[data-export]')?.addEventListener('click', () => {
     try {
-      const blob = new Blob([store.exportBackup()], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `openpolyglot-progress-${today}.json`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      app.showToast('Progress backup downloaded.');
+      exportBackupFile('openpolyglot', store.state);
+      app.showToast(`Progress backup downloaded (${today}).`);
     } catch {
       app.showToast('Could not create the backup file in this browser.');
     }

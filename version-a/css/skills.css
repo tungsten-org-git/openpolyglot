@@ -32,7 +32,7 @@
 .filter-pill.is-active .filter-pill__code { background: rgba(255, 255, 255, 0.16); color: #fffdf8; }
 
 /* ---------- Network status pill ---------- */
-.net-pill { display: inline-flex; align-items: center; gap: 0.35rem; height: 36px; padding: 0 0.66rem; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font-size: 0.76rem; font-weight: 650; color: var(--ink-soft); white-space: nowrap; }
+.net-pill { display: inline-flex; align-items: center; gap: 0.32rem; height: 32px; padding: 0 0.62rem; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font-size: 0.74rem; font-weight: 650; color: var(--ink-soft); white-space: nowrap; }
 .net-pill .icon { width: 1.05rem; height: 1.05rem; color: var(--teal); }
 .net-pill.is-offline { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); background: var(--gold-soft); color: var(--ink); }
 .net-pill.is-offline .icon { color: var(--gold); }
@@ -333,7 +333,7 @@ html.stress-hidden .gloss-word { border-bottom-style: solid; }
   .kb-panel { padding: 0.8rem 0.6rem 0.85rem; }
 }
 @media (max-width: 560px) {
-  .net-pill { height: 34px; padding: 0 0.5rem; }
+  .net-pill { height: 30px; padding: 0 0.5rem; }
   .pillar-strip { grid-template-columns: minmax(0, 1fr); }
   .stat-card strong { font-size: 1.35rem; }
   .speak-speed .btn { flex: 1 1 130px; justify-content: center; }

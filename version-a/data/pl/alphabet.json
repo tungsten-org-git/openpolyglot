@@ -1,0 +1,50 @@
+{
+  "title": "The Polish alphabet",
+  "intro": "Polish uses 32 letters of the Latin alphabet, with nine extra letters: ą, ć, ę, ł, ń, ó, ś, ź and ż. Most letters sound close to English, but a few are very different: w is v, ł is w, and c is ts. Learn each letter with a real word, then press the sound button to hear it.",
+  "quickFacts": [
+    "32 letters: 8 vowels and 24 consonants",
+    "Special letters: ą, ć, ę, ł, ń, ó, ś, ź, ż",
+    "Stress usually falls on the penultimate syllable",
+    "Digraphs: cz, sz, rz, dz, dź, dż"
+  ],
+  "notes": [
+    { "title": "False friends", "text": "W is v (not w), Ł is w (not l), C is ts (not k), J is y (not j), Ó is u, and Y is a short i as in bit." },
+    { "title": "Digraphs", "text": "cz = ch as in church, sz = sh, rz = ż (zh as in measure), dz = ds, dź = soft j-like dz, dż = j as in jam." },
+    { "title": "Nasal vowels", "text": "ą and ę are nasal: ą sounds like 'on' before b/p and like a nasal o elsewhere; ę sounds like 'en' before b/p and like a nasal e elsewhere. At the end of a word ę is usually plain e." },
+    { "title": "Stress", "text": "Polish stress is regular: it falls on the penultimate syllable of most words (kawa = KA-wa, herbata = her-BA-ta)." }
+  ],
+  "letters": [
+    { "upper": "A", "lower": "a", "name": "a", "translit": "a", "sound": "like a in father", "group": "vowel", "example": { "target": "auto", "translit": "AW-to", "source": "car" } },
+    { "upper": "Ą", "lower": "ą", "name": "ą", "translit": "on / nasal o", "sound": "nasal o: 'on' before b or p, nasal o elsewhere", "group": "vowel", "example": { "target": "wąsy", "translit": "VON-sy", "source": "moustache" } },
+    { "upper": "B", "lower": "b", "name": "be", "translit": "b", "sound": "like b in book", "group": "consonant", "example": { "target": "brat", "translit": "brat", "source": "brother" } },
+    { "upper": "C", "lower": "c", "name": "ce", "translit": "ts", "sound": "like ts in cats", "group": "consonant", "example": { "target": "cena", "translit": "TSE-na", "source": "price" } },
+    { "upper": "Ć", "lower": "ć", "name": "ć", "translit": "ch (soft)", "sound": "soft ch, like ch in cheek", "group": "consonant", "example": { "target": "ćma", "translit": "chma", "source": "moth" } },
+    { "upper": "D", "lower": "d", "name": "de", "translit": "d", "sound": "like d in dog", "group": "consonant", "example": { "target": "dom", "translit": "dom", "source": "house" } },
+    { "upper": "E", "lower": "e", "name": "e", "translit": "e", "sound": "like e in bed", "group": "vowel", "example": { "target": "ekran", "translit": "E-kran", "source": "screen" } },
+    { "upper": "Ę", "lower": "ę", "name": "ę", "translit": "en / nasal e", "sound": "nasal e: 'en' before b or p, nasal e elsewhere; plain e at the end of a word", "group": "vowel", "example": { "target": "ręka", "translit": "REN-ka", "source": "hand" } },
+    { "upper": "F", "lower": "f", "name": "ef", "translit": "f", "sound": "like f in fish", "group": "consonant", "example": { "target": "firma", "translit": "FEER-ma", "source": "company" } },
+    { "upper": "G", "lower": "g", "name": "gie", "translit": "g", "sound": "always hard, like g in go", "group": "consonant", "example": { "target": "góra", "translit": "GOO-ra", "source": "mountain" } },
+    { "upper": "H", "lower": "h", "name": "ha", "translit": "h", "sound": "like h in hat (often pronounced the same as ch)", "group": "consonant", "example": { "target": "herbata", "translit": "her-BA-ta", "source": "tea" } },
+    { "upper": "I", "lower": "i", "name": "i", "translit": "ee", "sound": "like ee in see; softens the consonant before it", "group": "vowel", "example": { "target": "ile", "translit": "EE-le", "source": "how much" } },
+    { "upper": "J", "lower": "j", "name": "jot", "translit": "y", "sound": "like y in yes", "group": "consonant", "example": { "target": "jabłko", "translit": "YAP-ko", "source": "apple" } },
+    { "upper": "K", "lower": "k", "name": "ka", "translit": "k", "sound": "like k in kite", "group": "consonant", "example": { "target": "kawa", "translit": "KA-va", "source": "coffee" } },
+    { "upper": "L", "lower": "l", "name": "el", "translit": "l", "sound": "like l in lamp", "group": "consonant", "example": { "target": "lato", "translit": "LA-to", "source": "summer" } },
+    { "upper": "Ł", "lower": "ł", "name": "eł", "translit": "w", "sound": "like w in water", "group": "consonant", "example": { "target": "łódź", "translit": "wootch", "source": "boat" } },
+    { "upper": "M", "lower": "m", "name": "em", "translit": "m", "sound": "like m in moon", "group": "consonant", "example": { "target": "mama", "translit": "MA-ma", "source": "mother" } },
+    { "upper": "N", "lower": "n", "name": "en", "translit": "n", "sound": "like n in nose", "group": "consonant", "example": { "target": "noc", "translit": "nots", "source": "night" } },
+    { "upper": "Ń", "lower": "ń", "name": "eń", "translit": "ny (soft)", "sound": "soft n, like ny in canyon", "group": "consonant", "example": { "target": "koń", "translit": "kony", "source": "horse" } },
+    { "upper": "O", "lower": "o", "name": "o", "translit": "o", "sound": "like o in orange", "group": "vowel", "example": { "target": "okno", "translit": "OK-no", "source": "window" } },
+    { "upper": "Ó", "lower": "ó", "name": "ó", "translit": "oo", "sound": "like oo in boot (same sound as u)", "group": "vowel", "example": { "target": "mój", "translit": "mooy", "source": "my" } },
+    { "upper": "P", "lower": "p", "name": "pe", "translit": "p", "sound": "like p in pen", "group": "consonant", "example": { "target": "pies", "translit": "pyes", "source": "dog" } },
+    { "upper": "R", "lower": "r", "name": "er", "translit": "r", "sound": "rolled or tapped r, like in Spanish", "group": "consonant", "example": { "target": "ryba", "translit": "RY-ba", "source": "fish" } },
+    { "upper": "S", "lower": "s", "name": "es", "translit": "s", "sound": "like s in sun", "group": "consonant", "example": { "target": "ser", "translit": "ser", "source": "cheese" } },
+    { "upper": "Ś", "lower": "ś", "name": "ś", "translit": "sh (soft)", "sound": "soft sh, like sh in sheep", "group": "consonant", "example": { "target": "środa", "translit": "SHRO-da", "source": "Wednesday" } },
+    { "upper": "T", "lower": "t", "name": "te", "translit": "t", "sound": "like t in top", "group": "consonant", "example": { "target": "tata", "translit": "TA-ta", "source": "father" } },
+    { "upper": "U", "lower": "u", "name": "u", "translit": "oo", "sound": "like oo in boot", "group": "vowel", "example": { "target": "ulica", "translit": "oo-LEE-tsa", "source": "street" } },
+    { "upper": "W", "lower": "w", "name": "wu", "translit": "v", "sound": "like v in van", "group": "consonant", "example": { "target": "woda", "translit": "VO-da", "source": "water" } },
+    { "upper": "Y", "lower": "y", "name": "y", "translit": "y (short i)", "sound": "short i as in bit, with the tongue pulled back", "group": "vowel", "example": { "target": "syn", "translit": "sin", "source": "son" } },
+    { "upper": "Z", "lower": "z", "name": "zet", "translit": "z", "sound": "like z in zoo", "group": "consonant", "example": { "target": "zima", "translit": "ZHEE-ma", "source": "winter" } },
+    { "upper": "Ź", "lower": "ź", "name": "ź", "translit": "zh (soft)", "sound": "soft zh, like the s in measure", "group": "consonant", "example": { "target": "źle", "translit": "zhle", "source": "badly" } },
+    { "upper": "Ż", "lower": "ż", "name": "żet", "translit": "zh", "sound": "like s in measure (hard)", "group": "consonant", "example": { "target": "żona", "translit": "ZHO-na", "source": "wife" } }
+  ]
+}

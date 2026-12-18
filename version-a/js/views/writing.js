@@ -4,7 +4,7 @@ import { createKeyboard } from '../core/keyboard.js';
 import { feedbackTone } from '../core/audio.js';
 
 const TABS = [
-  { id: 'keyboard', label: 'ЙЦУКЕН keyboard', icon: 'keyboard' },
+  { id: 'keyboard', label: 'On-screen keyboard', icon: 'keyboard' },
   { id: 'spelling', label: 'Spelling drills', icon: 'feather' },
   { id: 'sentences', label: 'Sentence building', icon: 'layers' }
 ];
@@ -70,7 +70,10 @@ export function renderWriting(app) {
   function renderTabs() {
     const host = view.querySelector('#write-tabs');
     if (!host) return;
-    host.innerHTML = TABS.map((tab) => `<button type="button" class="segmented__btn ${local.tab === tab.id ? 'is-active' : ''}" data-wtab="${tab.id}" aria-pressed="${local.tab === tab.id}">${icon(tab.icon)} ${esc(tab.label)}</button>`).join('');
+    host.innerHTML = TABS.map((tab) => {
+      const label = tab.id === 'keyboard' ? (writing.keyboard.tabLabel || tab.label) : tab.label;
+      return `<button type="button" class="segmented__btn ${local.tab === tab.id ? 'is-active' : ''}" data-wtab="${tab.id}" aria-pressed="${local.tab === tab.id}">${icon(tab.icon)} ${esc(label)}</button>`;
+    }).join('');
   }
 
   function feedbackBlock(result, explanation, correctAnswer) {
@@ -93,7 +96,7 @@ export function renderWriting(app) {
       <article class="card write-card">
         <div class="write-card__head">
           <div>
-            <p class="eyebrow">${icon('keyboard')} Virtual ЙЦУКЕН trainer</p>
+            <p class="eyebrow">${icon('keyboard')} Virtual ${esc(data.meta.targetLanguage.name)} keyboard</p>
             <h2>Type: <span class="write-card__prompt">${esc(item.prompt)}</span></h2>
           </div>
           <div class="write-card__audio">
@@ -101,7 +104,7 @@ export function renderWriting(app) {
             <span class="badge badge--soft">${local.kbIndex + 1}/${writing.spelling.length}</span>
           </div>
         </div>
-        <p class="muted">Use the on-screen keys or your physical keyboard. Each key shows the US-layout key that produces it: for example <strong>Q</strong> types <strong>й</strong>, <strong>F</strong> types <strong>а</strong>.</p>
+        <p class="muted">${esc(writing.keyboard.physicalHint || 'Use the on-screen keys or your physical keyboard. The small hint under each key shows the physical key that types it.')}</p>
         <div class="kb-output ${local.typed ? '' : 'is-empty'}" aria-live="polite" lang="${esc(data.meta.targetLanguage.code)}">
           ${local.typed ? esc(shown) : `<span class="kb-output__placeholder">${esc(stripped.length)} letters · start typing…</span>`}
         </div>
@@ -202,7 +205,7 @@ export function renderWriting(app) {
     </div>
     <div class="segmented skill-tabs" id="write-tabs" role="group" aria-label="Writing trainer modes"></div>
     <div id="write-stage" class="write-stage"></div>
-    <section class="kb-panel" id="write-kb-panel" aria-label="Russian on-screen keyboard">
+    <section class="kb-panel" id="write-kb-panel" aria-label="On-screen keyboard">
       <div class="kb-panel__head">
         <p class="eyebrow">${icon('keyboard')} On-screen keyboard</p>
         <p class="muted">${esc(writing.keyboard.note || 'Physical key hints appear under each letter. Use Shift for capitals.')}</p>

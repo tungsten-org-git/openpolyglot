@@ -9,158 +9,780 @@
     "discrimination": "discrimination.languages maps a code to name, nativeName, speechLang, family, markers (distinctive characters) and notes. discrimination.text items need id, snippet, language (code), highlight (characters to mark), explanation and meaning. discrimination.audio groups need id, level, concept, explanation, tip and words (lang, word, ipa, meaning, note). Each word is played with its own language speechLang for side-by-side comparison."
   },
   "pillars": [
-    { "id": "read", "title": "Read", "icon": "book", "route": "reading", "color": "#d4513b", "trainer": "reading.passages", "description": "Cyrillic decoding, stress, transliteration and graded passages with clickable vocabulary." },
-    { "id": "write", "title": "Write", "icon": "keyboard", "route": "writing", "color": "#d18b2c", "trainer": "writing", "description": "A virtual ЙЦУКЕН keyboard, spelling drills and sentence construction." },
-    { "id": "speak", "title": "Speak", "icon": "mic", "route": "speaking", "color": "#218773", "trainer": "speaking.items", "description": "Listen and repeat with adjustable speed, browser speech recognition, and an offline phonetic self-check." },
-    { "id": "listen", "title": "Listen", "icon": "headphones", "route": "listening", "color": "#3b6fb0", "trainer": "listening", "description": "Audio-first dictation, dialogue comprehension and hard-versus-soft minimal pairs." },
-    { "id": "distinguish", "title": "Distinguish", "icon": "globe", "route": "distinguish", "color": "#7353a6", "trainer": "discrimination", "description": "Spot Russian among similar languages by sight and by ear, with phonetic explanations." }
+    {
+      "id": "read",
+      "title": "Read",
+      "icon": "book",
+      "route": "reading",
+      "color": "#d4513b",
+      "trainer": "reading.passages",
+      "description": "Cyrillic decoding, stress, transliteration and graded passages with clickable vocabulary."
+    },
+    {
+      "id": "write",
+      "title": "Write",
+      "icon": "keyboard",
+      "route": "writing",
+      "color": "#d18b2c",
+      "trainer": "writing",
+      "description": "A virtual ЙЦУКЕН keyboard, spelling drills and sentence construction."
+    },
+    {
+      "id": "speak",
+      "title": "Speak",
+      "icon": "mic",
+      "route": "speaking",
+      "color": "#218773",
+      "trainer": "speaking.items",
+      "description": "Listen and repeat with adjustable speed, browser speech recognition, and an offline phonetic self-check."
+    },
+    {
+      "id": "listen",
+      "title": "Listen",
+      "icon": "headphones",
+      "route": "listening",
+      "color": "#3b6fb0",
+      "trainer": "listening",
+      "description": "Audio-first dictation, dialogue comprehension and hard-versus-soft minimal pairs."
+    },
+    {
+      "id": "distinguish",
+      "title": "Distinguish",
+      "icon": "globe",
+      "route": "distinguish",
+      "color": "#7353a6",
+      "trainer": "discrimination",
+      "description": "Spot Russian among similar languages by sight and by ear, with phonetic explanations."
+    }
   ],
   "reading": {
     "intro": "Read at your level. Click any underlined word to inspect it, hear it, and add it to your mental dictionary. Toggle stress marks and transliteration in the top bar.",
     "passages": [
       {
-        "id": "rd-a1", "level": "a1", "title": "Моё у́тро", "titleTranslit": "Moyó útro", "titleSource": "My morning", "topic": "Daily routine", "minutes": 4,
+        "id": "rd-a1",
+        "level": "a1",
+        "title": "Моё у́тро",
+        "titleTranslit": "Moyó útro",
+        "titleSource": "My morning",
+        "topic": "Daily routine",
+        "minutes": 4,
         "text": "Меня́ зову́т А́нна. Я живу́ в Москве́. Ка́ждое у́тро я встаю́ в семь часо́в. Снача́ла я пью ко́фе и ем хлеб с сы́ром. Пото́м я иду́ на рабо́ту на метро́. Рабо́та нахо́дится в це́нтре го́рода. Ве́чером я возвраща́юсь домо́й и чита́ю кни́гу. Я люблю́ ти́хие вечера́.",
         "translit": "Menyá zovút Ánna. Ya zhivú v Moskvé. Kázhdoe útro ya vstayú v sem' chasóv. Snachála ya p'yu kófe i em khleb s sýrom. Potóm ya idú na rabótu na metró. Rabóta nakhóditsya v tséntre góroda. Vécherom ya vozvráshchayus' domóy i chitáyu knígu. Ya lyublyú tíkhie vechera.",
         "translation": "My name is Anna. I live in Moscow. Every morning I get up at seven o'clock. First I drink coffee and eat bread with cheese. Then I go to work by metro. The work is located in the city centre. In the evening I return home and read a book. I love quiet evenings.",
         "glossary": [
-          { "word": "зову́т", "translit": "zovút", "ipa": "[zɐˈvut]", "source": "they call (me)", "note": "Меня́ зову́т… is the standard way to say 'My name is…'." },
-          { "word": "живу́", "translit": "zhivú", "ipa": "[ʐɨˈvu]", "source": "I live", "note": "First person of жить (to live): живу́, живёшь, живёт." },
-          { "word": "встаю́", "translit": "vstayú", "ipa": "[fstɐˈju]", "source": "I get up", "note": "встаю́ is from встава́ть (to get up). The в before с is devoiced to [f]." },
-          { "word": "ко́фе", "translit": "kófe", "ipa": "[ˈkofʲe]", "source": "coffee", "note": "Indeclinable masculine noun: ко́фе never changes form." },
-          { "word": "сы́ром", "translit": "sýrom", "ipa": "[ˈsɨrəm]", "source": "with cheese", "note": "Instrumental of сыр (cheese) after с: с сы́ром." },
-          { "word": "метро́", "translit": "metró", "ipa": "[mʲɪˈtro]", "source": "metro", "note": "Indeclinable neuter noun. на метро́ = by metro." },
-          { "word": "нахо́дится", "translit": "nakhóditsya", "ipa": "[nɐˈxodʲɪt͡sə]", "source": "is located", "note": "-тся is pronounced [t͡sə], never [tsya]." },
-          { "word": "возвраща́юсь", "translit": "vozvrashcháyus'", "ipa": "[vəzvrɐˈɕːajʊsʲ]", "source": "I return", "note": "щ is a long soft [ɕː]; the reflexive -сь follows a vowel." },
-          { "word": "чита́ю", "translit": "chitáyu", "ipa": "[t͡ɕɪˈtajʊ]", "source": "I read", "note": "чита́ю is from чита́ть (to read)." },
-          { "word": "вечера́", "translit": "vechera", "ipa": "[vʲɪt͡ɕɪˈra]", "source": "evenings", "note": "Plural of ве́чер with stress on the last syllable: вечера́." }
+          {
+            "word": "зову́т",
+            "translit": "zovút",
+            "ipa": "[zɐˈvut]",
+            "source": "they call (me)",
+            "note": "Меня́ зову́т… is the standard way to say 'My name is…'."
+          },
+          {
+            "word": "живу́",
+            "translit": "zhivú",
+            "ipa": "[ʐɨˈvu]",
+            "source": "I live",
+            "note": "First person of жить (to live): живу́, живёшь, живёт."
+          },
+          {
+            "word": "встаю́",
+            "translit": "vstayú",
+            "ipa": "[fstɐˈju]",
+            "source": "I get up",
+            "note": "встаю́ is from встава́ть (to get up). The в before с is devoiced to [f]."
+          },
+          {
+            "word": "ко́фе",
+            "translit": "kófe",
+            "ipa": "[ˈkofʲe]",
+            "source": "coffee",
+            "note": "Indeclinable masculine noun: ко́фе never changes form."
+          },
+          {
+            "word": "сы́ром",
+            "translit": "sýrom",
+            "ipa": "[ˈsɨrəm]",
+            "source": "with cheese",
+            "note": "Instrumental of сыр (cheese) after с: с сы́ром."
+          },
+          {
+            "word": "метро́",
+            "translit": "metró",
+            "ipa": "[mʲɪˈtro]",
+            "source": "metro",
+            "note": "Indeclinable neuter noun. на метро́ = by metro."
+          },
+          {
+            "word": "нахо́дится",
+            "translit": "nakhóditsya",
+            "ipa": "[nɐˈxodʲɪt͡sə]",
+            "source": "is located",
+            "note": "-тся is pronounced [t͡sə], never [tsya]."
+          },
+          {
+            "word": "возвраща́юсь",
+            "translit": "vozvrashcháyus'",
+            "ipa": "[vəzvrɐˈɕːajʊsʲ]",
+            "source": "I return",
+            "note": "щ is a long soft [ɕː]; the reflexive -сь follows a vowel."
+          },
+          {
+            "word": "чита́ю",
+            "translit": "chitáyu",
+            "ipa": "[t͡ɕɪˈtajʊ]",
+            "source": "I read",
+            "note": "чита́ю is from чита́ть (to read)."
+          },
+          {
+            "word": "вечера́",
+            "translit": "vechera",
+            "ipa": "[vʲɪt͡ɕɪˈra]",
+            "source": "evenings",
+            "note": "Plural of ве́чер with stress on the last syllable: вечера́."
+          }
         ],
         "glossaryNote": "Click any underlined word in the passage to see its meaning, IPA and a note on its form.",
         "questions": [
-          { "prompt": "What time does Anna get up?", "options": ["At six o'clock", "At seven o'clock", "At eight o'clock", "At nine o'clock"], "answer": 1, "explanation": "The text says встаю́ в семь часо́в: at seven o'clock." },
-          { "prompt": "How does Anna go to work?", "options": ["By bus", "By car", "By metro", "On foot"], "answer": 2, "explanation": "иду́ на рабо́ту на метро́ means she goes to work by metro." },
-          { "prompt": "What does Anna do in the evening?", "options": ["She goes to the cinema", "She returns home and reads a book", "She works late", "She visits her family"], "answer": 1, "explanation": "Ве́чером я возвраща́юсь домо́й и чита́ю кни́гу." }
+          {
+            "prompt": "What time does Anna get up?",
+            "options": [
+              "At six o'clock",
+              "At seven o'clock",
+              "At eight o'clock",
+              "At nine o'clock"
+            ],
+            "answer": 1,
+            "explanation": "The text says встаю́ в семь часо́в: at seven o'clock."
+          },
+          {
+            "prompt": "How does Anna go to work?",
+            "options": [
+              "By bus",
+              "By car",
+              "By metro",
+              "On foot"
+            ],
+            "answer": 2,
+            "explanation": "иду́ на рабо́ту на метро́ means she goes to work by metro."
+          },
+          {
+            "prompt": "What does Anna do in the evening?",
+            "options": [
+              "She goes to the cinema",
+              "She returns home and reads a book",
+              "She works late",
+              "She visits her family"
+            ],
+            "answer": 1,
+            "explanation": "Ве́чером я возвраща́юсь домо́й и чита́ю кни́гу."
+          }
         ]
       },
       {
-        "id": "rd-a2", "level": "a2", "title": "Выходно́й день в го́роде", "titleTranslit": "Vykhodnóy den' v górode", "titleSource": "A day off in the city", "topic": "Weekend & city", "minutes": 6,
+        "id": "rd-a2",
+        "level": "a2",
+        "title": "Выходно́й день в го́роде",
+        "titleTranslit": "Vykhodnóy den' v górode",
+        "titleSource": "A day off in the city",
+        "topic": "Weekend & city",
+        "minutes": 6,
         "text": "В суббо́ту мы с дру́гом реши́ли пое́хать в центр. Снача́ла мы зашли́ в ма́ленькое кафе́ на у́лице. Я заказа́л чай и пиро́жок с я́блоком, а мой друг — бутербро́д с сы́ром. Пото́м мы пошли́ в музе́й. В музе́е бы́ло мно́го карти́н, и мы до́лго их рассма́тривали. После музе́я мы гуля́ли по па́рку и говори́ли о рабо́те и путеше́ствиях. Пого́да была́ прекра́сная, со́лнце све́тило, и не́бо бы́ло голубо́е. Домо́й мы верну́лись уста́лые, но дово́льные.",
         "translit": "V subbótu my s drúgom reshíli poyékhat' v tsentr. Snachála my zashlí v málen'koe kafé na úlitse. Ya zakazál chay i pirózhok s yáblokom, a moy drug — buterbrod s sýrom. Potóm my poshlí v muzéy. V muzéye býlo mnógo kartín, i my dólgo ikh rassmátrivali. Pósle muzéya my gulyáli po párku i govoríli o rabóte i puteshéstviyakh. Pogóda bylá prekrásnaya, sóln-tse svétilo, i nébo býlo golubóe. Domóy my vernúlis' ustálye, no dovól'nye.",
         "translation": "On Saturday my friend and I decided to go to the centre. First we dropped into a small café on the street. I ordered tea and a pie with apple, and my friend — a sandwich with cheese. Then we went to a museum. In the museum there were many paintings, and we looked at them for a long time. After the museum we walked in the park and talked about work and travel. The weather was wonderful, the sun was shining, and the sky was blue. We returned home tired but pleased.",
         "glossary": [
-          { "word": "суббо́ту", "translit": "subbótu", "ipa": "[sʊˈbotʊ]", "source": "Saturday (accusative)", "note": "Accusative after в for days: в суббо́ту = on Saturday." },
-          { "word": "реши́ли", "translit": "reshíli", "ipa": "[rʲɪˈʂɨlʲɪ]", "source": "we decided", "note": "Past plural of реши́ть. ш is always hard, so и is pronounced [ɨ]." },
-          { "word": "зашли́", "translit": "zashlí", "ipa": "[zɐˈʂlʲi]", "source": "we dropped in", "note": "From зайти́ (to drop by). Perfective past plural." },
-          { "word": "заказа́л", "translit": "zakazál", "ipa": "[zəkɐˈzal]", "source": "I ordered", "note": "Masculine past of заказа́ть. A woman would say заказа́ла." },
-          { "word": "пиро́жок", "translit": "pirózhok", "ipa": "[pʲɪˈroʐək]", "source": "small pie, pastry", "note": "Diminutive of пиро́г (pie). The suffix -ок adds 'small'." },
-          { "word": "бутербро́д", "translit": "buterbrod", "ipa": "[bʊtʲɪrˈbrot]", "source": "open sandwich", "note": "From German Butterbrot; final д devoices to [t]." },
-          { "word": "рассма́тривали", "translit": "rassmátrivali", "ipa": "[rɐˈsmatrʲɪvəlʲɪ]", "source": "we examined, looked at", "note": "Imperfective рассма́тривать; the double с is pronounced as one long [s]." },
-          { "word": "путеше́ствиях", "translit": "puteshéstviyakh", "ipa": "[pʊtʲɪˈʂestvʲɪjəx]", "source": "about travels", "note": "Prepositional plural of путеше́ствие; -ях shows the plural case." },
-          { "word": "дово́льные", "translit": "dovól'nye", "ipa": "[dɐˈvolʲnɨje]", "source": "pleased, satisfied", "note": "Plural adjective agreeing with мы: уста́лые, но дово́льные." }
+          {
+            "word": "суббо́ту",
+            "translit": "subbótu",
+            "ipa": "[sʊˈbotʊ]",
+            "source": "Saturday (accusative)",
+            "note": "Accusative after в for days: в суббо́ту = on Saturday."
+          },
+          {
+            "word": "реши́ли",
+            "translit": "reshíli",
+            "ipa": "[rʲɪˈʂɨlʲɪ]",
+            "source": "we decided",
+            "note": "Past plural of реши́ть. ш is always hard, so и is pronounced [ɨ]."
+          },
+          {
+            "word": "зашли́",
+            "translit": "zashlí",
+            "ipa": "[zɐˈʂlʲi]",
+            "source": "we dropped in",
+            "note": "From зайти́ (to drop by). Perfective past plural."
+          },
+          {
+            "word": "заказа́л",
+            "translit": "zakazál",
+            "ipa": "[zəkɐˈzal]",
+            "source": "I ordered",
+            "note": "Masculine past of заказа́ть. A woman would say заказа́ла."
+          },
+          {
+            "word": "пиро́жок",
+            "translit": "pirózhok",
+            "ipa": "[pʲɪˈroʐək]",
+            "source": "small pie, pastry",
+            "note": "Diminutive of пиро́г (pie). The suffix -ок adds 'small'."
+          },
+          {
+            "word": "бутербро́д",
+            "translit": "buterbrod",
+            "ipa": "[bʊtʲɪrˈbrot]",
+            "source": "open sandwich",
+            "note": "From German Butterbrot; final д devoices to [t]."
+          },
+          {
+            "word": "рассма́тривали",
+            "translit": "rassmátrivali",
+            "ipa": "[rɐˈsmatrʲɪvəlʲɪ]",
+            "source": "we examined, looked at",
+            "note": "Imperfective рассма́тривать; the double с is pronounced as one long [s]."
+          },
+          {
+            "word": "путеше́ствиях",
+            "translit": "puteshéstviyakh",
+            "ipa": "[pʊtʲɪˈʂestvʲɪjəx]",
+            "source": "about travels",
+            "note": "Prepositional plural of путеше́ствие; -ях shows the plural case."
+          },
+          {
+            "word": "дово́льные",
+            "translit": "dovól'nye",
+            "ipa": "[dɐˈvolʲnɨje]",
+            "source": "pleased, satisfied",
+            "note": "Plural adjective agreeing with мы: уста́лые, но дово́льные."
+          }
         ],
         "glossaryNote": "Notice the past-tense plural verbs in -ли and the adjectives agreeing with мы.",
         "questions": [
-          { "prompt": "Where did the friends go first?", "options": ["To a museum", "To a small café", "To the park", "To the cinema"], "answer": 1, "explanation": "Снача́ла мы зашли́ в ма́ленькое кафе́ на у́лице." },
-          { "prompt": "What did the narrator order?", "options": ["Coffee and cake", "Tea and a pie with apple", "A sandwich and juice", "Soup and bread"], "answer": 1, "explanation": "Я заказа́л чай и пиро́жок с я́блоком." },
-          { "prompt": "How did they feel when they got home?", "options": ["Tired but pleased", "Hungry and angry", "Bored and sad", "Excited and worried"], "answer": 0, "explanation": "Домо́й мы верну́лись уста́лые, но дово́льные: tired but pleased." }
+          {
+            "prompt": "Where did the friends go first?",
+            "options": [
+              "To a museum",
+              "To a small café",
+              "To the park",
+              "To the cinema"
+            ],
+            "answer": 1,
+            "explanation": "Снача́ла мы зашли́ в ма́ленькое кафе́ на у́лице."
+          },
+          {
+            "prompt": "What did the narrator order?",
+            "options": [
+              "Coffee and cake",
+              "Tea and a pie with apple",
+              "A sandwich and juice",
+              "Soup and bread"
+            ],
+            "answer": 1,
+            "explanation": "Я заказа́л чай и пиро́жок с я́блоком."
+          },
+          {
+            "prompt": "How did they feel when they got home?",
+            "options": [
+              "Tired but pleased",
+              "Hungry and angry",
+              "Bored and sad",
+              "Excited and worried"
+            ],
+            "answer": 0,
+            "explanation": "Домо́й мы верну́лись уста́лые, но дово́льные: tired but pleased."
+          }
         ]
       },
       {
-        "id": "rd-b1", "level": "b1", "title": "Письмо́ из Петербу́рга", "titleTranslit": "Pis'mó iz Peterbúrga", "titleSource": "A letter from Petersburg", "topic": "Travel & study", "minutes": 8,
+        "id": "rd-b1",
+        "level": "b1",
+        "title": "Письмо́ из Петербу́рга",
+        "titleTranslit": "Pis'mó iz Peterbúrga",
+        "titleSource": "A letter from Petersburg",
+        "topic": "Travel & study",
+        "minutes": 8,
         "text": "Приве́т, Ма́рта! Я уже́ неде́лю живу́ в Санкт-Петербу́рге. Го́род о́чень краси́вый, но пого́да здесь меня́ется бы́стро: у́тром мо́жет све́тить со́лнце, а че́рез час пойдёт дождь. Вчера́ я гуля́л по набережно́й Невы́ и смотре́л на разво́дные мосты́. Они́ разво́дятся но́чью, что́бы корабли́ могли́ пройти́ по реке́. Мне осо́бенно понра́вился Эрмита́ж: там так мно́го карти́н, что за оди́н день всё не обойти́. Я познако́мился с не́сколькими студе́нтами из университе́та. Они́ предложи́ли мне вме́сте гото́виться к экза́мену по ру́сскому языку́. Я согласи́лся, хотя́ немно́го волну́юсь: говори́ть я могу́, а вот писа́ть без оши́бок пока́ тру́дно. Напиши́ мне, когда́ ты собира́ешься прие́хать. Жду́ твоего́ отве́та!",
         "translit": "Privét, Márta! Ya uzhé nedélyu zhivú v Sankt-Peterbúrge. Górod óchen' krasívyy, no pogóda zdes' menyáetsya býstro: útrom mózhet svétit' sólnse, a chérez chas poydyót dozhd'. Vcherá ya gulyál po náberezhnoy Nevý i smotrél na razvódnye mostý. Oní razvódyatsya nóch'yu, chtóby korabli moglí proytí po reké. Mne osóbeno ponrávilsya Ermitázh: tam tak mnógo kartín, chto za odín den' vsyo ne oboytí. Ya poznakómilsya s néskol'kimi studéntami iz universitét. Oní predlozhíli mne vméste gotóvit'sya k ekzámenu po rússkomu yazykú. Ya soglásilsya, khotyá nemnógo volnúyus': govorít' ya mogú, a vot pisát' bez oshíbok poká trúdno. Napishí mne, kogdá ty sobiráesh'sya priyékhat'. Zhdú tvoegó otvéta!",
         "translation": "Hi Marta! I have been living in St Petersburg for a week already. The city is very beautiful, but the weather here changes quickly: in the morning the sun may shine, and an hour later rain will start. Yesterday I walked along the Neva embankment and looked at the drawbridges. They open at night so that ships can pass along the river. I especially liked the Hermitage: there are so many paintings that you cannot get round it all in one day. I met several students from the university. They suggested that I prepare for the Russian language exam together with them. I agreed, although I am a little nervous: I can speak, but writing without mistakes is still difficult. Write to me when you are planning to come. I am waiting for your reply!",
         "glossary": [
-          { "word": "неде́лю", "translit": "nedélyu", "ipa": "[nʲɪˈdʲelʲʊ]", "source": "week (accusative)", "note": "Accusative of неде́ля after уже́; duration is expressed by the accusative without a preposition." },
-          { "word": "меня́ется", "translit": "menyáetsya", "ipa": "[mʲɪˈnʲajɪt͡sə]", "source": "changes", "note": "From меня́ться (to change). -ется is pronounced [ɪt͡sə]." },
-          { "word": "набережно́й", "translit": "náberezhnoy", "ipa": "[ˈnabʲɪrʲɪʐnəj]", "source": "embankment (prepositional)", "note": "по набережно́й = along the embankment. The adjective is used as a noun." },
-          { "word": "разво́дные", "translit": "razvódnye", "ipa": "[rɐˈzvodnɨje]", "source": "drawbridges (adj.)", "note": "разво́дный мост = a bridge that is raised or 'opened'." },
-          { "word": "разво́дятся", "translit": "razvódyatsya", "ipa": "[rɐˈzvodʲɪt͡sə]", "source": "are raised, open", "note": "The reflexive verb describes the bridge opening itself." },
-          { "word": "корабли́", "translit": "korabli", "ipa": "[kərɐˈblʲi]", "source": "ships", "note": "Plural of кора́бль with stress on the last syllable." },
-          { "word": "понра́вился", "translit": "ponrávilsya", "ipa": "[pɐˈnravʲɪlsʲə]", "source": "I liked (masc.)", "note": "The person who likes something is in the dative: мне понра́вился; the thing liked is the subject." },
-          { "word": "познако́мился", "translit": "poznakómilsya", "ipa": "[pəznɐˈkomʲɪlsʲə]", "source": "I got acquainted", "note": "познако́миться с + instrumental: с не́сколькими студе́нтами." },
-          { "word": "предложи́ли", "translit": "predlozhíli", "ipa": "[prʲɪdlɐˈʐɨlʲɪ]", "source": "they suggested", "note": "предложи́ть + dative + infinitive: мне гото́виться." },
-          { "word": "согласи́лся", "translit": "soglásilsya", "ipa": "[sɐˈɡlasʲɪlsʲə]", "source": "I agreed", "note": "Masculine past of согласи́ться. A woman says согласи́лась." },
-          { "word": "волну́юсь", "translit": "volnúyus'", "ipa": "[vɐlˈnujʊsʲ]", "source": "I am nervous", "note": "From волнова́ться. Note the reflexive -сь after a vowel." },
-          { "word": "собира́ешься", "translit": "sobiráesh'sya", "ipa": "[səbʲɪˈrajɪʂsʲə]", "source": "you are planning", "note": "собира́ться + infinitive expresses an intention or plan." }
+          {
+            "word": "неде́лю",
+            "translit": "nedélyu",
+            "ipa": "[nʲɪˈdʲelʲʊ]",
+            "source": "week (accusative)",
+            "note": "Accusative of неде́ля after уже́; duration is expressed by the accusative without a preposition."
+          },
+          {
+            "word": "меня́ется",
+            "translit": "menyáetsya",
+            "ipa": "[mʲɪˈnʲajɪt͡sə]",
+            "source": "changes",
+            "note": "From меня́ться (to change). -ется is pronounced [ɪt͡sə]."
+          },
+          {
+            "word": "набережно́й",
+            "translit": "náberezhnoy",
+            "ipa": "[ˈnabʲɪrʲɪʐnəj]",
+            "source": "embankment (prepositional)",
+            "note": "по набережно́й = along the embankment. The adjective is used as a noun."
+          },
+          {
+            "word": "разво́дные",
+            "translit": "razvódnye",
+            "ipa": "[rɐˈzvodnɨje]",
+            "source": "drawbridges (adj.)",
+            "note": "разво́дный мост = a bridge that is raised or 'opened'."
+          },
+          {
+            "word": "разво́дятся",
+            "translit": "razvódyatsya",
+            "ipa": "[rɐˈzvodʲɪt͡sə]",
+            "source": "are raised, open",
+            "note": "The reflexive verb describes the bridge opening itself."
+          },
+          {
+            "word": "корабли́",
+            "translit": "korabli",
+            "ipa": "[kərɐˈblʲi]",
+            "source": "ships",
+            "note": "Plural of кора́бль with stress on the last syllable."
+          },
+          {
+            "word": "понра́вился",
+            "translit": "ponrávilsya",
+            "ipa": "[pɐˈnravʲɪlsʲə]",
+            "source": "I liked (masc.)",
+            "note": "The person who likes something is in the dative: мне понра́вился; the thing liked is the subject."
+          },
+          {
+            "word": "познако́мился",
+            "translit": "poznakómilsya",
+            "ipa": "[pəznɐˈkomʲɪlsʲə]",
+            "source": "I got acquainted",
+            "note": "познако́миться с + instrumental: с не́сколькими студе́нтами."
+          },
+          {
+            "word": "предложи́ли",
+            "translit": "predlozhíli",
+            "ipa": "[prʲɪdlɐˈʐɨlʲɪ]",
+            "source": "they suggested",
+            "note": "предложи́ть + dative + infinitive: мне гото́виться."
+          },
+          {
+            "word": "согласи́лся",
+            "translit": "soglásilsya",
+            "ipa": "[sɐˈɡlasʲɪlsʲə]",
+            "source": "I agreed",
+            "note": "Masculine past of согласи́ться. A woman says согласи́лась."
+          },
+          {
+            "word": "волну́юсь",
+            "translit": "volnúyus'",
+            "ipa": "[vɐlˈnujʊsʲ]",
+            "source": "I am nervous",
+            "note": "From волнова́ться. Note the reflexive -сь after a vowel."
+          },
+          {
+            "word": "собира́ешься",
+            "translit": "sobiráesh'sya",
+            "ipa": "[səbʲɪˈrajɪʂsʲə]",
+            "source": "you are planning",
+            "note": "собира́ться + infinitive expresses an intention or plan."
+          }
         ],
         "glossaryNote": "Notice verbs of the imperfective and perfective aspects, and the dative with понра́вился.",
         "questions": [
-          { "prompt": "What does the writer say about the weather in St Petersburg?", "options": ["It is always cold", "It changes quickly", "It never rains", "It is warmer than in Moscow"], "answer": 1, "explanation": "пого́да здесь меня́ется бы́стро: the weather changes quickly." },
-          { "prompt": "Why do the bridges open at night?", "options": ["To let ships pass along the river", "To repair the road", "For a festival", "To let pedestrians cross"], "answer": 0, "explanation": "что́бы корабли́ могли́ пройти́ по реке́: so that ships can pass along the river." },
-          { "prompt": "What is still difficult for the writer?", "options": ["Speaking Russian", "Understanding the Hermitage", "Writing without mistakes", "Making friends"], "answer": 2, "explanation": "писа́ть без оши́бок пока́ тру́дно: writing without mistakes is still difficult." }
+          {
+            "prompt": "What does the writer say about the weather in St Petersburg?",
+            "options": [
+              "It is always cold",
+              "It changes quickly",
+              "It never rains",
+              "It is warmer than in Moscow"
+            ],
+            "answer": 1,
+            "explanation": "пого́да здесь меня́ется бы́стро: the weather changes quickly."
+          },
+          {
+            "prompt": "Why do the bridges open at night?",
+            "options": [
+              "To let ships pass along the river",
+              "To repair the road",
+              "For a festival",
+              "To let pedestrians cross"
+            ],
+            "answer": 0,
+            "explanation": "что́бы корабли́ могли́ пройти́ по реке́: so that ships can pass along the river."
+          },
+          {
+            "prompt": "What is still difficult for the writer?",
+            "options": [
+              "Speaking Russian",
+              "Understanding the Hermitage",
+              "Writing without mistakes",
+              "Making friends"
+            ],
+            "answer": 2,
+            "explanation": "писа́ть без оши́бок пока́ тру́дно: writing without mistakes is still difficult."
+          }
         ]
       },
       {
-        "id": "rd-b2", "level": "b2", "title": "Внима́ние как ре́дкость", "titleTranslit": "Vnimánie kak rédkost'", "titleSource": "Attention as a rare resource", "topic": "Media & attention", "minutes": 10,
+        "id": "rd-b2",
+        "level": "b2",
+        "title": "Внима́ние как ре́дкость",
+        "titleTranslit": "Vnimánie kak rédkost'",
+        "titleSource": "Attention as a rare resource",
+        "topic": "Media & attention",
+        "minutes": 10,
         "text": "В э́поху, когда́ информа́ция нахо́дится в одно́м кли́ке, спосо́бность сосредото́читься стано́вится ре́дким на́выком. Мы чита́ем заголо́вки, но всё ре́же дочи́тываем статьи́ до конца́. Между те́м кни́га предлага́ет не́что друго́е: ме́дленное, после́довательное размышле́ние, в кото́ром чита́тель не то́лько получа́ет све́дения, но и меня́ет спо́соб ду́мать. Иссле́дования пока́зывают, что худо́жественная литерату́ра развива́ет сочу́вствие: стара́ясь поня́ть геро́я, мы учи́мся понима́ть чужи́е моти́вы и сомне́ния. Коне́чно, уско́ренный ритм совреме́нной жи́зни не всегда́ позволя́ет чита́ть так, как нам хоте́лось бы. Но да́же два́дцать мину́т в день, посвящённых серьёзной кни́ге, меня́ют ка́чество внима́ния. Главное — не ско́рость, а глубина́.",
         "translit": "V epókhu, kogdá informátsiya nakhóditsya v odnom klíke, sposóbnost' sosredotóchit'sya stanóvitsya rédkim návykom. My chitáem zagolóvki, no vsyo rézhe dochítyvaem stat'í do kontsá. Mézhdu tém kníga predlagáet néchto drugóe: médlennoe, poslédovatel'noe razmyshlénie, v kotórom chitátel' ne tól'ko polucháet svédeniya, no i menyáet spósob dúmat'. Isslédovaniya pokázyvayut, chto khudózhestvennaya literatúra razviváet sochúvstvie: staráyas' ponyát' geróya, my úchimsya ponimát' chuzhíe motívy i somnéniya. Konéchno, uskorénnyy ritm sovreménnoy zhízni ne vsegdá pozvolyáet chitát' tak, kak nam khotélos' by. No dázhe dvádtsat' minút v den', posvyashchyonnykh ser'yóznoy kníge, menyáyut káchestvo vnimániya. Glávnoe — ne skórost', a glubiná.",
         "translation": "In an era when information is one click away, the ability to concentrate is becoming a rare skill. We read headlines, but less and less often do we read articles to the end. Meanwhile, a book offers something else: slow, sequential reflection, in which the reader not only receives information but also changes the way they think. Studies show that fiction develops empathy: trying to understand a character, we learn to understand other people's motives and doubts. Of course, the accelerated rhythm of modern life does not always allow us to read as we would like. But even twenty minutes a day devoted to a serious book change the quality of attention. The main thing is not speed but depth.",
         "glossary": [
-          { "word": "эпо́ху", "translit": "epókhou", "ipa": "[ɪˈpoxʊ]", "source": "era (accusative)", "note": "В эпо́ху + genitive = in the era of. The accusative is used after в in this time phrase." },
-          { "word": "сосредото́читься", "translit": "sosredotóchit'sya", "ipa": "[səsrʲɪdɐˈtot͡ɕɪt͡sə]", "source": "to concentrate", "note": "Perfective reflexive verb; the imperfective is сосредото́чиваться." },
-          { "word": "дочи́тываем", "translit": "dochítyvaem", "ipa": "[dɐˈt͡ɕitɨvəjɪm]", "source": "we finish reading", "note": "до- adds 'to the end': чита́ть → дочи́тывать." },
-          { "word": "размышле́ние", "translit": "razmyshlénie", "ipa": "[rəzmɨˈʂlʲenʲɪje]", "source": "reflection, reasoning", "note": "From размышля́ть (to reflect). -ение forms abstract nouns." },
-          { "word": "све́дения", "translit": "svédeniya", "ipa": "[ˈsvʲedʲɪnʲɪjə]", "source": "information, data", "note": "Plural noun; получа́ть све́дения = to receive information." },
-          { "word": "сочу́вствие", "translit": "sochúvstvie", "ipa": "[sɐˈt͡ɕustvʲɪje]", "source": "empathy, compassion", "note": "со- (together) + чу́вство (feeling): literally 'feeling together'." },
-          { "word": "моти́вы", "translit": "motívy", "ipa": "[mɐˈtʲivɨ]", "source": "motives", "note": "Plural of моти́в; also means a musical motif." },
-          { "word": "сомне́ния", "translit": "somnénie", "ipa": "[sɐˈmnʲenʲɪjə]", "source": "doubts", "note": "Plural of сомне́ние. The verb is сомнева́ться (to doubt)." },
-          { "word": "уско́ренный", "translit": "uskórennyy", "ipa": "[ʊˈskorʲɪnːɨj]", "source": "accelerated", "note": "Past passive participle of уско́рить (to accelerate)." },
-          { "word": "посвящённых", "translit": "posvyashchyónnykh", "ipa": "[pəsvʲɪˈɕːɵnːɨx]", "source": "devoted (to), dedicated (to)", "note": "Prepositional plural of посвящённый. The ё is always stressed." },
-          { "word": "глубина́", "translit": "glubiná", "ipa": "[ɡlʊbʲɪˈna]", "source": "depth", "note": "From глубо́кий (deep). The contrast is ско́рость vs глубина́." }
+          {
+            "word": "эпо́ху",
+            "translit": "epókhou",
+            "ipa": "[ɪˈpoxʊ]",
+            "source": "era (accusative)",
+            "note": "В эпо́ху + genitive = in the era of. The accusative is used after в in this time phrase."
+          },
+          {
+            "word": "сосредото́читься",
+            "translit": "sosredotóchit'sya",
+            "ipa": "[səsrʲɪdɐˈtot͡ɕɪt͡sə]",
+            "source": "to concentrate",
+            "note": "Perfective reflexive verb; the imperfective is сосредото́чиваться."
+          },
+          {
+            "word": "дочи́тываем",
+            "translit": "dochítyvaem",
+            "ipa": "[dɐˈt͡ɕitɨvəjɪm]",
+            "source": "we finish reading",
+            "note": "до- adds 'to the end': чита́ть → дочи́тывать."
+          },
+          {
+            "word": "размышле́ние",
+            "translit": "razmyshlénie",
+            "ipa": "[rəzmɨˈʂlʲenʲɪje]",
+            "source": "reflection, reasoning",
+            "note": "From размышля́ть (to reflect). -ение forms abstract nouns."
+          },
+          {
+            "word": "све́дения",
+            "translit": "svédeniya",
+            "ipa": "[ˈsvʲedʲɪnʲɪjə]",
+            "source": "information, data",
+            "note": "Plural noun; получа́ть све́дения = to receive information."
+          },
+          {
+            "word": "сочу́вствие",
+            "translit": "sochúvstvie",
+            "ipa": "[sɐˈt͡ɕustvʲɪje]",
+            "source": "empathy, compassion",
+            "note": "со- (together) + чу́вство (feeling): literally 'feeling together'."
+          },
+          {
+            "word": "моти́вы",
+            "translit": "motívy",
+            "ipa": "[mɐˈtʲivɨ]",
+            "source": "motives",
+            "note": "Plural of моти́в; also means a musical motif."
+          },
+          {
+            "word": "сомне́ния",
+            "translit": "somnénie",
+            "ipa": "[sɐˈmnʲenʲɪjə]",
+            "source": "doubts",
+            "note": "Plural of сомне́ние. The verb is сомнева́ться (to doubt)."
+          },
+          {
+            "word": "уско́ренный",
+            "translit": "uskórennyy",
+            "ipa": "[ʊˈskorʲɪnːɨj]",
+            "source": "accelerated",
+            "note": "Past passive participle of уско́рить (to accelerate)."
+          },
+          {
+            "word": "посвящённых",
+            "translit": "posvyashchyónnykh",
+            "ipa": "[pəsvʲɪˈɕːɵnːɨx]",
+            "source": "devoted (to), dedicated (to)",
+            "note": "Prepositional plural of посвящённый. The ё is always stressed."
+          },
+          {
+            "word": "глубина́",
+            "translit": "glubiná",
+            "ipa": "[ɡlʊbʲɪˈna]",
+            "source": "depth",
+            "note": "From глубо́кий (deep). The contrast is ско́рость vs глубина́."
+          }
         ],
         "glossaryNote": "Rich academic vocabulary: notice how participles and abstract nouns in -ение carry the argument.",
         "questions": [
-          { "prompt": "What happens to our reading habits in the age of one-click information, according to the author?", "options": ["We read more articles to the end", "We read headlines but rarely finish articles", "We no longer read any books", "We read only fiction"], "answer": 1, "explanation": "Мы чита́ем заголо́вки, но всё ре́же дочи́тываем статьи́ до конца́." },
-          { "prompt": "What benefit of fiction does the author mention?", "options": ["It improves speed reading", "It develops empathy", "It provides more facts", "It replaces modern life"], "answer": 1, "explanation": "худо́жественная литерату́ра развива́ет сочу́вствие: fiction develops empathy." },
-          { "prompt": "What is the author's main conclusion?", "options": ["Speed matters more than depth", "Twenty minutes a day is useless", "Depth of attention matters more than speed", "Books should be shorter"], "answer": 2, "explanation": "Главное — не ско́рость, а глубина́: the main thing is not speed but depth." }
+          {
+            "prompt": "What happens to our reading habits in the age of one-click information, according to the author?",
+            "options": [
+              "We read more articles to the end",
+              "We read headlines but rarely finish articles",
+              "We no longer read any books",
+              "We read only fiction"
+            ],
+            "answer": 1,
+            "explanation": "Мы чита́ем заголо́вки, но всё ре́же дочи́тываем статьи́ до конца́."
+          },
+          {
+            "prompt": "What benefit of fiction does the author mention?",
+            "options": [
+              "It improves speed reading",
+              "It develops empathy",
+              "It provides more facts",
+              "It replaces modern life"
+            ],
+            "answer": 1,
+            "explanation": "худо́жественная литерату́ра развива́ет сочу́вствие: fiction develops empathy."
+          },
+          {
+            "prompt": "What is the author's main conclusion?",
+            "options": [
+              "Speed matters more than depth",
+              "Twenty minutes a day is useless",
+              "Depth of attention matters more than speed",
+              "Books should be shorter"
+            ],
+            "answer": 2,
+            "explanation": "Главное — не ско́рость, а глубина́: the main thing is not speed but depth."
+          }
         ]
       },
       {
-        "id": "rd-c1", "level": "c1", "title": "Иску́сство переводи́ть", "titleTranslit": "Iskússtvo perevodít'", "titleSource": "The art of translating", "topic": "Language & interpretation", "minutes": 12,
+        "id": "rd-c1",
+        "level": "c1",
+        "title": "Иску́сство переводи́ть",
+        "titleTranslit": "Iskússtvo perevodít'",
+        "titleSource": "The art of translating",
+        "topic": "Language & interpretation",
+        "minutes": 12,
         "text": "Перево́д худо́жественного те́кста — это не пои́ск после́довательных соотве́тствий ме́жду словаря́ми, а попы́тка воссозда́ть чужо́й взгляд на мир. Перево́дчик неизбе́жно де́лает вы́бор: сохрани́ть ритм ориги́нала и́ли переда́ть смы́сл, оста́вить мета́фору нетро́нутой и́ли замени́ть её бли́зкой по ду́ху. Любо́е реше́ние что-то теря́ет, но одновре́менно что-то приобрета́ет. Вот почему уда́чный перево́д старе́ет: язы́к меня́ется, и но́вые чита́тели нужда́ются в но́вом го́лосе. При э́том перево́д остаётся самостоя́тельным произведе́нием, а не ко́пией. Он спо́рит с ориги́налом, продлева́ет ему́ жизнь и открыва́ет чита́телю две культу́ры сра́зу.",
         "translit": "Perevód khudózhestvennogo téksta — éto ne póisk poslédovatel'nykh sootvétstviy mézhdu slovar'yámi, a popýtka vossozdát' chuzhóy vzglyad na mir. Perevódchik neizbézhno délaet výbor: sokhranít' ritm origínala íli peredát' smysl, ostávit' metáforu netrónutoy íli zamenít' eyó blízkoy po dúkhu. Lyubóe reshénie chtó-to teryáet, no odnovrémenno chtó-to priobretáet. Vot pochelí udáchnyy perevód staréet: yazýk menyáetsya, i nóvye chitáteli nuzhdáyutsya v nóvom gólose. Pri étom perevód ostayótsya samostoyátel'nym proizvedéniem, a ne kópiey. On spórit s origínálom, prodleváet emú zhizn' i otkryváet chitátelyu dve kul'túry srázu.",
         "translation": "Translating a literary text is not a search for one-to-one equivalents between dictionaries, but an attempt to recreate someone else's view of the world. The translator inevitably makes choices: to preserve the rhythm of the original or to convey the meaning, to leave a metaphor untouched or to replace it with one close in spirit. Any decision loses something, but at the same time gains something. That is why a successful translation ages: language changes, and new readers need a new voice. At the same time, a translation remains an independent work, not a copy. It argues with the original, prolongs its life and opens two cultures to the reader at once.",
         "glossary": [
-          { "word": "соотве́тствий", "translit": "sootvétstviy", "ipa": "[sɐɐtˈvʲet͡stvʲɪj]", "source": "equivalents, correspondences", "note": "Genitive plural of соотве́тствие. The cluster -тств- sounds [t͡stv]." },
-          { "word": "воссозда́ть", "translit": "vossozdát'", "ipa": "[vəsːɐˈzdatʲ]", "source": "to recreate", "note": "воз- + созда́ть. The double с is pronounced as a long [sː]." },
-          { "word": "неизбе́жно", "translit": "neizbézhno", "ipa": "[nʲɪɪzˈbʲeʐnə]", "source": "inevitably", "note": "Adverb from неизбе́жный (unavoidable). The б before ж is voiced [bʲ]." },
-          { "word": "ориги́нала", "translit": "origínala", "ipa": "[ɐrʲɪˈɡʲinələ]", "source": "of the original", "note": "Genitive of ориги́нал. Note the stress on -ги́- in Russian, unlike English original." },
-          { "word": "нетро́нутой", "translit": "netrónutoy", "ipa": "[nʲɪˈtronʊtəj]", "source": "untouched", "note": "Instrumental feminine agreeing with мета́фору in the construction оста́вить + accusative + instrumental." },
-          { "word": "приобрета́ет", "translit": "priobretáet", "ipa": "[prʲɪəbrʲɪˈtaet]", "source": "gains, acquires", "note": "From приобрета́ть (to acquire). The imperfective pairs with приобрести́." },
-          { "word": "старе́ет", "translit": "staréet", "ipa": "[stɐˈrʲejɪt]", "source": "grows old, ages", "note": "From старе́ть (to age). The 1sg is старе́ю." },
-          { "word": "самостоя́тельным", "translit": "samostoyátel'nym", "ipa": "[səməstɐˈjatʲɪlʲnɨm]", "source": "independent (instrumental)", "note": "Agrees with произведе́нием in the instrumental: остаётся самостоя́тельным произведе́нием." },
-          { "word": "продлева́ет", "translit": "prodleváet", "ipa": "[prədlʲɪˈvaet]", "source": "prolongs", "note": "From продлева́ть (to prolong). Note the stress on -ва́-." }
+          {
+            "word": "соотве́тствий",
+            "translit": "sootvétstviy",
+            "ipa": "[sɐɐtˈvʲet͡stvʲɪj]",
+            "source": "equivalents, correspondences",
+            "note": "Genitive plural of соотве́тствие. The cluster -тств- sounds [t͡stv]."
+          },
+          {
+            "word": "воссозда́ть",
+            "translit": "vossozdát'",
+            "ipa": "[vəsːɐˈzdatʲ]",
+            "source": "to recreate",
+            "note": "воз- + созда́ть. The double с is pronounced as a long [sː]."
+          },
+          {
+            "word": "неизбе́жно",
+            "translit": "neizbézhno",
+            "ipa": "[nʲɪɪzˈbʲeʐnə]",
+            "source": "inevitably",
+            "note": "Adverb from неизбе́жный (unavoidable). The б before ж is voiced [bʲ]."
+          },
+          {
+            "word": "ориги́нала",
+            "translit": "origínala",
+            "ipa": "[ɐrʲɪˈɡʲinələ]",
+            "source": "of the original",
+            "note": "Genitive of ориги́нал. Note the stress on -ги́- in Russian, unlike English original."
+          },
+          {
+            "word": "нетро́нутой",
+            "translit": "netrónutoy",
+            "ipa": "[nʲɪˈtronʊtəj]",
+            "source": "untouched",
+            "note": "Instrumental feminine agreeing with мета́фору in the construction оста́вить + accusative + instrumental."
+          },
+          {
+            "word": "приобрета́ет",
+            "translit": "priobretáet",
+            "ipa": "[prʲɪəbrʲɪˈtaet]",
+            "source": "gains, acquires",
+            "note": "From приобрета́ть (to acquire). The imperfective pairs with приобрести́."
+          },
+          {
+            "word": "старе́ет",
+            "translit": "staréet",
+            "ipa": "[stɐˈrʲejɪt]",
+            "source": "grows old, ages",
+            "note": "From старе́ть (to age). The 1sg is старе́ю."
+          },
+          {
+            "word": "самостоя́тельным",
+            "translit": "samostoyátel'nym",
+            "ipa": "[səməstɐˈjatʲɪlʲnɨm]",
+            "source": "independent (instrumental)",
+            "note": "Agrees with произведе́нием in the instrumental: остаётся самостоя́тельным произведе́нием."
+          },
+          {
+            "word": "продлева́ет",
+            "translit": "prodleváet",
+            "ipa": "[prədlʲɪˈvaet]",
+            "source": "prolongs",
+            "note": "From продлева́ть (to prolong). Note the stress on -ва́-."
+          }
         ],
         "glossaryNote": "Notice the instrumental predicate with остаётся and the paired imperfective/perfective verbs.",
         "questions": [
-          { "prompt": "According to the text, what is literary translation first of all?", "options": ["A search for exact dictionary equivalents", "An attempt to recreate another view of the world", "A copy of the original", "A way to simplify the original"], "answer": 1, "explanation": "…не пои́ск соотве́тствий, а попы́тка воссозда́ть чужо́й взгляд на мир." },
-          { "prompt": "Why does a good translation age?", "options": ["Because translators make mistakes", "Because language changes and new readers need a new voice", "Because originals are rewritten", "Because metaphors disappear"], "answer": 1, "explanation": "язы́к меня́ется, и но́вые чита́тели нужда́ются в но́вом го́лосе." },
-          { "prompt": "How does the author characterise a translation in the last sentence?", "options": ["It is a neutral bridge with no voice of its own", "It argues with the original and opens two cultures at once", "It should imitate the original word for word", "It belongs only to the past"], "answer": 1, "explanation": "Он спо́рит с ориги́налом… и открыва́ет чита́телю две культу́ры сра́зу." }
+          {
+            "prompt": "According to the text, what is literary translation first of all?",
+            "options": [
+              "A search for exact dictionary equivalents",
+              "An attempt to recreate another view of the world",
+              "A copy of the original",
+              "A way to simplify the original"
+            ],
+            "answer": 1,
+            "explanation": "…не пои́ск соотве́тствий, а попы́тка воссозда́ть чужо́й взгляд на мир."
+          },
+          {
+            "prompt": "Why does a good translation age?",
+            "options": [
+              "Because translators make mistakes",
+              "Because language changes and new readers need a new voice",
+              "Because originals are rewritten",
+              "Because metaphors disappear"
+            ],
+            "answer": 1,
+            "explanation": "язы́к меня́ется, и но́вые чита́тели нужда́ются в но́вом го́лосе."
+          },
+          {
+            "prompt": "How does the author characterise a translation in the last sentence?",
+            "options": [
+              "It is a neutral bridge with no voice of its own",
+              "It argues with the original and opens two cultures at once",
+              "It should imitate the original word for word",
+              "It belongs only to the past"
+            ],
+            "answer": 1,
+            "explanation": "Он спо́рит с ориги́налом… и открыва́ет чита́телю две культу́ры сра́зу."
+          }
         ]
       },
       {
-        "id": "rd-c2", "level": "c2", "title": "Сло́во как посту́пок", "titleTranslit": "Slóvo kak postupok", "titleSource": "The word as an act", "topic": "Rhetoric & ethics", "minutes": 14,
+        "id": "rd-c2",
+        "level": "c2",
+        "title": "Сло́во как посту́пок",
+        "titleTranslit": "Slóvo kak postupok",
+        "titleSource": "The word as an act",
+        "topic": "Rhetoric & ethics",
+        "minutes": 14,
         "text": "Рито́рика ча́сто воспринима́ется как иску́сство краси́во говори́ть, одна́ко её подли́нная зада́ча глу́бже: она́ свя́зывает убежде́ние с отве́тственностью. Сло́во, произнесённое пу́блично, перестаёт принадлежа́ть одному́ говоря́щему — оно́ вхо́дит в о́бщий мир и начина́ет жить по свои́м зако́нам. Поэ́тому зре́лый ора́тор опаса́ется не то́лько огово́рок, но и того́, как его́ мета́форы бу́дут истолко́ваны те́ми, кто слы́шит лишь полови́ну. Мастерство заключа́ется в уме́нии сказа́ть то́чно, не сказа́в ли́шнего, и оста́вить слу́шателю простра́нство для самостоя́тельного вы́вода. В э́том смысле подли́нная убеди́тельность почти́ всегда́ сдержанна: она́ не дави́т, а приглаша́ет. Так язы́к превраща́ется из инструме́нта вла́сти в осно́ву дове́рия.",
         "translit": "Ritórika chásto vosponimáetsya kak iskússtvo krasívo govorít', odnako eyó podlínnaya zadácha glúbzhe: oná svyázyvaet ubezhdénie s otvétstvennost'yu. Slóvo, proiznesyónnoe públichno, perestayót prinadlezhát' odnomú govoryáshchemu — onó vkhódit v óbshchiy mir i nachináet zhit' po svoím zakónam. Poetómu zrélyy orátor opasáetsya ne tól'ko ogovórok, no i togó, kak egó metáfory búdut istolkóvany témi, kto slýshit lish' polovínu. Masterstvó zaklyucháetsya v uménii skazát' tóchno, ne skazáv líshnego, i ostávit' slúshateyu prostránstvo dlya samostoyátel'nogo vývoda. V étom smýsle podlínnaya ubedítel'nost' pochtí vsegdá sderzhanna: oná ne dávit, a priglasháet. Tak yazýk prevrashcháetsya iz instrúmenta vlásti v osnóvu dovériya.",
         "translation": "Rhetoric is often seen as the art of speaking beautifully, yet its true task is deeper: it links conviction with responsibility. A word spoken in public ceases to belong to the speaker alone — it enters the common world and begins to live by its own laws. That is why a mature orator is wary not only of slips of the tongue, but also of how their metaphors will be interpreted by those who hear only half of the message. Mastery lies in the ability to say exactly what is needed without saying too much, and to leave the listener room for an independent conclusion. In this sense, true persuasiveness is almost always restrained: it does not press, it invites. Thus language turns from an instrument of power into a foundation of trust.",
         "glossary": [
-          { "word": "воспринима́ется", "translit": "vosprinimáetsya", "ipa": "[vəspərʲɪnʲɪˈmaɪt͡sə]", "source": "is perceived", "note": "From воспринима́ть (to perceive). The related noun is восприя́тие (perception)." },
-          { "word": "одна́ко", "translit": "odnáko", "ipa": "[ɐdˈnakə]", "source": "however, yet", "note": "A formal conjunction; it can stand at the start of a clause or after the first phrase." },
-          { "word": "убежде́ние", "translit": "ubezhdénie", "ipa": "[ʊbʲɪˈʐdʲenʲɪje]", "source": "conviction", "note": "From убежда́ть (to convince). Compare убеждённый (convinced)." },
-          { "word": "отве́тственностью", "translit": "otvétstvennost'yu", "ipa": "[ɐtˈvʲet͡stvʲɪnːəsʲtʲjʊ]", "source": "with responsibility (instrumental)", "note": "Instrumental of отве́тственность after свя́зывает. The final -ью sounds [jʊ]." },
-          { "word": "произнесённое", "translit": "proiznesyónnoe", "ipa": "[prəɪznʲɪˈɕːɵnːəjə]", "source": "uttered, pronounced (participle)", "note": "Past passive participle of произнести́. The ё is stressed and щ sounds long soft [ɕː]." },
-          { "word": "огово́рок", "translit": "ogovórok", "ipa": "[ɐɡɐˈvorək]", "source": "slips of the tongue (genitive plural)", "note": "огово́рка is a slip of the tongue or a reservation in a contract." },
-          { "word": "истолко́ваны", "translit": "istolkóvany", "ipa": "[ɪstɐlˈkovənɨ]", "source": "interpreted (short participle)", "note": "Short passive participle from истолкова́ть; used with бу́дут as a future passive." },
-          { "word": "мастерство́", "translit": "masterstvó", "ipa": "[məstʲɪrˈstvo]", "source": "mastery, craftsmanship", "note": "From ма́стер (master). Stress falls on the final syllable." },
-          { "word": "сде́ржанна", "translit": "sdérzhanna", "ipa": "[ˈzdʲerʐənːə]", "source": "restrained (short adjective)", "note": "Short feminine form of сде́ржанный; the double н is pronounced as a long [nː]." },
-          { "word": "дове́рия", "translit": "dovériya", "ipa": "[dɐˈvʲerʲɪjə]", "source": "of trust (genitive)", "note": "Genitive of дове́рие. The verb is доверя́ть (to trust)." }
+          {
+            "word": "воспринима́ется",
+            "translit": "vosprinimáetsya",
+            "ipa": "[vəspərʲɪnʲɪˈmaɪt͡sə]",
+            "source": "is perceived",
+            "note": "From воспринима́ть (to perceive). The related noun is восприя́тие (perception)."
+          },
+          {
+            "word": "одна́ко",
+            "translit": "odnáko",
+            "ipa": "[ɐdˈnakə]",
+            "source": "however, yet",
+            "note": "A formal conjunction; it can stand at the start of a clause or after the first phrase."
+          },
+          {
+            "word": "убежде́ние",
+            "translit": "ubezhdénie",
+            "ipa": "[ʊbʲɪˈʐdʲenʲɪje]",
+            "source": "conviction",
+            "note": "From убежда́ть (to convince). Compare убеждённый (convinced)."
+          },
+          {
+            "word": "отве́тственностью",
+            "translit": "otvétstvennost'yu",
+            "ipa": "[ɐtˈvʲet͡stvʲɪnːəsʲtʲjʊ]",
+            "source": "with responsibility (instrumental)",
+            "note": "Instrumental of отве́тственность after свя́зывает. The final -ью sounds [jʊ]."
+          },
+          {
+            "word": "произнесённое",
+            "translit": "proiznesyónnoe",
+            "ipa": "[prəɪznʲɪˈɕːɵnːəjə]",
+            "source": "uttered, pronounced (participle)",
+            "note": "Past passive participle of произнести́. The ё is stressed and щ sounds long soft [ɕː]."
+          },
+          {
+            "word": "огово́рок",
+            "translit": "ogovórok",
+            "ipa": "[ɐɡɐˈvorək]",
+            "source": "slips of the tongue (genitive plural)",
+            "note": "огово́рка is a slip of the tongue or a reservation in a contract."
+          },
+          {
+            "word": "истолко́ваны",
+            "translit": "istolkóvany",
+            "ipa": "[ɪstɐlˈkovənɨ]",
+            "source": "interpreted (short participle)",
+            "note": "Short passive participle from истолкова́ть; used with бу́дут as a future passive."
+          },
+          {
+            "word": "мастерство́",
+            "translit": "masterstvó",
+            "ipa": "[məstʲɪrˈstvo]",
+            "source": "mastery, craftsmanship",
+            "note": "From ма́стер (master). Stress falls on the final syllable."
+          },
+          {
+            "word": "сде́ржанна",
+            "translit": "sdérzhanna",
+            "ipa": "[ˈzdʲerʐənːə]",
+            "source": "restrained (short adjective)",
+            "note": "Short feminine form of сде́ржанный; the double н is pronounced as a long [nː]."
+          },
+          {
+            "word": "дове́рия",
+            "translit": "dovériya",
+            "ipa": "[dɐˈvʲerʲɪjə]",
+            "source": "of trust (genitive)",
+            "note": "Genitive of дове́рие. The verb is доверя́ть (to trust)."
+          }
         ],
         "glossaryNote": "C2 style: nominalisations, participles and concessive connectors. Track how одна́ко and поэ́тому structure the argument.",
         "questions": [
-          { "prompt": "What is the deeper task of rhetoric according to the first sentence?", "options": ["To speak beautifully at any cost", "To link conviction with responsibility", "To entertain the audience", "To avoid all metaphors"], "answer": 1, "explanation": "она́ свя́зывает убежде́ние с отве́тственностью: it links conviction with responsibility." },
-          { "prompt": "Why does a mature speaker worry about metaphors?", "options": ["Because metaphors are grammatically difficult", "Because listeners may interpret them without hearing the full message", "Because metaphors are too formal", "Because they make the speech too short"], "answer": 1, "explanation": "…как его́ мета́форы бу́дут истолко́ваны те́ми, кто слы́шит лишь полови́ну." },
-          { "prompt": "How does the text describe truly persuasive speech?", "options": ["It presses the listener with force", "It is restrained and invites rather than pressures", "It avoids any clear conclusion", "It relies on power alone"], "answer": 1, "explanation": "подли́нная убеди́тельность почти́ всегда́ сде́ржанна: она́ не дави́т, а приглаша́ет." }
+          {
+            "prompt": "What is the deeper task of rhetoric according to the first sentence?",
+            "options": [
+              "To speak beautifully at any cost",
+              "To link conviction with responsibility",
+              "To entertain the audience",
+              "To avoid all metaphors"
+            ],
+            "answer": 1,
+            "explanation": "она́ свя́зывает убежде́ние с отве́тственностью: it links conviction with responsibility."
+          },
+          {
+            "prompt": "Why does a mature speaker worry about metaphors?",
+            "options": [
+              "Because metaphors are grammatically difficult",
+              "Because listeners may interpret them without hearing the full message",
+              "Because metaphors are too formal",
+              "Because they make the speech too short"
+            ],
+            "answer": 1,
+            "explanation": "…как его́ мета́форы бу́дут истолко́ваны те́ми, кто слы́шит лишь полови́ну."
+          },
+          {
+            "prompt": "How does the text describe truly persuasive speech?",
+            "options": [
+              "It presses the listener with force",
+              "It is restrained and invites rather than pressures",
+              "It avoids any clear conclusion",
+              "It relies on power alone"
+            ],
+            "answer": 1,
+            "explanation": "подли́нная убеди́тельность почти́ всегда́ сде́ржанна: она́ не дави́т, а приглаша́ет."
+          }
         ]
       }
     ]
@@ -170,204 +792,2449 @@
     "keyboard": {
       "note": "ЙЦУКЕН is the standard Russian keyboard layout. The hint under each key shows the physical key on a US layout. Use Shift or the arrow key to switch case.",
       "rows": [
-        { "keys": [
-          { "lower": "й", "upper": "Й", "code": "KeyQ" }, { "lower": "ц", "upper": "Ц", "code": "KeyW" }, { "lower": "у", "upper": "У", "code": "KeyE" }, { "lower": "к", "upper": "К", "code": "KeyR" }, { "lower": "е", "upper": "Е", "code": "KeyT" }, { "lower": "н", "upper": "Н", "code": "KeyY" }, { "lower": "г", "upper": "Г", "code": "KeyU" }, { "lower": "ш", "upper": "Ш", "code": "KeyI" }, { "lower": "щ", "upper": "Щ", "code": "KeyO" }, { "lower": "з", "upper": "З", "code": "KeyP" }, { "lower": "х", "upper": "Х", "code": "BracketLeft" }, { "lower": "ъ", "upper": "Ъ", "code": "BracketRight" }, { "lower": "ё", "upper": "Ё", "code": "Backquote" }
-        ] },
-        { "keys": [
-          { "lower": "ф", "upper": "Ф", "code": "KeyA" }, { "lower": "ы", "upper": "Ы", "code": "KeyS" }, { "lower": "в", "upper": "В", "code": "KeyD" }, { "lower": "а", "upper": "А", "code": "KeyF" }, { "lower": "п", "upper": "П", "code": "KeyG" }, { "lower": "р", "upper": "Р", "code": "KeyH" }, { "lower": "о", "upper": "О", "code": "KeyJ" }, { "lower": "л", "upper": "Л", "code": "KeyK" }, { "lower": "д", "upper": "Д", "code": "KeyL" }, { "lower": "ж", "upper": "Ж", "code": "Semicolon" }, { "lower": "э", "upper": "Э", "code": "Quote" }
-        ] },
-        { "keys": [
-          { "lower": "я", "upper": "Я", "code": "KeyZ" }, { "lower": "ч", "upper": "Ч", "code": "KeyX" }, { "lower": "с", "upper": "С", "code": "KeyC" }, { "lower": "м", "upper": "М", "code": "KeyV" }, { "lower": "и", "upper": "И", "code": "KeyB" }, { "lower": "т", "upper": "Т", "code": "KeyN" }, { "lower": "ь", "upper": "Ь", "code": "KeyM" }, { "lower": "б", "upper": "Б", "code": "Comma" }, { "lower": "ю", "upper": "Ю", "code": "Period" }
-        ] }
-      ]
+        {
+          "keys": [
+            {
+              "lower": "й",
+              "upper": "Й",
+              "code": "KeyQ"
+            },
+            {
+              "lower": "ц",
+              "upper": "Ц",
+              "code": "KeyW"
+            },
+            {
+              "lower": "у",
+              "upper": "У",
+              "code": "KeyE"
+            },
+            {
+              "lower": "к",
+              "upper": "К",
+              "code": "KeyR"
+            },
+            {
+              "lower": "е",
+              "upper": "Е",
+              "code": "KeyT"
+            },
+            {
+              "lower": "н",
+              "upper": "Н",
+              "code": "KeyY"
+            },
+            {
+              "lower": "г",
+              "upper": "Г",
+              "code": "KeyU"
+            },
+            {
+              "lower": "ш",
+              "upper": "Ш",
+              "code": "KeyI"
+            },
+            {
+              "lower": "щ",
+              "upper": "Щ",
+              "code": "KeyO"
+            },
+            {
+              "lower": "з",
+              "upper": "З",
+              "code": "KeyP"
+            },
+            {
+              "lower": "х",
+              "upper": "Х",
+              "code": "BracketLeft"
+            },
+            {
+              "lower": "ъ",
+              "upper": "Ъ",
+              "code": "BracketRight"
+            },
+            {
+              "lower": "ё",
+              "upper": "Ё",
+              "code": "Backquote"
+            }
+          ]
+        },
+        {
+          "keys": [
+            {
+              "lower": "ф",
+              "upper": "Ф",
+              "code": "KeyA"
+            },
+            {
+              "lower": "ы",
+              "upper": "Ы",
+              "code": "KeyS"
+            },
+            {
+              "lower": "в",
+              "upper": "В",
+              "code": "KeyD"
+            },
+            {
+              "lower": "а",
+              "upper": "А",
+              "code": "KeyF"
+            },
+            {
+              "lower": "п",
+              "upper": "П",
+              "code": "KeyG"
+            },
+            {
+              "lower": "р",
+              "upper": "Р",
+              "code": "KeyH"
+            },
+            {
+              "lower": "о",
+              "upper": "О",
+              "code": "KeyJ"
+            },
+            {
+              "lower": "л",
+              "upper": "Л",
+              "code": "KeyK"
+            },
+            {
+              "lower": "д",
+              "upper": "Д",
+              "code": "KeyL"
+            },
+            {
+              "lower": "ж",
+              "upper": "Ж",
+              "code": "Semicolon"
+            },
+            {
+              "lower": "э",
+              "upper": "Э",
+              "code": "Quote"
+            }
+          ]
+        },
+        {
+          "keys": [
+            {
+              "lower": "я",
+              "upper": "Я",
+              "code": "KeyZ"
+            },
+            {
+              "lower": "ч",
+              "upper": "Ч",
+              "code": "KeyX"
+            },
+            {
+              "lower": "с",
+              "upper": "С",
+              "code": "KeyC"
+            },
+            {
+              "lower": "м",
+              "upper": "М",
+              "code": "KeyV"
+            },
+            {
+              "lower": "и",
+              "upper": "И",
+              "code": "KeyB"
+            },
+            {
+              "lower": "т",
+              "upper": "Т",
+              "code": "KeyN"
+            },
+            {
+              "lower": "ь",
+              "upper": "Ь",
+              "code": "KeyM"
+            },
+            {
+              "lower": "б",
+              "upper": "Б",
+              "code": "Comma"
+            },
+            {
+              "lower": "ю",
+              "upper": "Ю",
+              "code": "Period"
+            }
+          ]
+        }
+      ],
+      "label": "Russian on-screen keyboard, ЙЦУКЕН layout",
+      "tabLabel": "ЙЦУКЕН keyboard",
+      "spaceLabel": "Пробе́л",
+      "physicalHint": "Use the on-screen keys or your physical keyboard. Each key shows the US-layout key that produces it: for example Q types й, F types а."
     },
     "spelling": [
-      { "id": "sp-1", "level": "a1", "prompt": "hello (informal)", "hint": "Two syllables: при-вет. The final т is devoiced to [t].", "audio": "приве́т", "answer": "привет", "explanation": "приве́т is the everyday greeting among friends and peers." },
-      { "id": "sp-2", "level": "a1", "prompt": "thank you", "hint": "спа-си́-бо. Three syllables, stress on и.", "audio": "спаси́бо", "answer": "спасибо", "explanation": "спаси́бо is one of the first words every learner needs." },
-      { "id": "sp-3", "level": "a1", "prompt": "please; you're welcome", "hint": "пожа́луйста has the letter й after а and a silent second а in quick speech: po-ZHAL-sta.", "audio": "пожа́луйста", "answer": "пожалуйста", "explanation": "пожа́луйста is used both for 'please' and for 'you're welcome'." },
-      { "id": "sp-4", "level": "a1", "prompt": "goodbye", "hint": "Three words: до + сви-да-ни-я. The final я is a vowel sound, not a separate syllable.", "audio": "до свида́ния", "answer": "до свидания", "explanation": "до свида́ния literally means 'until meeting'." },
-      { "id": "sp-5", "level": "a1", "prompt": "excuse me; sorry", "hint": "из-ви-ни́-те. Four syllables, stress on ни́.", "audio": "извини́те", "answer": "извините", "explanation": "извини́те is the polite form; извини́ is informal." },
-      { "id": "sp-6", "level": "a1", "prompt": "milk", "hint": "мо-ло-ко́: three syllables, all three о's are spelled о even though the first two are reduced in speech.", "audio": "молоко́", "answer": "молоко", "explanation": "A classic test of Russian vowel reduction: write o's, say [ə]/[ɐ] o-like sounds." },
-      { "id": "sp-7", "level": "a2", "prompt": "to study", "hint": "учи́ться: write -ться at the end even though it sounds [tsa].", "audio": "учи́ться", "answer": "учиться", "explanation": "All reflexive infinitives end in -ться, pronounced [t͡sə]." },
-      { "id": "sp-8", "level": "a2", "prompt": "life", "hint": "жизнь: four letters, one vowel, soft sign at the end.", "audio": "жизнь", "answer": "жизнь", "explanation": "ж is always hard in Russian, so the soft sign marks the soft н." },
-      { "id": "sp-9", "level": "a2", "prompt": "sun", "hint": "со́лнце: the л is written but never pronounced.", "audio": "со́лнце", "answer": "солнце", "explanation": "Unpronounceable consonant clusters: солнце [sont͡sə], сердце [sʲert͡sə]." },
-      { "id": "sp-10", "level": "a2", "prompt": "heart", "hint": "се́рдце: the д is written but silent.", "audio": "се́рдце", "answer": "сердце", "explanation": "Like солнце, the written д disappears in pronunciation." },
-      { "id": "sp-11", "level": "b1", "prompt": "stairs; staircase", "hint": "ле́стница: the т is silent.", "audio": "ле́стница", "answer": "лестница", "explanation": "ле́стница comes from лезть (to climb); the т is a spelling relic." },
-      { "id": "sp-12", "level": "b1", "prompt": "holiday, celebration", "hint": "пра́здник: the д is silent.", "audio": "пра́здник", "answer": "праздник", "explanation": "праздник is related to пра́здный (idle, empty), which explains the silent д." },
-      { "id": "sp-13", "level": "b1", "prompt": "railway station", "hint": "вокза́л: borrowed from English Vauxhall, so no Russian roots to look for.", "audio": "вокза́л", "answer": "вокзал", "explanation": "вокза́л comes from Vauxhall in London, a place of entertainment that gave its name to stations in Russian." },
-      { "id": "sp-14", "level": "b2", "prompt": "computer", "hint": "компью́тер: write the ь after п, and -тер at the end.", "audio": "компью́тер", "answer": "компьютер", "explanation": "компью́тер is a borrowing with a soft sign in the middle." },
-      { "id": "sp-15", "level": "b2", "prompt": "to take part; to participate", "hint": "уча́ствовать: the first в is silent, the second is written.", "audio": "уча́ствовать", "answer": "участвовать", "explanation": "уча́ствовать has the spelling cluster -вств-, pronounced [stv] without the first в." },
-      { "id": "sp-16", "level": "c1", "prompt": "sight; landmark", "hint": "достопримеча́тельность: one long word built from досто- + примечательный + -ность. Stress on ме́.", "audio": "достопримеча́тельность", "answer": "достопримечательность", "explanation": "достопримеча́тельность is a classic long Russian noun; break it into достойный + примечать." }
+      {
+        "id": "sp-1",
+        "level": "a1",
+        "prompt": "hello (informal)",
+        "hint": "Two syllables: при-вет. The final т is devoiced to [t].",
+        "audio": "приве́т",
+        "answer": "привет",
+        "explanation": "приве́т is the everyday greeting among friends and peers."
+      },
+      {
+        "id": "sp-2",
+        "level": "a1",
+        "prompt": "thank you",
+        "hint": "спа-си́-бо. Three syllables, stress on и.",
+        "audio": "спаси́бо",
+        "answer": "спасибо",
+        "explanation": "спаси́бо is one of the first words every learner needs."
+      },
+      {
+        "id": "sp-3",
+        "level": "a1",
+        "prompt": "please; you're welcome",
+        "hint": "пожа́луйста has the letter й after а and a silent second а in quick speech: po-ZHAL-sta.",
+        "audio": "пожа́луйста",
+        "answer": "пожалуйста",
+        "explanation": "пожа́луйста is used both for 'please' and for 'you're welcome'."
+      },
+      {
+        "id": "sp-4",
+        "level": "a1",
+        "prompt": "goodbye",
+        "hint": "Three words: до + сви-да-ни-я. The final я is a vowel sound, not a separate syllable.",
+        "audio": "до свида́ния",
+        "answer": "до свидания",
+        "explanation": "до свида́ния literally means 'until meeting'."
+      },
+      {
+        "id": "sp-5",
+        "level": "a1",
+        "prompt": "excuse me; sorry",
+        "hint": "из-ви-ни́-те. Four syllables, stress on ни́.",
+        "audio": "извини́те",
+        "answer": "извините",
+        "explanation": "извини́те is the polite form; извини́ is informal."
+      },
+      {
+        "id": "sp-6",
+        "level": "a1",
+        "prompt": "milk",
+        "hint": "мо-ло-ко́: three syllables, all three о's are spelled о even though the first two are reduced in speech.",
+        "audio": "молоко́",
+        "answer": "молоко",
+        "explanation": "A classic test of Russian vowel reduction: write o's, say [ə]/[ɐ] o-like sounds."
+      },
+      {
+        "id": "sp-7",
+        "level": "a2",
+        "prompt": "to study",
+        "hint": "учи́ться: write -ться at the end even though it sounds [tsa].",
+        "audio": "учи́ться",
+        "answer": "учиться",
+        "explanation": "All reflexive infinitives end in -ться, pronounced [t͡sə]."
+      },
+      {
+        "id": "sp-8",
+        "level": "a2",
+        "prompt": "life",
+        "hint": "жизнь: four letters, one vowel, soft sign at the end.",
+        "audio": "жизнь",
+        "answer": "жизнь",
+        "explanation": "ж is always hard in Russian, so the soft sign marks the soft н."
+      },
+      {
+        "id": "sp-9",
+        "level": "a2",
+        "prompt": "sun",
+        "hint": "со́лнце: the л is written but never pronounced.",
+        "audio": "со́лнце",
+        "answer": "солнце",
+        "explanation": "Unpronounceable consonant clusters: солнце [sont͡sə], сердце [sʲert͡sə]."
+      },
+      {
+        "id": "sp-10",
+        "level": "a2",
+        "prompt": "heart",
+        "hint": "се́рдце: the д is written but silent.",
+        "audio": "се́рдце",
+        "answer": "сердце",
+        "explanation": "Like солнце, the written д disappears in pronunciation."
+      },
+      {
+        "id": "sp-11",
+        "level": "b1",
+        "prompt": "stairs; staircase",
+        "hint": "ле́стница: the т is silent.",
+        "audio": "ле́стница",
+        "answer": "лестница",
+        "explanation": "ле́стница comes from лезть (to climb); the т is a spelling relic."
+      },
+      {
+        "id": "sp-12",
+        "level": "b1",
+        "prompt": "holiday, celebration",
+        "hint": "пра́здник: the д is silent.",
+        "audio": "пра́здник",
+        "answer": "праздник",
+        "explanation": "праздник is related to пра́здный (idle, empty), which explains the silent д."
+      },
+      {
+        "id": "sp-13",
+        "level": "b1",
+        "prompt": "railway station",
+        "hint": "вокза́л: borrowed from English Vauxhall, so no Russian roots to look for.",
+        "audio": "вокза́л",
+        "answer": "вокзал",
+        "explanation": "вокза́л comes from Vauxhall in London, a place of entertainment that gave its name to stations in Russian."
+      },
+      {
+        "id": "sp-14",
+        "level": "b2",
+        "prompt": "computer",
+        "hint": "компью́тер: write the ь after п, and -тер at the end.",
+        "audio": "компью́тер",
+        "answer": "компьютер",
+        "explanation": "компью́тер is a borrowing with a soft sign in the middle."
+      },
+      {
+        "id": "sp-15",
+        "level": "b2",
+        "prompt": "to take part; to participate",
+        "hint": "уча́ствовать: the first в is silent, the second is written.",
+        "audio": "уча́ствовать",
+        "answer": "участвовать",
+        "explanation": "уча́ствовать has the spelling cluster -вств-, pronounced [stv] without the first в."
+      },
+      {
+        "id": "sp-16",
+        "level": "c1",
+        "prompt": "sight; landmark",
+        "hint": "достопримеча́тельность: one long word built from досто- + примечательный + -ность. Stress on ме́.",
+        "audio": "достопримеча́тельность",
+        "answer": "достопримечательность",
+        "explanation": "достопримеча́тельность is a classic long Russian noun; break it into достойный + примечать."
+      }
     ],
     "sentences": [
-      { "id": "st-1", "level": "a1", "prompt": "I am from London.", "answer": ["Я", "из", "Ло́ндона"], "distractors": ["в", "от"], "explanation": "Use из + genitive to say where you are from: Я из Лондона." },
-      { "id": "st-2", "level": "a1", "prompt": "She drinks coffee every morning.", "answer": ["Она́", "пьёт", "ко́фе", "ка́ждое", "у́тро"], "distractors": ["пьют", "пить"], "explanation": "Она́ takes the third-person singular verb пьёт." },
-      { "id": "st-3", "level": "a1", "prompt": "Where is the bookstore?", "answer": ["Где", "кни́жный", "магази́н?"], "distractors": ["кни́га", "когда́"], "explanation": "Где asks for location; кни́жный магази́н is a bookshop." },
-      { "id": "st-4", "level": "a2", "prompt": "Yesterday I went to the cinema with a friend.", "answer": ["Вчера́", "я", "ходи́л", "в", "кино́", "с", "дру́гом"], "distractors": ["друг", "идти́"], "explanation": "ходи́л is the past of ходи́ть (repeated or round-trip motion); с + instrumental for 'with a friend'." },
-      { "id": "st-5", "level": "a2", "prompt": "The train arrives at nine o'clock.", "answer": ["По́езд", "прихо́дит", "в", "де́вять", "часо́в"], "distractors": ["прийти́", "девя́ть"], "explanation": "At nine o'clock = в де́вять часо́в; прихо́дит is present tense." },
-      { "id": "st-6", "level": "b1", "prompt": "If I have time, I will call you.", "answer": ["Е́сли", "у", "меня́", "бу́дет", "вре́мя,", "я", "позвоню́", "тебе́"], "distractors": ["бу́ду", "позвони́ть"], "explanation": "After е́сли in a real future condition, Russian uses the future tense in both parts: бу́дет, позвоню́." },
-      { "id": "st-7", "level": "b1", "prompt": "I have been living in Moscow for three years.", "answer": ["Я", "живу́", "в", "Москве́", "уже́", "три", "го́да"], "distractors": ["жил", "лет"], "explanation": "With 2, 3, 4 Russian uses the genitive singular го́да; лет is used with 5 and above." },
-      { "id": "st-8", "level": "b2", "prompt": "The article, which was published yesterday, caused a lot of discussion.", "answer": ["Статья́,", "кото́рая", "была́", "опублико́вана", "вчера́,", "вы́звала", "мно́го", "обсужде́ний"], "distractors": ["кото́рый", "опубликова́н"], "explanation": "The relative pronoun agrees in gender and number with статья́: кото́рая; the short passive participle is была́ опублико́вана." },
-      { "id": "st-9", "level": "c1", "prompt": "Despite the difficulties, we managed to find a compromise.", "answer": ["Несмотря́", "на", "тру́дности,", "нам", "удало́сь", "найти́", "компроми́сс"], "distractors": ["уда́стся", "нашёл"], "explanation": "несмотря́ на + accusative; удало́сь is the neuter past of уда́ться, used impersonally with нам." },
-      { "id": "st-10", "level": "c2", "prompt": "Had he known about the consequences, he would not have acted so rashly.", "answer": ["Е́сли", "бы", "он", "знал", "о", "после́дствиях,", "он", "не", "поступи́л", "бы", "так", "опроме́тчиво"], "distractors": ["бы́ло", "поступа́л"], "explanation": "Counterfactual conditionals use е́сли бы + past tense in both clauses, with бы repeated for emphasis." }
+      {
+        "id": "st-1",
+        "level": "a1",
+        "prompt": "I am from London.",
+        "answer": [
+          "Я",
+          "из",
+          "Ло́ндона"
+        ],
+        "distractors": [
+          "в",
+          "от"
+        ],
+        "explanation": "Use из + genitive to say where you are from: Я из Лондона."
+      },
+      {
+        "id": "st-2",
+        "level": "a1",
+        "prompt": "She drinks coffee every morning.",
+        "answer": [
+          "Она́",
+          "пьёт",
+          "ко́фе",
+          "ка́ждое",
+          "у́тро"
+        ],
+        "distractors": [
+          "пьют",
+          "пить"
+        ],
+        "explanation": "Она́ takes the third-person singular verb пьёт."
+      },
+      {
+        "id": "st-3",
+        "level": "a1",
+        "prompt": "Where is the bookstore?",
+        "answer": [
+          "Где",
+          "кни́жный",
+          "магази́н?"
+        ],
+        "distractors": [
+          "кни́га",
+          "когда́"
+        ],
+        "explanation": "Где asks for location; кни́жный магази́н is a bookshop."
+      },
+      {
+        "id": "st-4",
+        "level": "a2",
+        "prompt": "Yesterday I went to the cinema with a friend.",
+        "answer": [
+          "Вчера́",
+          "я",
+          "ходи́л",
+          "в",
+          "кино́",
+          "с",
+          "дру́гом"
+        ],
+        "distractors": [
+          "друг",
+          "идти́"
+        ],
+        "explanation": "ходи́л is the past of ходи́ть (repeated or round-trip motion); с + instrumental for 'with a friend'."
+      },
+      {
+        "id": "st-5",
+        "level": "a2",
+        "prompt": "The train arrives at nine o'clock.",
+        "answer": [
+          "По́езд",
+          "прихо́дит",
+          "в",
+          "де́вять",
+          "часо́в"
+        ],
+        "distractors": [
+          "прийти́",
+          "девя́ть"
+        ],
+        "explanation": "At nine o'clock = в де́вять часо́в; прихо́дит is present tense."
+      },
+      {
+        "id": "st-6",
+        "level": "b1",
+        "prompt": "If I have time, I will call you.",
+        "answer": [
+          "Е́сли",
+          "у",
+          "меня́",
+          "бу́дет",
+          "вре́мя,",
+          "я",
+          "позвоню́",
+          "тебе́"
+        ],
+        "distractors": [
+          "бу́ду",
+          "позвони́ть"
+        ],
+        "explanation": "After е́сли in a real future condition, Russian uses the future tense in both parts: бу́дет, позвоню́."
+      },
+      {
+        "id": "st-7",
+        "level": "b1",
+        "prompt": "I have been living in Moscow for three years.",
+        "answer": [
+          "Я",
+          "живу́",
+          "в",
+          "Москве́",
+          "уже́",
+          "три",
+          "го́да"
+        ],
+        "distractors": [
+          "жил",
+          "лет"
+        ],
+        "explanation": "With 2, 3, 4 Russian uses the genitive singular го́да; лет is used with 5 and above."
+      },
+      {
+        "id": "st-8",
+        "level": "b2",
+        "prompt": "The article, which was published yesterday, caused a lot of discussion.",
+        "answer": [
+          "Статья́,",
+          "кото́рая",
+          "была́",
+          "опублико́вана",
+          "вчера́,",
+          "вы́звала",
+          "мно́го",
+          "обсужде́ний"
+        ],
+        "distractors": [
+          "кото́рый",
+          "опубликова́н"
+        ],
+        "explanation": "The relative pronoun agrees in gender and number with статья́: кото́рая; the short passive participle is была́ опублико́вана."
+      },
+      {
+        "id": "st-9",
+        "level": "c1",
+        "prompt": "Despite the difficulties, we managed to find a compromise.",
+        "answer": [
+          "Несмотря́",
+          "на",
+          "тру́дности,",
+          "нам",
+          "удало́сь",
+          "найти́",
+          "компроми́сс"
+        ],
+        "distractors": [
+          "уда́стся",
+          "нашёл"
+        ],
+        "explanation": "несмотря́ на + accusative; удало́сь is the neuter past of уда́ться, used impersonally with нам."
+      },
+      {
+        "id": "st-10",
+        "level": "c2",
+        "prompt": "Had he known about the consequences, he would not have acted so rashly.",
+        "answer": [
+          "Е́сли",
+          "бы",
+          "он",
+          "знал",
+          "о",
+          "после́дствиях,",
+          "он",
+          "не",
+          "поступи́л",
+          "бы",
+          "так",
+          "опроме́тчиво"
+        ],
+        "distractors": [
+          "бы́ло",
+          "поступа́л"
+        ],
+        "explanation": "Counterfactual conditionals use е́сли бы + past tense in both clauses, with бы repeated for emphasis."
+      }
     ]
   },
   "speaking": {
     "intro": "Listen, repeat, and compare. Speech recognition is a bonus when your browser supports it online; the phonetic self-check works everywhere, offline.",
     "items": [
-      { "id": "spk-1", "level": "a1", "target": "приве́т", "translit": "privét", "ipa": "[prʲɪˈvʲet]", "en": "hello", "focus": "Soft в and final devoicing", "syllables": [{ "text": "при", "ipa": "[prʲɪ]", "note": "unstressed и relaxes to [ɪ]" }, { "text": "ве́т", "ipa": "[ˈvʲet]", "note": "е softens в; final т stays [t]" }], "tip": "Keep the first syllable short and light, then land clearly on вье́т." },
-      { "id": "spk-2", "level": "a1", "target": "спаси́бо", "translit": "spasíbo", "ipa": "[spɐˈsʲibə]", "en": "thank you", "focus": "Unstressed о reduction", "syllables": [{ "text": "спа", "ipa": "[spɐ]", "note": "unstressed а becomes [ɐ]" }, { "text": "си́", "ipa": "[ˈsʲi]", "note": "soft с, clear stressed и" }, { "text": "бо", "ipa": "[bə]", "note": "final о is a short [ə], never [o]" }], "tip": "Do not say spa-SEE-bo with a full final o; let the last syllable fade to [ə]." },
-      { "id": "spk-3", "level": "a1", "target": "пожа́луйста", "translit": "pozháluysta", "ipa": "[pɐˈʐalʊstə]", "en": "please; you're welcome", "focus": "Consonant cluster and short й", "syllables": [{ "text": "по", "ipa": "[pɐ]", "note": "unstressed о reduces" }, { "text": "жа́", "ipa": "[ˈʐa]", "note": "ж is always hard" }, { "text": "луй", "ipa": "[lʊj]", "note": "й is a very short [j] glide" }, { "text": "ста", "ipa": "[stə]", "note": "final а is reduced to [ə]" }], "tip": "Aim for four quick beats: pa-ZHAL-oo-sta, with the middle glide barely there." },
-      { "id": "spk-4", "level": "a1", "target": "молоко́", "translit": "molokó", "ipa": "[məlɐˈko]", "en": "milk", "focus": "Akan'ye in two unstressed syllables", "syllables": [{ "text": "мо", "ipa": "[mə]", "note": "two syllables before the stress reduce to [ə]" }, { "text": "ло", "ipa": "[lɐ]", "note": "the syllable just before the stress reduces to [ɐ]" }, { "text": "ко́", "ipa": "[ˈko]", "note": "only the stressed о is a full [o]" }], "tip": "Say 'mə-lə-KO'. If all three o's sound the same, slow down and reduce the first two." },
-      { "id": "spk-5", "level": "a2", "target": "учи́ться", "translit": "uchít'sya", "ipa": "[ʊˈt͡ɕit͡sə]", "en": "to study", "focus": "-ться pronounced [t͡sə]", "syllables": [{ "text": "у", "ipa": "[ʊ]", "note": "unstressed у stays [ʊ]" }, { "text": "чи́", "ipa": "[ˈt͡ɕi]", "note": "ч is always soft [t͡ɕ]" }, { "text": "ться", "ipa": "[t͡sə]", "note": "ться and тся both sound [t͡sə]" }], "tip": "Never pronounce the ь: the ending is simply [tsə], as in 'cats-a' without the vowel quality of English a." },
-      { "id": "spk-6", "level": "a2", "target": "жи́знь", "translit": "zhizn'", "ipa": "[ʐɨzʲnʲ]", "en": "life", "focus": "One syllable with a soft n", "syllables": [{ "text": "жизнь", "ipa": "[ʐɨzʲnʲ]", "note": "ж is hard, so и sounds [ɨ]; з and н are soft" }], "tip": "Start with a hard [ʐɨ], then squeeze [zʲnʲ] together at the back of the mouth." },
-      { "id": "spk-7", "level": "a2", "target": "хорошо́", "translit": "khoroshó", "ipa": "[xərɐˈʂo]", "en": "good; well", "focus": "Three syllables, not four", "syllables": [{ "text": "хо", "ipa": "[xə]", "note": "х is a rough [x], like Scottish loch" }, { "text": "ро", "ipa": "[rɐ]", "note": "rolled r, reduced о" }, { "text": "шо́", "ipa": "[ˈʂo]", "note": "ш is always hard; о stays [o]" }], "tip": "Beginners often hear 'ha-ra-sho' as four beats. Keep it to three: khə-rə-SHO." },
-      { "id": "spk-8", "level": "b1", "target": "здра́вствуйте", "translit": "zdrávstvuyte", "ipa": "[ˈzdrastvʊjtʲe]", "en": "hello (formal)", "focus": "Silent в in -вств-", "syllables": [{ "text": "здра́", "ipa": "[ˈzdra]", "note": "the first в is not pronounced" }, { "text": "ствуй", "ipa": "[stvʊj]", "note": "the second в is pronounced" }, { "text": "те", "ipa": "[tʲe]", "note": "final те is soft [tʲe]" }], "tip": "Write здра́вствуйте, say ZDRAST-vuy-te. Think of 'zdrast' plus 'vuyte'." },
-      { "id": "spk-9", "level": "b1", "target": "ду́мать", "translit": "dúmat'", "ipa": "[ˈdumətʲ]", "en": "to think", "focus": "Unstressed -ать and soft т", "syllables": [{ "text": "ду́", "ipa": "[ˈdu]", "note": "stressed у is full and round" }, { "text": "мать", "ipa": "[mətʲ]", "note": "unstressed а reduces to [ə]; final т is soft" }], "tip": "The ending sounds like a short 'mut', not 'mat'. Keep the second syllable weak." },
-      { "id": "spk-10", "level": "b1", "target": "пять", "translit": "pyat'", "ipa": "[pʲatʲ]", "en": "five", "focus": "Soft п and soft т around [a]", "syllables": [{ "text": "пять", "ipa": "[pʲatʲ]", "note": "я softens п; ь softens т; the vowel is [a]" }], "tip": "Compare мать [matʲ] and мять [mʲatʲ]: the only difference is the softness of the first consonant." },
-      { "id": "spk-11", "level": "b2", "target": "чу́вство", "translit": "chúvstvo", "ipa": "[ˈt͡ɕustvə]", "en": "feeling", "focus": "Silent в and unstressed о", "syllables": [{ "text": "чу́", "ipa": "[ˈt͡ɕu]", "note": "ч is always soft; у is full" }, { "text": "ство", "ipa": "[stvə]", "note": "the first в is silent; final о reduces to [ə]" }], "tip": "Say CHUST-va. The written в before ств is never pronounced." },
-      { "id": "spk-12", "level": "b2", "target": "четы́ре", "translit": "chetýre", "ipa": "[t͡ɕɪˈtɨrʲɪ]", "en": "four", "focus": "ы after hard т vs и after soft р", "syllables": [{ "text": "че", "ipa": "[t͡ɕɪ]", "note": "unstressed е sounds [ɪ]" }, { "text": "ты́", "ipa": "[ˈtɨ]", "note": "т stays hard before ы" }, { "text": "ре", "ipa": "[rʲɪ]", "note": "р is soft before е" }], "tip": "The stressed syllable is TY, with the tongue pulled back; the last syllable is light and soft." },
-      { "id": "spk-13", "level": "c1", "target": "достопримеча́тельность", "translit": "dostoprimechátel'nost'", "ipa": "[dəstəprʲɪmʲɪˈt͡ɕatʲɪlʲnəsʲtʲ]", "en": "sight, landmark", "focus": "Long word: rhythm and secondary stresses", "syllables": [{ "text": "дос", "ipa": "[dəs]", "note": "unstressed о reduces" }, { "text": "то", "ipa": "[tə]", "note": "second unstressed о" }, { "text": "при", "ipa": "[prʲɪ]", "note": "light prefix" }, { "text": "ме", "ipa": "[mʲɪ]", "note": "unstressed е sounds [ɪ]" }, { "text": "ча́", "ipa": "[ˈt͡ɕa]", "note": "main stress" }, { "text": "тель", "ipa": "[tʲɪlʲ]", "note": "soft т and л" }, { "text": "ность", "ipa": "[nəsʲtʲ]", "note": "final cluster with soft т" }], "tip": "Clap seven beats and put the strongest on ча́: дос-то-при-ме-ЧА-тель-ность." },
-      { "id": "spk-14", "level": "c2", "target": "беспристра́стность", "translit": "bespristrástnost'", "ipa": "[bʲɪsprʲɪˈstrasnəsʲtʲ]", "en": "impartiality", "focus": "Cluster -стн- and final -сть", "syllables": [{ "text": "бес", "ipa": "[bʲɪs]", "note": "unstressed е reduces to [ɪ]; final с hard" }, { "text": "при", "ipa": "[prʲɪ]", "note": "р is soft" }, { "text": "стра́с", "ipa": "[ˈstras]", "note": "main stress; the written т in страст- is silent before н" }, { "text": "ность", "ipa": "[nəsʲtʲ]", "note": "unstressed о reduces to [ə]; final ть is soft" }], "tip": "The т in -стн- disappears: [stras-nəsʲtʲ]. Keep the last syllable light and crisp." }
+      {
+        "id": "spk-1",
+        "level": "a1",
+        "target": "приве́т",
+        "translit": "privét",
+        "ipa": "[prʲɪˈvʲet]",
+        "en": "hello",
+        "focus": "Soft в and final devoicing",
+        "syllables": [
+          {
+            "text": "при",
+            "ipa": "[prʲɪ]",
+            "note": "unstressed и relaxes to [ɪ]"
+          },
+          {
+            "text": "ве́т",
+            "ipa": "[ˈvʲet]",
+            "note": "е softens в; final т stays [t]"
+          }
+        ],
+        "tip": "Keep the first syllable short and light, then land clearly on вье́т."
+      },
+      {
+        "id": "spk-2",
+        "level": "a1",
+        "target": "спаси́бо",
+        "translit": "spasíbo",
+        "ipa": "[spɐˈsʲibə]",
+        "en": "thank you",
+        "focus": "Unstressed о reduction",
+        "syllables": [
+          {
+            "text": "спа",
+            "ipa": "[spɐ]",
+            "note": "unstressed а becomes [ɐ]"
+          },
+          {
+            "text": "си́",
+            "ipa": "[ˈsʲi]",
+            "note": "soft с, clear stressed и"
+          },
+          {
+            "text": "бо",
+            "ipa": "[bə]",
+            "note": "final о is a short [ə], never [o]"
+          }
+        ],
+        "tip": "Do not say spa-SEE-bo with a full final o; let the last syllable fade to [ə]."
+      },
+      {
+        "id": "spk-3",
+        "level": "a1",
+        "target": "пожа́луйста",
+        "translit": "pozháluysta",
+        "ipa": "[pɐˈʐalʊstə]",
+        "en": "please; you're welcome",
+        "focus": "Consonant cluster and short й",
+        "syllables": [
+          {
+            "text": "по",
+            "ipa": "[pɐ]",
+            "note": "unstressed о reduces"
+          },
+          {
+            "text": "жа́",
+            "ipa": "[ˈʐa]",
+            "note": "ж is always hard"
+          },
+          {
+            "text": "луй",
+            "ipa": "[lʊj]",
+            "note": "й is a very short [j] glide"
+          },
+          {
+            "text": "ста",
+            "ipa": "[stə]",
+            "note": "final а is reduced to [ə]"
+          }
+        ],
+        "tip": "Aim for four quick beats: pa-ZHAL-oo-sta, with the middle glide barely there."
+      },
+      {
+        "id": "spk-4",
+        "level": "a1",
+        "target": "молоко́",
+        "translit": "molokó",
+        "ipa": "[məlɐˈko]",
+        "en": "milk",
+        "focus": "Akan'ye in two unstressed syllables",
+        "syllables": [
+          {
+            "text": "мо",
+            "ipa": "[mə]",
+            "note": "two syllables before the stress reduce to [ə]"
+          },
+          {
+            "text": "ло",
+            "ipa": "[lɐ]",
+            "note": "the syllable just before the stress reduces to [ɐ]"
+          },
+          {
+            "text": "ко́",
+            "ipa": "[ˈko]",
+            "note": "only the stressed о is a full [o]"
+          }
+        ],
+        "tip": "Say 'mə-lə-KO'. If all three o's sound the same, slow down and reduce the first two."
+      },
+      {
+        "id": "spk-5",
+        "level": "a2",
+        "target": "учи́ться",
+        "translit": "uchít'sya",
+        "ipa": "[ʊˈt͡ɕit͡sə]",
+        "en": "to study",
+        "focus": "-ться pronounced [t͡sə]",
+        "syllables": [
+          {
+            "text": "у",
+            "ipa": "[ʊ]",
+            "note": "unstressed у stays [ʊ]"
+          },
+          {
+            "text": "чи́",
+            "ipa": "[ˈt͡ɕi]",
+            "note": "ч is always soft [t͡ɕ]"
+          },
+          {
+            "text": "ться",
+            "ipa": "[t͡sə]",
+            "note": "ться and тся both sound [t͡sə]"
+          }
+        ],
+        "tip": "Never pronounce the ь: the ending is simply [tsə], as in 'cats-a' without the vowel quality of English a."
+      },
+      {
+        "id": "spk-6",
+        "level": "a2",
+        "target": "жи́знь",
+        "translit": "zhizn'",
+        "ipa": "[ʐɨzʲnʲ]",
+        "en": "life",
+        "focus": "One syllable with a soft n",
+        "syllables": [
+          {
+            "text": "жизнь",
+            "ipa": "[ʐɨzʲnʲ]",
+            "note": "ж is hard, so и sounds [ɨ]; з and н are soft"
+          }
+        ],
+        "tip": "Start with a hard [ʐɨ], then squeeze [zʲnʲ] together at the back of the mouth."
+      },
+      {
+        "id": "spk-7",
+        "level": "a2",
+        "target": "хорошо́",
+        "translit": "khoroshó",
+        "ipa": "[xərɐˈʂo]",
+        "en": "good; well",
+        "focus": "Three syllables, not four",
+        "syllables": [
+          {
+            "text": "хо",
+            "ipa": "[xə]",
+            "note": "х is a rough [x], like Scottish loch"
+          },
+          {
+            "text": "ро",
+            "ipa": "[rɐ]",
+            "note": "rolled r, reduced о"
+          },
+          {
+            "text": "шо́",
+            "ipa": "[ˈʂo]",
+            "note": "ш is always hard; о stays [o]"
+          }
+        ],
+        "tip": "Beginners often hear 'ha-ra-sho' as four beats. Keep it to three: khə-rə-SHO."
+      },
+      {
+        "id": "spk-8",
+        "level": "b1",
+        "target": "здра́вствуйте",
+        "translit": "zdrávstvuyte",
+        "ipa": "[ˈzdrastvʊjtʲe]",
+        "en": "hello (formal)",
+        "focus": "Silent в in -вств-",
+        "syllables": [
+          {
+            "text": "здра́",
+            "ipa": "[ˈzdra]",
+            "note": "the first в is not pronounced"
+          },
+          {
+            "text": "ствуй",
+            "ipa": "[stvʊj]",
+            "note": "the second в is pronounced"
+          },
+          {
+            "text": "те",
+            "ipa": "[tʲe]",
+            "note": "final те is soft [tʲe]"
+          }
+        ],
+        "tip": "Write здра́вствуйте, say ZDRAST-vuy-te. Think of 'zdrast' plus 'vuyte'."
+      },
+      {
+        "id": "spk-9",
+        "level": "b1",
+        "target": "ду́мать",
+        "translit": "dúmat'",
+        "ipa": "[ˈdumətʲ]",
+        "en": "to think",
+        "focus": "Unstressed -ать and soft т",
+        "syllables": [
+          {
+            "text": "ду́",
+            "ipa": "[ˈdu]",
+            "note": "stressed у is full and round"
+          },
+          {
+            "text": "мать",
+            "ipa": "[mətʲ]",
+            "note": "unstressed а reduces to [ə]; final т is soft"
+          }
+        ],
+        "tip": "The ending sounds like a short 'mut', not 'mat'. Keep the second syllable weak."
+      },
+      {
+        "id": "spk-10",
+        "level": "b1",
+        "target": "пять",
+        "translit": "pyat'",
+        "ipa": "[pʲatʲ]",
+        "en": "five",
+        "focus": "Soft п and soft т around [a]",
+        "syllables": [
+          {
+            "text": "пять",
+            "ipa": "[pʲatʲ]",
+            "note": "я softens п; ь softens т; the vowel is [a]"
+          }
+        ],
+        "tip": "Compare мать [matʲ] and мять [mʲatʲ]: the only difference is the softness of the first consonant."
+      },
+      {
+        "id": "spk-11",
+        "level": "b2",
+        "target": "чу́вство",
+        "translit": "chúvstvo",
+        "ipa": "[ˈt͡ɕustvə]",
+        "en": "feeling",
+        "focus": "Silent в and unstressed о",
+        "syllables": [
+          {
+            "text": "чу́",
+            "ipa": "[ˈt͡ɕu]",
+            "note": "ч is always soft; у is full"
+          },
+          {
+            "text": "ство",
+            "ipa": "[stvə]",
+            "note": "the first в is silent; final о reduces to [ə]"
+          }
+        ],
+        "tip": "Say CHUST-va. The written в before ств is never pronounced."
+      },
+      {
+        "id": "spk-12",
+        "level": "b2",
+        "target": "четы́ре",
+        "translit": "chetýre",
+        "ipa": "[t͡ɕɪˈtɨrʲɪ]",
+        "en": "four",
+        "focus": "ы after hard т vs и after soft р",
+        "syllables": [
+          {
+            "text": "че",
+            "ipa": "[t͡ɕɪ]",
+            "note": "unstressed е sounds [ɪ]"
+          },
+          {
+            "text": "ты́",
+            "ipa": "[ˈtɨ]",
+            "note": "т stays hard before ы"
+          },
+          {
+            "text": "ре",
+            "ipa": "[rʲɪ]",
+            "note": "р is soft before е"
+          }
+        ],
+        "tip": "The stressed syllable is TY, with the tongue pulled back; the last syllable is light and soft."
+      },
+      {
+        "id": "spk-13",
+        "level": "c1",
+        "target": "достопримеча́тельность",
+        "translit": "dostoprimechátel'nost'",
+        "ipa": "[dəstəprʲɪmʲɪˈt͡ɕatʲɪlʲnəsʲtʲ]",
+        "en": "sight, landmark",
+        "focus": "Long word: rhythm and secondary stresses",
+        "syllables": [
+          {
+            "text": "дос",
+            "ipa": "[dəs]",
+            "note": "unstressed о reduces"
+          },
+          {
+            "text": "то",
+            "ipa": "[tə]",
+            "note": "second unstressed о"
+          },
+          {
+            "text": "при",
+            "ipa": "[prʲɪ]",
+            "note": "light prefix"
+          },
+          {
+            "text": "ме",
+            "ipa": "[mʲɪ]",
+            "note": "unstressed е sounds [ɪ]"
+          },
+          {
+            "text": "ча́",
+            "ipa": "[ˈt͡ɕa]",
+            "note": "main stress"
+          },
+          {
+            "text": "тель",
+            "ipa": "[tʲɪlʲ]",
+            "note": "soft т and л"
+          },
+          {
+            "text": "ность",
+            "ipa": "[nəsʲtʲ]",
+            "note": "final cluster with soft т"
+          }
+        ],
+        "tip": "Clap seven beats and put the strongest on ча́: дос-то-при-ме-ЧА-тель-ность."
+      },
+      {
+        "id": "spk-14",
+        "level": "c2",
+        "target": "беспристра́стность",
+        "translit": "bespristrástnost'",
+        "ipa": "[bʲɪsprʲɪˈstrasnəsʲtʲ]",
+        "en": "impartiality",
+        "focus": "Cluster -стн- and final -сть",
+        "syllables": [
+          {
+            "text": "бес",
+            "ipa": "[bʲɪs]",
+            "note": "unstressed е reduces to [ɪ]; final с hard"
+          },
+          {
+            "text": "при",
+            "ipa": "[prʲɪ]",
+            "note": "р is soft"
+          },
+          {
+            "text": "стра́с",
+            "ipa": "[ˈstras]",
+            "note": "main stress; the written т in страст- is silent before н"
+          },
+          {
+            "text": "ность",
+            "ipa": "[nəsʲtʲ]",
+            "note": "unstressed о reduces to [ə]; final ть is soft"
+          }
+        ],
+        "tip": "The т in -стн- disappears: [stras-nəsʲtʲ]. Keep the last syllable light and crisp."
+      }
     ]
   },
   "listening": {
     "intro": "Start with your ears. Play the audio first, answer from what you hear, then reveal the text and explanation.",
     "dictation": [
-      { "id": "dic-1", "level": "a1", "target": "дом", "translit": "dom", "source": "house", "hint": "Three letters, one syllable. The final м is voiced.", "focus": "Final consonants" },
-      { "id": "dic-2", "level": "a1", "target": "спаси́бо", "translit": "spasíbo", "source": "thank you", "hint": "Three syllables; all three vowels are written о, и, о, but the last sounds [ə].", "focus": "Unstressed о" },
-      { "id": "dic-3", "level": "a1", "target": "пожа́луйста", "translit": "pozháluysta", "source": "please", "hint": "Do not forget the letter й in the middle.", "focus": "Silent letters and clusters" },
-      { "id": "dic-4", "level": "a2", "target": "по́езд", "translit": "póyezd", "source": "train", "hint": "Two syllables: по́-езд. The final з is written voiced but sounds [s].", "focus": "Final devoicing" },
-      { "id": "dic-5", "level": "a2", "target": "магази́н", "translit": "magazín", "source": "shop", "hint": "Three syllables, stress on the last. All vowels are written а, а, и.", "focus": "Unstressed а" },
-      { "id": "dic-6", "level": "a2", "target": "вокза́л", "translit": "vokzál", "source": "railway station", "hint": "Two syllables; the consonant cluster is в-к-з.", "focus": "Voicing before obstruents" },
-      { "id": "dic-7", "level": "b1", "target": "здра́вствуйте", "translit": "zdrávstvuyte", "source": "hello (formal)", "hint": "Write the first в even though it is not pronounced. Do not forget the й.", "focus": "Silent consonants" },
-      { "id": "dic-8", "level": "b1", "target": "путеше́ствие", "translit": "puteshéstvie", "source": "journey, trip", "hint": "Five syllables: пу-те-ше́-стви-е. The cluster -ств- is fully written.", "focus": "Long nouns" },
-      { "id": "dic-9", "level": "b1", "target": "со́лнце", "translit": "sólntse", "source": "sun", "hint": "Write the л, even though you say [sont͡sə].", "focus": "Silent consonants" },
-      { "id": "dic-10", "level": "b2", "target": "чу́вство", "translit": "chúvstvo", "source": "feeling", "hint": "The first в is silent; the second is pronounced. Stress on у.", "focus": "Silent consonants" },
-      { "id": "dic-11", "level": "b2", "target": "отве́тственность", "translit": "otvétstvennost'", "source": "responsibility", "hint": "Three в/т clusters: -тств- and -нн- plus ь at the end. Write all of them.", "focus": "Long consonant clusters" },
-      { "id": "dic-12", "level": "c2", "target": "двусмы́сленный", "translit": "dvusmýslennyy", "source": "ambiguous", "hint": "дву- + смы́сл + -енный: two н in the suffix, ы after м.", "focus": "Word formation spelling" }
+      {
+        "id": "dic-1",
+        "level": "a1",
+        "target": "дом",
+        "translit": "dom",
+        "source": "house",
+        "hint": "Three letters, one syllable. The final м is voiced.",
+        "focus": "Final consonants"
+      },
+      {
+        "id": "dic-2",
+        "level": "a1",
+        "target": "спаси́бо",
+        "translit": "spasíbo",
+        "source": "thank you",
+        "hint": "Three syllables; all three vowels are written о, и, о, but the last sounds [ə].",
+        "focus": "Unstressed о"
+      },
+      {
+        "id": "dic-3",
+        "level": "a1",
+        "target": "пожа́луйста",
+        "translit": "pozháluysta",
+        "source": "please",
+        "hint": "Do not forget the letter й in the middle.",
+        "focus": "Silent letters and clusters"
+      },
+      {
+        "id": "dic-4",
+        "level": "a2",
+        "target": "по́езд",
+        "translit": "póyezd",
+        "source": "train",
+        "hint": "Two syllables: по́-езд. The final з is written voiced but sounds [s].",
+        "focus": "Final devoicing"
+      },
+      {
+        "id": "dic-5",
+        "level": "a2",
+        "target": "магази́н",
+        "translit": "magazín",
+        "source": "shop",
+        "hint": "Three syllables, stress on the last. All vowels are written а, а, и.",
+        "focus": "Unstressed а"
+      },
+      {
+        "id": "dic-6",
+        "level": "a2",
+        "target": "вокза́л",
+        "translit": "vokzál",
+        "source": "railway station",
+        "hint": "Two syllables; the consonant cluster is в-к-з.",
+        "focus": "Voicing before obstruents"
+      },
+      {
+        "id": "dic-7",
+        "level": "b1",
+        "target": "здра́вствуйте",
+        "translit": "zdrávstvuyte",
+        "source": "hello (formal)",
+        "hint": "Write the first в even though it is not pronounced. Do not forget the й.",
+        "focus": "Silent consonants"
+      },
+      {
+        "id": "dic-8",
+        "level": "b1",
+        "target": "путеше́ствие",
+        "translit": "puteshéstvie",
+        "source": "journey, trip",
+        "hint": "Five syllables: пу-те-ше́-стви-е. The cluster -ств- is fully written.",
+        "focus": "Long nouns"
+      },
+      {
+        "id": "dic-9",
+        "level": "b1",
+        "target": "со́лнце",
+        "translit": "sólntse",
+        "source": "sun",
+        "hint": "Write the л, even though you say [sont͡sə].",
+        "focus": "Silent consonants"
+      },
+      {
+        "id": "dic-10",
+        "level": "b2",
+        "target": "чу́вство",
+        "translit": "chúvstvo",
+        "source": "feeling",
+        "hint": "The first в is silent; the second is pronounced. Stress on у.",
+        "focus": "Silent consonants"
+      },
+      {
+        "id": "dic-11",
+        "level": "b2",
+        "target": "отве́тственность",
+        "translit": "otvétstvennost'",
+        "source": "responsibility",
+        "hint": "Three в/т clusters: -тств- and -нн- plus ь at the end. Write all of them.",
+        "focus": "Long consonant clusters"
+      },
+      {
+        "id": "dic-12",
+        "level": "c2",
+        "target": "двусмы́сленный",
+        "translit": "dvusmýslennyy",
+        "source": "ambiguous",
+        "hint": "дву- + смы́сл + -енный: two н in the suffix, ы after м.",
+        "focus": "Word formation spelling"
+      }
     ],
     "dialogues": [
       {
-        "id": "dlg-1", "level": "a1", "title": "В кафе́", "titleTranslit": "V kafé", "titleSource": "At the café", "setting": "A customer orders breakfast in a small café.",
+        "id": "dlg-1",
+        "level": "a1",
+        "title": "В кафе́",
+        "titleTranslit": "V kafé",
+        "titleSource": "At the café",
+        "setting": "A customer orders breakfast in a small café.",
         "lines": [
-          { "speaker": "Официа́нт", "target": "До́брое у́тро! Что вы хоти́те заказа́ть?", "translit": "Dóbroye útro! Chto vy khotíte zakazát'?", "source": "Good morning! What would you like to order?" },
-          { "speaker": "Клие́нт", "target": "До́брое у́тро. Я хочу́ ко́фе и бутербро́д с сы́ром.", "translit": "Dóbroye útro. Ya khochú kófe i buterbrod s sýrom.", "source": "Good morning. I would like a coffee and a cheese sandwich." },
-          { "speaker": "Официа́нт", "target": "Коне́чно. Вам большо́й ко́фе и́ли ма́ленький?", "translit": "Konéchno. Vam bol'shóy kófe íli málen'kiy?", "source": "Of course. Would you like a large coffee or a small one?" },
-          { "speaker": "Клие́нт", "target": "Ма́ленький, пожа́луйста. Ско́лько с меня́?", "translit": "Málen'kiy, pozháluysta. Skól'ko s menyá?", "source": "A small one, please. How much do I owe?" }
+          {
+            "speaker": "Официа́нт",
+            "target": "До́брое у́тро! Что вы хоти́те заказа́ть?",
+            "translit": "Dóbroye útro! Chto vy khotíte zakazát'?",
+            "source": "Good morning! What would you like to order?"
+          },
+          {
+            "speaker": "Клие́нт",
+            "target": "До́брое у́тро. Я хочу́ ко́фе и бутербро́д с сы́ром.",
+            "translit": "Dóbroye útro. Ya khochú kófe i buterbrod s sýrom.",
+            "source": "Good morning. I would like a coffee and a cheese sandwich."
+          },
+          {
+            "speaker": "Официа́нт",
+            "target": "Коне́чно. Вам большо́й ко́фе и́ли ма́ленький?",
+            "translit": "Konéchno. Vam bol'shóy kófe íli málen'kiy?",
+            "source": "Of course. Would you like a large coffee or a small one?"
+          },
+          {
+            "speaker": "Клие́нт",
+            "target": "Ма́ленький, пожа́луйста. Ско́лько с меня́?",
+            "translit": "Málen'kiy, pozháluysta. Skól'ko s menyá?",
+            "source": "A small one, please. How much do I owe?"
+          }
         ],
         "questions": [
-          { "prompt": "What does the customer order to eat?", "options": ["A pie with apple", "A cheese sandwich", "Soup and bread", "Nothing to eat"], "answer": 1, "explanation": "бутербро́д с сы́ром = a sandwich with cheese." },
-          { "prompt": "Which coffee does the customer choose?", "options": ["A large one", "A small one", "Two coffees", "Coffee without sugar"], "answer": 1, "explanation": "Ма́ленький, пожа́луйста: a small one." }
+          {
+            "prompt": "What does the customer order to eat?",
+            "options": [
+              "A pie with apple",
+              "A cheese sandwich",
+              "Soup and bread",
+              "Nothing to eat"
+            ],
+            "answer": 1,
+            "explanation": "бутербро́д с сы́ром = a sandwich with cheese."
+          },
+          {
+            "prompt": "Which coffee does the customer choose?",
+            "options": [
+              "A large one",
+              "A small one",
+              "Two coffees",
+              "Coffee without sugar"
+            ],
+            "answer": 1,
+            "explanation": "Ма́ленький, пожа́луйста: a small one."
+          }
         ]
       },
       {
-        "id": "dlg-2", "level": "a2", "title": "На вокза́ле", "titleTranslit": "Na vokzále", "titleSource": "At the railway station", "setting": "A traveller asks about a train to St Petersburg.",
+        "id": "dlg-2",
+        "level": "a2",
+        "title": "На вокза́ле",
+        "titleTranslit": "Na vokzále",
+        "titleSource": "At the railway station",
+        "setting": "A traveller asks about a train to St Petersburg.",
         "lines": [
-          { "speaker": "Пассажи́р", "target": "Здра́вствуйте! Когда́ сле́дующий по́езд в Санкт-Петербу́рг?", "translit": "Zdrávstvuyte! Kogdá sléduyushchiy póezd v Sankt-Peterbúrg?", "source": "Hello! When is the next train to St Petersburg?" },
-          { "speaker": "Касси́р", "target": "Сле́дующий по́езд отправля́ется в две́надцать часо́в с тре́тьего пути́.", "translit": "Sléduyushchiy póezd otpravlyáetsya v dvenádtsat' chasóv s trét'yego putí.", "source": "The next train leaves at twelve o'clock from platform three." },
-          { "speaker": "Пассажи́р", "target": "Ско́лько сто́ит биле́т туда́ и обра́тно?", "translit": "Skól'ko stóit bilét tudá i obrátno?", "source": "How much does a return ticket cost?" },
-          { "speaker": "Касси́р", "target": "Три ты́сячи рубле́й. Поезд идёт четы́ре часа́.", "translit": "Tri týsyachi rubléy. Póezd idyót chetýre chasá.", "source": "Three thousand roubles. The journey takes four hours." }
+          {
+            "speaker": "Пассажи́р",
+            "target": "Здра́вствуйте! Когда́ сле́дующий по́езд в Санкт-Петербу́рг?",
+            "translit": "Zdrávstvuyte! Kogdá sléduyushchiy póezd v Sankt-Peterbúrg?",
+            "source": "Hello! When is the next train to St Petersburg?"
+          },
+          {
+            "speaker": "Касси́р",
+            "target": "Сле́дующий по́езд отправля́ется в две́надцать часо́в с тре́тьего пути́.",
+            "translit": "Sléduyushchiy póezd otpravlyáetsya v dvenádtsat' chasóv s trét'yego putí.",
+            "source": "The next train leaves at twelve o'clock from platform three."
+          },
+          {
+            "speaker": "Пассажи́р",
+            "target": "Ско́лько сто́ит биле́т туда́ и обра́тно?",
+            "translit": "Skól'ko stóit bilét tudá i obrátno?",
+            "source": "How much does a return ticket cost?"
+          },
+          {
+            "speaker": "Касси́р",
+            "target": "Три ты́сячи рубле́й. Поезд идёт четы́ре часа́.",
+            "translit": "Tri týsyachi rubléy. Póezd idyót chetýre chasá.",
+            "source": "Three thousand roubles. The journey takes four hours."
+          }
         ],
         "questions": [
-          { "prompt": "When does the next train leave?", "options": ["At ten o'clock", "At twelve o'clock", "At two o'clock", "At three o'clock"], "answer": 1, "explanation": "отправля́ется в две́надцать часо́в: it leaves at twelve o'clock." },
-          { "prompt": "How long does the journey take?", "options": ["Two hours", "Three hours", "Four hours", "Twelve hours"], "answer": 2, "explanation": "Поезд идёт четы́ре часа́: the train takes four hours." }
+          {
+            "prompt": "When does the next train leave?",
+            "options": [
+              "At ten o'clock",
+              "At twelve o'clock",
+              "At two o'clock",
+              "At three o'clock"
+            ],
+            "answer": 1,
+            "explanation": "отправля́ется в две́надцать часо́в: it leaves at twelve o'clock."
+          },
+          {
+            "prompt": "How long does the journey take?",
+            "options": [
+              "Two hours",
+              "Three hours",
+              "Four hours",
+              "Twelve hours"
+            ],
+            "answer": 2,
+            "explanation": "Поезд идёт четы́ре часа́: the train takes four hours."
+          }
         ]
       },
       {
-        "id": "dlg-3", "level": "b1", "title": "У врача́", "titleTranslit": "U vrachá", "titleSource": "At the doctor's", "setting": "A patient describes symptoms and receives advice.",
+        "id": "dlg-3",
+        "level": "b1",
+        "title": "У врача́",
+        "titleTranslit": "U vrachá",
+        "titleSource": "At the doctor's",
+        "setting": "A patient describes symptoms and receives advice.",
         "lines": [
-          { "speaker": "Врач", "target": "Здра́вствуйте. На что жа́луетесь?", "translit": "Zdrávstvuyte. Na chto zháluetes'?", "source": "Hello. What are you complaining of?" },
-          { "speaker": "Пацие́нт", "target": "У меня́ второ́й день боли́т го́рло и болит голова́.", "translit": "U menyá vtoróy den' bolít górlo i bolit golová.", "source": "For two days my throat has hurt and I have a headache." },
-          { "speaker": "Врач", "target": "Температу́ру измеря́ли? Есть ка́шель?", "translit": "Temperatúru izmeryáli? Yest' káshel'?", "source": "Have you taken your temperature? Do you have a cough?" },
-          { "speaker": "Пацие́нт", "target": "Да, три́дцать во́семь и два. Ка́шля нет, но мне тру́дно глота́ть.", "translit": "Da, trídtsat' vóssem' i dva. Káshlya net, no mne trúdno glotát'.", "source": "Yes, thirty-eight point two. No cough, but it is hard for me to swallow." },
-          { "speaker": "Врач", "target": "Похо́же на анги́ну. Остава́йтесь до́ма, пе́йте теплёе и принима́йте лека́рство три ра́за в день.", "translit": "Pokhózhe na angínu. Ostaváytes' dóma, péyte tepléye i prinimáyte lekárstvo tri ráza v den'.", "source": "It looks like tonsillitis. Stay at home, drink warm liquids and take the medicine three times a day." }
+          {
+            "speaker": "Врач",
+            "target": "Здра́вствуйте. На что жа́луетесь?",
+            "translit": "Zdrávstvuyte. Na chto zháluetes'?",
+            "source": "Hello. What are you complaining of?"
+          },
+          {
+            "speaker": "Пацие́нт",
+            "target": "У меня́ второ́й день боли́т го́рло и болит голова́.",
+            "translit": "U menyá vtoróy den' bolít górlo i bolit golová.",
+            "source": "For two days my throat has hurt and I have a headache."
+          },
+          {
+            "speaker": "Врач",
+            "target": "Температу́ру измеря́ли? Есть ка́шель?",
+            "translit": "Temperatúru izmeryáli? Yest' káshel'?",
+            "source": "Have you taken your temperature? Do you have a cough?"
+          },
+          {
+            "speaker": "Пацие́нт",
+            "target": "Да, три́дцать во́семь и два. Ка́шля нет, но мне тру́дно глота́ть.",
+            "translit": "Da, trídtsat' vóssem' i dva. Káshlya net, no mne trúdno glotát'.",
+            "source": "Yes, thirty-eight point two. No cough, but it is hard for me to swallow."
+          },
+          {
+            "speaker": "Врач",
+            "target": "Похо́же на анги́ну. Остава́йтесь до́ма, пе́йте теплёе и принима́йте лека́рство три ра́за в день.",
+            "translit": "Pokhózhe na angínu. Ostaváytes' dóma, péyte tepléye i prinimáyte lekárstvo tri ráza v den'.",
+            "source": "It looks like tonsillitis. Stay at home, drink warm liquids and take the medicine three times a day."
+          }
         ],
         "questions": [
-          { "prompt": "What symptoms does the patient have?", "options": ["A sore throat and a headache", "A cough and a rash", "A stomach ache and fever", "Only a headache"], "answer": 0, "explanation": "боли́т го́рло и болит голова́: a sore throat and a headache." },
-          { "prompt": "What does the doctor advise?", "options": ["Go to work and rest less", "Stay at home, drink warm liquids and take medicine three times a day", "Come back in a week with no treatment", "Drink only cold water"], "answer": 1, "explanation": "Остава́йтесь до́ма, пе́йте теплёе и принима́йте лека́рство три ра́за в день." }
+          {
+            "prompt": "What symptoms does the patient have?",
+            "options": [
+              "A sore throat and a headache",
+              "A cough and a rash",
+              "A stomach ache and fever",
+              "Only a headache"
+            ],
+            "answer": 0,
+            "explanation": "боли́т го́рло и болит голова́: a sore throat and a headache."
+          },
+          {
+            "prompt": "What does the doctor advise?",
+            "options": [
+              "Go to work and rest less",
+              "Stay at home, drink warm liquids and take medicine three times a day",
+              "Come back in a week with no treatment",
+              "Drink only cold water"
+            ],
+            "answer": 1,
+            "explanation": "Остава́йтесь до́ма, пе́йте теплёе и принима́йте лека́рство три ра́за в день."
+          }
         ]
       },
       {
-        "id": "dlg-4", "level": "b2", "title": "Собесе́дование о рабо́те", "titleTranslit": "Sobesédovanie o rabóte", "titleSource": "A job interview", "setting": "A candidate talks about experience and expectations with a manager.",
+        "id": "dlg-4",
+        "level": "b2",
+        "title": "Собесе́дование о рабо́те",
+        "titleTranslit": "Sobesédovanie o rabóte",
+        "titleSource": "A job interview",
+        "setting": "A candidate talks about experience and expectations with a manager.",
         "lines": [
-          { "speaker": "Менеджер", "target": "Расскажи́те, почему́ вы реши́ли смени́ть рабо́ту.", "translit": "Rasskazhíte, pochamú vy reshíli smenít' rabótu.", "source": "Tell me why you decided to change jobs." },
-          { "speaker": "Кандида́т", "target": "Я рабо́таю в э́той сфере пять лет, но хочу́ расти́ и реша́ть бо́лее сло́жные зада́чи.", "translit": "Ya rabótayu v étoy sfére pyat' let, no khochú rastí i reshát' bólee slózhnye zadáchi.", "source": "I have worked in this field for five years, but I want to grow and solve more complex problems." },
-          { "speaker": "Менеджер", "target": "Что для вас са́мое ва́жное в кома́нде?", "translit": "Chto dlya vas sámoe vázhnoe v kománde?", "source": "What matters most to you in a team?" },
-          { "speaker": "Кандида́т", "target": "Откры́тость и я́сная обра́тная связь. Когда́ лю́ди понима́ют цели, рабо́та идёт быстре́е.", "translit": "Otkrýtost' i yásnaya obrátnaya svyaz'. Kogdá lyúdi ponimáyut tseli, rabóta idyót bystréye.", "source": "Openness and clear feedback. When people understand the goals, work moves faster." },
-          { "speaker": "Менеджер", "target": "Хорошо́. А каки́е у вас вопро́сы к нам?", "translit": "Khoroshó. A kakíe u vas voprósy k nam?", "source": "Good. And what questions do you have for us?" }
+          {
+            "speaker": "Менеджер",
+            "target": "Расскажи́те, почему́ вы реши́ли смени́ть рабо́ту.",
+            "translit": "Rasskazhíte, pochamú vy reshíli smenít' rabótu.",
+            "source": "Tell me why you decided to change jobs."
+          },
+          {
+            "speaker": "Кандида́т",
+            "target": "Я рабо́таю в э́той сфере пять лет, но хочу́ расти́ и реша́ть бо́лее сло́жные зада́чи.",
+            "translit": "Ya rabótayu v étoy sfére pyat' let, no khochú rastí i reshát' bólee slózhnye zadáchi.",
+            "source": "I have worked in this field for five years, but I want to grow and solve more complex problems."
+          },
+          {
+            "speaker": "Менеджер",
+            "target": "Что для вас са́мое ва́жное в кома́нде?",
+            "translit": "Chto dlya vas sámoe vázhnoe v kománde?",
+            "source": "What matters most to you in a team?"
+          },
+          {
+            "speaker": "Кандида́т",
+            "target": "Откры́тость и я́сная обра́тная связь. Когда́ лю́ди понима́ют цели, рабо́та идёт быстре́е.",
+            "translit": "Otkrýtost' i yásnaya obrátnaya svyaz'. Kogdá lyúdi ponimáyut tseli, rabóta idyót bystréye.",
+            "source": "Openness and clear feedback. When people understand the goals, work moves faster."
+          },
+          {
+            "speaker": "Менеджер",
+            "target": "Хорошо́. А каки́е у вас вопро́сы к нам?",
+            "translit": "Khoroshó. A kakíe u vas voprósy k nam?",
+            "source": "Good. And what questions do you have for us?"
+          }
         ],
         "questions": [
-          { "prompt": "How long has the candidate worked in this field?", "options": ["Two years", "Three years", "Five years", "Ten years"], "answer": 2, "explanation": "Я рабо́таю в э́той сфере пять лет: for five years." },
-          { "prompt": "What does the candidate value most in a team?", "options": ["Strict rules and silence", "Openness and clear feedback", "Competition between colleagues", "Working alone"], "answer": 1, "explanation": "Откры́тость и я́сная обра́тная связь: openness and clear feedback." }
+          {
+            "prompt": "How long has the candidate worked in this field?",
+            "options": [
+              "Two years",
+              "Three years",
+              "Five years",
+              "Ten years"
+            ],
+            "answer": 2,
+            "explanation": "Я рабо́таю в э́той сфере пять лет: for five years."
+          },
+          {
+            "prompt": "What does the candidate value most in a team?",
+            "options": [
+              "Strict rules and silence",
+              "Openness and clear feedback",
+              "Competition between colleagues",
+              "Working alone"
+            ],
+            "answer": 1,
+            "explanation": "Откры́тость и я́сная обра́тная связь: openness and clear feedback."
+          }
         ]
       }
     ],
     "minimalPairs": [
-      { "id": "mp-1", "level": "a1", "focus": "Final hard vs soft т", "options": [ { "target": "мат", "translit": "mat", "ipa": "[mat]", "meaning": "checkmate; (also) foul language", "note": "Final т is hard: the tongue is flat and low." }, { "target": "мать", "translit": "mat'", "ipa": "[matʲ]", "meaning": "mother", "note": "Final ь makes т soft: the middle of the tongue rises to the palate." } ] },
-      { "id": "mp-2", "level": "a1", "focus": "Final hard vs soft т", "options": [ { "target": "брат", "translit": "brat", "ipa": "[brat]", "meaning": "brother", "note": "Hard [t] at the end, no ь." }, { "target": "брать", "translit": "brat'", "ipa": "[bratʲ]", "meaning": "to take", "note": "Soft [tʲ] at the end, marked by ь." } ] },
-      { "id": "mp-3", "level": "a2", "focus": "Final hard vs soft л", "options": [ { "target": "у́гол", "translit": "úgol", "ipa": "[ˈuɡəl]", "meaning": "corner", "note": "Final л is hard and dark, like English 'wall'." }, { "target": "у́голь", "translit": "úgol'", "ipa": "[ˈuɡəlʲ]", "meaning": "coal", "note": "Final ль is soft and bright, like 'lee' without the vowel." } ] },
-      { "id": "mp-4", "level": "a2", "focus": "Final hard vs soft л", "options": [ { "target": "мел", "translit": "mel", "ipa": "[mʲel]", "meaning": "chalk", "note": "м is soft before е, final л is hard." }, { "target": "мель", "translit": "mel'", "ipa": "[mʲelʲ]", "meaning": "shoal, sandbank", "note": "Both м and л are soft; the final ль is marked by ь." } ] },
-      { "id": "mp-5", "level": "b1", "focus": "Final hard vs soft л", "options": [ { "target": "пыл", "translit": "pyl", "ipa": "[pɨl]", "meaning": "ardour, zeal", "note": "ы is a back vowel; final л is hard." }, { "target": "пыль", "translit": "pyl'", "ipa": "[pɨlʲ]", "meaning": "dust", "note": "Final ль is soft, marked by ь." } ] },
-      { "id": "mp-6", "level": "b1", "focus": "Final hard vs soft в", "options": [ { "target": "кров", "translit": "krov", "ipa": "[krof]", "meaning": "shelter, roof (archaic)", "note": "Final в devoices to hard [f]." }, { "target": "кровь", "translit": "krov'", "ipa": "[krofʲ]", "meaning": "blood", "note": "Final вь devoices to soft [fʲ]." } ] },
-      { "id": "mp-7", "level": "b1", "focus": "Soft vs hard initial consonant", "options": [ { "target": "лук", "translit": "luk", "ipa": "[luk]", "meaning": "onion; bow", "note": "л is hard and velarised before у." }, { "target": "люк", "translit": "lyuk", "ipa": "[lʲuk]", "meaning": "hatch", "note": "ю softens л: the tongue rises to the palate." } ] },
-      { "id": "mp-8", "level": "b1", "focus": "Soft vs hard initial consonant", "options": [ { "target": "рад", "translit": "rad", "ipa": "[rat]", "meaning": "glad (short adjective, masc.)", "note": "р is hard before а; final д devoices to [t]." }, { "target": "ряд", "translit": "ryad", "ipa": "[rʲat]", "meaning": "row, series", "note": "я softens р; final д also devoices to [t]." } ] },
-      { "id": "mp-9", "level": "b1", "focus": "е vs ё (stressed)", "options": [ { "target": "нос", "translit": "nos", "ipa": "[nos]", "meaning": "nose", "note": "о is the vowel; no softness." }, { "target": "нёс", "translit": "nyos", "ipa": "[nʲos]", "meaning": "carried (masc. past)", "note": "ё softens н and is always stressed." } ] },
-      { "id": "mp-10", "level": "b1", "focus": "и vs ы after ш", "options": [ { "target": "ми́шка", "translit": "míshka", "ipa": "[ˈmʲiʂkə]", "meaning": "teddy bear", "note": "ми has a soft м and a bright [i]." }, { "target": "мы́шка", "translit": "mýshka", "ipa": "[ˈmɨʂkə]", "meaning": "little mouse; computer mouse", "note": "мы has a hard м and the back vowel [ɨ]." } ] },
-      { "id": "mp-11", "level": "b2", "focus": "Voiced vs voiceless in the middle", "options": [ { "target": "быть", "translit": "byt'", "ipa": "[bɨtʲ]", "meaning": "to be", "note": "б is voiced [b]; ы is [ɨ]." }, { "target": "бить", "translit": "bit'", "ipa": "[bʲitʲ]", "meaning": "to beat, to hit", "note": "б is soft before и, and the vowel is [i]." } ] },
-      { "id": "mp-12", "level": "b2", "focus": "Stress changes meaning", "options": [ { "target": "за́мок", "translit": "zámok", "ipa": "[ˈzamək]", "meaning": "castle", "note": "Stress on the first syllable: ZA-mok." }, { "target": "замо́к", "translit": "zamók", "ipa": "[zɐˈmok]", "meaning": "lock", "note": "Stress on the second syllable: za-MOK; the first о reduces to [ɐ]." } ] }
+      {
+        "id": "mp-1",
+        "level": "a1",
+        "focus": "Final hard vs soft т",
+        "options": [
+          {
+            "target": "мат",
+            "translit": "mat",
+            "ipa": "[mat]",
+            "meaning": "checkmate; (also) foul language",
+            "note": "Final т is hard: the tongue is flat and low."
+          },
+          {
+            "target": "мать",
+            "translit": "mat'",
+            "ipa": "[matʲ]",
+            "meaning": "mother",
+            "note": "Final ь makes т soft: the middle of the tongue rises to the palate."
+          }
+        ]
+      },
+      {
+        "id": "mp-2",
+        "level": "a1",
+        "focus": "Final hard vs soft т",
+        "options": [
+          {
+            "target": "брат",
+            "translit": "brat",
+            "ipa": "[brat]",
+            "meaning": "brother",
+            "note": "Hard [t] at the end, no ь."
+          },
+          {
+            "target": "брать",
+            "translit": "brat'",
+            "ipa": "[bratʲ]",
+            "meaning": "to take",
+            "note": "Soft [tʲ] at the end, marked by ь."
+          }
+        ]
+      },
+      {
+        "id": "mp-3",
+        "level": "a2",
+        "focus": "Final hard vs soft л",
+        "options": [
+          {
+            "target": "у́гол",
+            "translit": "úgol",
+            "ipa": "[ˈuɡəl]",
+            "meaning": "corner",
+            "note": "Final л is hard and dark, like English 'wall'."
+          },
+          {
+            "target": "у́голь",
+            "translit": "úgol'",
+            "ipa": "[ˈuɡəlʲ]",
+            "meaning": "coal",
+            "note": "Final ль is soft and bright, like 'lee' without the vowel."
+          }
+        ]
+      },
+      {
+        "id": "mp-4",
+        "level": "a2",
+        "focus": "Final hard vs soft л",
+        "options": [
+          {
+            "target": "мел",
+            "translit": "mel",
+            "ipa": "[mʲel]",
+            "meaning": "chalk",
+            "note": "м is soft before е, final л is hard."
+          },
+          {
+            "target": "мель",
+            "translit": "mel'",
+            "ipa": "[mʲelʲ]",
+            "meaning": "shoal, sandbank",
+            "note": "Both м and л are soft; the final ль is marked by ь."
+          }
+        ]
+      },
+      {
+        "id": "mp-5",
+        "level": "b1",
+        "focus": "Final hard vs soft л",
+        "options": [
+          {
+            "target": "пыл",
+            "translit": "pyl",
+            "ipa": "[pɨl]",
+            "meaning": "ardour, zeal",
+            "note": "ы is a back vowel; final л is hard."
+          },
+          {
+            "target": "пыль",
+            "translit": "pyl'",
+            "ipa": "[pɨlʲ]",
+            "meaning": "dust",
+            "note": "Final ль is soft, marked by ь."
+          }
+        ]
+      },
+      {
+        "id": "mp-6",
+        "level": "b1",
+        "focus": "Final hard vs soft в",
+        "options": [
+          {
+            "target": "кров",
+            "translit": "krov",
+            "ipa": "[krof]",
+            "meaning": "shelter, roof (archaic)",
+            "note": "Final в devoices to hard [f]."
+          },
+          {
+            "target": "кровь",
+            "translit": "krov'",
+            "ipa": "[krofʲ]",
+            "meaning": "blood",
+            "note": "Final вь devoices to soft [fʲ]."
+          }
+        ]
+      },
+      {
+        "id": "mp-7",
+        "level": "b1",
+        "focus": "Soft vs hard initial consonant",
+        "options": [
+          {
+            "target": "лук",
+            "translit": "luk",
+            "ipa": "[luk]",
+            "meaning": "onion; bow",
+            "note": "л is hard and velarised before у."
+          },
+          {
+            "target": "люк",
+            "translit": "lyuk",
+            "ipa": "[lʲuk]",
+            "meaning": "hatch",
+            "note": "ю softens л: the tongue rises to the palate."
+          }
+        ]
+      },
+      {
+        "id": "mp-8",
+        "level": "b1",
+        "focus": "Soft vs hard initial consonant",
+        "options": [
+          {
+            "target": "рад",
+            "translit": "rad",
+            "ipa": "[rat]",
+            "meaning": "glad (short adjective, masc.)",
+            "note": "р is hard before а; final д devoices to [t]."
+          },
+          {
+            "target": "ряд",
+            "translit": "ryad",
+            "ipa": "[rʲat]",
+            "meaning": "row, series",
+            "note": "я softens р; final д also devoices to [t]."
+          }
+        ]
+      },
+      {
+        "id": "mp-9",
+        "level": "b1",
+        "focus": "е vs ё (stressed)",
+        "options": [
+          {
+            "target": "нос",
+            "translit": "nos",
+            "ipa": "[nos]",
+            "meaning": "nose",
+            "note": "о is the vowel; no softness."
+          },
+          {
+            "target": "нёс",
+            "translit": "nyos",
+            "ipa": "[nʲos]",
+            "meaning": "carried (masc. past)",
+            "note": "ё softens н and is always stressed."
+          }
+        ]
+      },
+      {
+        "id": "mp-10",
+        "level": "b1",
+        "focus": "и vs ы after ш",
+        "options": [
+          {
+            "target": "ми́шка",
+            "translit": "míshka",
+            "ipa": "[ˈmʲiʂkə]",
+            "meaning": "teddy bear",
+            "note": "ми has a soft м and a bright [i]."
+          },
+          {
+            "target": "мы́шка",
+            "translit": "mýshka",
+            "ipa": "[ˈmɨʂkə]",
+            "meaning": "little mouse; computer mouse",
+            "note": "мы has a hard м and the back vowel [ɨ]."
+          }
+        ]
+      },
+      {
+        "id": "mp-11",
+        "level": "b2",
+        "focus": "Voiced vs voiceless in the middle",
+        "options": [
+          {
+            "target": "быть",
+            "translit": "byt'",
+            "ipa": "[bɨtʲ]",
+            "meaning": "to be",
+            "note": "б is voiced [b]; ы is [ɨ]."
+          },
+          {
+            "target": "бить",
+            "translit": "bit'",
+            "ipa": "[bʲitʲ]",
+            "meaning": "to beat, to hit",
+            "note": "б is soft before и, and the vowel is [i]."
+          }
+        ]
+      },
+      {
+        "id": "mp-12",
+        "level": "b2",
+        "focus": "Stress changes meaning",
+        "options": [
+          {
+            "target": "за́мок",
+            "translit": "zámok",
+            "ipa": "[ˈzamək]",
+            "meaning": "castle",
+            "note": "Stress on the first syllable: ZA-mok."
+          },
+          {
+            "target": "замо́к",
+            "translit": "zamók",
+            "ipa": "[zɐˈmok]",
+            "meaning": "lock",
+            "note": "Stress on the second syllable: za-MOK; the first о reduces to [ɐ]."
+          }
+        ]
+      }
     ]
   },
   "discrimination": {
     "intro": "Train your ear and eye to separate Russian from languages that look or sound close: Ukrainian, Belarusian, Polish, Bulgarian, Serbian and more.",
     "languages": {
-      "ru": { "name": "Russian", "nativeName": "Русский", "speechLang": "ru-RU", "family": "East Slavic", "markers": ["ы", "э", "ъ", "ё"], "note": "ы, э and ъ are typically Russian; unstressed о is reduced (akan'ye)." },
-      "uk": { "name": "Ukrainian", "nativeName": "Українська", "speechLang": "uk-UA", "family": "East Slavic", "markers": ["і", "ї", "є", "ґ"], "note": "і, ї, є and ґ are Ukrainian; unstressed vowels stay clear; г is [ɦ]." },
-      "be": { "name": "Belarusian", "nativeName": "Беларуская", "speechLang": "be-BY", "family": "East Slavic", "markers": ["ў", "і", "ё"], "note": "ў (short u) and і are very common; д and т are soft before е and і, written дз and ц." },
-      "pl": { "name": "Polish", "nativeName": "Polski", "speechLang": "pl-PL", "family": "West Slavic", "markers": ["ł", "ą", "ę", "ś", "ż", "ć", "ń"], "note": "Latin script with ł, ą, ę, ś, ż, ć, ń; fixed stress on the penultimate syllable; nasal vowels ą and ę." },
-      "bg": { "name": "Bulgarian", "nativeName": "Български", "speechLang": "bg-BG", "family": "South Slavic", "markers": ["ъ", "щ"], "note": "ъ stands for a vowel similar to [ɐ]; no case endings on nouns; article comes at the end of the word." },
-      "sr": { "name": "Serbian", "nativeName": "Српски", "speechLang": "sr-RS", "family": "South Slavic", "markers": ["ј", "љ", "њ", "ћ", "ђ", "џ"], "note": "ј, љ, њ, ћ, ђ and џ are Serbian Cyrillic; pitch accent; uses both Cyrillic and Latin." },
-      "cs": { "name": "Czech", "nativeName": "Čeština", "speechLang": "cs-CZ", "family": "West Slavic", "markers": ["ř", "ě", "ů", "á", "č"], "note": "Latin script with ř, ě, ů, č and long vowels; fixed stress on the first syllable." },
-      "de": { "name": "German", "nativeName": "Deutsch", "speechLang": "de-DE", "family": "Germanic", "markers": ["ß", "ä", "ö", "ü"], "note": "Latin script with ß, ä, ö, ü; final consonants are devoiced." },
-      "fr": { "name": "French", "nativeName": "Français", "speechLang": "fr-FR", "family": "Romance", "markers": ["é", "è", "ç", "ê", "ô"], "note": "Latin script with accents and silent final consonants; nasal vowels are written with n or m after the vowel." },
-      "es": { "name": "Spanish", "nativeName": "Español", "speechLang": "es-ES", "family": "Romance", "markers": ["ñ", "¿", "¡", "á", "é"], "note": "Latin script with ñ and inverted ¿ ¡; almost every letter is pronounced and stress follows clear rules." },
-      "en": { "name": "English", "nativeName": "English", "speechLang": "en-US", "family": "Germanic", "markers": ["w", "th", "sh"], "note": "Latin script with th, w, sh; no stress marks in ordinary spelling." }
+      "ru": {
+        "name": "Russian",
+        "nativeName": "Русский",
+        "speechLang": "ru-RU",
+        "family": "East Slavic",
+        "markers": [
+          "ы",
+          "э",
+          "ъ",
+          "ё"
+        ],
+        "note": "ы, э and ъ are typically Russian; unstressed о is reduced (akan'ye)."
+      },
+      "uk": {
+        "name": "Ukrainian",
+        "nativeName": "Українська",
+        "speechLang": "uk-UA",
+        "family": "East Slavic",
+        "markers": [
+          "і",
+          "ї",
+          "є",
+          "ґ"
+        ],
+        "note": "і, ї, є and ґ are Ukrainian; unstressed vowels stay clear; г is [ɦ]."
+      },
+      "be": {
+        "name": "Belarusian",
+        "nativeName": "Беларуская",
+        "speechLang": "be-BY",
+        "family": "East Slavic",
+        "markers": [
+          "ў",
+          "і",
+          "ё"
+        ],
+        "note": "ў (short u) and і are very common; д and т are soft before е and і, written дз and ц."
+      },
+      "pl": {
+        "name": "Polish",
+        "nativeName": "Polski",
+        "speechLang": "pl-PL",
+        "family": "West Slavic",
+        "markers": [
+          "ł",
+          "ą",
+          "ę",
+          "ś",
+          "ż",
+          "ć",
+          "ń"
+        ],
+        "note": "Latin script with ł, ą, ę, ś, ż, ć, ń; fixed stress on the penultimate syllable; nasal vowels ą and ę."
+      },
+      "bg": {
+        "name": "Bulgarian",
+        "nativeName": "Български",
+        "speechLang": "bg-BG",
+        "family": "South Slavic",
+        "markers": [
+          "ъ",
+          "щ"
+        ],
+        "note": "ъ stands for a vowel similar to [ɐ]; no case endings on nouns; article comes at the end of the word."
+      },
+      "sr": {
+        "name": "Serbian",
+        "nativeName": "Српски",
+        "speechLang": "sr-RS",
+        "family": "South Slavic",
+        "markers": [
+          "ј",
+          "љ",
+          "њ",
+          "ћ",
+          "ђ",
+          "џ"
+        ],
+        "note": "ј, љ, њ, ћ, ђ and џ are Serbian Cyrillic; pitch accent; uses both Cyrillic and Latin."
+      },
+      "cs": {
+        "name": "Czech",
+        "nativeName": "Čeština",
+        "speechLang": "cs-CZ",
+        "family": "West Slavic",
+        "markers": [
+          "ř",
+          "ě",
+          "ů",
+          "á",
+          "č"
+        ],
+        "note": "Latin script with ř, ě, ů, č and long vowels; fixed stress on the first syllable."
+      },
+      "de": {
+        "name": "German",
+        "nativeName": "Deutsch",
+        "speechLang": "de-DE",
+        "family": "Germanic",
+        "markers": [
+          "ß",
+          "ä",
+          "ö",
+          "ü"
+        ],
+        "note": "Latin script with ß, ä, ö, ü; final consonants are devoiced."
+      },
+      "fr": {
+        "name": "French",
+        "nativeName": "Français",
+        "speechLang": "fr-FR",
+        "family": "Romance",
+        "markers": [
+          "é",
+          "è",
+          "ç",
+          "ê",
+          "ô"
+        ],
+        "note": "Latin script with accents and silent final consonants; nasal vowels are written with n or m after the vowel."
+      },
+      "es": {
+        "name": "Spanish",
+        "nativeName": "Español",
+        "speechLang": "es-ES",
+        "family": "Romance",
+        "markers": [
+          "ñ",
+          "¿",
+          "¡",
+          "á",
+          "é"
+        ],
+        "note": "Latin script with ñ and inverted ¿ ¡; almost every letter is pronounced and stress follows clear rules."
+      },
+      "en": {
+        "name": "English",
+        "nativeName": "English",
+        "speechLang": "en-US",
+        "family": "Germanic",
+        "markers": [
+          "w",
+          "th",
+          "sh"
+        ],
+        "note": "Latin script with th, w, sh; no stress marks in ordinary spelling."
+      }
     },
     "text": [
-      { "id": "dt-1", "snippet": "Дя́кую, це ду́же сма́чно і си́тно.", "language": "uk", "highlight": ["і"], "meaning": "Thank you, this is very tasty and filling.", "explanation": "Ukrainian, not Russian: ду́же, сма́чно and і are Ukrainian words, and Russian would say спаси́бо, вку́сно and и. Ukrainian keeps clear vowels and writes и where Russian often has ы." },
-      { "id": "dt-2", "snippet": "Ёжик пьёт чай с мёдом.", "language": "ru", "highlight": ["ё"], "meaning": "A little hedgehog drinks tea with honey.", "explanation": "The letter ё (always stressed) and the word ёжик are Russian. Ukrainian has no ё and writes їжак for hedgehog." },
-      { "id": "dt-3", "snippet": "Белару́ская мо́ва — дзяржа́ўная мо́ва краі́ны.", "language": "be", "highlight": ["ў", "і"], "meaning": "Belarusian is the state language of the country.", "explanation": "Belarusian: ў (short [w]-like u) and і are typical, and дзяржаўная shows дз for soft d. Russian would be Белорусский язык — государственный язык страны." },
-      { "id": "dt-4", "snippet": "Dzień dobry, dziękuję bardzo za obiad i pączka.", "language": "pl", "highlight": ["ń", "ę", "ą"], "meaning": "Good morning, thank you very much for lunch and a doughnut.", "explanation": "Polish Latin script with ń, ę and the nasal vowel ą. Russian has no nasal vowels and uses Cyrillic." },
-      { "id": "dt-5", "snippet": "България е красива държава с богата история.", "language": "bg", "highlight": ["ъ"], "meaning": "Bulgaria is a beautiful country with a rich history.", "explanation": "Bulgarian: ъ is a vowel similar to [ɐ], not a hard sign. There is no ы or э, and Bulgarian has no case endings on nouns." },
-      { "id": "dt-6", "snippet": "Добар дан! Како си? Љубав и срећа су важне.", "language": "sr", "highlight": ["љ", "ћ"], "meaning": "Good day! How are you? Love and happiness are important.", "explanation": "Serbian Cyrillic uses љ [ʎ] and ћ [t͡ɕ]; Russian uses ль and ч instead. Serbian also uses ј and њ." },
-      { "id": "dt-7", "snippet": "Москва́ — столи́ца Росси́и, са́мый населённый го́род страны́.", "language": "ru", "highlight": ["ы", "ё"], "meaning": "Moscow is the capital of Russia, the most populous city in the country.", "explanation": "Russian: ы in са́мый/страны́ and ё in населённый. Ukrainian would use и and wouldn't have ё." },
-      { "id": "dt-8", "snippet": "У Льво́ві бага́то стари́х пло́щ та зати́шних кав'я́рень.", "language": "uk", "highlight": ["і"], "meaning": "Lviv has many old squares and cosy cafés.", "explanation": "Ukrainian: і in Льво́ві, стари́х, зати́шних; Russian would have и or е in those places. The apostrophe in кав'я́рень marks a separation." },
-      { "id": "dt-9", "snippet": "Dobrý den, chtěl bych kávu a jeden rohlík.", "language": "cs", "highlight": ["ě", "ý", "í"], "meaning": "Good day, I would like a coffee and one roll.", "explanation": "Czech: ě, ý and í with carons and long accents; ř and ů are also typical. Polish would have ę/ą and ł instead of ě/ů." },
-      { "id": "dt-10", "snippet": "Łódź jest dużym miastem w Polsce.", "language": "pl", "highlight": ["Ł", "ó", "ź"], "meaning": "Łódź is a large city in Poland.", "explanation": "Polish: Ł [w], ó [u], ź and cz/rz patterns. Czech and Russian lack ł and the nasal vowels." },
-      { "id": "dt-11", "snippet": "Добры дзень! У Мінску шмат прыгожых паркаў.", "language": "be", "highlight": ["ў", "і"], "meaning": "Good day! Minsk has many beautiful parks.", "explanation": "Belarusian: ў in паркаў, і in Мінску, and дз in дзень for a soft d. Russian would be Добрый день! В Минске много красивых парков." },
-      { "id": "dt-12", "snippet": "Ки́їв — столи́ця Украї́ни, мі́сто на Дніпрі́.", "language": "uk", "highlight": ["ї", "і"], "meaning": "Kyiv is the capital of Ukraine, a city on the Dnieper.", "explanation": "Ukrainian: ї [ji], і [i] and и [ɪ] all appear here. Russian would be Киев, Украина, Днепр." },
-      { "id": "dt-13", "snippet": "Вчера́ мы бы́ли в теа́тре и смотре́ли но́вую постано́вку.", "language": "ru", "highlight": ["ы"], "meaning": "Yesterday we were at the theatre and watched a new production.", "explanation": "Russian: ы in бы́ли, and no і/ї/є. The vocabulary теа́тр and постано́вка is also typical Russian." },
-      { "id": "dt-14", "snippet": "Пловдив е вторият по големина град в България.", "language": "bg", "highlight": ["ъ"], "meaning": "Plovdiv is the second largest city in Bulgaria.", "explanation": "Bulgarian: ъ as a vowel in България, and the definite article -ът/-ят in вторият. Russian has no suffixed article." },
-      { "id": "dt-15", "snippet": "Његова књига је већ објављена.", "language": "sr", "highlight": ["њ", "ј", "ћ"], "meaning": "His book has already been published.", "explanation": "Serbian: њ, ј and ћ. Russian would use нь, й-like constructions or е, and ч for ћ." },
-      { "id": "dt-16", "snippet": "Cześć! Jak się masz? Wszystko w porządku?", "language": "pl", "highlight": ["ś", "ę", "ą"], "meaning": "Hi! How are you? Everything okay?", "explanation": "Polish: ś, ę, ą and the sz/cz digraphs. Notice the very frequent Polish ę and ą." },
-      { "id": "dt-17", "snippet": "Příliš žluťoučký kůň úpěl ďábelské ódy.", "language": "cs", "highlight": ["ř", "ů", "ť"], "meaning": "A Czech pangram: 'Too many yellow horses were groaning devilish odes.'", "explanation": "Czech: ř, ů, ě, ť and long vowels. This sentence is a famous Czech pangram containing almost every Czech letter." },
-      { "id": "dt-18", "snippet": "Ich möchte einen Kaffee mit Milch und ein Stück Kuchen.", "language": "de", "highlight": ["ö", "ü"], "meaning": "I would like a coffee with milk and a piece of cake.", "explanation": "German: ö and ü, plus the words Ich, möchte, Stück. Latin script with umlauts and ß is typical of German." },
-      { "id": "dt-19", "snippet": "The weather is lovely today, isn't it?", "language": "en", "highlight": ["th", "w"], "meaning": "The weather is lovely today, isn't it?", "explanation": "English: th, w and the contractions isn't / it's. No diacritics and no Cyrillic letters." },
-      { "id": "dt-20", "snippet": "Дя́кую за допомо́гу! Ти вже закінчив робо́ту?", "language": "uk", "highlight": ["і"], "meaning": "Thank you for your help! Have you already finished the work?", "explanation": "Ukrainian: і in закінчив; Ukrainian и is [ɪ] like Russian ы. Russian would be Спасибо за помощь! Ты уже закончил работу?" }
+      {
+        "id": "dt-1",
+        "snippet": "Дя́кую, це ду́же сма́чно і си́тно.",
+        "language": "uk",
+        "highlight": [
+          "і"
+        ],
+        "meaning": "Thank you, this is very tasty and filling.",
+        "explanation": "Ukrainian, not Russian: ду́же, сма́чно and і are Ukrainian words, and Russian would say спаси́бо, вку́сно and и. Ukrainian keeps clear vowels and writes и where Russian often has ы."
+      },
+      {
+        "id": "dt-2",
+        "snippet": "Ёжик пьёт чай с мёдом.",
+        "language": "ru",
+        "highlight": [
+          "ё"
+        ],
+        "meaning": "A little hedgehog drinks tea with honey.",
+        "explanation": "The letter ё (always stressed) and the word ёжик are Russian. Ukrainian has no ё and writes їжак for hedgehog."
+      },
+      {
+        "id": "dt-3",
+        "snippet": "Белару́ская мо́ва — дзяржа́ўная мо́ва краі́ны.",
+        "language": "be",
+        "highlight": [
+          "ў",
+          "і"
+        ],
+        "meaning": "Belarusian is the state language of the country.",
+        "explanation": "Belarusian: ў (short [w]-like u) and і are typical, and дзяржаўная shows дз for soft d. Russian would be Белорусский язык — государственный язык страны."
+      },
+      {
+        "id": "dt-4",
+        "snippet": "Dzień dobry, dziękuję bardzo za obiad i pączka.",
+        "language": "pl",
+        "highlight": [
+          "ń",
+          "ę",
+          "ą"
+        ],
+        "meaning": "Good morning, thank you very much for lunch and a doughnut.",
+        "explanation": "Polish Latin script with ń, ę and the nasal vowel ą. Russian has no nasal vowels and uses Cyrillic."
+      },
+      {
+        "id": "dt-5",
+        "snippet": "България е красива държава с богата история.",
+        "language": "bg",
+        "highlight": [
+          "ъ"
+        ],
+        "meaning": "Bulgaria is a beautiful country with a rich history.",
+        "explanation": "Bulgarian: ъ is a vowel similar to [ɐ], not a hard sign. There is no ы or э, and Bulgarian has no case endings on nouns."
+      },
+      {
+        "id": "dt-6",
+        "snippet": "Добар дан! Како си? Љубав и срећа су важне.",
+        "language": "sr",
+        "highlight": [
+          "љ",
+          "ћ"
+        ],
+        "meaning": "Good day! How are you? Love and happiness are important.",
+        "explanation": "Serbian Cyrillic uses љ [ʎ] and ћ [t͡ɕ]; Russian uses ль and ч instead. Serbian also uses ј and њ."
+      },
+      {
+        "id": "dt-7",
+        "snippet": "Москва́ — столи́ца Росси́и, са́мый населённый го́род страны́.",
+        "language": "ru",
+        "highlight": [
+          "ы",
+          "ё"
+        ],
+        "meaning": "Moscow is the capital of Russia, the most populous city in the country.",
+        "explanation": "Russian: ы in са́мый/страны́ and ё in населённый. Ukrainian would use и and wouldn't have ё."
+      },
+      {
+        "id": "dt-8",
+        "snippet": "У Льво́ві бага́то стари́х пло́щ та зати́шних кав'я́рень.",
+        "language": "uk",
+        "highlight": [
+          "і"
+        ],
+        "meaning": "Lviv has many old squares and cosy cafés.",
+        "explanation": "Ukrainian: і in Льво́ві, стари́х, зати́шних; Russian would have и or е in those places. The apostrophe in кав'я́рень marks a separation."
+      },
+      {
+        "id": "dt-9",
+        "snippet": "Dobrý den, chtěl bych kávu a jeden rohlík.",
+        "language": "cs",
+        "highlight": [
+          "ě",
+          "ý",
+          "í"
+        ],
+        "meaning": "Good day, I would like a coffee and one roll.",
+        "explanation": "Czech: ě, ý and í with carons and long accents; ř and ů are also typical. Polish would have ę/ą and ł instead of ě/ů."
+      },
+      {
+        "id": "dt-10",
+        "snippet": "Łódź jest dużym miastem w Polsce.",
+        "language": "pl",
+        "highlight": [
+          "Ł",
+          "ó",
+          "ź"
+        ],
+        "meaning": "Łódź is a large city in Poland.",
+        "explanation": "Polish: Ł [w], ó [u], ź and cz/rz patterns. Czech and Russian lack ł and the nasal vowels."
+      },
+      {
+        "id": "dt-11",
+        "snippet": "Добры дзень! У Мінску шмат прыгожых паркаў.",
+        "language": "be",
+        "highlight": [
+          "ў",
+          "і"
+        ],
+        "meaning": "Good day! Minsk has many beautiful parks.",
+        "explanation": "Belarusian: ў in паркаў, і in Мінску, and дз in дзень for a soft d. Russian would be Добрый день! В Минске много красивых парков."
+      },
+      {
+        "id": "dt-12",
+        "snippet": "Ки́їв — столи́ця Украї́ни, мі́сто на Дніпрі́.",
+        "language": "uk",
+        "highlight": [
+          "ї",
+          "і"
+        ],
+        "meaning": "Kyiv is the capital of Ukraine, a city on the Dnieper.",
+        "explanation": "Ukrainian: ї [ji], і [i] and и [ɪ] all appear here. Russian would be Киев, Украина, Днепр."
+      },
+      {
+        "id": "dt-13",
+        "snippet": "Вчера́ мы бы́ли в теа́тре и смотре́ли но́вую постано́вку.",
+        "language": "ru",
+        "highlight": [
+          "ы"
+        ],
+        "meaning": "Yesterday we were at the theatre and watched a new production.",
+        "explanation": "Russian: ы in бы́ли, and no і/ї/є. The vocabulary теа́тр and постано́вка is also typical Russian."
+      },
+      {
+        "id": "dt-14",
+        "snippet": "Пловдив е вторият по големина град в България.",
+        "language": "bg",
+        "highlight": [
+          "ъ"
+        ],
+        "meaning": "Plovdiv is the second largest city in Bulgaria.",
+        "explanation": "Bulgarian: ъ as a vowel in България, and the definite article -ът/-ят in вторият. Russian has no suffixed article."
+      },
+      {
+        "id": "dt-15",
+        "snippet": "Његова књига је већ објављена.",
+        "language": "sr",
+        "highlight": [
+          "њ",
+          "ј",
+          "ћ"
+        ],
+        "meaning": "His book has already been published.",
+        "explanation": "Serbian: њ, ј and ћ. Russian would use нь, й-like constructions or е, and ч for ћ."
+      },
+      {
+        "id": "dt-16",
+        "snippet": "Cześć! Jak się masz? Wszystko w porządku?",
+        "language": "pl",
+        "highlight": [
+          "ś",
+          "ę",
+          "ą"
+        ],
+        "meaning": "Hi! How are you? Everything okay?",
+        "explanation": "Polish: ś, ę, ą and the sz/cz digraphs. Notice the very frequent Polish ę and ą."
+      },
+      {
+        "id": "dt-17",
+        "snippet": "Příliš žluťoučký kůň úpěl ďábelské ódy.",
+        "language": "cs",
+        "highlight": [
+          "ř",
+          "ů",
+          "ť"
+        ],
+        "meaning": "A Czech pangram: 'Too many yellow horses were groaning devilish odes.'",
+        "explanation": "Czech: ř, ů, ě, ť and long vowels. This sentence is a famous Czech pangram containing almost every Czech letter."
+      },
+      {
+        "id": "dt-18",
+        "snippet": "Ich möchte einen Kaffee mit Milch und ein Stück Kuchen.",
+        "language": "de",
+        "highlight": [
+          "ö",
+          "ü"
+        ],
+        "meaning": "I would like a coffee with milk and a piece of cake.",
+        "explanation": "German: ö and ü, plus the words Ich, möchte, Stück. Latin script with umlauts and ß is typical of German."
+      },
+      {
+        "id": "dt-19",
+        "snippet": "The weather is lovely today, isn't it?",
+        "language": "en",
+        "highlight": [
+          "th",
+          "w"
+        ],
+        "meaning": "The weather is lovely today, isn't it?",
+        "explanation": "English: th, w and the contractions isn't / it's. No diacritics and no Cyrillic letters."
+      },
+      {
+        "id": "dt-20",
+        "snippet": "Дя́кую за допомо́гу! Ти вже закінчив робо́ту?",
+        "language": "uk",
+        "highlight": [
+          "і"
+        ],
+        "meaning": "Thank you for your help! Have you already finished the work?",
+        "explanation": "Ukrainian: і in закінчив; Ukrainian и is [ɪ] like Russian ы. Russian would be Спасибо за помощь! Ты уже закончил работу?"
+      }
     ],
     "audio": [
-      { "id": "da-1", "level": "a1", "concept": "Akan'ye: unstressed о", "explanation": "Russian reduces unstressed о to [ɐ] or [ə], so молоко́ sounds [məlɐˈko]. Ukrainian and Polish keep clear [ɔ] vowels in every syllable.", "tip": "Listen for the final syllable: all three languages stress the last or first syllable differently. Polish mleko has only two syllables.", "words": [ { "lang": "ru", "word": "молоко́", "ipa": "[məlɐˈko]", "meaning": "milk", "note": "The first two o's are reduced to [ə] and [ɐ]." }, { "lang": "uk", "word": "молоко́", "ipa": "[mɔlɔˈkɔ]", "meaning": "milk", "note": "All three o's are clear [ɔ] in Ukrainian." }, { "lang": "pl", "word": "mleko", "ipa": "[ˈmlɛkɔ]", "meaning": "milk", "note": "Polish has two syllables and stress on the first. The vowel is clear [ɛ] then [ɔ]." } ] },
-      { "id": "da-2", "level": "a1", "concept": "Final devoicing of voiced consonants", "explanation": "At the end of a Russian word, voiced consonants become voiceless: хлеб [xlʲep], друг [druk]. Ukrainian also devoices, but its г is [ɦ] and its і is [i].", "tip": "Listen to the last consonant, not the spelling. Russian хлеб ends in [p], Polish chleb also ends in [p] but has a plain l, not soft.", "words": [ { "lang": "ru", "word": "хлеб", "ipa": "[xlʲep]", "meaning": "bread", "note": "Final б is devoiced to [p]; л is soft before е." }, { "lang": "uk", "word": "хліб", "ipa": "[xlʲib]", "meaning": "bread", "note": "Final б is [p] too, but the vowel is [i]." }, { "lang": "pl", "word": "chleb", "ipa": "[xlɛp]", "meaning": "bread", "note": "Polish ch is [x] and l is plain, not soft." } ] },
-      { "id": "da-3", "level": "a2", "concept": "Russian г [ɡ] vs Ukrainian г [ɦ]", "explanation": "Russian г is a voiced stop [ɡ]; Ukrainian г is a breathy [ɦ], like English h with voice. Polish drops the vowel in gród and devoices final d to [t].", "tip": "Hold your hand to your throat: [ɡ] blocks the air completely, [ɦ] lets it flow.", "words": [ { "lang": "ru", "word": "го́род", "ipa": "[ˈɡorət]", "meaning": "city", "note": "First г is a clear stop [ɡ]; final д becomes [t]." }, { "lang": "uk", "word": "го́род", "ipa": "[ˈɦɔrɔd]", "meaning": "city", "note": "г is [ɦ], both o's are clear [ɔ], and final д stays voiced [d]." }, { "lang": "pl", "word": "gród", "ipa": "[ɡrut]", "meaning": "stronghold, old town", "note": "One syllable: [ɡrut], with stress on the only vowel." } ] },
-      { "id": "da-4", "level": "a2", "concept": "ы vs и vs Ukrainian и", "explanation": "Russian ы [ɨ] is a back vowel, Russian и [i] a front vowel. Ukrainian и is [ɪ], a vowel in between, and Ukrainian uses и where Russian writes ы.", "tip": "Say 'ee' and pull your tongue back until it becomes ы. Then relax halfway for Ukrainian и.", "words": [ { "lang": "ru", "word": "ры́ба", "ipa": "[ˈrɨbə]", "meaning": "fish", "note": "ы is back [ɨ]; unstressed а ends as [ə]." }, { "lang": "uk", "word": "ри́ба", "ipa": "[ˈrɪbɐ]", "meaning": "fish", "note": "и is [ɪ] and final а is clear [ɐ]." }, { "lang": "pl", "word": "ryba", "ipa": "[ˈrɨba]", "meaning": "fish", "note": "Polish y is [ɨ], the same vowel as Russian ы." } ] },
-      { "id": "da-5", "level": "b1", "concept": "ч across Slavic languages", "explanation": "The same letter ч sounds different across Slavic languages: Russian ч is soft [t͡ɕ], Ukrainian ч is [t͡ʃ], Polish cz is hard retroflex [t͡ʂ], and Bulgarian ч is [t͡ʃ].", "tip": "Russian ч is the softest, Polish cz the hardest. Listen for how sharp or heavy the consonant is.", "words": [ { "lang": "ru", "word": "час", "ipa": "[t͡ɕas]", "meaning": "hour; time", "note": "Soft [t͡ɕ], as in English 'cheese' but softer." }, { "lang": "uk", "word": "час", "ipa": "[t͡ʃɑs]", "meaning": "time; hour", "note": "A plain [t͡ʃ], slightly harder than Russian." }, { "lang": "pl", "word": "czas", "ipa": "[t͡ʂas]", "meaning": "time", "note": "Hard retroflex [t͡ʂ], close to English 'chair' with the tongue curled back." }, { "lang": "bg", "word": "час", "ipa": "[t͡ʃas]", "meaning": "hour; time", "note": "Bulgarian ч is [t͡ʃ], similar to Ukrainian." } ] },
-      { "id": "da-6", "level": "b1", "concept": "Endings: ч, ć and cz", "explanation": "Where Russian writes ч at the end of ключ, Ukrainian has ч [t͡ʃ] and Polish has cz [t͡ʂ]. The Russian l is soft, the Polish l is plain.", "tip": "Compare the last consonant and the softness of л: [klʲut͡ɕ] vs [klʲut͡ʃ] vs [klut͡ʂ].", "words": [ { "lang": "ru", "word": "ключ", "ipa": "[klʲut͡ɕ]", "meaning": "key; spring", "note": "Soft л and soft ч." }, { "lang": "uk", "word": "ключ", "ipa": "[klʲut͡ʃ]", "meaning": "key; spring", "note": "Soft л and plain [t͡ʃ]." }, { "lang": "pl", "word": "klucz", "ipa": "[klut͡ʂ]", "meaning": "key", "note": "Plain l and hard retroflex [t͡ʂ]." } ] },
-      { "id": "da-7", "level": "b2", "concept": "False friends: магазин", "explanation": "The same shape means different things across languages. Russian магази́н and French magasin mean 'shop'. Polish magazyn means 'warehouse' or 'magazine', and English magazine is a periodical.", "tip": "Listen for the ending: French magasin ends in a nasal [ɛ̃], Russian in a clear [in], English stress is on the first syllable.", "words": [ { "lang": "ru", "word": "магази́н", "ipa": "[məɡɐˈzʲin]", "meaning": "shop", "note": "Stress on the last syllable; the final [in] is clear." }, { "lang": "fr", "word": "magasin", "ipa": "[maɡazɛ̃]", "meaning": "shop", "note": "The ending -in is a nasal vowel, no [n] sound." }, { "lang": "pl", "word": "magazyn", "ipa": "[maˈɡazɨn]", "meaning": "warehouse; magazine", "note": "A false friend: not a shop. Stress on the middle syllable." }, { "lang": "en", "word": "magazine", "ipa": "[ˈmæɡəziːn]", "meaning": "periodical", "note": "Stress on the first syllable and a long [iː]." } ] },
-      { "id": "da-8", "level": "b2", "concept": "False friends: машина", "explanation": "Russian маши́на means 'car', but Polish maszyna, German Maschine, French machine and Spanish máquina all mean 'machine'. Only Russian extended the meaning to a vehicle.", "tip": "Notice initial stress in Spanish máquina and [ʃ] for German sch, against Russian [ʂ].", "words": [ { "lang": "ru", "word": "маши́на", "ipa": "[mɐˈʂɨnə]", "meaning": "car", "note": "A car, not a machine. Stress on the second syllable." }, { "lang": "pl", "word": "maszyna", "ipa": "[maˈʂɨna]", "meaning": "machine", "note": "sz is hard [ʂ], like Russian ш." }, { "lang": "de", "word": "Maschine", "ipa": "[maˈʃiːnə]", "meaning": "machine", "note": "sch is [ʃ], softer than Russian ш." }, { "lang": "es", "word": "máquina", "ipa": "[ˈmakina]", "meaning": "machine", "note": "Stress on the first syllable; qua is [ka]." } ] },
-      { "id": "da-9", "level": "c1", "concept": "Polish nasal vowels vs Russian [a]", "explanation": "Polish ę and ą are nasal vowels: ę sounds like [ɛ] with a nasal glide before consonants (pięć [pʲɛɲt͡ɕ]), ą like [ɔ̃] (mięso [ˈmjɛnsɔ]). Russian has no nasal vowels: пять [pʲatʲ], мя́со [ˈmʲasə].", "tip": "Do not add an [n] to Russian пять; Polish pięć really does have a nasal quality.", "words": [ { "lang": "pl", "word": "pięć", "ipa": "[pʲɛɲt͡ɕ]", "meaning": "five", "note": "ę before ć is nasal [ɛɲ]; final ć is soft [t͡ɕ]." }, { "lang": "ru", "word": "пять", "ipa": "[pʲatʲ]", "meaning": "five", "note": "Clear [a] between two soft consonants; no nasalization." }, { "lang": "pl", "word": "mięso", "ipa": "[ˈmjɛnsɔ]", "meaning": "meat", "note": "Nasal ę before s; stress on the first syllable." }, { "lang": "ru", "word": "мя́со", "ipa": "[ˈmʲasə]", "meaning": "meat", "note": "Clear [a] after soft m and reduced final [ə]." } ] },
-      { "id": "da-10", "level": "c1", "concept": "'To be': ы, i and long vowels", "explanation": "Russian быть has ы [ɨ] and soft final [tʲ]. Ukrainian бу́ти keeps a clear [u] and ends in a vowel. Polish być has [ɨ], Czech být has a long [iː].", "tip": "Listen to the vowel length: Czech být is long, Polish być is short, Russian быть has the back vowel ы.", "words": [ { "lang": "ru", "word": "быть", "ipa": "[bɨtʲ]", "meaning": "to be", "note": "ы is [ɨ]; final т is soft." }, { "lang": "uk", "word": "бу́ти", "ipa": "[ˈbute]", "meaning": "to be", "note": "Stress on the first syllable; the word ends in a vowel." }, { "lang": "pl", "word": "być", "ipa": "[bɨt͡ɕ]", "meaning": "to be", "note": "y is [ɨ]; final ć is soft [t͡ɕ]." }, { "lang": "cs", "word": "být", "ipa": "[biːt]", "meaning": "to be", "note": "Long [iː] and a plain final [t]." } ] }
+      {
+        "id": "da-1",
+        "level": "a1",
+        "concept": "Akan'ye: unstressed о",
+        "explanation": "Russian reduces unstressed о to [ɐ] or [ə], so молоко́ sounds [məlɐˈko]. Ukrainian and Polish keep clear [ɔ] vowels in every syllable.",
+        "tip": "Listen for the final syllable: all three languages stress the last or first syllable differently. Polish mleko has only two syllables.",
+        "words": [
+          {
+            "lang": "ru",
+            "word": "молоко́",
+            "ipa": "[məlɐˈko]",
+            "meaning": "milk",
+            "note": "The first two o's are reduced to [ə] and [ɐ]."
+          },
+          {
+            "lang": "uk",
+            "word": "молоко́",
+            "ipa": "[mɔlɔˈkɔ]",
+            "meaning": "milk",
+            "note": "All three o's are clear [ɔ] in Ukrainian."
+          },
+          {
+            "lang": "pl",
+            "word": "mleko",
+            "ipa": "[ˈmlɛkɔ]",
+            "meaning": "milk",
+            "note": "Polish has two syllables and stress on the first. The vowel is clear [ɛ] then [ɔ]."
+          }
+        ]
+      },
+      {
+        "id": "da-2",
+        "level": "a1",
+        "concept": "Final devoicing of voiced consonants",
+        "explanation": "At the end of a Russian word, voiced consonants become voiceless: хлеб [xlʲep], друг [druk]. Ukrainian also devoices, but its г is [ɦ] and its і is [i].",
+        "tip": "Listen to the last consonant, not the spelling. Russian хлеб ends in [p], Polish chleb also ends in [p] but has a plain l, not soft.",
+        "words": [
+          {
+            "lang": "ru",
+            "word": "хлеб",
+            "ipa": "[xlʲep]",
+            "meaning": "bread",
+            "note": "Final б is devoiced to [p]; л is soft before е."
+          },
+          {
+            "lang": "uk",
+            "word": "хліб",
+            "ipa": "[xlʲib]",
+            "meaning": "bread",
+            "note": "Final б is [p] too, but the vowel is [i]."
+          },
+          {
+            "lang": "pl",
+            "word": "chleb",
+            "ipa": "[xlɛp]",
+            "meaning": "bread",
+            "note": "Polish ch is [x] and l is plain, not soft."
+          }
+        ]
+      },
+      {
+        "id": "da-3",
+        "level": "a2",
+        "concept": "Russian г [ɡ] vs Ukrainian г [ɦ]",
+        "explanation": "Russian г is a voiced stop [ɡ]; Ukrainian г is a breathy [ɦ], like English h with voice. Polish drops the vowel in gród and devoices final d to [t].",
+        "tip": "Hold your hand to your throat: [ɡ] blocks the air completely, [ɦ] lets it flow.",
+        "words": [
+          {
+            "lang": "ru",
+            "word": "го́род",
+            "ipa": "[ˈɡorət]",
+            "meaning": "city",
+            "note": "First г is a clear stop [ɡ]; final д becomes [t]."
+          },
+          {
+            "lang": "uk",
+            "word": "го́род",
+            "ipa": "[ˈɦɔrɔd]",
+            "meaning": "city",
+            "note": "г is [ɦ], both o's are clear [ɔ], and final д stays voiced [d]."
+          },
+          {
+            "lang": "pl",
+            "word": "gród",
+            "ipa": "[ɡrut]",
+            "meaning": "stronghold, old town",
+            "note": "One syllable: [ɡrut], with stress on the only vowel."
+          }
+        ]
+      },
+      {
+        "id": "da-4",
+        "level": "a2",
+        "concept": "ы vs и vs Ukrainian и",
+        "explanation": "Russian ы [ɨ] is a back vowel, Russian и [i] a front vowel. Ukrainian и is [ɪ], a vowel in between, and Ukrainian uses и where Russian writes ы.",
+        "tip": "Say 'ee' and pull your tongue back until it becomes ы. Then relax halfway for Ukrainian и.",
+        "words": [
+          {
+            "lang": "ru",
+            "word": "ры́ба",
+            "ipa": "[ˈrɨbə]",
+            "meaning": "fish",
+            "note": "ы is back [ɨ]; unstressed а ends as [ə]."
+          },
+          {
+            "lang": "uk",
+            "word": "ри́ба",
+            "ipa": "[ˈrɪbɐ]",
+            "meaning": "fish",
+            "note": "и is [ɪ] and final а is clear [ɐ]."
+          },
+          {
+            "lang": "pl",
+            "word": "ryba",
+            "ipa": "[ˈrɨba]",
+            "meaning": "fish",
+            "note": "Polish y is [ɨ], the same vowel as Russian ы."
+          }
+        ]
+      },
+      {
+        "id": "da-5",
+        "level": "b1",
+        "concept": "ч across Slavic languages",
+        "explanation": "The same letter ч sounds different across Slavic languages: Russian ч is soft [t͡ɕ], Ukrainian ч is [t͡ʃ], Polish cz is hard retroflex [t͡ʂ], and Bulgarian ч is [t͡ʃ].",
+        "tip": "Russian ч is the softest, Polish cz the hardest. Listen for how sharp or heavy the consonant is.",
+        "words": [
+          {
+            "lang": "ru",
+            "word": "час",
+            "ipa": "[t͡ɕas]",
+            "meaning": "hour; time",
+            "note": "Soft [t͡ɕ], as in English 'cheese' but softer."
+          },
+          {
+            "lang": "uk",
+            "word": "час",
+            "ipa": "[t͡ʃɑs]",
+            "meaning": "time; hour",
+            "note": "A plain [t͡ʃ], slightly harder than Russian."
+          },
+          {
+            "lang": "pl",
+            "word": "czas",
+            "ipa": "[t͡ʂas]",
+            "meaning": "time",
+            "note": "Hard retroflex [t͡ʂ], close to English 'chair' with the tongue curled back."
+          },
+          {
+            "lang": "bg",
+            "word": "час",
+            "ipa": "[t͡ʃas]",
+            "meaning": "hour; time",
+            "note": "Bulgarian ч is [t͡ʃ], similar to Ukrainian."
+          }
+        ]
+      },
+      {
+        "id": "da-6",
+        "level": "b1",
+        "concept": "Endings: ч, ć and cz",
+        "explanation": "Where Russian writes ч at the end of ключ, Ukrainian has ч [t͡ʃ] and Polish has cz [t͡ʂ]. The Russian l is soft, the Polish l is plain.",
+        "tip": "Compare the last consonant and the softness of л: [klʲut͡ɕ] vs [klʲut͡ʃ] vs [klut͡ʂ].",
+        "words": [
+          {
+            "lang": "ru",
+            "word": "ключ",
+            "ipa": "[klʲut͡ɕ]",
+            "meaning": "key; spring",
+            "note": "Soft л and soft ч."
+          },
+          {
+            "lang": "uk",
+            "word": "ключ",
+            "ipa": "[klʲut͡ʃ]",
+            "meaning": "key; spring",
+            "note": "Soft л and plain [t͡ʃ]."
+          },
+          {
+            "lang": "pl",
+            "word": "klucz",
+            "ipa": "[klut͡ʂ]",
+            "meaning": "key",
+            "note": "Plain l and hard retroflex [t͡ʂ]."
+          }
+        ]
+      },
+      {
+        "id": "da-7",
+        "level": "b2",
+        "concept": "False friends: магазин",
+        "explanation": "The same shape means different things across languages. Russian магази́н and French magasin mean 'shop'. Polish magazyn means 'warehouse' or 'magazine', and English magazine is a periodical.",
+        "tip": "Listen for the ending: French magasin ends in a nasal [ɛ̃], Russian in a clear [in], English stress is on the first syllable.",
+        "words": [
+          {
+            "lang": "ru",
+            "word": "магази́н",
+            "ipa": "[məɡɐˈzʲin]",
+            "meaning": "shop",
+            "note": "Stress on the last syllable; the final [in] is clear."
+          },
+          {
+            "lang": "fr",
+            "word": "magasin",
+            "ipa": "[maɡazɛ̃]",
+            "meaning": "shop",
+            "note": "The ending -in is a nasal vowel, no [n] sound."
+          },
+          {
+            "lang": "pl",
+            "word": "magazyn",
+            "ipa": "[maˈɡazɨn]",
+            "meaning": "warehouse; magazine",
+            "note": "A false friend: not a shop. Stress on the middle syllable."
+          },
+          {
+            "lang": "en",
+            "word": "magazine",
+            "ipa": "[ˈmæɡəziːn]",
+            "meaning": "periodical",
+            "note": "Stress on the first syllable and a long [iː]."
+          }
+        ]
+      },
+      {
+        "id": "da-8",
+        "level": "b2",
+        "concept": "False friends: машина",
+        "explanation": "Russian маши́на means 'car', but Polish maszyna, German Maschine, French machine and Spanish máquina all mean 'machine'. Only Russian extended the meaning to a vehicle.",
+        "tip": "Notice initial stress in Spanish máquina and [ʃ] for German sch, against Russian [ʂ].",
+        "words": [
+          {
+            "lang": "ru",
+            "word": "маши́на",
+            "ipa": "[mɐˈʂɨnə]",
+            "meaning": "car",
+            "note": "A car, not a machine. Stress on the second syllable."
+          },
+          {
+            "lang": "pl",
+            "word": "maszyna",
+            "ipa": "[maˈʂɨna]",
+            "meaning": "machine",
+            "note": "sz is hard [ʂ], like Russian ш."
+          },
+          {
+            "lang": "de",
+            "word": "Maschine",
+            "ipa": "[maˈʃiːnə]",
+            "meaning": "machine",
+            "note": "sch is [ʃ], softer than Russian ш."
+          },
+          {
+            "lang": "es",
+            "word": "máquina",
+            "ipa": "[ˈmakina]",
+            "meaning": "machine",
+            "note": "Stress on the first syllable; qua is [ka]."
+          }
+        ]
+      },
+      {
+        "id": "da-9",
+        "level": "c1",
+        "concept": "Polish nasal vowels vs Russian [a]",
+        "explanation": "Polish ę and ą are nasal vowels: ę sounds like [ɛ] with a nasal glide before consonants (pięć [pʲɛɲt͡ɕ]), ą like [ɔ̃] (mięso [ˈmjɛnsɔ]). Russian has no nasal vowels: пять [pʲatʲ], мя́со [ˈmʲasə].",
+        "tip": "Do not add an [n] to Russian пять; Polish pięć really does have a nasal quality.",
+        "words": [
+          {
+            "lang": "pl",
+            "word": "pięć",
+            "ipa": "[pʲɛɲt͡ɕ]",
+            "meaning": "five",
+            "note": "ę before ć is nasal [ɛɲ]; final ć is soft [t͡ɕ]."
+          },
+          {
+            "lang": "ru",
+            "word": "пять",
+            "ipa": "[pʲatʲ]",
+            "meaning": "five",
+            "note": "Clear [a] between two soft consonants; no nasalization."
+          },
+          {
+            "lang": "pl",
+            "word": "mięso",
+            "ipa": "[ˈmjɛnsɔ]",
+            "meaning": "meat",
+            "note": "Nasal ę before s; stress on the first syllable."
+          },
+          {
+            "lang": "ru",
+            "word": "мя́со",
+            "ipa": "[ˈmʲasə]",
+            "meaning": "meat",
+            "note": "Clear [a] after soft m and reduced final [ə]."
+          }
+        ]
+      },
+      {
+        "id": "da-10",
+        "level": "c1",
+        "concept": "'To be': ы, i and long vowels",
+        "explanation": "Russian быть has ы [ɨ] and soft final [tʲ]. Ukrainian бу́ти keeps a clear [u] and ends in a vowel. Polish być has [ɨ], Czech být has a long [iː].",
+        "tip": "Listen to the vowel length: Czech být is long, Polish być is short, Russian быть has the back vowel ы.",
+        "words": [
+          {
+            "lang": "ru",
+            "word": "быть",
+            "ipa": "[bɨtʲ]",
+            "meaning": "to be",
+            "note": "ы is [ɨ]; final т is soft."
+          },
+          {
+            "lang": "uk",
+            "word": "бу́ти",
+            "ipa": "[ˈbute]",
+            "meaning": "to be",
+            "note": "Stress on the first syllable; the word ends in a vowel."
+          },
+          {
+            "lang": "pl",
+            "word": "być",
+            "ipa": "[bɨt͡ɕ]",
+            "meaning": "to be",
+            "note": "y is [ɨ]; final ć is soft [t͡ɕ]."
+          },
+          {
+            "lang": "cs",
+            "word": "být",
+            "ipa": "[biːt]",
+            "meaning": "to be",
+            "note": "Long [iː] and a plain final [t]."
+          }
+        ]
+      }
     ]
   },
-  "simple": {"intro":"Large-print phrases for quick everyday communication. Tap a phrase to hear it and to show a full-screen card.","categories":[{"id":"health","icon":"heart","title":"Health & medical","phrases":[{"id":"h-1","ru":"Мне нужен врач.","translit":"Mne nuzhen vrach.","en":"I need a doctor."},{"id":"h-2","ru":"У меня болит голова.","translit":"U menya bolit golova.","en":"I have a headache."},{"id":"h-3","ru":"Где ближайшая аптека?","translit":"Gde blizhayshaya apteka?","en":"Where is the nearest pharmacy?"},{"id":"h-4","ru":"У меня аллергия на пенициллин.","translit":"U menya allergiya na penitsillin.","en":"I am allergic to penicillin."},{"id":"h-5","ru":"Пожалуйста, вызовите скорую.","translit":"Pozhaluysta, vyzovite skoruyu.","en":"Please call an ambulance."}]},{"id":"everyday","icon":"coffee","title":"Everyday needs","phrases":[{"id":"e-1","ru":"Где туалет?","translit":"Gde tualet?","en":"Where is the toilet?"},{"id":"e-2","ru":"Сколько это стоит?","translit":"Skol'ko eto stoit?","en":"How much does this cost?"},{"id":"e-3","ru":"Я не понимаю.","translit":"Ya ne ponimayu.","en":"I do not understand."},{"id":"e-4","ru":"Говорите, пожалуйста, медленнее.","translit":"Govorite, pozhaluysta, medlennee.","en":"Please speak more slowly."},{"id":"e-5","ru":"Спасибо, всё хорошо.","translit":"Spasibo, vsyo khorosho.","en":"Thank you, everything is fine."}]},{"id":"emergency","icon":"zap","title":"Emergency & help","phrases":[{"id":"em-1","ru":"Помогите!","translit":"Pomogite!","en":"Help!"},{"id":"em-2","ru":"Вызовите полицию.","translit":"Vyzovite politsiyu.","en":"Call the police."},{"id":"em-3","ru":"Я потерялся.","translit":"Ya poteryalsya.","en":"I am lost."},{"id":"em-4","ru":"Мне нужна помощь.","translit":"Mne nuzhna pomoshch'.","en":"I need help."},{"id":"em-5","ru":"Пожар!","translit":"Pozhar!","en":"Fire!"}]},{"id":"family","icon":"home","title":"Family","phrases":[{"id":"f-1","ru":"Это моя дочь.","translit":"Eto moya doch'.","en":"This is my daughter."},{"id":"f-2","ru":"Это мой сын.","translit":"Eto moy syn.","en":"This is my son."},{"id":"f-3","ru":"У меня двое детей.","translit":"U menya dvoye detey.","en":"I have two children."},{"id":"f-4","ru":"Моя жена не говорит по-английски.","translit":"Moya zhena ne govorit po-angliyski.","en":"My wife does not speak English."},{"id":"f-5","ru":"Мой муж работает здесь.","translit":"Moy muzh rabotaet zdes'.","en":"My husband works here."}]},{"id":"shopping","icon":"briefcase","title":"Shopping","phrases":[{"id":"sh-1","ru":"Можно посмотреть?","translit":"Mozhno posmotret'?","en":"May I look?"},{"id":"sh-2","ru":"Это слишком дорого.","translit":"Eto slishkom dorogo.","en":"That is too expensive."},{"id":"sh-3","ru":"Есть ли скидка?","translit":"Yest' li skidka?","en":"Is there a discount?"},{"id":"sh-4","ru":"Я возьму это.","translit":"Ya voz'mu eto.","en":"I will take this."},{"id":"sh-5","ru":"Где касса?","translit":"Gde kassa?","en":"Where is the checkout?"}]},{"id":"directions","icon":"map","title":"Directions","phrases":[{"id":"d-1","ru":"Как пройти к метро?","translit":"Kak proyti k metro?","en":"How do I get to the metro?"},{"id":"d-2","ru":"Налево.","translit":"Nalevo.","en":"To the left."},{"id":"d-3","ru":"Направо.","translit":"Napravo.","en":"To the right."},{"id":"d-4","ru":"Прямо.","translit":"Pryamo.","en":"Straight ahead."},{"id":"d-5","ru":"Где остановка автобуса?","translit":"Gde ostanovka avtobusa?","en":"Where is the bus stop?"}]}]},
-  "simple": {"intro":"Large-print phrases for quick everyday communication. Tap a phrase to hear it and to show a full-screen card.","categories":[{"id":"health","icon":"heart","title":"Health & medical","phrases":[{"id":"h-1","ru":"Мне нужен врач.","translit":"Mne nuzhen vrach.","en":"I need a doctor."},{"id":"h-2","ru":"У меня болит голова.","translit":"U menya bolit golova.","en":"I have a headache."},{"id":"h-3","ru":"Где ближайшая аптека?","translit":"Gde blizhayshaya apteka?","en":"Where is the nearest pharmacy?"},{"id":"h-4","ru":"У меня аллергия на пенициллин.","translit":"U menya allergiya na penitsillin.","en":"I am allergic to penicillin."},{"id":"h-5","ru":"Пожалуйста, вызовите скорую.","translit":"Pozhaluysta, vyzovite skoruyu.","en":"Please call an ambulance."}]},{"id":"everyday","icon":"coffee","title":"Everyday needs","phrases":[{"id":"e-1","ru":"Где туалет?","translit":"Gde tualet?","en":"Where is the toilet?"},{"id":"e-2","ru":"Сколько это стоит?","translit":"Skol'ko eto stoit?","en":"How much does this cost?"},{"id":"e-3","ru":"Я не понимаю.","translit":"Ya ne ponimayu.","en":"I do not understand."},{"id":"e-4","ru":"Говорите, пожалуйста, медленнее.","translit":"Govorite, pozhaluysta, medlennee.","en":"Please speak more slowly."},{"id":"e-5","ru":"Спасибо, всё хорошо.","translit":"Spasibo, vsyo khorosho.","en":"Thank you, everything is fine."}]},{"id":"emergency","icon":"zap","title":"Emergency & help","phrases":[{"id":"em-1","ru":"Помогите!","translit":"Pomogite!","en":"Help!"},{"id":"em-2","ru":"Вызовите полицию.","translit":"Vyzovite politsiyu.","en":"Call the police."},{"id":"em-3","ru":"Я потерялся.","translit":"Ya poteryalsya.","en":"I am lost."},{"id":"em-4","ru":"Мне нужна помощь.","translit":"Mne nuzhna pomoshch'.","en":"I need help."},{"id":"em-5","ru":"Пожар!","translit":"Pozhar!","en":"Fire!"}]},{"id":"family","icon":"home","title":"Family","phrases":[{"id":"f-1","ru":"Это моя дочь.","translit":"Eto moya doch'.","en":"This is my daughter."},{"id":"f-2","ru":"Это мой сын.","translit":"Eto moy syn.","en":"This is my son."},{"id":"f-3","ru":"У меня двое детей.","translit":"U menya dvoye detey.","en":"I have two children."},{"id":"f-4","ru":"Моя жена не говорит по-английски.","translit":"Moya zhena ne govorit po-angliyski.","en":"My wife does not speak English."},{"id":"f-5","ru":"Мой муж работает здесь.","translit":"Moy muzh rabotaet zdes'.","en":"My husband works here."}]},{"id":"shopping","icon":"briefcase","title":"Shopping","phrases":[{"id":"sh-1","ru":"Можно посмотреть?","translit":"Mozhno posmotret'?","en":"May I look?"},{"id":"sh-2","ru":"Это слишком дорого.","translit":"Eto slishkom dorogo.","en":"That is too expensive."},{"id":"sh-3","ru":"Есть ли скидка?","translit":"Yest' li skidka?","en":"Is there a discount?"},{"id":"sh-4","ru":"Я возьму это.","translit":"Ya voz'mu eto.","en":"I will take this."},{"id":"sh-5","ru":"Где касса?","translit":"Gde kassa?","en":"Where is the checkout?"}]},{"id":"directions","icon":"map","title":"Directions","phrases":[{"id":"d-1","ru":"Как пройти к метро?","translit":"Kak proyti k metro?","en":"How do I get to the metro?"},{"id":"d-2","ru":"Налево.","translit":"Nalevo.","en":"To the left."},{"id":"d-3","ru":"Направо.","translit":"Napravo.","en":"To the right."},{"id":"d-4","ru":"Прямо.","translit":"Pryamo.","en":"Straight ahead."},{"id":"d-5","ru":"Где остановка автобуса?","translit":"Gde ostanovka avtobusa?","en":"Where is the bus stop?"}]}]}
+  "simple": {
+    "intro": "Large-print phrases for quick everyday communication. Tap a phrase to hear it and to show a full-screen card.",
+    "categories": [
+      {
+        "id": "health",
+        "icon": "heart",
+        "title": "Health & medical",
+        "phrases": [
+          {
+            "id": "h-1",
+            "ru": "Мне нужен врач.",
+            "translit": "Mne nuzhen vrach.",
+            "en": "I need a doctor."
+          },
+          {
+            "id": "h-2",
+            "ru": "У меня болит голова.",
+            "translit": "U menya bolit golova.",
+            "en": "I have a headache."
+          },
+          {
+            "id": "h-3",
+            "ru": "Где ближайшая аптека?",
+            "translit": "Gde blizhayshaya apteka?",
+            "en": "Where is the nearest pharmacy?"
+          },
+          {
+            "id": "h-4",
+            "ru": "У меня аллергия на пенициллин.",
+            "translit": "U menya allergiya na penitsillin.",
+            "en": "I am allergic to penicillin."
+          },
+          {
+            "id": "h-5",
+            "ru": "Пожалуйста, вызовите скорую.",
+            "translit": "Pozhaluysta, vyzovite skoruyu.",
+            "en": "Please call an ambulance."
+          }
+        ]
+      },
+      {
+        "id": "everyday",
+        "icon": "coffee",
+        "title": "Everyday needs",
+        "phrases": [
+          {
+            "id": "e-1",
+            "ru": "Где туалет?",
+            "translit": "Gde tualet?",
+            "en": "Where is the toilet?"
+          },
+          {
+            "id": "e-2",
+            "ru": "Сколько это стоит?",
+            "translit": "Skol'ko eto stoit?",
+            "en": "How much does this cost?"
+          },
+          {
+            "id": "e-3",
+            "ru": "Я не понимаю.",
+            "translit": "Ya ne ponimayu.",
+            "en": "I do not understand."
+          },
+          {
+            "id": "e-4",
+            "ru": "Говорите, пожалуйста, медленнее.",
+            "translit": "Govorite, pozhaluysta, medlennee.",
+            "en": "Please speak more slowly."
+          },
+          {
+            "id": "e-5",
+            "ru": "Спасибо, всё хорошо.",
+            "translit": "Spasibo, vsyo khorosho.",
+            "en": "Thank you, everything is fine."
+          }
+        ]
+      },
+      {
+        "id": "emergency",
+        "icon": "zap",
+        "title": "Emergency & help",
+        "phrases": [
+          {
+            "id": "em-1",
+            "ru": "Помогите!",
+            "translit": "Pomogite!",
+            "en": "Help!"
+          },
+          {
+            "id": "em-2",
+            "ru": "Вызовите полицию.",
+            "translit": "Vyzovite politsiyu.",
+            "en": "Call the police."
+          },
+          {
+            "id": "em-3",
+            "ru": "Я потерялся.",
+            "translit": "Ya poteryalsya.",
+            "en": "I am lost."
+          },
+          {
+            "id": "em-4",
+            "ru": "Мне нужна помощь.",
+            "translit": "Mne nuzhna pomoshch'.",
+            "en": "I need help."
+          },
+          {
+            "id": "em-5",
+            "ru": "Пожар!",
+            "translit": "Pozhar!",
+            "en": "Fire!"
+          }
+        ]
+      },
+      {
+        "id": "family",
+        "icon": "home",
+        "title": "Family",
+        "phrases": [
+          {
+            "id": "f-1",
+            "ru": "Это моя дочь.",
+            "translit": "Eto moya doch'.",
+            "en": "This is my daughter."
+          },
+          {
+            "id": "f-2",
+            "ru": "Это мой сын.",
+            "translit": "Eto moy syn.",
+            "en": "This is my son."
+          },
+          {
+            "id": "f-3",
+            "ru": "У меня двое детей.",
+            "translit": "U menya dvoye detey.",
+            "en": "I have two children."
+          },
+          {
+            "id": "f-4",
+            "ru": "Моя жена не говорит по-английски.",
+            "translit": "Moya zhena ne govorit po-angliyski.",
+            "en": "My wife does not speak English."
+          },
+          {
+            "id": "f-5",
+            "ru": "Мой муж работает здесь.",
+            "translit": "Moy muzh rabotaet zdes'.",
+            "en": "My husband works here."
+          }
+        ]
+      },
+      {
+        "id": "shopping",
+        "icon": "briefcase",
+        "title": "Shopping",
+        "phrases": [
+          {
+            "id": "sh-1",
+            "ru": "Можно посмотреть?",
+            "translit": "Mozhno posmotret'?",
+            "en": "May I look?"
+          },
+          {
+            "id": "sh-2",
+            "ru": "Это слишком дорого.",
+            "translit": "Eto slishkom dorogo.",
+            "en": "That is too expensive."
+          },
+          {
+            "id": "sh-3",
+            "ru": "Есть ли скидка?",
+            "translit": "Yest' li skidka?",
+            "en": "Is there a discount?"
+          },
+          {
+            "id": "sh-4",
+            "ru": "Я возьму это.",
+            "translit": "Ya voz'mu eto.",
+            "en": "I will take this."
+          },
+          {
+            "id": "sh-5",
+            "ru": "Где касса?",
+            "translit": "Gde kassa?",
+            "en": "Where is the checkout?"
+          }
+        ]
+      },
+      {
+        "id": "directions",
+        "icon": "map",
+        "title": "Directions",
+        "phrases": [
+          {
+            "id": "d-1",
+            "ru": "Как пройти к метро?",
+            "translit": "Kak proyti k metro?",
+            "en": "How do I get to the metro?"
+          },
+          {
+            "id": "d-2",
+            "ru": "Налево.",
+            "translit": "Nalevo.",
+            "en": "To the left."
+          },
+          {
+            "id": "d-3",
+            "ru": "Направо.",
+            "translit": "Napravo.",
+            "en": "To the right."
+          },
+          {
+            "id": "d-4",
+            "ru": "Прямо.",
+            "translit": "Pryamo.",
+            "en": "Straight ahead."
+          },
+          {
+            "id": "d-5",
+            "ru": "Где остановка автобуса?",
+            "translit": "Gde ostanovka avtobusa?",
+            "en": "Where is the bus stop?"
+          }
+        ]
+      }
+    ]
+  }
 }

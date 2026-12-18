@@ -22,7 +22,15 @@ export function renderDashboard(app) {
   const ringCircumference = 2 * Math.PI * 40;
   const ringOffset = ringCircumference * (1 - goalPercent / 100);
   const hour = new Date().getHours();
-  const greeting = hour < 12 ? { target: 'До́брое у́тро', source: 'Good morning' } : hour < 18 ? { target: 'До́брый день', source: 'Good afternoon' } : hour < 22 ? { target: 'До́брый ве́чер', source: 'Good evening' } : { target: 'До́брой но́чи', source: 'Good night' };
+  const greetings = data.meta.greetings || {};
+  const greeting = hour < 12
+    ? (greetings.morning || { target: 'До́брое у́тро', source: 'Good morning' })
+    : hour < 18
+      ? (greetings.afternoon || { target: 'До́брый день', source: 'Good afternoon' })
+      : hour < 22
+        ? (greetings.evening || { target: 'До́брый ве́чер', source: 'Good evening' })
+        : (greetings.night || { target: 'До́брой но́чи', source: 'Good night' });
+  const goalCheer = data.meta.goalCheer || 'отли́чно!';
   const word = wordOfDay(deck, now);
   const pillarCards = allPillarStats(state, data).map((pillar) => `<a class="pillar-card" href="#/${pillar.route}" style="--pillar-color:${pillar.color}" aria-label="${esc(pillar.title)} trainer: ${pillar.stats.mastery}% mastery">
       <span class="pillar-card__icon">${icon(pillar.icon)}</span>
@@ -88,9 +96,9 @@ export function renderDashboard(app) {
           </svg>
           <div class="goal-ring__center"><strong>${todayXp}</strong><span>/ ${goal} XP</span></div>
         </div>
-        <p class="goal-ring__caption">${goalPercent >= 100 ? 'Daily goal complete — отли́чно!' : goalPercent > 0 ? `${goalPercent}% of today's goal` : "Today's goal"}</p>
+        <p class="goal-ring__caption">${goalPercent >= 100 ? `Daily goal complete — ${esc(goalCheer)}` : goalPercent > 0 ? `${goalPercent}% of today's goal` : "Today's goal"}</p>
       </div>
-      <div class="hero__mark" aria-hidden="true">Я</div>
+      <div class="hero__mark" aria-hidden="true">${esc(data.meta.heroMark || 'Я')}</div>
     </section>
 
     <section class="stats-row" aria-label="Your learning snapshot">

@@ -1,0 +1,245 @@
+{
+  "levelId": "a2",
+  "modules": [
+    {
+      "id": "a2-m1",
+      "levelId": "a2",
+      "title": "Around Town",
+      "subtitle": "Find your way and go shopping",
+      "description": "Ask for directions, use transport, buy food, and ask prices.",
+      "icon": "map",
+      "lessons": [
+        {
+          "id": "a2-l1",
+          "title": "Finding your way",
+          "nativeTitle": "Jak dojść?",
+          "subtitle": "Directions, transport, and where things are.",
+          "minutes": 12,
+          "objective": "Ask where a place is and understand simple directions.",
+          "vocab": [
+            { "target": "ulica", "source": "street", "example": "Ta ulica prowadzi do centrum.", "exampleSource": "This street leads to the centre." },
+            { "target": "metro", "source": "metro, subway", "example": "Metro jest szybkie i tanie.", "exampleSource": "The metro is fast and cheap." },
+            { "target": "autobus", "source": "bus", "example": "Autobus numer 175 jedzie na lotnisko.", "exampleSource": "Bus number 175 goes to the airport." },
+            { "target": "przystanek", "source": "stop (bus, tram)", "example": "Przystanek jest po prawej stronie.", "exampleSource": "The stop is on the right." },
+            { "target": "dworzec", "source": "railway station", "example": "Dworzec główny jest blisko.", "exampleSource": "The main station is nearby." },
+            { "target": "w lewo", "source": "to the left", "example": "Skręć w lewo.", "exampleSource": "Turn left." },
+            { "target": "w prawo", "source": "to the right", "example": "Skręć w prawo.", "exampleSource": "Turn right." },
+            { "target": "prosto", "source": "straight ahead", "example": "Idź prosto.", "exampleSource": "Go straight ahead." },
+            { "target": "daleko", "source": "far (adverb)", "example": "Lotnisko jest daleko.", "exampleSource": "The airport is far." },
+            { "target": "blisko", "source": "near (adverb)", "example": "Apteka jest blisko.", "exampleSource": "The pharmacy is near." }
+          ],
+          "phrases": [
+            { "target": "Gdzie jest metro?", "source": "Where is the metro?" },
+            { "target": "Jak dojść do dworca?", "source": "How do I get to the station?" },
+            { "target": "Czy to daleko stąd?", "source": "Is it far from here?" }
+          ],
+          "grammar": [
+            {
+              "title": "Gdzie? w or na + locative",
+              "summary": "Say where something is with w or na and a changed ending.",
+              "pattern": "w Warszawie · na ulicy · na dworcu",
+              "explanation": "Most places use w (in): w mieście, w Polsce. Some places take na: na ulicy, na dworcu, na poczcie. The noun changes to the locative case: Warszawa → w Warszawie.",
+              "examples": [
+                { "target": "Metro jest na ulicy Marszałkowskiej.", "source": "The metro is on Marszałkowska Street." },
+                { "target": "Mieszkam w Krakowie.", "source": "I live in Krakow." }
+              ],
+              "tip": "Learn the preposition together with each place: w domu, na dworcu, na poczcie."
+            },
+            {
+              "title": "iść or jechać: go on foot or by transport",
+              "summary": "Use iść for walking and jechać for vehicles.",
+              "pattern": "Idę do sklepu. — I am walking to the shop. · Jadę autobusem. — I am going by bus.",
+              "explanation": "Polish separates motion on foot (iść) from motion by vehicle (jechać). The means of transport goes in the instrumental: autobusem, metrem, pociągiem.",
+              "examples": [
+                { "target": "Idę do centrum.", "source": "I am walking to the centre." },
+                { "target": "Jadę metrem do pracy.", "source": "I go to work by metro." }
+              ],
+              "tip": "do + genitive means 'to': do sklepu, do dworca."
+            }
+          ],
+          "exercises": [
+            { "id": "a2-l1-e1", "type": "multiple-choice", "prompt": "A tourist asks you for directions. Which sentence asks 'Where is the metro?'", "options": ["Gdzie jest metro?", "Jak się masz?", "Ile kosztuje metro?", "Kto to jest?"], "answer": 0, "explanation": "Gdzie jest...? means 'Where is...?': Gdzie jest metro?" },
+            { "id": "a2-l1-e2", "type": "fill-blank", "prompt": "Complete: 'The pharmacy is near.'", "sentence": "Apteka jest ___.", "answers": ["blisko"], "hint": "The opposite of daleko.", "explanation": "blisko means 'near': Apteka jest blisko." },
+            { "id": "a2-l1-e3", "type": "word-order", "prompt": "Build a sentence: 'Turn left.'", "answer": ["Skręć", "w", "lewo."], "distractors": ["prawo", "prosto"], "explanation": "skręcić w lewo / w prawo: turn left / right." },
+            { "id": "a2-l1-e4", "type": "multiple-choice", "passage": "Dworzec jest niedaleko. Idź prosto, potem skręć w prawo. Przystanek autobusu jest po lewej stronie.", "prompt": "Where is the bus stop?", "options": ["Straight ahead", "On the right", "On the left", "At the station"], "answer": 2, "explanation": "po lewej stronie means 'on the left side'." }
+          ]
+        },
+        {
+          "id": "a2-l2",
+          "title": "At the shop",
+          "nativeTitle": "W sklepie",
+          "subtitle": "Food, prices, and direct objects.",
+          "minutes": 12,
+          "objective": "Buy food, ask prices, and use the accusative for what you buy.",
+          "vocab": [
+            { "target": "sklep", "source": "shop", "example": "Sklep jest otwarty do dziewiątej.", "exampleSource": "The shop is open until nine." },
+            { "target": "chleb", "source": "bread", "example": "Kupuję chleb codziennie.", "exampleSource": "I buy bread every day." },
+            { "target": "mleko", "source": "milk", "example": "Mleko jest w lodówce.", "exampleSource": "The milk is in the fridge." },
+            { "target": "ser", "source": "cheese", "example": "Poproszę kawałek sera.", "exampleSource": "I'd like a piece of cheese." },
+            { "target": "jabłko", "source": "apple", "example": "To jabłko jest słodkie.", "exampleSource": "This apple is sweet." },
+            { "target": "woda", "source": "water", "example": "Poproszę wodę mineralną.", "exampleSource": "I'd like mineral water." },
+            { "target": "kasa", "source": "checkout, cash desk", "example": "Kasa jest przy wyjściu.", "exampleSource": "The checkout is by the exit." },
+            { "target": "płacić", "source": "to pay (imperfective)", "example": "Płacę kartą.", "exampleSource": "I pay by card." },
+            { "target": "kupować", "source": "to buy (imperfective)", "example": "Kupuję owoce na targu.", "exampleSource": "I buy fruit at the market." },
+            { "target": "ile", "source": "how much, how many", "example": "Ile kosztują jabłka?", "exampleSource": "How much do the apples cost?" }
+          ],
+          "phrases": [
+            { "target": "Ile to kosztuje?", "source": "How much is it?" },
+            { "target": "Poproszę kilo jabłek.", "source": "I'd like a kilo of apples." },
+            { "target": "Płacę kartą.", "source": "I am paying by card." }
+          ],
+          "grammar": [
+            {
+              "title": "Accusative: what you buy",
+              "summary": "The direct object of kupować and mieć takes the accusative.",
+              "pattern": "Kupuję chleb. · Kupuję kawę. · Mam kota.",
+              "explanation": "Feminine nouns change -a to -ę in the accusative: kawa → kawę, herbata → herbatę. Masculine inanimate and neuter nouns do not change: chleb, mleko. Masculine animate nouns add -a: mam kota.",
+              "examples": [
+                { "target": "Kupuję kawę i ciasto.", "source": "I am buying coffee and cake." },
+                { "target": "Mam brata.", "source": "I have a brother." }
+              ],
+              "tip": "Ask kogo? co? (whom? what?) — the answer is in the accusative."
+            },
+            {
+              "title": "Ile kosztuje? Ile kosztują?",
+              "summary": "Match the verb to the number of things.",
+              "pattern": "Ile kosztuje chleb? · Ile kosztują jabłka?",
+              "explanation": "Use kosztuje with one thing and kosztują with plural things. Ile means both 'how much' and 'how many'.",
+              "examples": [
+                { "target": "Ile kosztuje bilet?", "source": "How much does a ticket cost?" },
+                { "target": "Ile kosztują bilety?", "source": "How much do the tickets cost?" }
+              ],
+              "tip": "The answer is often just the price: Dziesięć złotych."
+            }
+          ],
+          "exercises": [
+            { "id": "a2-l2-e1", "type": "multiple-choice", "prompt": "You are at the market. Which question asks for the price?", "options": ["Ile to kosztuje?", "Gdzie to jest?", "Jak się nazywasz?", "Kiedy otwieracie?"], "answer": 0, "explanation": "Ile to kosztuje? = How much is it?" },
+            { "id": "a2-l2-e2", "type": "fill-blank", "prompt": "Complete the order: 'I'd like a kilo of apples.'", "sentence": "Poproszę kilo ___.", "answers": ["jabłek"], "hint": "Genitive plural of jabłko.", "explanation": "After kilo we use the genitive plural: kilo jabłek." },
+            { "id": "a2-l2-e3", "type": "word-order", "prompt": "Build a sentence: 'I am buying coffee and bread.'", "answer": ["Kupuję", "kawę", "i", "chleb."], "distractors": ["kawa", "chleba"], "explanation": "kupować + accusative: kawę (from kawa) and chleb (unchanged)." },
+            { "id": "a2-l2-e4", "type": "multiple-choice", "passage": "W sklepie: chleb kosztuje 5 złotych, mleko 4 złote, ser 12 złotych. Kupuję chleb i mleko. Ile płacę?", "prompt": "How much does the customer pay in total?", "options": ["Four złoty", "Five złoty", "Nine złoty", "Twelve złoty"], "answer": 2, "explanation": "chleb (5) + mleko (4) = 9 złotych." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2-m2",
+      "levelId": "a2",
+      "title": "Rhythm of Life",
+      "subtitle": "Time, routines, weather, and seasons",
+      "description": "Describe your day and the world around you.",
+      "icon": "sun",
+      "lessons": [
+        {
+          "id": "a2-l3",
+          "title": "What time is it?",
+          "nativeTitle": "Która godzina?",
+          "subtitle": "Time, daily routines, and reflexive verbs.",
+          "minutes": 12,
+          "objective": "Ask and tell the time and describe when your day happens.",
+          "vocab": [
+            { "target": "godzina", "source": "hour; o'clock", "example": "Która jest godzina?", "exampleSource": "What time is it?" },
+            { "target": "minuta", "source": "minute", "example": "Pociąg przyjeżdża za pięć minut.", "exampleSource": "The train arrives in five minutes." },
+            { "target": "rano", "source": "in the morning", "example": "Rano piję kawę.", "exampleSource": "In the morning I drink coffee." },
+            { "target": "wieczorem", "source": "in the evening", "example": "Wieczorem czytam książkę.", "exampleSource": "In the evening I read a book." },
+            { "target": "wstawać", "source": "to get up (imperfective)", "example": "Wstaję o siódmej.", "exampleSource": "I get up at seven." },
+            { "target": "pracować", "source": "to work (imperfective)", "example": "Pracuję od poniedziałku do piątku.", "exampleSource": "I work from Monday to Friday." },
+            { "target": "śniadanie", "source": "breakfast", "example": "Jem śniadanie w domu.", "exampleSource": "I eat breakfast at home." },
+            { "target": "obiad", "source": "lunch, dinner (midday meal)", "example": "Obiad jemy o drugiej.", "exampleSource": "We eat lunch at two." },
+            { "target": "kolacja", "source": "supper", "example": "Kolacja jest o ósmej.", "exampleSource": "Supper is at eight." },
+            { "target": "spać", "source": "to sleep (imperfective)", "example": "Idę spać o jedenastej.", "exampleSource": "I go to sleep at eleven." }
+          ],
+          "phrases": [
+            { "target": "Która jest godzina?", "source": "What time is it?" },
+            { "target": "Jest wpół do ósmej.", "source": "It is half past seven.", "note": "Polish says 'half to eight' for 7:30." },
+            { "target": "O której godzinie wstajesz?", "source": "What time do you get up? (informal)" }
+          ],
+          "grammar": [
+            {
+              "title": "Telling the time: jest + ordinal",
+              "summary": "Use ordinal numbers in the feminine form after jest.",
+              "pattern": "Jest pierwsza. — It is one o'clock. · Jest wpół do trzeciej. — It is half past two.",
+              "explanation": "For full hours use the feminine ordinal: pierwsza, druga, trzecia … dwunasta. 'At' a time is o + locative: o trzeciej, o wpół do trzeciej.",
+              "examples": [
+                { "target": "Jest siódma rano.", "source": "It is seven in the morning." },
+                { "target": "Pracuję od dziewiątej do piątej.", "source": "I work from nine to five." }
+              ],
+              "tip": "For minutes, Polish counts past the hour until thirty: dziesięć po trzeciej (3:10), wpół do czwartej (3:30), za pięć czwarta (3:55)."
+            },
+            {
+              "title": "Reflexive verbs: się stays close to the verb",
+              "summary": "Many daily routines use a verb with się.",
+              "pattern": "Wstaję o siódmej. · Myję się. · Nazywam się Anna.",
+              "explanation": "się can move around the clause (Myję się. / Jak się nazywasz?) but it belongs to the verb. Some verbs always take it: bać się, śmiać się.",
+              "examples": [
+                { "target": "Budzę się o szóstej.", "source": "I wake up at six." },
+                { "target": "Spotykamy się w kawiarni.", "source": "We meet at the café." }
+              ],
+              "tip": "Learn the verb together with się: myć się, ubierać się, spotykać się."
+            }
+          ],
+          "exercises": [
+            { "id": "a2-l3-e1", "type": "multiple-choice", "prompt": "How do you ask 'What time is it?' in Polish?", "options": ["Ile masz lat?", "Która jest godzina?", "Który to sklep?", "Jak się masz?"], "answer": 1, "explanation": "Która jest godzina? or Która godzina? asks the time." },
+            { "id": "a2-l3-e2", "type": "fill-blank", "prompt": "Complete: 'I get up at seven.'", "sentence": "Wstaję ___ siódmej.", "answers": ["o"], "hint": "The preposition used before clock time.", "explanation": "At a clock time, use o + locative: o siódmej, o ósmej." },
+            { "id": "a2-l3-e3", "type": "word-order", "prompt": "Build a sentence: 'In the evening I read a book.'", "answer": ["Wieczorem", "czytam", "książkę."], "distractors": ["rano", "czytasz"], "explanation": "wieczorem = in the evening; czytać + accusative: czytam książkę." },
+            { "id": "a2-l3-e4", "type": "multiple-choice", "passage": "Marek wstaje o szóstej, je śniadanie i o siódmej jedzie do pracy. Pracuje do piątej. Wieczorem czyta albo idzie na spacer.", "prompt": "When does Marek go to work?", "options": ["At six o'clock", "At seven o'clock", "At nine o'clock", "At five o'clock"], "answer": 1, "explanation": "o siódmej jedzie do pracy: at seven he goes to work." }
+          ]
+        },
+        {
+          "id": "a2-l4",
+          "title": "Weather & seasons",
+          "nativeTitle": "Pogoda i pory roku",
+          "subtitle": "Seasons, weather, and impersonal sentences.",
+          "minutes": 12,
+          "objective": "Describe the weather and what happens in each season.",
+          "vocab": [
+            { "target": "pogoda", "source": "weather", "example": "Dzisiaj jest ładna pogoda.", "exampleSource": "The weather is nice today." },
+            { "target": "wiosna", "source": "spring", "example": "Wiosną kwitną kwiaty.", "exampleSource": "In spring the flowers bloom." },
+            { "target": "lato", "source": "summer", "example": "Latem jeżdżę nad morze.", "exampleSource": "In summer I go to the seaside." },
+            { "target": "jesień", "source": "autumn", "example": "Jesienią często pada deszcz.", "exampleSource": "In autumn it often rains." },
+            { "target": "zima", "source": "winter", "example": "Zimą pada śnieg.", "exampleSource": "In winter it snows." },
+            { "target": "słońce", "source": "sun", "example": "Świeci słońce.", "exampleSource": "The sun is shining." },
+            { "target": "deszcz", "source": "rain", "example": "Pada deszcz.", "exampleSource": "It is raining." },
+            { "target": "śnieg", "source": "snow", "example": "Pada śnieg.", "exampleSource": "It is snowing." },
+            { "target": "wiatr", "source": "wind", "example": "Wieje silny wiatr.", "exampleSource": "A strong wind is blowing." },
+            { "target": "ciepło", "source": "warm (adverb)", "example": "Dzisiaj jest ciepło.", "exampleSource": "It is warm today." }
+          ],
+          "phrases": [
+            { "target": "Jaka jest dzisiaj pogoda?", "source": "What is the weather like today?" },
+            { "target": "Pada deszcz.", "source": "It is raining." },
+            { "target": "Zimą pada śnieg.", "source": "In winter it snows." }
+          ],
+          "grammar": [
+            {
+              "title": "Impersonal weather: jest + adverb, pada",
+              "summary": "Weather often has no subject.",
+              "pattern": "Jest zimno. · Pada deszcz. · Wieje wiatr.",
+              "explanation": "Polish uses jest + adverb (jest ciepło, jest zimno, jest słonecznie) and verbs like padać (to fall) and wiać (to blow) with a weather noun: Pada deszcz. Wieje wiatr.",
+              "examples": [
+                { "target": "Dzisiaj jest bardzo zimno.", "source": "It is very cold today." },
+                { "target": "Pada śnieg.", "source": "It is snowing." }
+              ],
+              "tip": "Do not add a pronoun 'it': Jest zimno means 'It is cold', with no subject."
+            },
+            {
+              "title": "Seasons: latem, wiosną, jesienią, zimą",
+              "summary": "Say 'in a season' with the instrumental or with w + locative.",
+              "pattern": "latem / w lecie · jesienią · zimą · wiosną",
+              "explanation": "To say 'in a season', Polish uses either the instrumental (latem, wiosną, jesienią, zimą) or w + locative (w lecie, w zimie, na wiosnę). The instrumental forms are shorter and very common.",
+              "examples": [
+                { "target": "Latem jest gorąco.", "source": "In summer it is hot." },
+                { "target": "W zimie pada śnieg.", "source": "In winter it snows." }
+              ],
+              "tip": "Latem and w lecie mean the same; latem is shorter and very common."
+            }
+          ],
+          "exercises": [
+            { "id": "a2-l4-e1", "type": "multiple-choice", "prompt": "It is raining. Which sentence describes the weather?", "options": ["Świeci słońce.", "Pada deszcz.", "Wieje wiatr.", "Pada śnieg."], "answer": 1, "explanation": "Pada deszcz = it is raining." },
+            { "id": "a2-l4-e2", "type": "fill-blank", "prompt": "Complete: 'In winter it snows.'", "sentence": "Zimą pada ___.", "answers": ["śnieg"], "hint": "The word for 'snow'.", "explanation": "padać + noun: pada śnieg (it snows), pada deszcz (it rains)." },
+            { "id": "a2-l4-e3", "type": "word-order", "prompt": "Build a sentence: 'What is the weather like today?'", "answer": ["Jaka", "jest", "dzisiaj", "pogoda?"], "distractors": ["Która", "godzina"], "explanation": "pogoda is feminine → jaka pogoda? Jaka jest dzisiaj pogoda?" },
+            { "id": "a2-l4-e4", "type": "multiple-choice", "passage": "W Polsce jesienią często pada deszcz i wieje wiatr. Zimą pada śnieg, a temperatura jest niska. Latem jest ciepło i słonecznie. Wiosną jest przyjemnie.", "prompt": "What is the weather like in autumn?", "options": ["Warm and sunny", "Rainy and windy", "Cold and snowy", "Hot and dry"], "answer": 1, "explanation": "jesienią często pada deszcz i wieje wiatr: in autumn it often rains and the wind blows." }
+          ]
+        }
+      ]
+    }
+  ]
+}

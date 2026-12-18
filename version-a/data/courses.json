@@ -1,0 +1,19 @@
+{
+  "default": "ru",
+  "courses": [
+    {
+      "id": "ru",
+      "label": "Russian",
+      "nativeName": "Русский язык",
+      "path": "./",
+      "courseFile": "course.json"
+    },
+    {
+      "id": "pl",
+      "label": "Polish",
+      "nativeName": "Polski",
+      "path": "./pl/",
+      "courseFile": "course.json"
+    }
+  ]
+}

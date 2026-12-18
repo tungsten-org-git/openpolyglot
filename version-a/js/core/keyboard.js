@@ -13,13 +13,14 @@ const SPECIAL_HINTS = {
 };
 
 function hintFor(code = '') {
+  if (!code) return '';
   if (SPECIAL_HINTS[code]) return SPECIAL_HINTS[code];
   return code.replace(/^Key/, '').replace(/^Digit/, '');
 }
 
 /**
  * @param {HTMLElement} container where the keyboard is rendered
- * @param {{rows: Array<{keys: Array<{lower:string, upper:string, code:string}>}>}} layout
+ * @param {{label?:string, spaceLabel?:string, rows: Array<{keys: Array<{lower:string, upper:string, code?:string}>}>}} layout
  * @param {{onInsert?:(char:string)=>void, onBackspace?:()=>void, onEnter?:()=>void, enabled?:boolean}} handlers
  */
 export function createKeyboard(container, layout, handlers = {}) {
@@ -29,13 +30,14 @@ export function createKeyboard(container, layout, handlers = {}) {
   let shift = false;
   let enabled = handlers.enabled !== false;
 
-  container.innerHTML = `<div class="kb" role="group" aria-label="Russian on-screen keyboard, ЙЦУКЕН layout">
+  const spaceLabel = layout.spaceLabel || 'Space';
+  container.innerHTML = `<div class="kb" role="group" aria-label="${layout.label || 'On-screen keyboard'}">
     ${layout.rows.map((row) => `<div class="kb__row">
-      ${row.keys.map((key) => `<button type="button" class="kb__key" data-kb-char="${key.lower}" data-kb-upper="${key.upper}" data-kb-lower="${key.lower}" data-kb-code="${key.code}" aria-label="${key.lower}"><span class="kb__char">${key.lower}</span><small class="kb__hint" aria-hidden="true">${hintFor(key.code)}</small></button>`).join('')}
+      ${row.keys.map((key) => `<button type="button" class="kb__key" data-kb-char="${key.lower}" data-kb-upper="${key.upper}" data-kb-lower="${key.lower}" data-kb-code="${key.code || ''}" aria-label="${key.lower}"><span class="kb__char">${key.lower}</span><small class="kb__hint" aria-hidden="true">${hintFor(key.code)}</small></button>`).join('')}
     </div>`).join('')}
     <div class="kb__row kb__row--special">
       <button type="button" class="kb__key kb__key--wide kb__key--shift" data-kb-action="shift" aria-pressed="false"><span class="kb__char">⇧ Shift</span></button>
-      <button type="button" class="kb__key kb__key--space" data-kb-action="space"><span class="kb__char">Пробе́л</span></button>
+      <button type="button" class="kb__key kb__key--space" data-kb-action="space"><span class="kb__char">${spaceLabel}</span></button>
       <button type="button" class="kb__key kb__key--wide" data-kb-action="backspace" aria-label="Backspace"><span class="kb__char">⌫</span></button>
     </div>
   </div>`;
@@ -116,8 +118,14 @@ export function createKeyboard(container, layout, handlers = {}) {
       handlers.onInsert?.(' ');
       return;
     }
-    if (event.key && event.key.length === 1 && /[а-яёА-ЯЁ]/.test(event.key) && !/[a-z]/i.test(event.key)) {
+    // A letter that is not plain ASCII (Cyrillic, Polish ą/ć/ę/ł/ń/ó/ś/ź/ż, …)
+    // comes from the user's own layout, so insert it as typed. Compare with
+    // the layout's keys case-insensitively so Shift+caps still works.
+    if (event.key && event.key.length === 1 && !/^[\x00-\x7f]$/.test(event.key)) {
+      const allKeys = layout.rows.flatMap((row) => row.keys);
+      const match = allKeys.find((item) => item.lower === event.key.toLowerCase() || item.upper === event.key);
       event.preventDefault();
+      if (match?.code) flash(match.code);
       handlers.onInsert?.(event.key);
       return;
     }

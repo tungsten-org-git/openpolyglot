@@ -119,7 +119,8 @@ function summaryMarkup(app) {
   const total = practice.queue.length;
   const percent = total ? Math.round((practice.firstTryCorrect / total) * 100) : 0;
   const modeDef = MODES[practice.mode];
-  const message = percent >= 80 ? 'Отли́чно! You are ready for a harder round.' : percent >= 50 ? 'Хорошо́! Review the explanations and try another round.' : 'Good effort. Read the feedback slowly, then try these ideas again.';
+  const meta = app.data.meta;
+  const message = percent >= 80 ? `${meta.praiseGreat || 'Отли́чно'}! You are ready for a harder round.` : percent >= 50 ? `${meta.praiseGood || 'Хорошо́'}! Review the explanations and try another round.` : 'Good effort. Read the feedback slowly, then try these ideas again.';
   return `
     <div class="session-summary card">
       <div class="session-summary__icon">${icon('trophy', 'icon icon--xl')}</div>

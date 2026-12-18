@@ -1,6 +1,6 @@
 /* Slovo service worker — offline-first app shell.
    Bump CACHE_VERSION whenever any precached file changes. */
-const CACHE_VERSION = 'slovo-shell-v1.2.1';
+const CACHE_VERSION = 'slovo-shell-v1.3.0';
 const APP_SHELL = [
   './',
   './index.html',
@@ -23,6 +23,7 @@ const APP_SHELL = [
   './js/core/skills.js',
   './js/core/srs.js',
   './js/core/store.js',
+  './js/core/backup.js',
   './js/core/quiz.js',
   './js/core/progress.js',
   './js/views/dashboard.js',
@@ -41,6 +42,7 @@ const APP_SHELL = [
   './js/views/discrimination.js',
   './js/views/dictionary.js',
   './js/views/simple.js',
+  './data/courses.json',
   './data/course.json',
   './data/alphabet.json',
   './data/grammar.json',
@@ -53,6 +55,18 @@ const APP_SHELL = [
   './data/levels/b2.json',
   './data/levels/c1.json',
   './data/levels/c2.json',
+  './data/pl/course.json',
+  './data/pl/alphabet.json',
+  './data/pl/grammar.json',
+  './data/pl/placement.json',
+  './data/pl/dictionary.json',
+  './data/pl/skills.json',
+  './data/pl/levels/a1.json',
+  './data/pl/levels/a2.json',
+  './data/pl/levels/b1.json',
+  './data/pl/levels/b2.json',
+  './data/pl/levels/c1.json',
+  './data/pl/levels/c2.json',
   './icons/favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png'

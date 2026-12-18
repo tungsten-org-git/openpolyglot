@@ -53,7 +53,7 @@ function completionMarkup(app, entry, next) {
     <div class="lesson-complete__icon">${icon('trophy')}</div>
     <div class="lesson-complete__body">
       <p class="eyebrow">Lesson complete</p>
-      <h3>Отли́чно! You finished “${esc(entry.title)}”.</h3>
+      <h3>${esc(app.data.meta.cheer || 'Отли́чно')}! You finished “${esc(entry.title)}”.</h3>
       <p>All ${entry.exercises.length} exercises are solved. ${cardsCount} cards from this lesson are now in your spaced-repetition deck.</p>
       <div class="lesson-complete__actions">
         <a class="btn btn--primary" href="#/flashcards">${icon('cards')} Review cards</a>

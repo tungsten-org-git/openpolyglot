@@ -20,7 +20,7 @@ export function normalizeSpeech(text = '') {
   return stripStress(String(text ?? ''))
     .toLowerCase()
     .replace(/ё/g, 'е')
-    .replace(/[^a-zа-я0-9\s'-]/g, ' ')
+    .replace(/[^\p{L}\p{N}\s'-]/gu, ' ')
     .replace(/[’`]/g, "'")
     .replace(/\s+/g, ' ')
     .trim();

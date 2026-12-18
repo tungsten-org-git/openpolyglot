@@ -1,0 +1,19 @@
+{
+  "title": "Find your starting point",
+  "intro": "Twelve questions move from A1 to C2. Do your best without a dictionary. You can skip a question and choose your level manually at any time.",
+  "minutes": 6,
+  "questions": [
+    { "id": "pl-1", "levelId": "a1", "prompt": "Which phrase means 'Thank you'?", "options": ["Proszę", "Dziękuję", "Dzień dobry", "Przepraszam"], "answer": 1, "explanation": "Dziękuję means 'thank you'. Proszę means 'please' or 'you're welcome'." },
+    { "id": "pl-2", "levelId": "a1", "prompt": "Complete the sentence.", "target": "Jestem ___ Polski.", "options": ["w", "z", "na", "do"], "answer": 1, "explanation": "z + genitive means 'from': Jestem z Polski = I am from Poland." },
+    { "id": "pl-3", "levelId": "a2", "prompt": "A stranger asks: Gdzie jest metro? What do they want to know?", "options": ["What time the metro opens", "Where the metro is", "How much the metro costs", "Who is at the metro"], "answer": 1, "explanation": "Gdzie jest...? means 'Where is ...?'" },
+    { "id": "pl-4", "levelId": "a2", "prompt": "Choose the correct form: Kupuję ___.", "options": ["kawa", "kawę", "kawie", "kawą"], "answer": 1, "explanation": "The direct object of a verb takes the accusative. Feminine kawa becomes kawę." },
+    { "id": "pl-5", "levelId": "b1", "prompt": "Choose the correct past form: Wczoraj Anna ___ do kina.", "options": ["poszedł", "poszła", "poszli", "poszło"], "answer": 1, "explanation": "The past tense agrees with gender and number. Anna is feminine singular, so poszła." },
+    { "id": "pl-6", "levelId": "b1", "prompt": "Which sentence means 'I will call you tomorrow'?", "options": ["Jutro dzwonię do ciebie.", "Jutro zadzwonię do ciebie.", "Jutro dzwoniłem do ciebie.", "Jutro dzwonić do ciebie."], "answer": 1, "explanation": "zadzwonię is the perfective future of zadzwonić: a single completed action in the future." },
+    { "id": "pl-7", "levelId": "b2", "prompt": "Choose the correct relative pronoun.", "target": "Artykuł, ___ przeczytałem, był ciekawy.", "options": ["który", "która", "które", "którym"], "answer": 0, "explanation": "artykuł is masculine inanimate and is the object of the clause, so the accusative który." },
+    { "id": "pl-8", "levelId": "b2", "prompt": "Choose the correct connector: ___ zanieczyszczenia powietrza ludzie częściej chorują.", "options": ["Dzięki", "Z powodu", "Aby", "Dlatego"], "answer": 1, "explanation": "z powodu + genitive marks a negative cause: z powodu zanieczyszczenia." },
+    { "id": "pl-9", "levelId": "c1", "prompt": "Choose the correct conditional form.", "target": "Gdybym ___ czas, uczyłbym się więcej.", "options": ["miał", "mam", "będę miał", "mieć"], "answer": 0, "explanation": "The conditional uses the past-tense form: gdybym miał." },
+    { "id": "pl-10", "levelId": "c1", "prompt": "Which sentence is the most academic in register?", "options": ["Zrobiliśmy badanie i wyszło, że mamy rację.", "Przeprowadzone badanie potwierdza hipotezę.", "No i się okazało, że to prawda.", "Myślę, że to działa."], "answer": 1, "explanation": "Przeprowadzone badanie potwierdza hipotezę uses a participle and formal vocabulary." },
+    { "id": "pl-11", "levelId": "c2", "prompt": "A friend says: Ten egzamin to bułka z masłem. What does she mean?", "options": ["The exam is very difficult.", "The exam is very easy.", "The exam is about food.", "The exam was cancelled."], "answer": 1, "explanation": "bułka z masłem (literally 'a roll with butter') means 'a piece of cake'." },
+    { "id": "pl-12", "levelId": "c2", "prompt": "What does rzekomo signal in the sentence: Nowa aplikacja rzekomo rozwiązuje wszystkie problemy?", "options": ["That the author fully confirms the claim", "That the author reports the claim without endorsing it", "That the app is definitely broken", "That the sentence is a metaphor"], "answer": 1, "explanation": "rzekomo means 'allegedly': the author reports the claim without confirming it." }
+  ]
+}

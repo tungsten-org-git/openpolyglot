@@ -1,5 +1,5 @@
-import { loadCurriculum } from './data-loader.js';
-import { createStore } from './core/store.js';
+import { loadCurriculum, getCourseId, listCourses, saveCourseId } from './data-loader.js';
+import { createStore, storageKeyFor } from './core/store.js';
 import { buildIndex, levelStats, recommendedLesson } from './core/progress.js';
 import { buildDeck, DAY_MS } from './core/srs.js';
 import { icon } from './core/icons.js';
@@ -84,6 +84,7 @@ const ROUTES = {
 };
 
 let app = null;
+let availableCourses = [];
 let currentCleanup = null;
 let lastRouteName = null;
 let activeModalClose = null;
@@ -202,16 +203,22 @@ function openSettings() {
         </select>
       </label>
       <label class="setting-row">
-        <span class="setting-row__copy"><strong>Direction</strong><small>English to Russian or Russian to English.</small></span>
+        <span class="setting-row__copy"><strong>Direction</strong><small>${esc(data.meta.sourceLanguage.name)} to ${esc(data.meta.targetLanguage.name)} or back.</small></span>
         <select class="select select--sm" data-setting="direction" aria-label="Direction">
-          <option value="en-ru" ${settings.direction === 'en-ru' ? 'selected' : ''}>English → Russian</option>
-          <option value="ru-en" ${settings.direction === 'ru-en' ? 'selected' : ''}>Russian → English</option>
+          <option value="en-ru" ${settings.direction === 'en-ru' ? 'selected' : ''}>${esc(data.meta.sourceLanguage.name)} → ${esc(data.meta.targetLanguage.name)}</option>
+          <option value="ru-en" ${settings.direction === 'ru-en' ? 'selected' : ''}>${esc(data.meta.targetLanguage.name)} → ${esc(data.meta.sourceLanguage.name)}</option>
         </select>
       </label>
     </section>
 
     <section class="settings-section">
       <h3>${icon('globe')} Course</h3>
+      <label class="setting-row">
+        <span class="setting-row__copy"><strong>Language course</strong><small>Switch the target language. Each course keeps its own progress on this device.</small></span>
+        <select class="select select--sm" id="course-select" aria-label="Language course">
+          ${availableCourses.map((course) => `<option value="${esc(course.id)}" ${course.id === app.courseId ? 'selected' : ''}>${esc(course.label)}</option>`).join('')}
+        </select>
+      </label>
       <p class="settings-about">You are learning <strong>${esc(data.meta.targetLanguage.name)}</strong> from <strong>${esc(data.meta.sourceLanguage.name)}</strong> with the <strong>${esc(data.meta.name)}</strong> engine. Curriculum version ${esc(data.meta.contentVersion)} · App ${APP_VERSION}.</p>
       <div class="modal-actions modal-actions--left">
         <button type="button" class="btn btn--secondary btn--sm" data-open-progress>${icon('download')} Progress & backups</button>
@@ -243,6 +250,9 @@ function openSettings() {
           speak(data.meta.targetLanguage.nativeName || 'Привет', { lang: data.meta.targetLanguage.speechLang, rate: app.store.state.settings.rate, enabled: true });
         }
       });
+      modal.querySelector('#course-select')?.addEventListener('change', (event) => {
+        switchCourse(event.target.value);
+      });
       modal.querySelector('[data-open-progress]')?.addEventListener('click', () => {
         close();
         app.navigate('#/progress');
@@ -253,6 +263,39 @@ function openSettings() {
       });
     }
   });
+}
+
+function switchCourse(courseId) {
+  saveCourseId(courseId);
+  const url = new URL(window.location.href);
+  if (courseId === 'ru') url.searchParams.delete('course');
+  else url.searchParams.set('course', courseId);
+  window.location.assign(url.toString());
+}
+
+async function downloadOfflineCopy() {
+  try {
+    let html;
+    if (window.__OPENPOLYGLOT_SINGLE_FILE__) {
+      html = `<!DOCTYPE html>\n${document.documentElement.outerHTML}`;
+    } else {
+      const response = await fetch(new URL('../version-b/index.html', document.baseURI), { cache: 'no-store' });
+      if (!response.ok) throw new Error('The offline file is not available here.');
+      html = await response.text();
+    }
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'openpolyglot.html';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast('Offline copy downloaded. Open the file any time, even without a network.');
+  } catch {
+    showToast('Could not create the offline copy here. Open Version B from the repository instead.');
+  }
 }
 
 function applySettingsToDocument() {
@@ -269,7 +312,7 @@ function renderSidebar() {
   const sidebar = $('#sidebar');
   sidebar.innerHTML = `
     <a class="brand" href="#/dashboard" aria-label="${esc(app.data.meta.name)} home">
-      <span class="brand__mark" aria-hidden="true">С</span>
+      <span class="brand__mark" aria-hidden="true">${esc(app.data.meta.brandMark || 'С')}</span>
       <span class="brand__text"><strong>${esc(app.data.meta.name)}</strong><small>${esc(app.data.meta.tagline)}</small></span>
     </a>
     <div id="sidebar-level"></div>
@@ -407,8 +450,8 @@ function renderRoute() {
   }
 }
 
-function createApp(data) {
-  const store = createStore(data);
+function createApp(data, courseId) {
+  const store = createStore(data, { storageKey: storageKeyFor(courseId) });
   const index = buildIndex(data);
   const deck = buildDeck(data);
   const application = {
@@ -416,6 +459,7 @@ function createApp(data) {
     store,
     index,
     deck,
+    courseId,
     view: $('#view'),
     version: APP_VERSION,
     showToast,
@@ -449,6 +493,7 @@ function wireShell() {
   });
   $('#sidebar-scrim').addEventListener('click', closeSidebar);
   $('#settings-btn').addEventListener('click', openSettings);
+  $('#offline-html-btn')?.addEventListener('click', downloadOfflineCopy);
   $('#stress-toggle').addEventListener('click', () => {
     const next = !app.store.state.settings.stress;
     app.store.updateSettings({ stress: next });
@@ -534,17 +579,26 @@ async function boot() {
   if (window.__OPENPOLYGLOT_SINGLE_FILE__ && !window.__OPENPOLYGLOT_LOADED__) {
     // In the standalone build the bootstrap is invoked after the embedded data script runs.
   }
+  const courseId = getCourseId();
   let data;
   try {
-    data = await loadCurriculum();
+    data = await loadCurriculum(courseId);
   } catch (error) {
     console.error(error);
     showFatal(error);
     return;
   }
-  app = createApp(data);
+  app = createApp(data, courseId);
   window.__openpolyglot = app;
-  window.__openpolyglot = app;
+  window.__OPENPOLYGLOT_COURSE__ = courseId;
+  try {
+    availableCourses = await listCourses();
+  } catch {
+    availableCourses = [];
+  }
+  if (!availableCourses.length) availableCourses = [{ id: courseId, label: data.meta.targetLanguage.name }];
+  if (!availableCourses.some((course) => course.id === courseId)) availableCourses.push({ id: courseId, label: data.meta.targetLanguage.name });
+  saveCourseId(courseId);
   renderSidebar();
   wireShell();
 

@@ -54,7 +54,7 @@ function introMarkup(app) {
     </div>
 
     <section class="placement-intro card">
-      <div class="placement-intro__art" aria-hidden="true"><span>Б</span><span>1</span><span>?</span></div>
+      <div class="placement-intro__art" aria-hidden="true"><span>${esc(data.meta.heroMark || 'Б')}</span><span>1</span><span>?</span></div>
       <div class="placement-intro__body">
         <p class="eyebrow">${data.placement.questions.length} questions · about ${data.placement.minutes} minutes</p>
         <h2>One check, zero pressure</h2>

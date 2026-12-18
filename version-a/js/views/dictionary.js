@@ -36,7 +36,7 @@ export function renderDictionary(app) {
     <section class="card dict-toolbar" aria-label="Dictionary search and filters">
       <div class="dict-search">
         ${icon('search')}
-        <input type="search" id="dict-query" placeholder="Search: молоко, milk, depend on, grammar, [slang]…" aria-label="Search the dictionary" autocomplete="off" spellcheck="false">
+        <input type="search" id="dict-query" placeholder="Search a word, a meaning, a phrase, [slang]…" aria-label="Search the dictionary" autocomplete="off" spellcheck="false">
       </div>
       <div class="dict-filters">
         <label class="dict-filter"><span>Level</span><select class="select select--sm" id="dict-level">${optionList(levelOptions, filters.level)}</select></label>

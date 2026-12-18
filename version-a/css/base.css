@@ -1,5 +1,5 @@
 /* ============================================================
-   Base: reset, typography, focus, display-toggle helpers.
+   Base: reset, typography, focus, utilities, display toggles.
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -29,7 +29,7 @@ button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 img, svg { display: block; max-width: 100%; }
-code, kbd { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.86em; }
+code, kbd, pre, samp { font-family: var(--font-mono); font-size: 0.86em; }
 kbd { display: inline-block; min-width: 1.6em; padding: 0.12em 0.42em; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 6px; background: var(--surface-2); font-weight: 600; text-align: center; line-height: 1.4; color: var(--ink-soft); }
 ::selection { background: var(--primary); color: var(--primary-ink); }
 :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 8px; }
@@ -42,11 +42,14 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0.12em 0.42em; border: 1
 }
 .skip-link:focus { top: 12px; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.break-all { word-break: break-all; overflow-wrap: anywhere; }
 
 .icon { width: 1.25em; height: 1.25em; flex: none; }
 .icon--lg { width: 1.9em; height: 1.9em; }
 .icon--xl { width: 2.8em; height: 2.8em; }
 .muted { color: var(--muted); }
+.mono { font-family: var(--font-mono); }
+.tnum, .tabular { font-variant-numeric: tabular-nums; }
 .eyebrow { display: inline-flex; align-items: center; gap: 0.4em; margin-bottom: 0.45rem; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); }
 .eyebrow .icon { width: 1.1em; height: 1.1em; }
 .eyebrow--light { color: #f2c27a; }
@@ -54,7 +57,7 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0.12em 0.42em; border: 1
 .inline-meta { display: inline-flex; align-items: center; gap: 0.38em; font-size: 0.84rem; color: var(--muted); white-space: nowrap; }
 .inline-meta .icon { width: 1.05em; height: 1.05em; }
 
-/* Target-language text + global display toggles */
+/* Target-language text + global display toggles (OpenPolyglot). */
 .ru--plain { display: none; }
 html.stress-hidden .ru--stress { display: none; }
 html.stress-hidden .ru--plain { display: inline; }

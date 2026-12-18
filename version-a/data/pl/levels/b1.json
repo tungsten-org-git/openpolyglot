@@ -1,0 +1,245 @@
+{
+  "levelId": "b1",
+  "modules": [
+    {
+      "id": "b1-m1",
+      "levelId": "b1",
+      "title": "Past & Future",
+      "subtitle": "Tell stories and make plans",
+      "description": "Talk about yesterday, tell a short story, and describe what you will do next.",
+      "icon": "clock",
+      "lessons": [
+        {
+          "id": "b1-l1",
+          "title": "Yesterday",
+          "nativeTitle": "Wczoraj",
+          "subtitle": "Tell a simple story in the past tense.",
+          "minutes": 13,
+          "objective": "Talk about past events and notice the difference between process and result.",
+          "vocab": [
+            { "target": "wczoraj", "source": "yesterday", "example": "Wczoraj byłem w kinie.", "exampleSource": "Yesterday I was at the cinema." },
+            { "target": "być", "source": "to be (imperfective)", "example": "Byłaś w domu?", "exampleSource": "Were you at home?" },
+            { "target": "robić", "source": "to do, to make (imperfective)", "example": "Co robiłeś wczoraj?", "exampleSource": "What did you do yesterday?" },
+            { "target": "zrobić", "source": "to do, to make (perfective)", "example": "Zrobiłem zadanie domowe.", "exampleSource": "I did my homework." },
+            { "target": "kupić", "source": "to buy (perfective)", "example": "Kupiłem nowy telefon.", "exampleSource": "I bought a new phone." },
+            { "target": "mieszkać", "source": "to live (imperfective)", "example": "Mieszkałem w Gdańsku.", "exampleSource": "I lived in Gdańsk." },
+            { "target": "spotkać", "source": "to meet (perfective)", "example": "Spotkałem kolegę w mieście.", "exampleSource": "I met a friend in town." },
+            { "target": "rozmawiać", "source": "to talk (imperfective)", "example": "Rozmawialiśmy długo.", "exampleSource": "We talked for a long time." },
+            { "target": "wczoraj wieczorem", "source": "yesterday evening", "example": "Wczoraj wieczorem oglądałem film.", "exampleSource": "Yesterday evening I watched a film." },
+            { "target": "już", "source": "already", "example": "Już zjadłem obiad.", "exampleSource": "I have already eaten lunch." }
+          ],
+          "phrases": [
+            { "target": "Co robiłeś wczoraj?", "source": "What did you do yesterday? (to a man)", "note": "To a woman: Co robiłaś wczoraj?" },
+            { "target": "Wczoraj byłem w kinie.", "source": "Yesterday I was at the cinema." },
+            { "target": "Już kupiłem bilety.", "source": "I have already bought the tickets." }
+          ],
+          "grammar": [
+            {
+              "title": "Past tense: -łem, -łeś, -ła",
+              "summary": "The past tense marks the person and the gender of the speaker.",
+              "pattern": "byłem · byłam · byłeś · byłaś · był · była · byliśmy · byłyśmy",
+              "explanation": "Masculine forms add -łem, -łeś; feminine forms add -łam, -łaś. Plural groups with at least one man use -liśmy / -li; other plural groups use -łyśmy / -ły.",
+              "examples": [
+                { "target": "Wczoraj pracowałem w domu.", "source": "Yesterday I worked at home. (man speaking)" },
+                { "target": "Wczoraj pracowałam w domu.", "source": "Yesterday I worked at home. (woman speaking)" }
+              ],
+              "tip": "Choose the form for your own gender when you talk about yourself."
+            },
+            {
+              "title": "Imperfective or perfective? Process or result",
+              "summary": "Robić describes the process; zrobić describes the result.",
+              "pattern": "Czytałem książkę. — I was reading a book. · Przeczytałem książkę. — I finished reading a book.",
+              "explanation": "Imperfective verbs (robić, czytać, pisać) describe an ongoing or repeated action. Perfective verbs (zrobić, przeczytać, napisać) describe a completed action with a result.",
+              "examples": [
+                { "target": "Wczoraj pisałem list.", "source": "Yesterday I was writing a letter." },
+                { "target": "Wczoraj napisałem list.", "source": "Yesterday I wrote a letter." }
+              ],
+              "tip": "Many perfective verbs add a prefix: robić → zrobić, czytać → przeczytać, pisać → napisać."
+            }
+          ],
+          "exercises": [
+            { "id": "b1-l1-e1", "type": "multiple-choice", "prompt": "A man wants to say 'Yesterday I was at the cinema.' Which sentence is correct?", "options": ["Wczoraj byłam w kinie.", "Wczoraj byłem w kinie.", "Wczoraj był w kinie.", "Wczoraj byli w kinie."], "answer": 1, "explanation": "A male speaker uses byłem: Wczoraj byłem w kinie." },
+            { "id": "b1-l1-e2", "type": "fill-blank", "prompt": "Complete: 'I have already bought the tickets.' (man speaking)", "sentence": "Już ___ bilety.", "answers": ["kupiłem"], "hint": "Past tense, 1st person masculine, of kupić.", "explanation": "kupić is perfective: its past form kupiłem reports a completed action." },
+            { "id": "b1-l1-e3", "type": "word-order", "prompt": "Build a sentence: 'What did you do yesterday?' (to a woman)", "answer": ["Co", "robiłaś", "wczoraj?"], "distractors": ["robiłeś", "byłaś"], "explanation": "A woman is addressed with the feminine past form: robiłaś." },
+            { "id": "b1-l1-e4", "type": "multiple-choice", "passage": "Wczoraj rano Marek był w pracy. Później spotkał kolegę i rozmawiali o planach na weekend. Wieczorem Marek przeczytał książkę.", "prompt": "What did Marek do in the evening?", "options": ["He worked.", "He met a friend.", "He read a book to the end.", "He watched a film."], "answer": 2, "explanation": "Wieczorem Marek przeczytał książkę: in the evening he read (finished) a book. przeczytał is perfective, so the action is complete." }
+          ]
+        },
+        {
+          "id": "b1-l2",
+          "title": "Plans & dreams",
+          "nativeTitle": "Plany i marzenia",
+          "subtitle": "Talk about the future with two future forms.",
+          "minutes": 13,
+          "objective": "Make plans with mieć zamiar, będę + infinitive, and the perfective future.",
+          "vocab": [
+            { "target": "jutro", "source": "tomorrow", "example": "Jutro jadę do Krakowa.", "exampleSource": "Tomorrow I am going to Krakow." },
+            { "target": "plan", "source": "plan", "example": "Mam plan na weekend.", "exampleSource": "I have a plan for the weekend." },
+            { "target": "planować", "source": "to plan (imperfective)", "example": "Planujemy wspólną podróż.", "exampleSource": "We are planning a joint trip." },
+            { "target": "zamiar", "source": "intention", "example": "Mam zamiar uczyć się polskiego.", "exampleSource": "I intend to learn Polish." },
+            { "target": "podróż", "source": "journey, trip", "example": "To była długa podróż.", "exampleSource": "It was a long journey." },
+            { "target": "przyszłość", "source": "future", "example": "W przyszłości chcę mieszkać nad morzem.", "exampleSource": "In the future I want to live by the sea." },
+            { "target": "marzenie", "source": "dream", "example": "Moim marzeniem jest podróż do Japonii.", "exampleSource": "My dream is a trip to Japan." },
+            { "target": "zaczynać", "source": "to start, begin (imperfective)", "example": "Zaczynam nowy kurs w poniedziałek.", "exampleSource": "I am starting a new course on Monday." },
+            { "target": "skończyć", "source": "to finish (perfective)", "example": "Skończę projekt w piątek.", "exampleSource": "I will finish the project on Friday." },
+            { "target": "obiecać", "source": "to promise (perfective)", "example": "Obiecałem zadzwonić wieczorem.", "exampleSource": "I promised to call in the evening." }
+          ],
+          "phrases": [
+            { "target": "Mam zamiar uczyć się polskiego.", "source": "I intend to learn Polish." },
+            { "target": "Co będziesz robić w weekend?", "source": "What will you do at the weekend?" },
+            { "target": "Jutro zadzwonię do ciebie.", "source": "I will call you tomorrow." }
+          ],
+          "grammar": [
+            {
+              "title": "Future with być: będę + infinitive",
+              "summary": "Use the future of być plus an imperfective infinitive.",
+              "pattern": "będę robić · będziesz czytać · będzie pracować",
+              "explanation": "For plans and ongoing future actions, use the future of być (będę, będziesz, będzie, będziemy, będziecie, będą) + imperfective infinitive: Będę się uczyć.",
+              "examples": [
+                { "target": "Wieczorem będę czytać.", "source": "In the evening I will read." },
+                { "target": "Będziemy mieszkać w Warszawie.", "source": "We will live in Warsaw." }
+              ],
+              "tip": "będę + infinitive describes a process or plan; it does not promise a result."
+            },
+            {
+              "title": "Perfective present = future",
+              "summary": "Perfective verbs have no present tense; their present forms mean the future.",
+              "pattern": "zrobię — I will do · napiszę — I will write · zadzwonię — I will call",
+              "explanation": "A perfective verb like zrobić or zadzwonić uses its present-tense endings to describe a completed future action. It is the most common way to promise or plan a single result.",
+              "examples": [
+                { "target": "Jutro napiszę raport.", "source": "Tomorrow I will write the report." },
+                { "target": "Zadzwonię wieczorem.", "source": "I will call in the evening." }
+              ],
+              "tip": "mam zamiar + infinitive also states a plan: Mam zamiar kupić samochód."
+            }
+          ],
+          "exercises": [
+            { "id": "b1-l2-e1", "type": "multiple-choice", "prompt": "Which sentence means 'Tomorrow I will call you'?", "options": ["Jutro dzwonię do ciebie.", "Jutro zadzwonię do ciebie.", "Jutro dzwoniłem do ciebie.", "Jutro będę dzwonić zadzwonić."], "answer": 1, "explanation": "zadzwonię is the perfective future of zadzwonić: a single completed action in the future." },
+            { "id": "b1-l2-e2", "type": "fill-blank", "prompt": "Complete: 'We will live in Warsaw.'", "sentence": "Będziemy ___ w Warszawie.", "answers": ["mieszkać"], "hint": "Imperfective infinitive of 'to live'.", "explanation": "będziemy + imperfective infinitive: Będziemy mieszkać w Warszawie." },
+            { "id": "b1-l2-e3", "type": "word-order", "prompt": "Build a sentence: 'What will you do at the weekend?'", "answer": ["Co", "będziesz", "robić", "w", "weekend?"], "distractors": ["robisz", "zrobisz"], "explanation": "będziesz + imperfective infinitive robić describes the plan." },
+            { "id": "b1-l2-e4", "type": "multiple-choice", "passage": "Ania skończy studia w czerwcu. Potem ma zamiar pracować w Krakowie. W przyszłym roku chce kupić mieszkanie. Jej marzeniem jest podróż po Europie.", "prompt": "What does Ania want to buy next year?", "options": ["A car", "A flat", "A ticket to Europe", "A dog"], "answer": 1, "explanation": "W przyszłym roku chce kupić mieszkanie: next year she wants to buy a flat (mieszkanie)." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1-m2",
+      "levelId": "b1",
+      "title": "Health & Views",
+      "subtitle": "Describe symptoms and share opinions",
+      "description": "Handle a doctor's visit and agree or disagree politely.",
+      "icon": "heart",
+      "lessons": [
+        {
+          "id": "b1-l3",
+          "title": "At the doctor",
+          "nativeTitle": "U lekarza",
+          "subtitle": "Health problems and polite advice.",
+          "minutes": 12,
+          "objective": "Describe symptoms, say what hurts, and understand simple medical advice.",
+          "vocab": [
+            { "target": "zdrowie", "source": "health", "example": "Zdrowie jest najważniejsze.", "exampleSource": "Health is the most important thing." },
+            { "target": "lekarz", "source": "doctor", "example": "Mój lekarz rodzinny jest bardzo miły.", "exampleSource": "My family doctor is very nice." },
+            { "target": "boleć", "source": "to hurt (imperfective)", "example": "Boli mnie głowa.", "exampleSource": "My head hurts." },
+            { "target": "gorączka", "source": "fever", "example": "Mam gorączkę od wczoraj.", "exampleSource": "I have had a fever since yesterday." },
+            { "target": "lekarstwo", "source": "medicine", "example": "Biorę lekarstwo dwa razy dziennie.", "exampleSource": "I take the medicine twice a day." },
+            { "target": "gardło", "source": "throat", "example": "Boli mnie gardło.", "exampleSource": "My throat hurts." },
+            { "target": "głowa", "source": "head", "example": "Boli mnie głowa.", "exampleSource": "My head hurts." },
+            { "target": "czuć się", "source": "to feel (reflexive)", "example": "Jak się czujesz?", "exampleSource": "How do you feel?" },
+            { "target": "kaszel", "source": "cough", "example": "Mam kaszel i katar.", "exampleSource": "I have a cough and a runny nose." },
+            { "target": "ból", "source": "pain", "example": "To ostry ból.", "exampleSource": "It is a sharp pain." }
+          ],
+          "phrases": [
+            { "target": "Co panu dolega?", "source": "What is wrong with you? (doctor to a man)", "note": "To a woman: Co pani dolega?" },
+            { "target": "Boli mnie głowa.", "source": "My head hurts." },
+            { "target": "Proszę brać lekarstwo dwa razy dziennie.", "source": "Please take the medicine twice a day." }
+          ],
+          "grammar": [
+            {
+              "title": "Boli mnie… / Bolą mnie…: what hurts",
+              "summary": "Use boli for one thing and bolą for several things; the person is in the accusative.",
+              "pattern": "Boli mnie głowa. · Bolą mnie zęby. · Boli cię gardło?",
+              "explanation": "The body part is the subject of boli / bolą. The person feels the pain in the accusative: mnie, cię, go, ją, nas, was, ich.",
+              "examples": [
+                { "target": "Bolą mnie nogi.", "source": "My legs hurt." },
+                { "target": "Czy boli cię gardło?", "source": "Does your throat hurt?" }
+              ],
+              "tip": "To say 'I have a headache', Polish says 'The head hurts me': Boli mnie głowa."
+            },
+            {
+              "title": "Polite advice with proszę + infinitive",
+              "summary": "Use proszę + infinitive for polite instructions.",
+              "pattern": "Proszę brać lekarstwo. · Proszę odpoczywać. · Proszę nie pić kawy.",
+              "explanation": "Instead of an imperative, Polish often uses proszę + infinitive: Proszę odpoczywać (Please rest). Negative advice adds nie before the infinitive.",
+              "examples": [
+                { "target": "Proszę pić dużo wody.", "source": "Please drink plenty of water." },
+                { "target": "Proszę nie wychodzić z domu.", "source": "Please do not leave the house." }
+              ],
+              "tip": "The imperative is also fine between friends: odpocznij, pij wodę."
+            }
+          ],
+          "exercises": [
+            { "id": "b1-l3-e1", "type": "multiple-choice", "prompt": "You have a headache. What do you tell the doctor?", "options": ["Boli mnie głowa.", "Głowa boli mnie?", "Mam głowa.", "Jestem głowa."], "answer": 0, "explanation": "The body part is the subject: Boli mnie głowa." },
+            { "id": "b1-l3-e2", "type": "fill-blank", "prompt": "Complete the doctor's instruction.", "sentence": "Proszę ___ lekarstwo dwa razy dziennie.", "answers": ["brać"], "hint": "Imperfective infinitive of 'to take'.", "explanation": "proszę + infinitive is a polite instruction: Proszę brać lekarstwo." },
+            { "id": "b1-l3-e3", "type": "word-order", "prompt": "Build the polite question: 'How do you feel?'", "answer": ["Jak", "się", "czujesz?"], "distractors": ["czuje", "masz"], "explanation": "czuć się: Jak się czujesz? (informal) / Jak się pan czuje? (formal)" },
+            { "id": "b1-l3-e4", "type": "multiple-choice", "passage": "Pacjent: — Źle się czuję. Boli mnie gardło i mam gorączkę. Lekarz: — To przeziębienie. Proszę brać lekarstwo, pić dużo wody i odpoczywać. Jeśli gorączka się nie zmniejszy, proszę przyjść w poniedziałek.", "prompt": "What does the doctor advise?", "options": ["To go to work", "To take medicine, drink water, and rest", "To buy medicine at the shop", "To drink coffee"], "answer": 1, "explanation": "Proszę brać lekarstwo, pić dużo wody i odpoczywać: the doctor advises medicine, water and rest." }
+          ]
+        },
+        {
+          "id": "b1-l4",
+          "title": "In my opinion",
+          "nativeTitle": "Moim zdaniem",
+          "subtitle": "Share opinions, agree, and disagree politely.",
+          "minutes": 12,
+          "objective": "Give opinions with myślę, że and podoba mi się, and link ideas with ponieważ and jednak.",
+          "vocab": [
+            { "target": "opinia", "source": "opinion", "example": "Moja opinia jest inna.", "exampleSource": "My opinion is different." },
+            { "target": "podobać się", "source": "to appeal to; to like (podoba mi się)", "example": "Podoba mi się ten film.", "exampleSource": "I like this film." },
+            { "target": "wydawać się", "source": "to seem", "example": "To wydaje się trudne.", "exampleSource": "That seems difficult." },
+            { "target": "zgadzać się", "source": "to agree (reflexive)", "example": "Zgadzam się z tobą.", "exampleSource": "I agree with you." },
+            { "target": "myślę", "source": "I think (1st singular of myśleć)", "example": "Myślę, że masz rację.", "exampleSource": "I think you are right." },
+            { "target": "ponieważ", "source": "because", "example": "Uczę się polskiego, ponieważ lubię ten język.", "exampleSource": "I am learning Polish because I like this language." },
+            { "target": "jednak", "source": "however", "example": "To trudne, jednak ciekawe.", "exampleSource": "It is difficult, however interesting." },
+            { "target": "ciekawy", "source": "interesting", "example": "To ciekawy pomysł.", "exampleSource": "That is an interesting idea." },
+            { "target": "prawda", "source": "truth; true", "example": "Prawdę mówiąc, nie wiem.", "exampleSource": "To tell the truth, I don't know." },
+            { "target": "mylić się", "source": "to be mistaken (reflexive)", "example": "Każdy może się mylić.", "exampleSource": "Anyone can be mistaken." }
+          ],
+          "phrases": [
+            { "target": "Moim zdaniem to świetny pomysł.", "source": "In my opinion, this is an excellent idea." },
+            { "target": "Zgadzam się z panem.", "source": "I agree with you. (polite, to a man)", "note": "To a woman: Zgadzam się z panią." },
+            { "target": "Nie zgadzam się.", "source": "I don't agree." }
+          ],
+          "grammar": [
+            {
+              "title": "Podoba mi się…: liking as a mirror",
+              "summary": "The thing you like is the subject of the sentence.",
+              "pattern": "Podoba mi się ten film. · Podobają mi się te filmy.",
+              "explanation": "Polish does not use 'I like' in the same way. The thing liked is the subject: Podoba mi się (it appeals to me). The person is in the dative: mi, ci, mu, jej, nam, wam, im.",
+              "examples": [
+                { "target": "Podoba mi się polska muzyka.", "source": "I like Polish music." },
+                { "target": "Podobają mi się te zdjęcia.", "source": "I like these photos." }
+              ],
+              "tip": "Use lubić for activities and people: Lubię kawę, Lubię Annę. Use podobać się for things you find attractive: Podoba mi się Warszawa."
+            },
+            {
+              "title": "Connecting opinions: ponieważ and jednak",
+              "summary": "Give a reason and show contrast.",
+              "pattern": "Myślę, że… · …ponieważ… · To trudne, jednak ciekawe.",
+              "explanation": "Myślę, że introduces an opinion; że is followed by a clause with a finite verb. Ponieważ gives a reason; jednak (or ale) shows contrast and usually stands after the first element.",
+              "examples": [
+                { "target": "Myślę, że to dobry pomysł.", "source": "I think it is a good idea." },
+                { "target": "Lubię ten serial, jednak jest za długi.", "source": "I like this series, however it is too long." }
+              ],
+              "tip": "Ponieważ is neutral; bo is more informal and often comes after the reason: Uczę się, bo lubię."
+            }
+          ],
+          "exercises": [
+            { "id": "b1-l4-e1", "type": "multiple-choice", "prompt": "Which sentence correctly says 'I like Polish music'?", "options": ["Podobam się polska muzyka.", "Podoba mi się polska muzyka.", "Lubię się polska muzyka.", "Podoba mi polska muzyka."], "answer": 1, "explanation": "The thing liked is the subject and the person is in the dative: Podoba mi się polska muzyka." },
+            { "id": "b1-l4-e2", "type": "fill-blank", "prompt": "Complete the sentence: 'I am learning Polish because I like it.'", "sentence": "Uczę się polskiego, ___ lubię ten język.", "answers": ["ponieważ", "bo"], "hint": "The word for 'because'.", "explanation": "ponieważ or bo introduces the reason: Uczę się polskiego, ponieważ lubię ten język." },
+            { "id": "b1-l4-e3", "type": "word-order", "prompt": "Build a sentence: 'I think you are right.'", "answer": ["Myślę,", "że", "masz", "rację."], "distractors": ["ponieważ", "prawdę"], "explanation": "Myślę, że + clause: Myślę, że masz rację." },
+            { "id": "b1-l4-e4", "type": "multiple-choice", "prompt": "A friend says: To trudne, jednak ciekawe. What does she mean?", "options": ["It is easy and boring.", "It is difficult, but interesting.", "It is difficult because it is interesting.", "It is not interesting at all."], "answer": 1, "explanation": "jednak means 'however': it is difficult, but interesting." }
+          ]
+        }
+      ]
+    }
+  ]
+}

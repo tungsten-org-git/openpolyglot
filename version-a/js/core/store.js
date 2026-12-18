@@ -2,9 +2,16 @@
 // it receives generic lesson objects from the active curriculum.
 import { dayKey, shiftDayKey } from './utils.js';
 import { lessonCardIds, newCardState, scheduleCard } from './srs.js';
+import { parseBackup, serializeBackup } from './backup.js';
 
 export const STORAGE_KEY = 'openpolyglot.state.v1';
-export const BACKUP_APP = 'openpolyglot';
+export const BACKUP_APP = 'tungsten-openpolyglot';
+export const BACKUP_ALIASES = ['openpolyglot'];
+
+/** Progress key per course. Russian keeps the original key for existing users. */
+export function storageKeyFor(courseId) {
+  return !courseId || courseId === 'ru' ? STORAGE_KEY : `openpolyglot.state.${courseId}.v1`;
+}
 
 export function defaultState() {
   return {
@@ -139,9 +146,9 @@ function normalizeState(raw, data) {
   return state;
 }
 
-function loadRaw() {
+function loadRaw(storageKey) {
   try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
+    const stored = window.localStorage.getItem(storageKey);
     return stored ? JSON.parse(stored) : null;
   } catch {
     return null;
@@ -152,13 +159,13 @@ function allLessons(level) {
   return (level.modules || []).flatMap((module) => module.lessons || []);
 }
 
-export function createStore(data) {
-  let state = normalizeState(loadRaw(), data);
+export function createStore(data, { storageKey = STORAGE_KEY } = {}) {
+  let state = normalizeState(loadRaw(storageKey), data);
   const listeners = new Set();
 
   function persist() {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      window.localStorage.setItem(storageKey, JSON.stringify(state));
     } catch {
       // Private mode or storage full: the app still works for this session.
     }
@@ -346,19 +353,12 @@ export function createStore(data) {
       });
     },
     exportBackup() {
-      return JSON.stringify({ app: BACKUP_APP, version: 1, exportedAt: new Date().toISOString(), state }, null, 2);
+      // Shared Tungsten envelope: { app: "tungsten-openpolyglot", version: 1, state }.
+      return serializeBackup('openpolyglot', state);
     },
     importBackup(text) {
-      let parsed;
-      try {
-        parsed = JSON.parse(text);
-      } catch {
-        throw new Error('That file is not valid JSON.');
-      }
-      if (!isPlainObject(parsed) || parsed.app !== BACKUP_APP || parsed.version !== 1 || !isPlainObject(parsed.state)) {
-        throw new Error('That file is not an OpenPolyglot progress backup.');
-      }
-      const next = normalizeState(parsed.state, data);
+      const rawState = parseBackup('openpolyglot', text, { label: 'Tungsten OpenPolyglot', aliases: BACKUP_ALIASES });
+      const next = normalizeState(rawState, data);
       state = next;
       persist();
       emit();

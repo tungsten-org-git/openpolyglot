@@ -1,10 +1,12 @@
 /* ============================================================
-   Design tokens — the single source of truth for theming.
-   Override any variable under [data-theme="dark"] to re-skin the app.
+   Tungsten design tokens — the single source of truth for theming.
+   Shared by every Tungsten app. Override any variable under
+   [data-theme="dark"] to re-skin the app.
    ============================================================ */
 :root {
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   --bg: #f2eee5;
   --bg-deep: #e9e3d7;
@@ -47,7 +49,7 @@
   --shadow-lg: 0 24px 70px rgba(17, 25, 40, 0.22);
 
   --sidebar-w: 252px;
-  --topbar-h: 68px;
+  --topbar-h: 48px;
   --content-w: 1180px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 

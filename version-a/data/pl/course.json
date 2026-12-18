@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "id": "openpolyglot-pl-en",
+    "name": "OpenPolyglot",
+    "tagline": "Polish ↔ English, step by step",
+    "description": "A complete offline-first Polish and English course and phrasebook, from the first Polish letter to C2 nuance.",
+    "contentVersion": "2027.01",
+    "sourceLanguage": {
+      "code": "en",
+      "name": "English",
+      "nativeName": "English",
+      "scriptType": "latin",
+      "textDirection": "ltr",
+      "ttsLocale": "en-US"
+    },
+    "targetLanguage": {
+      "code": "pl",
+      "name": "Polish",
+      "nativeName": "Polski",
+      "speechLang": "pl-PL",
+      "direction": "ltr",
+      "alphabetName": "Latin (Polish alphabet)",
+      "scriptType": "latin",
+      "textDirection": "ltr",
+      "ttsLocale": "pl-PL",
+      "stressMark": "none (Polish stress is regular: penultimate syllable)"
+    },
+    "contentFiles": {
+      "alphabet": "alphabet.json",
+      "grammar": "grammar.json",
+      "placement": "placement.json",
+      "dictionary": "dictionary.json",
+      "skills": "skills.json",
+      "levels": [
+        "levels/a1.json",
+        "levels/a2.json",
+        "levels/b1.json",
+        "levels/b2.json",
+        "levels/c1.json",
+        "levels/c2.json"
+      ]
+    },
+    "brandMark": "P",
+    "heroMark": "P",
+    "cheer": "Świetnie",
+    "goalCheer": "świetnie!",
+    "workPraise": "Dobra robota!",
+    "praiseGreat": "Świetnie",
+    "praiseGood": "Dobrze",
+    "greetings": {
+      "morning": { "target": "Dzień dobry", "source": "Good morning" },
+      "afternoon": { "target": "Dzień dobry", "source": "Good afternoon" },
+      "evening": { "target": "Dobry wieczór", "source": "Good evening" },
+      "night": { "target": "Dobranoc", "source": "Good night" }
+    }
+  },
+  "levels": [
+    { "id": "a1", "cefr": "A1", "title": "First Contact", "subtitle": "Greet, introduce, and say where you are from", "description": "Greet people, introduce yourself, order in a café, and talk about your family with simple, useful phrases.", "color": "#d4513b", "order": 0, "minutes": 45, "canDo": ["Greet and introduce yourself", "Say where you are from", "Order food and ask prices", "Talk about family"] },
+    { "id": "a2", "cefr": "A2", "title": "Everyday Life", "subtitle": "Find your way and share your routine", "description": "Ask for directions, shop, tell the time, and describe the weather and your day.", "color": "#d18b2c", "order": 1, "minutes": 45, "canDo": ["Ask for and follow directions", "Buy food and ask prices", "Tell the time and describe routines", "Talk about weather and seasons"] },
+    { "id": "b1", "cefr": "B1", "title": "Independent", "subtitle": "Tell stories and share opinions", "description": "Talk about the past and future, handle a doctor's visit, and agree or disagree politely.", "color": "#218773", "order": 2, "minutes": 50, "canDo": ["Tell a story in the past tense", "Make plans and predictions", "Describe symptoms and understand advice", "Give opinions and reasons"] },
+    { "id": "b2", "cefr": "B2", "title": "Fluent Ground", "subtitle": "Work, media, culture, and the planet", "description": "Discuss professional life, news and technology, review books and films, and debate environmental choices.", "color": "#3b6fb0", "order": 3, "minutes": 55, "canDo": ["Describe jobs and experience", "Analyze news and sources", "Review a book or film", "Discuss environmental problems and solutions"] },
+    { "id": "c1", "cefr": "C1", "title": "Nuance", "subtitle": "Argue, interpret, and analyze", "description": "Build structured arguments, discuss education and society, analyze language and style, and talk about identity.", "color": "#7353a6", "order": 4, "minutes": 60, "canDo": ["Build a reasoned argument with concessions", "Discuss education and social change", "Talk about language, style, and translation", "Discuss identity and belonging"] },
+    { "id": "c2", "cefr": "C2", "title": "Mastery", "subtitle": "Rhetoric, literature, and idiom", "description": "Recognise irony and idiom, analyse rhetoric, write academic Polish, and read literature closely.", "color": "#a13a5b", "order": 5, "minutes": 65, "canDo": ["Recognise irony and idiom", "Analyse rhetorical devices", "Use academic register and hedging", "Interpret a literary text"] }
+  ]
+}

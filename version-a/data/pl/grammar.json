@@ -1,0 +1,291 @@
+{
+  "title": "Polish grammar guide",
+  "intro": "Three visual guides cover the core of Polish: gender and agreement, the seven cases, and aspect. Open a guide, click a card, and hear real examples.",
+  "guides": [
+    {
+      "id": "gender",
+      "label": "Gender",
+      "title": "Gender & agreement",
+      "intro": "Every Polish noun has a gender. Adjectives, pronouns and past-tense verbs copy it.",
+      "layout": "columns",
+      "columns": [
+        {
+          "id": "masculine",
+          "title": "Masculine",
+          "pronoun": "on",
+          "pronounTranslit": "on — he / it",
+          "ending": "consonant",
+          "color": "#3b6fb0",
+          "examples": [
+            { "target": "nowy stół", "translit": "NO-vy stoow", "source": "a new table" },
+            { "target": "duży dom", "translit": "DOO-zhy dom", "source": "a big house" },
+            { "target": "On był w domu.", "translit": "on byl v DO-moo", "source": "He was at home." }
+          ]
+        },
+        {
+          "id": "feminine",
+          "title": "Feminine",
+          "pronoun": "ona",
+          "pronounTranslit": "O-na — she / it",
+          "ending": "-a (mostly)",
+          "color": "#d4513b",
+          "examples": [
+            { "target": "nowa książka", "translit": "NO-va KSHONZH-ka", "source": "a new book" },
+            { "target": "duża kawa", "translit": "DOO-zha KA-va", "source": "a big coffee" },
+            { "target": "Ona była w domu.", "translit": "O-na BY-wa v DO-moo", "source": "She was at home." }
+          ]
+        },
+        {
+          "id": "neuter",
+          "title": "Neuter",
+          "pronoun": "ono",
+          "pronounTranslit": "O-no — it",
+          "ending": "-o / -e / -ę",
+          "color": "#218773",
+          "examples": [
+            { "target": "nowe okno", "translit": "NO-ve OK-no", "source": "a new window" },
+            { "target": "duże miasto", "translit": "DOO-zhe MYAS-to", "source": "a big city" },
+            { "target": "Ono było w domu.", "translit": "O-no BY-wo v DO-moo", "source": "It was at home." }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "title": "Adjectives copy the noun",
+          "text": "Add the matching ending to the adjective: -y/-i for masculine, -a for feminine, -e for neuter.",
+          "examples": [
+            { "target": "Nowy stół. Nowa książka. Nowe okno.", "translit": "NO-vy stoow. NO-va KSHONZH-ka. NO-ve OK-no.", "source": "A new table. A new book. A new window." }
+          ]
+        },
+        {
+          "title": "The past tense copies the subject too",
+          "text": "Masculine singular takes -ł, feminine -ła, neuter -ło. Plural groups with a man take -li, other groups -ły.",
+          "examples": [
+            { "target": "On czytał. Ona czytała. Oni czytali. One czytały.", "translit": "on CHY-taw. O-na chy-TA-wa. O-ni chy-TA-li. O-ne chy-TA-wy.", "source": "He was reading. She was reading. They (with a man) were reading. They (women) were reading." }
+          ]
+        }
+      ],
+      "tip": "Ending in a consonant? Usually masculine: stół, dom. Ending in -a? Usually feminine: kawa, książka. Ending in -o, -e or -ę? Neuter: okno, morze, imię."
+    },
+    {
+      "id": "cases",
+      "label": "Cases",
+      "title": "The seven cases",
+      "intro": "Polish nouns change their endings for their role in the sentence. Click a case to see its question, endings and an example.",
+      "layout": "explorer",
+      "diagramCenter": "7 cases",
+      "items": [
+        {
+          "id": "nom",
+          "name": "Nominative",
+          "nativeName": "Mianownik",
+          "cue": "Kto? Co?",
+          "cueTranslit": "kto? tso? — who? what?",
+          "color": "#3b6fb0",
+          "summary": "The subject: who or what the sentence is about. Also the dictionary form.",
+          "signals": ["Subject of the verb", "After to jest ('this is')", "Dictionary form"],
+          "forms": [
+            { "label": "Masculine", "value": "— / -y / -i", "example": "stół, dom" },
+            { "label": "Feminine", "value": "-a / -i", "example": "kawa, książka" },
+            { "label": "Neuter", "value": "-o / -e / -ę", "example": "okno, morze" }
+          ],
+          "example": { "target": "To nowa książka. Książka leży na stole.", "translit": "to NO-va KSHONZH-ka. KSHONZH-ka LE-zhy na STO-le.", "source": "This is a new book. The book is lying on the table." },
+          "tip": "This is the form you see in a dictionary. Start here when you meet a new noun."
+        },
+        {
+          "id": "gen",
+          "name": "Genitive",
+          "nativeName": "Dopełniacz",
+          "cue": "Kogo? Czego?",
+          "cueTranslit": "KO-go? CHE-go? — of whom? of what?",
+          "color": "#d18b2c",
+          "summary": "Possession, absence, and the object after many verbs and prepositions (nie ma, z, do, od, dla).",
+          "signals": ["After nie ma ('there is no')", "After z, do, od, dla, bez", "After negation: Nie mam czasu", "Possession: książka Anny"],
+          "forms": [
+            { "label": "Masculine", "value": "-a / -u", "example": "dom → domu, brat → brata" },
+            { "label": "Feminine", "value": "-y / -i", "example": "kawa → kawy, książka → książki" },
+            { "label": "Neuter", "value": "-a", "example": "okno → okna" }
+          ],
+          "example": { "target": "Nie ma chleba. Jestem z Polski.", "translit": "nye ma KHLE-ba. YES-tem s POL-ski.", "source": "There is no bread. I am from Poland." },
+          "tip": "Learn the genitive with the phrases that trigger it: nie ma kawy, z Polski, do sklepu, bez cukru."
+        },
+        {
+          "id": "dat",
+          "name": "Dative",
+          "nativeName": "Celownik",
+          "cue": "Komu? Czemu?",
+          "cueTranslit": "KO-moo? CHE-moo? — to whom? to what?",
+          "color": "#218773",
+          "summary": "The indirect object: the person who receives or experiences something.",
+          "signals": ["After dać, mówić, pomagać", "With podobać się, smakować", "After dzięki, ku"],
+          "forms": [
+            { "label": "Masculine", "value": "-owi / -u", "example": "brat → bratu, kot → kotu" },
+            { "label": "Feminine", "value": "-e / -i", "example": "kawa → kawie, Ania → Ani" },
+            { "label": "Neuter", "value": "-u", "example": "okno → oknu" }
+          ],
+          "example": { "target": "Daję książkę bratu. Podoba mi się Warszawa.", "translit": "DA-ye KSHONZH-koo BRA-too. po-DO-ba mi sye var-SHA-va.", "source": "I am giving the book to my brother. I like Warsaw." },
+          "tip": "The person in podoba mi się, smakuje mi, jest mi zimno is always in the dative: mi, ci, mu, jej, nam, wam, im."
+        },
+        {
+          "id": "acc",
+          "name": "Accusative",
+          "nativeName": "Biernik",
+          "cue": "Kogo? Co?",
+          "cueTranslit": "KO-go? tso? — whom? what?",
+          "color": "#d4513b",
+          "summary": "The direct object of most verbs: what you buy, have, see, like or order.",
+          "signals": ["Direct object: Mam kawę", "After na, w, przez (direction)", "After poproszę, lubię, kupuję"],
+          "forms": [
+            { "label": "Masculine inanimate", "value": "= nominative", "example": "chleb → chleb" },
+            { "label": "Masculine animate", "value": "-a", "example": "brat → brata, kot → kota" },
+            { "label": "Feminine", "value": "-ę", "example": "kawa → kawę, książka → książkę" },
+            { "label": "Neuter", "value": "= nominative", "example": "okno → okno" }
+          ],
+          "example": { "target": "Kupuję kawę i chleb. Mam brata.", "translit": "koo-POO-ye KA-ve i khlep. mam BRA-ta.", "source": "I am buying coffee and bread. I have a brother." },
+          "tip": "Feminine -a always becomes -ę: kawa → kawę, herbata → herbatę, siostra → siostrę."
+        },
+        {
+          "id": "inst",
+          "name": "Instrumental",
+          "nativeName": "Narzędnik",
+          "cue": "Z kim? Czym?",
+          "cueTranslit": "z kim? chim? — with whom? with what?",
+          "color": "#7353a6",
+          "summary": "The instrument or companion: with z, by transport, and after być (professions).",
+          "signals": ["After z ('with'): z bratem", "Means of transport: autobusem", "After być: Jestem studentem", "After interesować się"],
+          "forms": [
+            { "label": "Masculine", "value": "-em / -iem", "example": "brat → bratem, pociąg → pociągiem" },
+            { "label": "Feminine", "value": "-ą", "example": "kawa → kawą, siostra → siostrą" },
+            { "label": "Neuter", "value": "-em", "example": "okno → oknem" }
+          ],
+          "example": { "target": "Jadę autobusem z siostrą. Jestem studentem.", "translit": "YA-de aw-to-BOO-sem s syos-TRON. YES-tem stoo-DEN-tem.", "source": "I am going by bus with my sister. I am a student." },
+          "tip": "Feminine instrumental is easy: just add -ą: kawa → kawą, herbata → herbatą."
+        },
+        {
+          "id": "loc",
+          "name": "Locative",
+          "nativeName": "Miejscownik",
+          "cue": "O kim? O czym?",
+          "cueTranslit": "o kim? o chim? — about whom? about what?",
+          "color": "#a13a5b",
+          "summary": "Only used after prepositions: w, na, o, przy, po. It never stands alone.",
+          "signals": ["w + place: w Warszawie", "na + place: na ulicy", "o + topic: o pracy", "After przy, po"],
+          "forms": [
+            { "label": "Masculine", "value": "-e / -u", "example": "dom → w domu, stół → na stole" },
+            { "label": "Feminine", "value": "-e / -i", "example": "kawa → o kawie, ulica → na ulicy" },
+            { "label": "Neuter", "value": "-e / -u", "example": "okno → o oknie" }
+          ],
+          "example": { "target": "Mieszkam w Warszawie. Rozmawiamy o pracy.", "translit": "MYESH-kam v var-SHA-vye. roz-ma-VYA-my o PRA-tsy.", "source": "I live in Warsaw. We are talking about work." },
+          "tip": "Locative never appears without a preposition. If you see w, na, o or przy, expect the locative."
+        },
+        {
+          "id": "voc",
+          "name": "Vocative",
+          "nativeName": "Wołacz",
+          "cue": "O! (when calling someone)",
+          "cueTranslit": "when addressing someone directly",
+          "color": "#218773",
+          "summary": "Used when you call or address someone by name or title.",
+          "signals": ["Calling someone: Aniu!", "Formal address: Panie doktorze!", "Greetings: Cześć, Marku!"],
+          "forms": [
+            { "label": "Masculine", "value": "-e / -u / -ie", "example": "Marek → Marku, pan → panie" },
+            { "label": "Feminine", "value": "-o / -u / -iu", "example": "Anna → Anno, Ania → Aniu" },
+            { "label": "Neuter", "value": "= nominative", "example": "dziecko → dziecko" }
+          ],
+          "example": { "target": "Aniu, gdzie jesteś? Panie Marku, dzień dobry!", "translit": "A-nyoo, gdze YES-tesh? PA-nye MAR-koo, dzhen DO-bry!", "source": "Ania, where are you? Mr Marek, good morning!" },
+          "tip": "In everyday speech the vocative is mostly used for names and titles. For Anna say Anno, for Ania say Aniu."
+        }
+      ],
+      "tip": "Do not try to memorise all seven tables at once. Learn one common phrase for each case first, then notice the pattern in lessons."
+    },
+    {
+      "id": "aspect",
+      "label": "Aspect",
+      "title": "Aspect: process & result",
+      "intro": "Most Polish verbs come in pairs. The imperfective describes a process or habit; the perfective describes a completed result.",
+      "layout": "contrast",
+      "sides": [
+        {
+          "id": "imperfective",
+          "label": "Imperfective",
+          "nativeName": "Niedokonany",
+          "tagline": "Process · habit · ongoing action",
+          "color": "#3b6fb0",
+          "description": "Answers 'what were you doing?' or 'what do you do?'. Has present, past and compound future (będę + infinitive).",
+          "timeline": ["było", "robię", "będę robić"]
+        },
+        {
+          "id": "perfective",
+          "label": "Perfective",
+          "nativeName": "Dokonany",
+          "tagline": "Result · single completed action",
+          "color": "#d4513b",
+          "description": "Answers 'what did you do?' or 'what will you do?'. Has no present tense: its present-looking forms mean the future.",
+          "timeline": ["zrobiłem", "zrobię"]
+        }
+      ],
+      "pairs": [
+        {
+          "imperfective": { "target": "czytać", "translit": "CHY-tach" },
+          "perfective": { "target": "przeczytać", "translit": "pshe-chy-TACH" },
+          "meaning": "to read / to read to the end",
+          "example": { "target": "Wczoraj czytałem książkę. — Wczoraj przeczytałem książkę.", "translit": "VCHO-ray chy-TA-wem KSHONZH-koo. — VCHO-ray pshe-chy-TA-wem KSHONZH-koo.", "source": "Yesterday I was reading a book. — Yesterday I read (finished) a book." },
+          "contrast": "The first describes the activity; the second reports the result."
+        },
+        {
+          "imperfective": { "target": "robić", "translit": "RO-bich" },
+          "perfective": { "target": "zrobić", "translit": "ZRO-bich" },
+          "meaning": "to do / to get done",
+          "example": { "target": "Co robiłeś wczoraj? — Zrobiłem zadanie domowe.", "translit": "tso ro-BEE-wesh VCHO-ray? — ZRO-bee-wem za-DA-nye do-MO-ve.", "source": "What were you doing yesterday? — I did my homework." },
+          "contrast": "robić asks about the activity; zrobić states that the task is complete."
+        },
+        {
+          "imperfective": { "target": "pisać", "translit": "PEE-sach" },
+          "perfective": { "target": "napisać", "translit": "na-PEE-sach" },
+          "meaning": "to write / to write (finish)",
+          "example": { "target": "Pisałem list. — Napisałem list.", "translit": "pee-SA-wem list. — na-PEE-sa-wem list.", "source": "I was writing a letter. — I wrote a letter." },
+          "contrast": "The perfective napisać adds the prefix na- and reports a finished text."
+        },
+        {
+          "imperfective": { "target": "kupować", "translit": "koo-PO-vach" },
+          "perfective": { "target": "kupić", "translit": "KOO-pich" },
+          "meaning": "to buy (regularly) / to buy (once)",
+          "example": { "target": "Kupuję chleb codziennie. — Kupiłem chleb.", "translit": "koo-POO-ye khlep tsod-ZHEN-nye. — KOO-pee-wem khlep.", "source": "I buy bread every day. — I bought bread." },
+          "contrast": "kupować is a habit or process; kupić is one completed purchase."
+        },
+        {
+          "imperfective": { "target": "mieszkać", "translit": "MYESH-kach" },
+          "perfective": { "target": "zamieszkać", "translit": "za-MYESH-kach" },
+          "meaning": "to live (somewhere) / to move in",
+          "example": { "target": "Mieszkam w Krakowie. — Zamieszkam w Krakowie.", "translit": "MYESH-kam v kra-KO-vye. — za-MYESH-kam v kra-KO-vye.", "source": "I live in Krakow. — I will move to Krakow." },
+          "contrast": "mieszkać describes a state; zamieszkać describes the moment of moving in."
+        },
+        {
+          "imperfective": { "target": "mówić", "translit": "MOO-vich" },
+          "perfective": { "target": "powiedzieć", "translit": "po-VYE-dzhech" },
+          "meaning": "to speak / to say",
+          "example": { "target": "Mówiłem o tym. — Powiedziałem mu prawdę.", "translit": "moo-VEE-wem o tim. — po-VYE-dza-wem moo PRAV-de.", "source": "I was speaking about it. — I told him the truth." },
+          "contrast": "mówić is about speaking; powiedzieć is about saying one thing."
+        }
+      ],
+      "rules": [
+        {
+          "title": "One tense, two questions",
+          "text": "The imperfective has three tense forms (czytałem, czytam, będę czytać). The perfective has only past and future (przeczytałem, przeczytam); its present-looking form is always future.",
+          "examples": []
+        },
+        {
+          "title": "Prefixes make perfectives",
+          "text": "Many perfective verbs add a prefix to the imperfective: robić → zrobić, pisać → napisać, czytać → przeczytać, jeść → zjeść.",
+          "examples": []
+        },
+        {
+          "title": "Negation often prefers the imperfective",
+          "text": "After nie, Polish often uses the imperfective: Nie czytałem tej książki (I have not read that book).",
+          "examples": []
+        }
+      ],
+      "tip": "Learn each verb as a pair: czytać / przeczytać, robić / zrobić, kupować / kupić. When you need a result, pick the perfective; when you describe a process or habit, pick the imperfective."
+    }
+  ]
+}

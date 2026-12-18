@@ -6,7 +6,7 @@ function normalizeWord(value = '') {
   return stripStress(String(value))
     .toLowerCase()
     .replace(/ё/g, 'е')
-    .replace(/^[^a-zа-я]+|[^a-zа-я]+$/gi, '');
+    .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
 }
 
 export function renderReading(app) {
@@ -25,7 +25,7 @@ export function renderReading(app) {
   };
 
   function renderToken(token, glossMap) {
-    const match = token.match(/^([^A-Za-zА-Яа-яЁё]*)([A-Za-zА-Яа-яЁё-]+)([^A-Za-zА-Яа-яЁё]*)$/u);
+    const match = token.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*)([^\p{L}\p{N}]*)$/u);
     if (!match) return esc(token);
     const [, before, word, after] = match;
     const gloss = glossMap.get(normalizeWord(word));
@@ -125,10 +125,10 @@ export function renderReading(app) {
                 <span class="inline-meta">${icon('target')} ${answeredCount}/${passage.questions.length} questions</span>
               </div>
               <h2 class="passage-card__title">${ru(passage.title)}</h2>
-              <p class="translit">${esc(passage.titleTranslit)} · ${esc(passage.titleSource)}</p>
+              <p class="translit">${passage.titleTranslit ? `${esc(passage.titleTranslit)} · ` : ''}${esc(passage.titleSource)}</p>
             </header>
             <div class="passage-card__text" lang="${esc(data.meta.targetLanguage.code)}">${tokens}</div>
-            <p class="translit passage-card__translit">${esc(passage.translit)}</p>
+            ${passage.translit ? `<p class="translit passage-card__translit">${esc(passage.translit)}</p>` : ''}
             <div class="passage-card__actions">
               <button class="btn btn--secondary btn--sm" type="button" data-toggle-translation aria-expanded="${local.showTranslation}">${icon('layers')} ${local.showTranslation ? 'Hide translation' : 'Show translation'}</button>
               <button class="audio-btn" type="button" data-speak="${esc(passage.text)}" aria-label="Listen to the whole passage" title="Listen to the passage">${icon('volume')}</button>

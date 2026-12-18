@@ -176,10 +176,10 @@ export function renderListening(app) {
     </div>
     <div class="segmented skill-tabs" id="listen-tabs" role="group" aria-label="Listening trainer modes"></div>
     <div id="listen-stage" class="listen-stage"></div>
-    <section class="kb-panel" id="listen-kb-panel" aria-label="Russian on-screen keyboard for dictation">
+    <section class="kb-panel" id="listen-kb-panel" aria-label="On-screen keyboard for dictation">
       <div class="kb-panel__head">
         <p class="eyebrow">${icon('keyboard')} On-screen keyboard</p>
-        <p class="muted">Type the dictation with the ЙЦУКЕН keys or your physical keyboard. The small hint shows the US-layout key.</p>
+        <p class="muted">Type the dictation with the on-screen keys or your physical keyboard. The small hint shows the physical key that types each letter.</p>
       </div>
       <div id="listen-kb"></div>
     </section>
