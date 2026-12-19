@@ -1,4 +1,0 @@
-runpod==2.5.0
-piper-tts>=1.8.0
-# Optional: onnxruntime-gpu instead of onnxruntime for CUDA, and set
-# OPENPOLYGLOT_TTS_CUDA=1. CPU works without a GPU.
