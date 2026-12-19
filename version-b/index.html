@@ -7192,9 +7192,15 @@ ${document.documentElement.outerHTML}`;
     }
     initSpeech();
     setSpeechNotifier((message) => showToast(message, 4200));
+    let lastDirection = app.store.state.settings.direction;
     app.store.subscribe(() => {
       applySettingsToDocument();
       refreshChrome();
+      const direction = app.store.state.settings.direction;
+      if (direction !== lastDirection) {
+        lastDirection = direction;
+        if (parseRoute().name === "simple") renderRoute();
+      }
     });
     applySettingsToDocument();
     refreshChrome();

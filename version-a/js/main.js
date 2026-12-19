@@ -609,9 +609,16 @@ async function boot() {
   }
   initSpeech();
   setSpeechNotifier((message) => showToast(message, 4200));
+  let lastDirection = app.store.state.settings.direction;
   app.store.subscribe(() => {
     applySettingsToDocument();
     refreshChrome();
+    const direction = app.store.state.settings.direction;
+    if (direction !== lastDirection) {
+      lastDirection = direction;
+      // Simple Mode shows the phrase direction, so re-render it in place.
+      if (parseRoute().name === 'simple') renderRoute();
+    }
   });
   applySettingsToDocument();
   refreshChrome();
