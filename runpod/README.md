@@ -1,19 +1,32 @@
 # OpenPolyglot on Runpod (optional)
 
-This folder is an optional GPU add-on. It does not change the web app:
+This folder is an optional speech add-on. It does not change the web app:
 `version-a/` and `version-b/` stay static, offline-first, and need no
 server, account, or key.
 
-Use it if you want to generate spoken Russian or English phrase audio on a
-Runpod GPU for OpenPolyglot lessons.
+Use it if you want to generate spoken Russian, English or Polish phrase
+audio for OpenPolyglot lessons.
+
+## Engine and license
+
+The worker uses [Piper](https://github.com/OHF-Voice/piper1-gpl) (`piper-tts`,
+GPL-3.0). The license allows commercial use.
+
+Only Piper voices whose full training chain permits commercial use are
+accepted. See `VOICE_LICENSES.md` and the upstream list:
+https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md
+
+Facebook MMS-TTS (`facebook/mms-tts-*`) is **not** used. Its model license is
+non-commercial.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `handler.py` | Runpod Serverless worker. Loads a Hugging Face text-to-speech model (VITS) and returns 16-bit WAV audio as base64. |
+| `handler.py` | Runpod Serverless worker. Loads a commercially licensed Piper voice and returns 16-bit WAV audio as base64. |
 | `launch.py` | Opt-in launcher for one Runpod GPU instance. Prints a plan by default; creates an instance only with `--launch`. |
-| `requirements.txt` | Python dependency (`runpod==2.5.0`). Install `torch`, `transformers`, and `numpy` on the GPU worker image. |
+| `requirements.txt` | Python dependencies (`runpod==2.5.0`, `piper-tts`). |
+| `VOICE_LICENSES.md` | Allowed voices, their licenses and attribution. |
 | `.env.example` | Placeholder variables. The key is empty by design. |
 
 ## Local check (no account, no key needed)
@@ -31,9 +44,11 @@ Local Serverless API mode (optional):
 .venv/bin/python runpod/handler.py --rp_serve_api --rp_api_port 8000
 ```
 
-The worker handler needs `torch`, `transformers`, and `numpy`. Without
-them the SDK still imports and the launch plan still prints; only a real
-synthesis job reports the missing GPU dependencies.
+Piper runs on CPU. A GPU is not required. For CUDA, install `onnxruntime-gpu`
+and set `OPENPOLYGLOT_TTS_CUDA=1`.
+
+Voice files (`.onnx`, `.onnx.json`, `MODEL_CARD`) are downloaded on first use
+into `runpod/voices/` (git-ignored). Set `OPENPOLYGLOT_TTS_DIR` to change it.
 
 ## Environment
 
@@ -43,15 +58,18 @@ git-ignored). The key is optional:
 - `RUNPOD_API_KEY` — only needed for `runpod/launch.py --launch` or
   `--terminate`, and for local client calls. On the Runpod platform the
   worker gets credentials from the platform.
-- `OPENPOLYGLOT_TTS_MODEL` — Hugging Face model id. Default
-  `facebook/mms-tts-rus`. Use `facebook/mms-tts-eng` for English.
+- `OPENPOLYGLOT_TTS_MODEL` — Piper voice id. Default `ru_RU-denis-medium`
+  (Russian, CC0). Aliases: `ru`, `en`, `pl`. Any voice not on the
+  commercial-use allowlist is rejected.
+- `OPENPOLYGLOT_TTS_DIR` — optional voice cache directory.
+- `OPENPOLYGLOT_TTS_CUDA` — set `1` to use CUDA with `onnxruntime-gpu`.
 
 ## When you choose to deploy
 
 1. Create a Runpod account and an API key in the Runpod console.
 2. Push `runpod/` to a Git repository connected to a Runpod Serverless
    endpoint, with `handler.py` as the handler and `requirements.txt` as the
-   dependencies (add `torch`, `transformers`, `numpy` for the GPU image).
+   dependencies.
 3. Or create one GPU instance from this machine:
 
    ```bash

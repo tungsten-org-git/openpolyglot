@@ -1,5 +1,4 @@
 runpod==2.5.0
-# GPU only: install these on the worker image, not on your laptop.
-# torch
-# transformers
-# numpy
+piper-tts>=1.8.0
+# Optional: onnxruntime-gpu instead of onnxruntime for CUDA, and set
+# OPENPOLYGLOT_TTS_CUDA=1. CPU works without a GPU.

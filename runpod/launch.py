@@ -23,7 +23,7 @@ RUNPOD_API_KEY = os.environ.get("RUNPOD_API_KEY", "").strip()
 DEFAULT_IMAGE = "runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04"
 DEFAULT_GPU = "NVIDIA GeForce RTX 4090"
 DEFAULT_NAME = "openpolyglot-tts"
-DEFAULT_MODEL = "facebook/mms-tts-rus"
+DEFAULT_MODEL = "ru_RU-denis-medium"
 START_COMMAND = "pip install -r runpod/requirements.txt && python runpod/handler.py"
 
 
@@ -52,7 +52,7 @@ def print_plan(args: argparse.Namespace) -> None:
     print(f"  image              : {config['image_name']}")
     print(f"  GPU                : {config['gpu_type_id']} x {config['gpu_count']}")
     print(f"  disk               : {config['container_disk_in_gb']} GB")
-    print(f"  TTS model          : {config['env']['OPENPOLYGLOT_TTS_MODEL']}")
+    print(f"  TTS voice          : {config['env']['OPENPOLYGLOT_TTS_MODEL']}")
     print(f"  start command      : {START_COMMAND}")
     print("Pass --launch with RUNPOD_API_KEY set to create this instance.")
 
