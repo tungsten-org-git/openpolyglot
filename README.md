@@ -13,9 +13,21 @@ short_description: Offline-first Russian and Polish courses A1–C2
 
 **Learn a language from English, from the first letter (A1) to C2 nuance.** OpenPolyglot is an offline-first, language-agnostic course engine with two complete courses inside: **Russian** (default) and **Polish**.
 
+A1–C2 here means **structured courses and spaced-repetition drills**. Each level has lessons, exercises and skill trainers that support regular practice. The courses do not replace a teacher, a class or conversation with fluent speakers.
+
 - **Live (Version A, PWA):** https://tungsten-org-openpolyglot.static.hf.space/
 - **Single-file offline build (Version B):** [`version-b/index.html`](version-b/index.html) — open from `file://`, no network needed.
 - **Lite Space:** https://tungsten-org-openpolyglot-lite.static.hf.space/ (same single-file build)
+
+## PWA vs Lite
+
+| | Version A (PWA) | Version B / Lite |
+| :--- | :--- | :--- |
+| Files | Separate HTML, CSS, ES modules and JSON data | One self-contained HTML file |
+| Hosting | Any static server or the Space URL | Open from disk (`file://`) or the Space URL |
+| Offline | Works offline after the first visit is cached by the service worker | Works offline immediately, with no install |
+| Install | Installable as an app (manifest + icons) | Not installable; just open the file |
+| Content | Russian and Polish courses | Same content, same backup format |
 
 ## Courses
 
@@ -34,9 +46,14 @@ The engine is language-agnostic. A course is a folder under `version-a/data/<id>
 - SM-2-style spaced-repetition flashcards.
 - Multi-language comparative dictionary with lookalikes and native TTS.
 - **Simple Mode** for quick phrase practice.
-- Web Speech API for TTS/STT with offline self-check fallback; Web Audio feedback tones.
-- Dark and light themes, keyboard support, installable PWA with service worker.
+- Audio through the browser's Web Speech API; Web Audio feedback tones.
 - Shared Tungsten backup contract: one JSON file for progress, XP, streak, settings and profile.
+- Dark and light themes, keyboard support, installable PWA with service worker.
+## How audio works
+
+No audio recordings are downloaded or bundled. Pronunciation uses the browser's built-in speech voices through the Web Speech API (`speechSynthesis`). If the browser or operating system has a voice for the language, words, examples and dictation play in that voice. If no suitable voice exists, the app says so and the transliteration and IPA stay visible.
+
+The Speak trainer uses browser speech recognition where it is available. That feature can need a network connection and is not supported in every browser. In that case the trainer falls back to an offline phonetic self-check. Listening, dictation and discrimination use the same speech voices; without a voice they still show the text and transliteration, so those drills become text-only.
 
 ## Backup contract
 
