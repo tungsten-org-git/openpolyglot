@@ -2,6 +2,7 @@
 // it receives generic lesson objects from the active curriculum.
 import { dayKey, shiftDayKey } from './utils.js';
 import { lessonCardIds, newCardState, scheduleCard } from './srs.js';
+import { progressKey } from './progress.js';
 import { parseBackup, serializeBackup } from './backup.js';
 
 export const STORAGE_KEY = 'openpolyglot.state.v1';
@@ -207,8 +208,9 @@ export function createStore(data, { storageKey = STORAGE_KEY } = {}) {
   }
 
   function ensureLesson(target, lessonId) {
-    if (!isPlainObject(target.progress.lessons[lessonId])) target.progress.lessons[lessonId] = { exercises: {}, completed: false, completedAt: null };
-    const lp = target.progress.lessons[lessonId];
+    const key = progressKey(lessonId, target);
+    if (!isPlainObject(target.progress.lessons[key])) target.progress.lessons[key] = { exercises: {}, completed: false, completedAt: null };
+    const lp = target.progress.lessons[key];
     if (!isPlainObject(lp.exercises)) lp.exercises = {};
     return lp;
   }
@@ -217,7 +219,7 @@ export function createStore(data, { storageKey = STORAGE_KEY } = {}) {
     let unlockedId = null;
     for (let i = 0; i < data.levels.length - 1; i += 1) {
       const lessons = allLessons(data.levels[i]);
-      const done = lessons.length > 0 && lessons.every((lesson) => target.progress.lessons[lesson.id]?.completed);
+      const done = lessons.length > 0 && lessons.every((lesson) => target.progress.lessons[progressKey(lesson.id, target)]?.completed);
       if (done && target.profile.unlockedLevelIndex < i + 1) {
         target.profile.unlockedLevelIndex = i + 1;
         unlockedId = data.levels[i + 1].id;

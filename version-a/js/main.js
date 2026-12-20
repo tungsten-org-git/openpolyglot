@@ -23,7 +23,7 @@ import { renderDiscrimination } from './views/discrimination.js';
 import { renderDictionary } from './views/dictionary.js';
 import { renderSimple } from './views/simple.js';
 
-const APP_VERSION = '1.2.2';
+const APP_VERSION = '1.2.3';
 const TITLES = {
   dashboard: 'Dashboard',
   learn: 'Learn',
@@ -624,8 +624,8 @@ async function boot() {
     const direction = app.store.state.settings.direction;
     if (direction !== lastDirection) {
       lastDirection = direction;
-      // Simple Mode and flashcards show the translation direction, so re-render them in place.
-      if (['simple', 'flashcards'].includes(parseRoute().name)) renderRoute();
+      // Views that show the translation direction or direction-scoped progress re-render in place.
+      if (['simple', 'flashcards', 'lesson', 'practice', 'dashboard', 'learn', 'progress'].includes(parseRoute().name)) renderRoute();
     }
   });
   applySettingsToDocument();

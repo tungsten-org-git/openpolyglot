@@ -2,6 +2,7 @@ import { icon } from '../core/icons.js';
 import { esc, ru, stripStress } from '../core/utils.js';
 import { mountExercise } from '../core/quiz.js';
 import { lessonProgress, nextLesson } from '../core/progress.js';
+import { exercisesForDirection } from '../core/reverse.js';
 
 function audioButton(text, label) {
   return `<button class="audio-btn" type="button" data-speak="${esc(text)}" aria-label="Hear: ${esc(stripStress(label || text))}" title="Hear pronunciation">${icon('volume')}</button>`;
@@ -45,7 +46,7 @@ function grammarCard(grammar) {
   </article>`;
 }
 
-function completionMarkup(app, entry, next) {
+function completionMarkup(app, entry, next, exerciseCount) {
   const { store } = app;
   const cardsCount = entry.vocab.length + entry.phrases.length;
   const level = entry.level;
@@ -54,7 +55,7 @@ function completionMarkup(app, entry, next) {
     <div class="lesson-complete__body">
       <p class="eyebrow">Lesson complete</p>
       <h3>${esc(app.data.meta.cheer || 'Отли́чно')}! You finished “${esc(entry.title)}”.</h3>
-      <p>All ${entry.exercises.length} exercises are solved. ${cardsCount} cards from this lesson are now in your spaced-repetition deck.</p>
+      <p>All ${exerciseCount} exercises are solved. ${cardsCount} cards from this lesson are now in your spaced-repetition deck.</p>
       <div class="lesson-complete__actions">
         <a class="btn btn--primary" href="#/flashcards">${icon('cards')} Review cards</a>
         ${next ? `<a class="btn btn--secondary" href="#/lesson/${next.id}">Next lesson: ${esc(next.title)} ${icon('arrow-right')}</a>` : `<a class="btn btn--secondary" href="#/learn/${level.id}">Back to course</a>`}
@@ -74,8 +75,10 @@ export function renderLesson(app, lessonId) {
   const lesson = entry;
   const { module, level } = entry;
   const next = nextLesson(index, lesson.id);
+  const exercises = exercisesForDirection(lesson, store.state.settings.direction);
+  const lessonWithExercises = { ...lesson, exercises };
   const initialProgress = lessonProgress(store.state, lesson.id);
-  const totalExercises = lesson.exercises.length;
+  const totalExercises = exercises.length;
 
   view.innerHTML = `
     <div class="lesson-bar">
@@ -158,7 +161,7 @@ export function renderLesson(app, lessonId) {
 
   function showCompletion() {
     if (!completionSlot.querySelector('.lesson-complete')) {
-      completionSlot.innerHTML = completionMarkup(app, entry, next);
+      completionSlot.innerHTML = completionMarkup(app, entry, next, exercises.length);
     }
   }
 
@@ -171,15 +174,15 @@ export function renderLesson(app, lessonId) {
     });
   });
 
-  lesson.exercises.forEach((exercise, position) => {
-    const saved = store.state.progress.lessons[lesson.id]?.exercises?.[exercise.id] || null;
+  exercises.forEach((exercise, position) => {
+    const saved = lessonProgress(store.state, lesson.id).exercises[exercise.id] || null;
     mountExercise(exercise, {
       container: exerciseList,
       saved,
       number: position + 1,
       total: totalExercises,
       onAttempt({ correct }) {
-        const result = store.recordAttempt(lesson, exercise, correct);
+        const result = store.recordAttempt(lessonWithExercises, exercise, correct);
         if (correct && result.newSolve) {
           syncProgress();
           app.refreshChrome();

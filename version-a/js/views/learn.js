@@ -1,6 +1,6 @@
 import { icon } from '../core/icons.js';
 import { esc, ru } from '../core/utils.js';
-import { levelStats, isLevelUnlocked, lessonStatus, recommendedLesson } from '../core/progress.js';
+import { levelStats, isLevelUnlocked, lessonProgress, lessonStatus, recommendedLesson } from '../core/progress.js';
 
 export function renderLearn(app, param) {
   const { data, store, index, view } = app;
@@ -25,13 +25,12 @@ export function renderLearn(app, param) {
 
   const moduleCards = modules.map((module) => {
     const moduleLessons = module.lessons.map((lesson) => index.lessonMap.get(lesson.id));
-    const doneCount = moduleLessons.filter((lesson) => state.progress.lessons[lesson.id]?.completed).length;
+    const doneCount = moduleLessons.filter((lesson) => lessonProgress(state, lesson.id).completed).length;
     const moduleComplete = doneCount === moduleLessons.length && moduleLessons.length > 0;
     const lessonRows = moduleLessons.map((lesson) => {
       const status = lessonStatus(state, lesson);
       const isRecommended = recommended?.id === lesson.id;
-      const progress = state.progress.lessons[lesson.id];
-      const solved = Object.values(progress?.exercises || {}).filter((item) => item.solved).length;
+      const solved = lessonProgress(state, lesson.id).solvedCount;
       const buttonLabel = status === 'completed' ? 'Review' : status === 'in-progress' ? 'Continue' : isRecommended ? 'Start' : 'Open';
       return `<a class="lesson-row ${status === 'completed' ? 'is-complete' : ''} ${isRecommended ? 'is-recommended' : ''}" href="#/lesson/${lesson.id}">
         <span class="lesson-row__status">${status === 'completed' ? icon('check') : status === 'in-progress' ? icon('play') : icon('circle')}</span>

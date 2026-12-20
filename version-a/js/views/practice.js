@@ -1,6 +1,7 @@
 import { icon } from '../core/icons.js';
 import { esc, shuffle } from '../core/utils.js';
 import { mountExercise } from '../core/quiz.js';
+import { exercisesForDirection } from '../core/reverse.js';
 
 const MODES = {
   mixed: { title: 'Mixed challenge', icon: 'shuffle', description: 'A bit of everything: choose, fill the gap, and build sentences.', types: null },
@@ -14,10 +15,11 @@ let practice = null;
 
 function poolFor(app, mode) {
   const modeDef = MODES[mode];
+  const direction = app.store.state.settings.direction;
   const exercises = [];
   for (const lesson of app.index.lessonList) {
     if (scope !== 'all' && lesson.level.id !== scope) continue;
-    for (const exercise of lesson.exercises) {
+    for (const exercise of exercisesForDirection(lesson, direction)) {
       if (modeDef.types && !modeDef.types.includes(exercise.type)) continue;
       exercises.push({ ...exercise, _lesson: lesson });
     }
@@ -34,6 +36,7 @@ function startPractice(app, mode) {
   practice = {
     mode,
     scope,
+    direction: app.store.state.settings.direction,
     queue: shuffle(pool).slice(0, Math.min(6, pool.length)),
     index: 0,
     firstTryCorrect: 0,
@@ -151,6 +154,9 @@ function finishPractice(app) {
 
 export function renderPractice(app) {
   const { store, view } = app;
+
+  // Switching direction starts a fresh pool in the new direction.
+  if (practice && practice.direction !== store.state.settings.direction) practice = null;
 
   if (!practice) {
     view.innerHTML = setupMarkup(app);

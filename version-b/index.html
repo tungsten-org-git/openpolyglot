@@ -2040,6 +2040,113 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
     return times.length ? Math.min(...times) : null;
   }
 
+  // version-a/js/core/progress.js
+  function buildIndex(data) {
+    const lessonMap = /* @__PURE__ */ new Map();
+    const lessonList = [];
+    const modulesByLevel = /* @__PURE__ */ new Map();
+    for (const level of data.levels) {
+      for (const module of data.modules.filter((item) => item.levelId === level.id)) {
+        if (!modulesByLevel.has(level.id)) modulesByLevel.set(level.id, []);
+        modulesByLevel.get(level.id).push(module);
+        for (const lesson of module.lessons) {
+          const entry = { ...lesson, module, level };
+          lessonMap.set(lesson.id, entry);
+          lessonList.push(entry);
+        }
+      }
+    }
+    return { lessonMap, lessonList, modulesByLevel };
+  }
+  function progressKey(lessonId, state) {
+    return state?.settings?.direction === "ru-en" ? `${lessonId}::rev` : lessonId;
+  }
+  function lessonProgress(state, lessonId) {
+    const record = state.progress.lessons[progressKey(lessonId, state)];
+    const exercises = record?.exercises || {};
+    return {
+      record,
+      exercises,
+      completed: Boolean(record?.completed),
+      solvedCount: Object.values(exercises).filter((item) => item?.solved).length
+    };
+  }
+  function lessonStatus(state, lesson) {
+    const progress = lessonProgress(state, lesson.id);
+    if (progress.completed) return "completed";
+    if (Object.keys(progress.exercises).length > 0) return "in-progress";
+    return "new";
+  }
+  function levelStats(state, level) {
+    const lessons = (level.modules || []).flatMap((module) => module.lessons || []);
+    const total = lessons.length;
+    let completed = 0;
+    let started = 0;
+    let exercisesSolved = 0;
+    let exercisesTotal = 0;
+    for (const lesson of lessons) {
+      const progress = lessonProgress(state, lesson.id);
+      exercisesTotal += lesson.exercises.length;
+      exercisesSolved += progress.solvedCount;
+      if (progress.completed) completed += 1;
+      if (progress.completed || Object.keys(progress.exercises).length > 0) started += 1;
+    }
+    return {
+      total,
+      completed,
+      started,
+      exercisesSolved,
+      exercisesTotal,
+      percent: total ? Math.round(completed / total * 100) : 0
+    };
+  }
+  function isLevelUnlocked(state, levels, levelId) {
+    const index = levels.findIndex((level) => level.id === levelId);
+    return index >= 0 && index <= state.profile.unlockedLevelIndex;
+  }
+  function recommendedLesson(state, data, index) {
+    const activeId = state.profile.activeLevel;
+    const activeLevel = data.levels.find((level) => level.id === activeId) || data.levels[0];
+    const inLevel = (level) => index.lessonList.filter((lesson) => lesson.level.id === level.id);
+    const nextInActive = inLevel(activeLevel).find((lesson) => !lessonProgress(state, lesson.id).completed);
+    if (nextInActive) return nextInActive;
+    const activeIndex = data.levels.findIndex((level) => level.id === activeLevel.id);
+    for (let i = activeIndex + 1; i < data.levels.length; i += 1) {
+      if (i <= state.profile.unlockedLevelIndex) {
+        const candidate = inLevel(data.levels[i]).find((lesson) => !lessonProgress(state, lesson.id).completed);
+        if (candidate) return candidate;
+      }
+    }
+    return index.lessonList.find((lesson) => !lessonProgress(state, lesson.id).completed) || null;
+  }
+  function nextLesson(index, lessonId) {
+    const position = index.lessonList.findIndex((lesson) => lesson.id === lessonId);
+    if (position < 0 || position >= index.lessonList.length - 1) return null;
+    return index.lessonList[position + 1];
+  }
+  function overallStats(state, index) {
+    const lessons = index.lessonList;
+    const completed = lessons.filter((lesson) => lessonProgress(state, lesson.id).completed).length;
+    let solved = 0;
+    let firstTry = 0;
+    let attempts = 0;
+    for (const lesson of lessons) {
+      const exercises = lessonProgress(state, lesson.id).exercises;
+      for (const record of Object.values(exercises)) {
+        if (!record?.solved) continue;
+        solved += 1;
+        if (record.firstTry) firstTry += 1;
+        attempts += Number(record.attempts) || 1;
+      }
+    }
+    return {
+      completed,
+      totalLessons: lessons.length,
+      firstTryAccuracy: solved ? Math.round(firstTry / solved * 100) : 0,
+      solvedExercises: solved
+    };
+  }
+
   // version-a/js/core/backup.js
   var BACKUP_VERSION = 1;
   function isPlainObject(value) {
@@ -2265,8 +2372,9 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
       }
     }
     function ensureLesson(target, lessonId) {
-      if (!isPlainObject2(target.progress.lessons[lessonId])) target.progress.lessons[lessonId] = { exercises: {}, completed: false, completedAt: null };
-      const lp = target.progress.lessons[lessonId];
+      const key = progressKey(lessonId, target);
+      if (!isPlainObject2(target.progress.lessons[key])) target.progress.lessons[key] = { exercises: {}, completed: false, completedAt: null };
+      const lp = target.progress.lessons[key];
       if (!isPlainObject2(lp.exercises)) lp.exercises = {};
       return lp;
     }
@@ -2274,7 +2382,7 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
       let unlockedId = null;
       for (let i = 0; i < data.levels.length - 1; i += 1) {
         const lessons = allLessons(data.levels[i]);
-        const done = lessons.length > 0 && lessons.every((lesson) => target.progress.lessons[lesson.id]?.completed);
+        const done = lessons.length > 0 && lessons.every((lesson) => target.progress.lessons[progressKey(lesson.id, target)]?.completed);
         if (done && target.profile.unlockedLevelIndex < i + 1) {
           target.profile.unlockedLevelIndex = i + 1;
           unlockedId = data.levels[i + 1].id;
@@ -2425,110 +2533,6 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
         emit();
         return state;
       }
-    };
-  }
-
-  // version-a/js/core/progress.js
-  function buildIndex(data) {
-    const lessonMap = /* @__PURE__ */ new Map();
-    const lessonList = [];
-    const modulesByLevel = /* @__PURE__ */ new Map();
-    for (const level of data.levels) {
-      for (const module of data.modules.filter((item) => item.levelId === level.id)) {
-        if (!modulesByLevel.has(level.id)) modulesByLevel.set(level.id, []);
-        modulesByLevel.get(level.id).push(module);
-        for (const lesson of module.lessons) {
-          const entry = { ...lesson, module, level };
-          lessonMap.set(lesson.id, entry);
-          lessonList.push(entry);
-        }
-      }
-    }
-    return { lessonMap, lessonList, modulesByLevel };
-  }
-  function lessonProgress(state, lessonId) {
-    const record = state.progress.lessons[lessonId];
-    const exercises = record?.exercises || {};
-    return {
-      record,
-      exercises,
-      completed: Boolean(record?.completed),
-      solvedCount: Object.values(exercises).filter((item) => item?.solved).length
-    };
-  }
-  function lessonStatus(state, lesson) {
-    const progress = lessonProgress(state, lesson.id);
-    if (progress.completed) return "completed";
-    if (Object.keys(progress.exercises).length > 0) return "in-progress";
-    return "new";
-  }
-  function levelStats(state, level) {
-    const lessons = (level.modules || []).flatMap((module) => module.lessons || []);
-    const total = lessons.length;
-    let completed = 0;
-    let started = 0;
-    let exercisesSolved = 0;
-    let exercisesTotal = 0;
-    for (const lesson of lessons) {
-      const progress = lessonProgress(state, lesson.id);
-      exercisesTotal += lesson.exercises.length;
-      exercisesSolved += progress.solvedCount;
-      if (progress.completed) completed += 1;
-      if (progress.completed || Object.keys(progress.exercises).length > 0) started += 1;
-    }
-    return {
-      total,
-      completed,
-      started,
-      exercisesSolved,
-      exercisesTotal,
-      percent: total ? Math.round(completed / total * 100) : 0
-    };
-  }
-  function isLevelUnlocked(state, levels, levelId) {
-    const index = levels.findIndex((level) => level.id === levelId);
-    return index >= 0 && index <= state.profile.unlockedLevelIndex;
-  }
-  function recommendedLesson(state, data, index) {
-    const activeId = state.profile.activeLevel;
-    const activeLevel = data.levels.find((level) => level.id === activeId) || data.levels[0];
-    const inLevel = (level) => index.lessonList.filter((lesson) => lesson.level.id === level.id);
-    const nextInActive = inLevel(activeLevel).find((lesson) => !state.progress.lessons[lesson.id]?.completed);
-    if (nextInActive) return nextInActive;
-    const activeIndex = data.levels.findIndex((level) => level.id === activeLevel.id);
-    for (let i = activeIndex + 1; i < data.levels.length; i += 1) {
-      if (i <= state.profile.unlockedLevelIndex) {
-        const candidate = inLevel(data.levels[i]).find((lesson) => !state.progress.lessons[lesson.id]?.completed);
-        if (candidate) return candidate;
-      }
-    }
-    return index.lessonList.find((lesson) => !state.progress.lessons[lesson.id]?.completed) || null;
-  }
-  function nextLesson(index, lessonId) {
-    const position = index.lessonList.findIndex((lesson) => lesson.id === lessonId);
-    if (position < 0 || position >= index.lessonList.length - 1) return null;
-    return index.lessonList[position + 1];
-  }
-  function overallStats(state, index) {
-    const lessons = index.lessonList;
-    const completed = lessons.filter((lesson) => state.progress.lessons[lesson.id]?.completed).length;
-    let solved = 0;
-    let firstTry = 0;
-    let attempts = 0;
-    for (const lesson of lessons) {
-      const exercises = state.progress.lessons[lesson.id]?.exercises || {};
-      for (const record of Object.values(exercises)) {
-        if (!record?.solved) continue;
-        solved += 1;
-        if (record.firstTry) firstTry += 1;
-        attempts += Number(record.attempts) || 1;
-      }
-    }
-    return {
-      completed,
-      totalLessons: lessons.length,
-      firstTryAccuracy: solved ? Math.round(firstTry / solved * 100) : 0,
-      solvedExercises: solved
     };
   }
 
@@ -3035,13 +3039,12 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
     }).join("");
     const moduleCards = modules.map((module) => {
       const moduleLessons = module.lessons.map((lesson) => index.lessonMap.get(lesson.id));
-      const doneCount = moduleLessons.filter((lesson) => state.progress.lessons[lesson.id]?.completed).length;
+      const doneCount = moduleLessons.filter((lesson) => lessonProgress(state, lesson.id).completed).length;
       const moduleComplete = doneCount === moduleLessons.length && moduleLessons.length > 0;
       const lessonRows = moduleLessons.map((lesson) => {
         const status = lessonStatus(state, lesson);
         const isRecommended = recommended?.id === lesson.id;
-        const progress = state.progress.lessons[lesson.id];
-        const solved = Object.values(progress?.exercises || {}).filter((item) => item.solved).length;
+        const solved = lessonProgress(state, lesson.id).solvedCount;
         const buttonLabel = status === "completed" ? "Review" : status === "in-progress" ? "Continue" : isRecommended ? "Start" : "Open";
         return `<a class="lesson-row ${status === "completed" ? "is-complete" : ""} ${isRecommended ? "is-recommended" : ""}" href="#/lesson/${lesson.id}">
         <span class="lesson-row__status">${status === "completed" ? icon("check") : status === "in-progress" ? icon("play") : icon("circle")}</span>
@@ -3397,6 +3400,210 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
     return root;
   }
 
+  // version-a/js/core/reverse.js
+  var STOPWORDS = /* @__PURE__ */ new Set([
+    "a",
+    "an",
+    "the",
+    "to",
+    "of",
+    "in",
+    "on",
+    "at",
+    "for",
+    "and",
+    "or",
+    "but",
+    "is",
+    "are",
+    "am",
+    "was",
+    "were",
+    "be",
+    "i",
+    "you",
+    "it",
+    "we",
+    "they",
+    "he",
+    "she",
+    "my",
+    "your",
+    "his",
+    "her",
+    "our",
+    "their",
+    "this",
+    "that",
+    "these",
+    "those",
+    "with",
+    "from",
+    "as",
+    "by",
+    "not",
+    "no",
+    "yes",
+    "so",
+    "do",
+    "does",
+    "did",
+    "can",
+    "will",
+    "would",
+    "have",
+    "has",
+    "had"
+  ]);
+  var SIMPLE_SOURCE = /^[A-Za-z0-9][A-Za-z0-9 '’.,!?\-]*$/;
+  var WORD = /^[A-Za-z][A-Za-z'’-]*$/;
+  var cache = /* @__PURE__ */ new WeakMap();
+  function norm(value = "") {
+    return stripStress(String(value ?? "")).toLowerCase().trim();
+  }
+  function hash(text = "") {
+    let value = 0;
+    for (let index = 0; index < text.length; index += 1) {
+      value = value * 31 + text.charCodeAt(index) >>> 0;
+    }
+    return value;
+  }
+  function cleanWord(token = "") {
+    return String(token).replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, "");
+  }
+  function eligibleItems(lesson) {
+    return [...lesson.vocab || [], ...lesson.phrases || []].filter((item) => item && item.target && item.source);
+  }
+  function buildMultipleChoice(lesson, items, seed, offset, id) {
+    const item = items[(seed + offset * 3) % items.length];
+    const seen = /* @__PURE__ */ new Set([norm(item.source)]);
+    const distractors = [];
+    for (let step = 0; step < items.length && distractors.length < 3; step += 1) {
+      const candidate = items[(seed + offset * 3 + step + 1) % items.length];
+      const key = norm(candidate.source);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      distractors.push(candidate.source);
+    }
+    const options = [...distractors];
+    const answer = (seed + offset) % (options.length + 1);
+    options.splice(answer, 0, item.source);
+    return {
+      id,
+      type: "multiple-choice",
+      prompt: "Choose the English meaning.",
+      target: item.target,
+      options,
+      answer,
+      explanation: `\u201C${stripStress(item.target)}\u201D means \u201C${item.source}\u201D.`
+    };
+  }
+  function buildFillBlank(items, seed, id) {
+    const start = seed % items.length;
+    for (let step = 0; step < items.length; step += 1) {
+      const item = items[(start + step) % items.length];
+      const source2 = String(item.source || "").trim();
+      if (!SIMPLE_SOURCE.test(source2)) continue;
+      const tokens = source2.split(/\s+/);
+      if (tokens.length < 2 || tokens.length > 9) continue;
+      const candidates = tokens.map((token, index) => {
+        const word = cleanWord(token);
+        const ok = WORD.test(word) && word.length >= 3 && !STOPWORDS.has(word.toLowerCase());
+        return ok ? { index, word, length: word.length } : null;
+      }).filter(Boolean).sort((left, right) => right.length - left.length || left.index - right.index);
+      if (!candidates.length) continue;
+      const chosen2 = candidates[0];
+      const sentence = tokens.map((token, index) => index === chosen2.index ? "___" : token).join(" ");
+      return {
+        id,
+        type: "fill-blank",
+        prompt: "Complete the English translation.",
+        target: item.target,
+        sentence,
+        answers: [chosen2.word],
+        hint: `The missing word has ${chosen2.word.length} letters.`,
+        explanation: `\u201C${stripStress(item.target)}\u201D translates as \u201C${source2}\u201D.`
+      };
+    }
+    const fallback = items[start] || items[0];
+    const source = String(fallback.source || "").trim();
+    return {
+      id,
+      type: "fill-blank",
+      prompt: "Complete the English translation.",
+      target: fallback.target,
+      sentence: "___",
+      answers: [source],
+      hint: "",
+      explanation: `\u201C${stripStress(fallback.target)}\u201D translates as \u201C${source}\u201D.`
+    };
+  }
+  function buildWordOrder(items, seed, id) {
+    const start = seed % items.length;
+    for (let step = 0; step < items.length; step += 1) {
+      const item = items[(start + step) % items.length];
+      const source2 = String(item.source || "").trim();
+      if (!SIMPLE_SOURCE.test(source2)) continue;
+      const tokens2 = source2.split(/\s+/);
+      if (tokens2.length < 2 || tokens2.length > 8) continue;
+      const answerWords = new Set(tokens2.map((token) => norm(cleanWord(token))));
+      const distractors = [];
+      const used = /* @__PURE__ */ new Set();
+      for (let next = 0; next < items.length && distractors.length < 2; next += 1) {
+        const other = items[(start + step + next + 1) % items.length];
+        const words = String(other.source || "").split(/\s+/).map(cleanWord).filter((word) => WORD.test(word));
+        for (const word of words) {
+          const key = norm(word);
+          if (!key || answerWords.has(key) || used.has(key)) continue;
+          used.add(key);
+          distractors.push(word);
+          if (distractors.length >= 2) break;
+        }
+      }
+      return {
+        id,
+        type: "word-order",
+        prompt: "Build the English sentence.",
+        target: item.target,
+        answer: tokens2,
+        distractors,
+        explanation: `\u201C${stripStress(item.target)}\u201D = \u201C${source2}\u201D.`
+      };
+    }
+    const fallback = items[start] || items[0];
+    const source = String(fallback.source || "").trim();
+    const tokens = source.split(/\s+/).filter(Boolean);
+    return {
+      id,
+      type: "word-order",
+      prompt: "Build the English sentence.",
+      target: fallback.target,
+      answer: tokens.length ? tokens : ["___"],
+      distractors: [],
+      explanation: `\u201C${stripStress(fallback.target)}\u201D = \u201C${source}\u201D.`
+    };
+  }
+  function buildReverseExercises(lesson) {
+    const items = eligibleItems(lesson);
+    if (!items.length) return lesson.exercises || [];
+    const count = Math.max(1, (lesson.exercises || []).length || 4);
+    const seed = hash(lesson.id || "lesson");
+    const exercises = [];
+    for (let index = 0; index < count; index += 1) {
+      const id = `${lesson.id}-r${index + 1}`;
+      const slot = index % 4;
+      if (slot === 2) exercises.push(buildFillBlank(items, seed + index, id));
+      else if (slot === 3) exercises.push(buildWordOrder(items, seed + index, id));
+      else exercises.push(buildMultipleChoice(lesson, items, seed, index, id));
+    }
+    return exercises;
+  }
+  function exercisesForDirection(lesson, direction = "en-ru") {
+    if (direction !== "ru-en") return lesson.exercises || [];
+    if (!cache.has(lesson)) cache.set(lesson, buildReverseExercises(lesson));
+    return cache.get(lesson);
+  }
+
   // version-a/js/views/lesson.js
   function audioButton(text, label) {
     return `<button class="audio-btn" type="button" data-speak="${esc(text)}" aria-label="Hear: ${esc(stripStress(label || text))}" title="Hear pronunciation">${icon("volume")}</button>`;
@@ -3437,7 +3644,7 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
     <p class="tip">${icon("sparkles")} <span><strong>Tip:</strong> ${esc(grammar.tip)}</span></p>
   </article>`;
   }
-  function completionMarkup(app2, entry, next) {
+  function completionMarkup(app2, entry, next, exerciseCount) {
     const { store } = app2;
     const cardsCount = entry.vocab.length + entry.phrases.length;
     const level = entry.level;
@@ -3446,7 +3653,7 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
     <div class="lesson-complete__body">
       <p class="eyebrow">Lesson complete</p>
       <h3>${esc(app2.data.meta.cheer || "\u041E\u0442\u043B\u0438\u0301\u0447\u043D\u043E")}! You finished \u201C${esc(entry.title)}\u201D.</h3>
-      <p>All ${entry.exercises.length} exercises are solved. ${cardsCount} cards from this lesson are now in your spaced-repetition deck.</p>
+      <p>All ${exerciseCount} exercises are solved. ${cardsCount} cards from this lesson are now in your spaced-repetition deck.</p>
       <div class="lesson-complete__actions">
         <a class="btn btn--primary" href="#/flashcards">${icon("cards")} Review cards</a>
         ${next ? `<a class="btn btn--secondary" href="#/lesson/${next.id}">Next lesson: ${esc(next.title)} ${icon("arrow-right")}</a>` : `<a class="btn btn--secondary" href="#/learn/${level.id}">Back to course</a>`}
@@ -3464,8 +3671,10 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
     const lesson = entry;
     const { module, level } = entry;
     const next = nextLesson(index, lesson.id);
+    const exercises = exercisesForDirection(lesson, store.state.settings.direction);
+    const lessonWithExercises = { ...lesson, exercises };
     const initialProgress = lessonProgress(store.state, lesson.id);
-    const totalExercises = lesson.exercises.length;
+    const totalExercises = exercises.length;
     view.innerHTML = `
     <div class="lesson-bar">
       <a class="back-link" href="#/learn/${level.id}">${icon("arrow-left")} ${esc(level.cefr)} \xB7 ${esc(level.title)}</a>
@@ -3544,7 +3753,7 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
     }
     function showCompletion() {
       if (!completionSlot.querySelector(".lesson-complete")) {
-        completionSlot.innerHTML = completionMarkup(app2, entry, next);
+        completionSlot.innerHTML = completionMarkup(app2, entry, next, exercises.length);
       }
     }
     if (initialProgress.completed) showCompletion();
@@ -3554,15 +3763,15 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
-    lesson.exercises.forEach((exercise, position) => {
-      const saved = store.state.progress.lessons[lesson.id]?.exercises?.[exercise.id] || null;
+    exercises.forEach((exercise, position) => {
+      const saved = lessonProgress(store.state, lesson.id).exercises[exercise.id] || null;
       mountExercise(exercise, {
         container: exerciseList,
         saved,
         number: position + 1,
         total: totalExercises,
         onAttempt({ correct }) {
-          const result2 = store.recordAttempt(lesson, exercise, correct);
+          const result2 = store.recordAttempt(lessonWithExercises, exercise, correct);
           if (correct && result2.newSolve) {
             syncProgress();
             app2.refreshChrome();
@@ -3847,10 +4056,11 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
   var practice = null;
   function poolFor(app2, mode) {
     const modeDef = MODES[mode];
+    const direction = app2.store.state.settings.direction;
     const exercises = [];
     for (const lesson of app2.index.lessonList) {
       if (scope !== "all" && lesson.level.id !== scope) continue;
-      for (const exercise of lesson.exercises) {
+      for (const exercise of exercisesForDirection(lesson, direction)) {
         if (modeDef.types && !modeDef.types.includes(exercise.type)) continue;
         exercises.push({ ...exercise, _lesson: lesson });
       }
@@ -3866,6 +4076,7 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
     practice = {
       mode,
       scope,
+      direction: app2.store.state.settings.direction,
       queue: shuffle(pool).slice(0, Math.min(6, pool.length)),
       index: 0,
       firstTryCorrect: 0,
@@ -3977,6 +4188,7 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
   }
   function renderPractice(app2) {
     const { store, view } = app2;
+    if (practice && practice.direction !== store.state.settings.direction) practice = null;
     if (!practice) {
       view.innerHTML = setupMarkup2(app2);
       view.querySelector("#practice-scope")?.addEventListener("change", (event) => {
@@ -6255,7 +6467,7 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
   }
 
   // version-a/js/core/dictionary.js
-  var norm = (value = "") => stripStress(String(value ?? "")).toLowerCase();
+  var norm2 = (value = "") => stripStress(String(value ?? "")).toLowerCase();
   function searchText(entry, dict) {
     const parts = [
       entry.target,
@@ -6274,11 +6486,11 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
     for (const phrase of entry.phrases || []) parts.push(phrase.target, phrase.translit, phrase.source, phrase.note || "");
     for (const code of dict.translationOrder || []) parts.push(entry.translations?.[code] || "");
     for (const similar of entry.similar || []) parts.push(similar.word, similar.meaning, similar.note, dict.languages?.[similar.lang]?.name || "");
-    return norm(parts.join(" "));
+    return norm2(parts.join(" "));
   }
   function filterEntries(dict, filters = {}) {
     const entries = dict?.entries || [];
-    const query = norm(filters.query).trim();
+    const query = norm2(filters.query).trim();
     const terms = query.split(/\s+/).filter(Boolean);
     return entries.filter((entry) => {
       if (filters.level && filters.level !== "all" && entry.level !== filters.level) return false;
@@ -6638,7 +6850,7 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
   }
 
   // version-a/js/main.js
-  var APP_VERSION = "1.2.2";
+  var APP_VERSION = "1.2.3";
   var TITLES = {
     dashboard: "Dashboard",
     learn: "Learn",
@@ -7059,9 +7271,9 @@ ${document.documentElement.outerHTML}`;
       openModal,
       closeModal,
       refreshChrome,
-      navigate(hash) {
-        if (window.location.hash === hash) renderRoute();
-        else window.location.hash = hash;
+      navigate(hash2) {
+        if (window.location.hash === hash2) renderRoute();
+        else window.location.hash = hash2;
       },
       openSettings
     };
@@ -7208,7 +7420,7 @@ ${document.documentElement.outerHTML}`;
       const direction = app.store.state.settings.direction;
       if (direction !== lastDirection) {
         lastDirection = direction;
-        if (["simple", "flashcards"].includes(parseRoute().name)) renderRoute();
+        if (["simple", "flashcards", "lesson", "practice", "dashboard", "learn", "progress"].includes(parseRoute().name)) renderRoute();
       }
     });
     applySettingsToDocument();

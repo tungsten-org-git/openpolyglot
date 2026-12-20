@@ -17,8 +17,13 @@ export function buildIndex(data) {
   return { lessonMap, lessonList, modulesByLevel };
 }
 
+/** Progress key scoped to the active direction so reverse drills keep their own answers. */
+export function progressKey(lessonId, state) {
+  return state?.settings?.direction === 'ru-en' ? `${lessonId}::rev` : lessonId;
+}
+
 export function lessonProgress(state, lessonId) {
-  const record = state.progress.lessons[lessonId];
+  const record = state.progress.lessons[progressKey(lessonId, state)];
   const exercises = record?.exercises || {};
   return {
     record,
@@ -68,17 +73,17 @@ export function recommendedLesson(state, data, index) {
   const activeId = state.profile.activeLevel;
   const activeLevel = data.levels.find((level) => level.id === activeId) || data.levels[0];
   const inLevel = (level) => index.lessonList.filter((lesson) => lesson.level.id === level.id);
-  const nextInActive = inLevel(activeLevel).find((lesson) => !state.progress.lessons[lesson.id]?.completed);
+  const nextInActive = inLevel(activeLevel).find((lesson) => !lessonProgress(state, lesson.id).completed);
   if (nextInActive) return nextInActive;
   // Current level is complete: recommend the next unlocked level in order.
   const activeIndex = data.levels.findIndex((level) => level.id === activeLevel.id);
   for (let i = activeIndex + 1; i < data.levels.length; i += 1) {
     if (i <= state.profile.unlockedLevelIndex) {
-      const candidate = inLevel(data.levels[i]).find((lesson) => !state.progress.lessons[lesson.id]?.completed);
+      const candidate = inLevel(data.levels[i]).find((lesson) => !lessonProgress(state, lesson.id).completed);
       if (candidate) return candidate;
     }
   }
-  return index.lessonList.find((lesson) => !state.progress.lessons[lesson.id]?.completed) || null;
+  return index.lessonList.find((lesson) => !lessonProgress(state, lesson.id).completed) || null;
 }
 
 export function nextLesson(index, lessonId) {
@@ -89,12 +94,12 @@ export function nextLesson(index, lessonId) {
 
 export function overallStats(state, index) {
   const lessons = index.lessonList;
-  const completed = lessons.filter((lesson) => state.progress.lessons[lesson.id]?.completed).length;
+  const completed = lessons.filter((lesson) => lessonProgress(state, lesson.id).completed).length;
   let solved = 0;
   let firstTry = 0;
   let attempts = 0;
   for (const lesson of lessons) {
-    const exercises = state.progress.lessons[lesson.id]?.exercises || {};
+    const exercises = lessonProgress(state, lesson.id).exercises;
     for (const record of Object.values(exercises)) {
       if (!record?.solved) continue;
       solved += 1;
