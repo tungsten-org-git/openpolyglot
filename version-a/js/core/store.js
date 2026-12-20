@@ -82,6 +82,11 @@ function normalizeState(raw, data) {
   s.flashcardDirection = ['en-ru', 'ru-en'].includes(s.flashcardDirection) ? s.flashcardDirection : 'en-ru';
   s.mode = ['study', 'simple'].includes(s.mode) ? s.mode : 'study';
   s.direction = ['en-ru', 'ru-en'].includes(s.direction) ? s.direction : 'en-ru';
+  // Older builds kept a separate flashcard direction. One direction now drives the whole app.
+  if (clean.settings && clean.settings.flashcardDirection && !Object.prototype.hasOwnProperty.call(clean.settings, 'direction')) {
+    s.direction = ['en-ru', 'ru-en'].includes(clean.settings.flashcardDirection) ? clean.settings.flashcardDirection : s.direction;
+  }
+  s.flashcardDirection = s.direction;
 
   const p = state.profile;
   p.activeLevel = levelIds.includes(p.activeLevel) ? p.activeLevel : levelIds[0] || 'a1';

@@ -23,7 +23,7 @@ import { renderDiscrimination } from './views/discrimination.js';
 import { renderDictionary } from './views/dictionary.js';
 import { renderSimple } from './views/simple.js';
 
-const APP_VERSION = '1.2.1';
+const APP_VERSION = '1.2.2';
 const TITLES = {
   dashboard: 'Dashboard',
   learn: 'Learn',
@@ -553,6 +553,14 @@ function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   const isLocalhost = ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname);
   if (window.location.protocol !== 'https:' && !(window.location.protocol === 'http:' && isLocalhost)) return;
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let reloadingForUpdate = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // A new service worker took over from an old cached shell: load the new files once.
+    if (!hadController || reloadingForUpdate) return;
+    reloadingForUpdate = true;
+    window.location.reload();
+  });
   const register = () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {
       // The app is still fully usable if registration is blocked.
@@ -616,8 +624,8 @@ async function boot() {
     const direction = app.store.state.settings.direction;
     if (direction !== lastDirection) {
       lastDirection = direction;
-      // Simple Mode shows the phrase direction, so re-render it in place.
-      if (parseRoute().name === 'simple') renderRoute();
+      // Simple Mode and flashcards show the translation direction, so re-render them in place.
+      if (['simple', 'flashcards'].includes(parseRoute().name)) renderRoute();
     }
   });
   applySettingsToDocument();

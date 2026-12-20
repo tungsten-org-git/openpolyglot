@@ -50,7 +50,7 @@ function setupMarkup(app) {
   const fresh = newCards(deck, state.srs.cards, { levelId: filterLevel });
   const inDeck = deck.filter((card) => card.levelId === filterLevel && state.srs.cards[card.id]?.introduced).length;
   const totalInFilter = deck.filter((card) => filterLevel === 'all' || card.levelId === filterLevel).length;
-  const direction = state.settings.flashcardDirection;
+  const direction = state.settings.direction;
   const smartCount = Math.min(15, due.length + fresh.length);
   const dueCount = Math.min(15, due.length);
   const newCount = Math.min(12, fresh.length);
@@ -109,7 +109,7 @@ function studyMarkup(app) {
   const { data, store } = app;
   const state = store.state;
   const settings = state.settings;
-  const direction = settings.flashcardDirection;
+  const direction = settings.direction;
   const target = data.meta.targetLanguage;
   const card = session.queue[session.index];
   const level = data.levels.find((item) => item.id === card.levelId);
@@ -212,9 +212,7 @@ export function renderFlashcards(app) {
     });
     view.querySelectorAll('[data-direction]').forEach((button) => {
       button.addEventListener('click', () => {
-        store.updateSettings({ flashcardDirection: button.dataset.direction });
-        app.refreshChrome();
-        renderFlashcards(app);
+        store.updateSettings({ direction: button.dataset.direction });
       });
     });
     view.querySelectorAll('[data-start]').forEach((button) => {

@@ -1,6 +1,6 @@
 /* Slovo service worker — offline-first app shell.
    Bump CACHE_VERSION whenever any precached file changes. */
-const CACHE_VERSION = 'slovo-shell-v1.3.1';
+const CACHE_VERSION = 'slovo-shell-v1.3.2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -108,17 +108,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for static assets and curriculum data.
+  // Network-first for static assets and curriculum data so updates arrive on the next visit.
+  // The precached shell is the offline fallback.
   event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((response) => {
+    fetch(request)
+      .then((response) => {
         if (response && response.ok) {
           const copy = response.clone();
           caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
         }
         return response;
-      });
-    })
+      })
+      .catch(async () => (await caches.match(request, { ignoreSearch: true })) || Response.error())
   );
 });

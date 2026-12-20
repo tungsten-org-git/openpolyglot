@@ -2157,6 +2157,10 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
     s.flashcardDirection = ["en-ru", "ru-en"].includes(s.flashcardDirection) ? s.flashcardDirection : "en-ru";
     s.mode = ["study", "simple"].includes(s.mode) ? s.mode : "study";
     s.direction = ["en-ru", "ru-en"].includes(s.direction) ? s.direction : "en-ru";
+    if (clean.settings && clean.settings.flashcardDirection && !Object.prototype.hasOwnProperty.call(clean.settings, "direction")) {
+      s.direction = ["en-ru", "ru-en"].includes(clean.settings.flashcardDirection) ? clean.settings.flashcardDirection : s.direction;
+    }
+    s.flashcardDirection = s.direction;
     const p = state.profile;
     p.activeLevel = levelIds.includes(p.activeLevel) ? p.activeLevel : levelIds[0] || "a1";
     p.unlockedLevelIndex = Math.min(Math.max(0, Math.floor(toNumber(p.unlockedLevelIndex, 0))), Math.max(0, levelIds.length - 1));
@@ -3619,7 +3623,7 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
     const fresh = newCards(deck, state.srs.cards, { levelId: filterLevel });
     const inDeck = deck.filter((card) => card.levelId === filterLevel && state.srs.cards[card.id]?.introduced).length;
     const totalInFilter = deck.filter((card) => filterLevel === "all" || card.levelId === filterLevel).length;
-    const direction = state.settings.flashcardDirection;
+    const direction = state.settings.direction;
     const smartCount = Math.min(15, due.length + fresh.length);
     const dueCount = Math.min(15, due.length);
     const newCount = Math.min(12, fresh.length);
@@ -3675,7 +3679,7 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
     const { data, store } = app2;
     const state = store.state;
     const settings = state.settings;
-    const direction = settings.flashcardDirection;
+    const direction = settings.direction;
     const target = data.meta.targetLanguage;
     const card = session.queue[session.index];
     const level = data.levels.find((item) => item.id === card.levelId);
@@ -3768,9 +3772,7 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
       });
       view.querySelectorAll("[data-direction]").forEach((button) => {
         button.addEventListener("click", () => {
-          store.updateSettings({ flashcardDirection: button.dataset.direction });
-          app2.refreshChrome();
-          renderFlashcards(app2);
+          store.updateSettings({ direction: button.dataset.direction });
         });
       });
       view.querySelectorAll("[data-start]").forEach((button) => {
@@ -6636,7 +6638,7 @@ window.__OPENPOLYGLOT_DATA__ = window.__OPENPOLYGLOT_COURSES__["ru"];
   }
 
   // version-a/js/main.js
-  var APP_VERSION = "1.2.1";
+  var APP_VERSION = "1.2.2";
   var TITLES = {
     dashboard: "Dashboard",
     learn: "Learn",
@@ -7142,6 +7144,13 @@ ${document.documentElement.outerHTML}`;
     if (!("serviceWorker" in navigator)) return;
     const isLocalhost = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
     if (window.location.protocol !== "https:" && !(window.location.protocol === "http:" && isLocalhost)) return;
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloadingForUpdate = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || reloadingForUpdate) return;
+      reloadingForUpdate = true;
+      window.location.reload();
+    });
     const register = () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {
       });
@@ -7199,7 +7208,7 @@ ${document.documentElement.outerHTML}`;
       const direction = app.store.state.settings.direction;
       if (direction !== lastDirection) {
         lastDirection = direction;
-        if (parseRoute().name === "simple") renderRoute();
+        if (["simple", "flashcards"].includes(parseRoute().name)) renderRoute();
       }
     });
     applySettingsToDocument();
