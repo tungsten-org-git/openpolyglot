@@ -3,6 +3,7 @@
 import { dayKey, shiftDayKey } from './utils.js';
 import { lessonCardIds, newCardState, scheduleCard } from './srs.js';
 import { progressKey } from './progress.js';
+import { normalizeDirection } from './i18n.js';
 import { parseBackup, serializeBackup } from './backup.js';
 
 export const STORAGE_KEY = 'openpolyglot.state.v1';
@@ -80,13 +81,13 @@ function normalizeState(raw, data) {
   s.rate = Math.min(1.0, Math.max(0.5, toNumber(s.rate, 0.9)));
   s.theme = ['light', 'dark', 'auto'].includes(s.theme) ? s.theme : 'light';
   s.dailyGoal = [30, 50, 75, 100].includes(Number(s.dailyGoal)) ? Number(s.dailyGoal) : 50;
-  s.flashcardDirection = ['en-ru', 'ru-en'].includes(s.flashcardDirection) ? s.flashcardDirection : 'en-ru';
   s.mode = ['study', 'simple'].includes(s.mode) ? s.mode : 'study';
-  s.direction = ['en-ru', 'ru-en'].includes(s.direction) ? s.direction : 'en-ru';
   // Older builds kept a separate flashcard direction. One direction now drives the whole app.
+  let rawDirection = s.direction;
   if (clean.settings && clean.settings.flashcardDirection && !Object.prototype.hasOwnProperty.call(clean.settings, 'direction')) {
-    s.direction = ['en-ru', 'ru-en'].includes(clean.settings.flashcardDirection) ? clean.settings.flashcardDirection : s.direction;
+    rawDirection = clean.settings.flashcardDirection;
   }
+  s.direction = normalizeDirection(rawDirection, data);
   s.flashcardDirection = s.direction;
 
   const p = state.profile;

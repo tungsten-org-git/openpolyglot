@@ -38,6 +38,8 @@ A1–C2 here means **structured courses and spaced-repetition drills**. Each lev
 
 The engine is language-agnostic. A course is a folder under `version-a/data/<id>/` plus one entry in `version-a/data/courses.json`; the UI, SRS, skill trainers, dictionary and backup work without code changes.
 
+Each course runs in two directions from Settings: English → Russian (or Polish), and Russian (or Polish) → English. The reverse direction teaches English from the course language, generates reverse exercises from the lesson vocabulary, keeps separate progress, and switches the interface of the main learning pages to Russian when Russian is the base language.
+
 ## Features
 
 - Six CEFR levels with lessons, exercises and progress tracking.

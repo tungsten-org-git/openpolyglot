@@ -22,8 +22,9 @@ import { renderListening } from './views/listening.js';
 import { renderDiscrimination } from './views/discrimination.js';
 import { renderDictionary } from './views/dictionary.js';
 import { renderSimple } from './views/simple.js';
+import { createTranslator, resolveDirection, languageName } from './core/i18n.js';
 
-const APP_VERSION = '1.2.3';
+const APP_VERSION = '1.2.4';
 const TITLES = {
   dashboard: 'Dashboard',
   learn: 'Learn',
@@ -153,83 +154,108 @@ function openModal({ title, html, onMount }) {
 
 function bindingToggle(key, title, description) {
   const checked = app.store.state.settings[key] ? 'checked' : '';
+  const t = app.t;
+  const label = t(title);
   return `<label class="setting-row">
-    <span class="setting-row__copy"><strong>${title}</strong><small>${description}</small></span>
-    <span class="switch"><input type="checkbox" data-setting="${key}" ${checked} aria-label="${title}"><span class="switch__track" aria-hidden="true"></span></span>
+    <span class="setting-row__copy"><strong>${esc(label)}</strong><small>${esc(t(description))}</small></span>
+    <span class="switch"><input type="checkbox" data-setting="${key}" ${checked} aria-label="${esc(label)}"><span class="switch__track" aria-hidden="true"></span></span>
   </label>`;
+}
+
+function courseLabel(course) {
+  if (app.locale === 'ru') {
+    if (course.id === 'ru') return 'Русский';
+    if (course.id === 'pl') return 'Польский';
+  }
+  return course.label;
 }
 
 function openSettings() {
   const settings = app.store.state.settings;
   const data = app.data;
+  const t = app.t;
+  const info = resolveDirection(data, settings.direction);
+  const sourceLabel = languageName(data.meta.sourceLanguage, app.locale, 'label');
+  const targetLabel = languageName(data.meta.targetLanguage, app.locale, 'label');
+  const baseLabel = languageName(info.base, app.locale, 'label');
+  const learningLabel = languageName(info.learning, app.locale, 'label');
+  const learningInSentence = app.locale === 'ru' ? languageName(info.learning, 'ru', 'name') : info.learning.name;
+  const baseInSentence = app.locale === 'ru' ? languageName(info.base, 'ru', 'genitive') : info.base.name;
+  const aboutHtml = t('You are learning <strong>{learning}</strong> from <strong>{base}</strong> with the <strong>{name}</strong> engine. Curriculum version {version} · App {app}.', {
+    learning: esc(learningInSentence),
+    base: esc(baseInSentence),
+    name: esc(data.meta.name),
+    version: esc(data.meta.contentVersion),
+    app: APP_VERSION
+  });
   const html = `
     <section class="settings-section">
-      <h3>${icon('type')} Display</h3>
+      <h3>${icon('type')} ${esc(t('Display'))}</h3>
       ${bindingToggle('stress', 'Stress marks', 'Show acute accents on target-language words: молоко́ becomes молоко when off.')}
       ${bindingToggle('translit', 'Transliteration', 'Show the romanised reading under target-language text.')}
       <label class="setting-row">
-        <span class="setting-row__copy"><strong>Theme</strong><small>Switch between light, dark, or your system setting.</small></span>
-        <select class="select select--sm" data-setting="theme" aria-label="Theme">
-          <option value="light" ${settings.theme === 'light' ? 'selected' : ''}>Light</option>
-          <option value="dark" ${settings.theme === 'dark' ? 'selected' : ''}>Dark</option>
-          <option value="auto" ${settings.theme === 'auto' ? 'selected' : ''}>System</option>
+        <span class="setting-row__copy"><strong>${esc(t('Theme'))}</strong><small>${esc(t('Switch between light, dark, or your system setting.'))}</small></span>
+        <select class="select select--sm" data-setting="theme" aria-label="${esc(t('Theme'))}">
+          <option value="light" ${settings.theme === 'light' ? 'selected' : ''}>${esc(t('Light'))}</option>
+          <option value="dark" ${settings.theme === 'dark' ? 'selected' : ''}>${esc(t('Dark'))}</option>
+          <option value="auto" ${settings.theme === 'auto' ? 'selected' : ''}>${esc(t('System'))}</option>
         </select>
       </label>
       <label class="setting-row">
-        <span class="setting-row__copy"><strong>Daily XP goal</strong><small>Used for the ring on your dashboard.</small></span>
-        <select class="select select--sm" data-setting="dailyGoal" aria-label="Daily XP goal">
+        <span class="setting-row__copy"><strong>${esc(t('Daily XP goal'))}</strong><small>${esc(t('Used for the ring on your dashboard.'))}</small></span>
+        <select class="select select--sm" data-setting="dailyGoal" aria-label="${esc(t('Daily XP goal'))}">
           ${[30, 50, 75, 100].map((goal) => `<option value="${goal}" ${settings.dailyGoal === goal ? 'selected' : ''}>${goal} XP</option>`).join('')}
         </select>
       </label>
     </section>
 
     <section class="settings-section">
-      <h3>${icon('headphones')} Audio</h3>
+      <h3>${icon('headphones')} ${esc(t('Audio'))}</h3>
       ${bindingToggle('sound', 'Pronunciation audio', 'Use your browser’s speech voices. If a suitable offline voice is missing, the app tells you and transliteration stays visible.')}
       ${bindingToggle('tones', 'Interface tones', 'Play short synthetic chimes for correct, incorrect and reveal feedback. Generated with the Web Audio API and works offline.')}
       <label class="setting-row">
-        <span class="setting-row__copy"><strong>Speech rate</strong><small>Playback speed for words, dictation and dialogues. From 0.5× (slowest) to 1.0× (natural).</small></span>
-        <span class="range-wrap"><input type="range" class="range" min="0.5" max="1.0" step="0.05" value="${settings.rate}" data-setting="rate" aria-label="Speech rate"><output id="rate-output">${Number(settings.rate).toFixed(2)}×</output></span>
+        <span class="setting-row__copy"><strong>${esc(t('Speech rate'))}</strong><small>${esc(t('Playback speed for words, dictation and dialogues. From 0.5× (slowest) to 1.0× (natural).'))}</small></span>
+        <span class="range-wrap"><input type="range" class="range" min="0.5" max="1.0" step="0.05" value="${settings.rate}" data-setting="rate" aria-label="${esc(t('Speech rate'))}"><output id="rate-output">${Number(settings.rate).toFixed(2)}×</output></span>
       </label>
     </section>
 
     <section class="settings-section">
-      <h3>${icon('heart')} Interface</h3>
+      <h3>${icon('heart')} ${esc(t('Interface'))}</h3>
       <label class="setting-row">
-        <span class="setting-row__copy"><strong>Mode</strong><small>Study Mode shows the full course. Simple Mode shows large everyday phrases.</small></span>
-        <select class="select select--sm" data-setting="mode" aria-label="Mode">
-          <option value="study" ${settings.mode === 'study' ? 'selected' : ''}>Study</option>
-          <option value="simple" ${settings.mode === 'simple' ? 'selected' : ''}>Simple</option>
+        <span class="setting-row__copy"><strong>${esc(t('Mode'))}</strong><small>${esc(t('Study Mode shows the full course. Simple Mode shows large everyday phrases.'))}</small></span>
+        <select class="select select--sm" data-setting="mode" aria-label="${esc(t('Mode'))}">
+          <option value="study" ${settings.mode === 'study' ? 'selected' : ''}>${esc(t('Study'))}</option>
+          <option value="simple" ${settings.mode === 'simple' ? 'selected' : ''}>${esc(t('Simple'))}</option>
         </select>
       </label>
       <label class="setting-row">
-        <span class="setting-row__copy"><strong>Direction</strong><small>${esc(data.meta.sourceLanguage.name)} to ${esc(data.meta.targetLanguage.name)} or back.</small></span>
-        <select class="select select--sm" data-setting="direction" aria-label="Direction">
-          <option value="en-ru" ${settings.direction === 'en-ru' ? 'selected' : ''}>${esc(data.meta.sourceLanguage.name)} → ${esc(data.meta.targetLanguage.name)}</option>
-          <option value="ru-en" ${settings.direction === 'ru-en' ? 'selected' : ''}>${esc(data.meta.targetLanguage.name)} → ${esc(data.meta.sourceLanguage.name)}</option>
+        <span class="setting-row__copy"><strong>${esc(t('Direction'))}</strong><small>${esc(t('{base} to {learning} or back.', { base: baseLabel, learning: learningLabel }))}</small></span>
+        <select class="select select--sm" data-setting="direction" aria-label="${esc(t('Direction'))}">
+          <option value="${esc(info.forwardValue)}" ${settings.direction === info.forwardValue ? 'selected' : ''}>${esc(sourceLabel)} → ${esc(targetLabel)}</option>
+          <option value="${esc(info.reverseValue)}" ${settings.direction === info.reverseValue ? 'selected' : ''}>${esc(targetLabel)} → ${esc(sourceLabel)}</option>
         </select>
       </label>
     </section>
 
     <section class="settings-section">
-      <h3>${icon('globe')} Course</h3>
+      <h3>${icon('globe')} ${esc(t('Course'))}</h3>
       <label class="setting-row">
-        <span class="setting-row__copy"><strong>Language course</strong><small>Switch the target language. Each course keeps its own progress on this device.</small></span>
-        <select class="select select--sm" id="course-select" aria-label="Language course">
-          ${availableCourses.map((course) => `<option value="${esc(course.id)}" ${course.id === app.courseId ? 'selected' : ''}>${esc(course.label)}</option>`).join('')}
+        <span class="setting-row__copy"><strong>${esc(t('Language course'))}</strong><small>${esc(t('Switch the target language. Each course keeps its own progress on this device.'))}</small></span>
+        <select class="select select--sm" id="course-select" aria-label="${esc(t('Language course'))}">
+          ${availableCourses.map((course) => `<option value="${esc(course.id)}" ${course.id === app.courseId ? 'selected' : ''}>${esc(courseLabel(course))}</option>`).join('')}
         </select>
       </label>
-      <p class="settings-about">You are learning <strong>${esc(data.meta.targetLanguage.name)}</strong> from <strong>${esc(data.meta.sourceLanguage.name)}</strong> with the <strong>${esc(data.meta.name)}</strong> engine. Curriculum version ${esc(data.meta.contentVersion)} · App ${APP_VERSION}.</p>
+      <p class="settings-about">${aboutHtml}</p>
       <div class="modal-actions modal-actions--left">
-        <button type="button" class="btn btn--secondary btn--sm" data-open-progress>${icon('download')} Progress & backups</button>
-        <button type="button" class="btn btn--ghost btn--sm" data-open-alphabet>${icon('type')} Open alphabet guide</button>
+        <button type="button" class="btn btn--secondary btn--sm" data-open-progress>${icon('download')} ${esc(t('Progress & backups'))}</button>
+        <button type="button" class="btn btn--ghost btn--sm" data-open-alphabet>${icon('type')} ${esc(t('Open alphabet guide'))}</button>
       </div>
     </section>
-    <p class="modal-note">${icon('info')} Settings save automatically on this device. ${window.__OPENPOLYGLOT_SINGLE_FILE__ ? 'This standalone build works fully offline.' : 'The app works offline after the first visit.'}</p>
+    <p class="modal-note">${icon('info')} ${esc(t('Settings save automatically on this device.'))} ${window.__OPENPOLYGLOT_SINGLE_FILE__ ? esc(t('This standalone build works fully offline.')) : esc(t('The app works offline after the first visit.'))}</p>
   `;
 
   openModal({
-    title: 'Settings',
+    title: t('Settings'),
     html,
     onMount(modal, close) {
       modal.addEventListener('change', (event) => {
@@ -247,7 +273,8 @@ function openSettings() {
           playTone('correct', Boolean(app.store.state.settings.sound));
         }
         if (key === 'sound' && value) {
-          speak(data.meta.targetLanguage.nativeName || 'Привет', { lang: data.meta.targetLanguage.speechLang, rate: app.store.state.settings.rate, enabled: true });
+          const learning = resolveDirection(data, app.store.state.settings.direction).learning;
+          speak(learning.nativeName || 'Hello', { lang: learning.speechLang || learning.ttsLocale || 'en-US', rate: app.store.state.settings.rate, enabled: true });
         }
       });
       modal.querySelector('#course-select')?.addEventListener('change', (event) => {
@@ -298,11 +325,21 @@ async function downloadOfflineCopy() {
   }
 }
 
+function taglineFor(data) {
+  if (app.locale === 'ru') {
+    const base = languageName(resolveDirection(data, app.store.state.settings.direction).base, 'ru', 'label');
+    const learning = languageName(resolveDirection(data, app.store.state.settings.direction).learning, 'ru', 'label');
+    return `${learning} ↔ ${base}, ${app.t('step by step')}`;
+  }
+  return app.data.meta.tagline;
+}
+
 function applySettingsToDocument() {
   const settings = app.store.state.settings;
   const root = document.documentElement;
   root.classList.toggle('stress-hidden', !settings.stress);
   root.classList.toggle('translit-hidden', !settings.translit);
+  root.lang = app.locale;
   document.body.classList.toggle('simple-mode', settings.mode === 'simple');
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   root.dataset.theme = settings.theme === 'auto' ? (prefersDark ? 'dark' : 'light') : settings.theme;
@@ -310,17 +347,18 @@ function applySettingsToDocument() {
 
 function renderSidebar() {
   const sidebar = $('#sidebar');
+  const t = app.t;
   sidebar.innerHTML = `
     <a class="brand" href="#/dashboard" aria-label="${esc(app.data.meta.name)} home">
       <span class="brand__mark" aria-hidden="true">${esc(app.data.meta.brandMark || 'С')}</span>
-      <span class="brand__text"><strong>${esc(app.data.meta.name)}</strong><small>${esc(app.data.meta.tagline)}</small></span>
+      <span class="brand__text"><strong>${esc(app.data.meta.name)}</strong><small>${esc(taglineFor(app.data))}</small></span>
     </a>
     <div id="sidebar-level"></div>
-    <nav class="nav" aria-label="Main navigation">
-      ${NAV_ITEMS.map((item) => item.section ? `<p class="nav__label">${esc(item.section)}</p>` : `<a class="nav__link" href="${item.href}" data-nav="${item.route}">${icon(item.icon)}<span>${esc(item.label)}</span></a>`).join('')}
+    <nav class="nav" aria-label="${esc(t('Main navigation'))}">
+      ${NAV_ITEMS.map((item) => item.section ? `<p class="nav__label">${esc(t(item.section))}</p>` : `<a class="nav__link" href="${item.href}" data-nav="${item.route}">${icon(item.icon)}<span>${esc(t(item.label))}</span></a>`).join('')}
     </nav>
     <div class="sidebar__footer">
-      <span class="offline-badge">${icon('check')} Offline-ready</span>
+      <span class="offline-badge">${icon('check')} ${esc(t('Offline-ready'))}</span>
       <span class="sidebar__version">v${APP_VERSION} · ${esc(app.data.meta.contentVersion)}</span>
     </div>
   `;
@@ -331,11 +369,13 @@ function renderSidebar() {
 
 function refreshChrome() {
   if (!app) return;
-  const { store, data, index } = app;
+  const { store, data } = app;
   const state = store.state;
   const settings = state.settings;
   const xpEl = $('#xp-val');
   if (!xpEl) return;
+  const t = app.t;
+  const info = resolveDirection(data, settings.direction);
   $('#streak-val').textContent = String(state.streak.current);
   xpEl.textContent = String(state.xp.total);
   const stressBtn = $('#stress-toggle');
@@ -346,19 +386,43 @@ function refreshChrome() {
   translitBtn.classList.toggle('is-on', settings.translit);
 
   const modeLabel = $('#mode-toggle-label');
-  if (modeLabel) modeLabel.textContent = settings.mode === 'simple' ? 'Simple' : 'Study';
+  if (modeLabel) modeLabel.textContent = settings.mode === 'simple' ? t('Simple') : t('Study');
   const directionLabel = $('#direction-toggle-label');
-  if (directionLabel) directionLabel.textContent = settings.direction === 'ru-en' ? 'RU→EN' : 'EN→RU';
+  if (directionLabel) directionLabel.textContent = `${String(info.base.code).toUpperCase()}→${String(info.learning.code).toUpperCase()}`;
+
+  const onlineLabel = document.querySelector('.net-pill__online-label');
+  const offlineLabel = document.querySelector('.net-pill__offline-label');
+  if (onlineLabel) onlineLabel.textContent = t('Online');
+  if (offlineLabel) offlineLabel.textContent = t('Offline');
+  const srStats = document.querySelectorAll('.stat-pill .sr-only');
+  if (srStats[0]) srStats[0].textContent = t('day streak');
+  if (srStats[1]) srStats[1].textContent = t('total XP');
+  [
+    ['#skip-link', 'Skip to main content', 'text'],
+    ['#menu-btn', 'Open navigation', 'aria-label'],
+    ['#sidebar-scrim', 'Close navigation', 'aria-label'],
+    ['#settings-btn', 'Open settings', 'aria-label'],
+    ['#mode-toggle', 'Switch between Study Mode and Simple Mode', 'title'],
+    ['#direction-toggle', 'Switch learning and translation direction', 'title'],
+    ['#stress-toggle', 'Show or hide stress marks across the course', 'title'],
+    ['#translit-toggle', 'Show or hide transliteration across the course', 'title'],
+    ['#offline-html-btn', 'Download this app as one HTML file that works offline', 'title']
+  ].forEach(([selector, key, kind]) => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    if (kind === 'text') el.textContent = t(key);
+    else el.setAttribute(kind, t(key));
+  });
 
   const level = data.levels.find((item) => item.id === state.profile.activeLevel) || data.levels[0];
   const stats = levelStats(state, level);
   const widget = $('#sidebar-level');
   if (widget) {
     widget.innerHTML = `<a class="sidebar-level" href="#/learn/${level.id}" style="--level-color:${level.color}">
-      <div class="sidebar-level__top"><span class="level-pill">${esc(level.cefr)}</span><span class="sidebar-level__label">Current level</span></div>
+      <div class="sidebar-level__top"><span class="level-pill">${esc(level.cefr)}</span><span class="sidebar-level__label">${esc(t('Current level'))}</span></div>
       <strong class="sidebar-level__title">${esc(level.title)}</strong>
       <div class="progress progress--sm"><span style="width:${stats.percent}%"></span></div>
-      <span class="sidebar-level__meta">${stats.completed}/${stats.total} lessons complete</span>
+      <span class="sidebar-level__meta">${stats.completed}/${stats.total} ${esc(t('lessons complete'))}</span>
     </a>`;
   }
 }
@@ -391,22 +455,23 @@ function closeSidebar() {
 
 function updateNetworkStatus(announce = false) {
   const online = navigator.onLine !== false;
+  const t = app.t;
   const pill = $('#net-pill');
   if (pill) {
     pill.classList.toggle('is-offline', !online);
-    pill.title = online ? 'Online: speech recognition can run where the browser supports it.' : 'Offline: local lessons, trainers, dictionary and progress still work.';
+    pill.title = online ? t('Online: speech recognition can run where the browser supports it.') : t('Offline: local lessons, trainers, dictionary and progress still work.');
     const iconHost = pill.querySelector('[data-net-icon]');
     if (iconHost) iconHost.innerHTML = icon(online ? 'wifi' : 'wifi-off');
   }
   const view = $('#view');
   const existing = $('#net-banner');
   if (!online && view && !existing) {
-    view.insertAdjacentHTML('afterbegin', `<div class="net-offline-banner" id="net-banner" role="status">${icon('wifi-off')}<span><strong>You are offline.</strong> Lessons, flashcards, trainers, the dictionary and progress keep working. Speech recognition pauses where it needs a network; the Speaking self-check stays available.</span></div>`);
+    view.insertAdjacentHTML('afterbegin', `<div class="net-offline-banner" id="net-banner" role="status">${icon('wifi-off')}<span><strong>${esc(t('You are offline.'))}</strong> ${esc(t('Lessons, flashcards, trainers, the dictionary and progress keep working. Speech recognition pauses where it needs a network; the Speaking self-check stays available.'))}</span></div>`);
   } else if (online && existing) {
     existing.remove();
   }
   if (announce) {
-    showToast(online ? 'Back online. Speech recognition is available again where your browser supports it.' : 'You are offline. Local features continue to work.');
+    showToast(online ? t('Back online. Speech recognition is available again where your browser supports it.') : t('You are offline. Local features continue to work.'));
   }
 }
 
@@ -436,8 +501,9 @@ function renderRoute() {
   }
   closeSidebar();
   setNavActive(route.name);
-  $('#topbar-title').textContent = TITLES[route.name] || 'Dashboard';
-  document.title = `${TITLES[route.name] || 'Dashboard'} · ${app.data.meta.name} — ${app.data.meta.tagline}`;
+  const routeTitle = app.t(TITLES[route.name] || 'Dashboard');
+  $('#topbar-title').textContent = routeTitle;
+  document.title = `${routeTitle} · ${app.data.meta.name} — ${taglineFor(app.data)}`;
   const result = ROUTES[route.name](app, route.param);
   currentCleanup = typeof result === 'function' ? result : null;
   lastRouteName = route.name;
@@ -448,6 +514,13 @@ function renderRoute() {
     void view.offsetWidth;
     view.classList.add('view-enter');
   }
+}
+
+function syncApplicationLanguage(application) {
+  const info = resolveDirection(application.data, application.store.state.settings.direction);
+  application.locale = info.locale;
+  application.t = createTranslator(info.locale);
+  application.lang = info;
 }
 
 function createApp(data, courseId) {
@@ -462,6 +535,9 @@ function createApp(data, courseId) {
     courseId,
     view: $('#view'),
     version: APP_VERSION,
+    locale: 'en',
+    t: createTranslator('en'),
+    lang: resolveDirection(data, store.state.settings.direction),
     showToast,
     openModal,
     closeModal,
@@ -472,6 +548,7 @@ function createApp(data, courseId) {
     },
     openSettings
   };
+  syncApplicationLanguage(application);
   return application;
 }
 
@@ -497,30 +574,37 @@ function wireShell() {
   $('#stress-toggle').addEventListener('click', () => {
     const next = !app.store.state.settings.stress;
     app.store.updateSettings({ stress: next });
-    showToast(`Stress marks ${next ? 'shown' : 'hidden'}.`);
+    showToast(app.t(next ? 'Stress marks shown.' : 'Stress marks hidden.'));
   });
   $('#translit-toggle').addEventListener('click', () => {
     const next = !app.store.state.settings.translit;
     app.store.updateSettings({ translit: next });
-    showToast(`Transliteration ${next ? 'shown' : 'hidden'}.`);
+    showToast(app.t(next ? 'Transliteration shown.' : 'Transliteration hidden.'));
   });
   $('#mode-toggle')?.addEventListener('click', () => {
     const next = app.store.state.settings.mode === 'simple' ? 'study' : 'simple';
     app.store.updateSettings({ mode: next });
-    showToast(next === 'simple' ? 'Simple Mode.' : 'Study Mode.');
+    showToast(app.t(next === 'simple' ? 'Simple Mode.' : 'Study Mode.'));
     app.navigate(next === 'simple' ? '#/simple' : '#/dashboard');
   });
   $('#direction-toggle')?.addEventListener('click', () => {
-    const next = app.store.state.settings.direction === 'ru-en' ? 'en-ru' : 'ru-en';
+    const current = app.store.state.settings.direction;
+    const info = resolveDirection(app.data, current);
+    const next = current === info.reverseValue ? info.forwardValue : info.reverseValue;
     app.store.updateSettings({ direction: next });
-    showToast(next === 'ru-en' ? 'Russian to English.' : 'English to Russian.');
+    const nextInfo = resolveDirection(app.data, next);
+    showToast(app.t('{from} to {to}.', {
+      from: languageName(nextInfo.base, app.locale, 'label'),
+      to: languageName(nextInfo.learning, app.locale, 'label')
+    }));
   });
   document.addEventListener('click', (event) => {
     const speakButton = event.target.closest('[data-speak]');
     if (!speakButton) return;
     const settings = app.store.state.settings;
+    const learning = resolveDirection(app.data, settings.direction).learning;
     speak(speakButton.dataset.speak, {
-      lang: speakButton.dataset.lang || app.data.meta.targetLanguage.speechLang,
+      lang: speakButton.dataset.lang || learning.speechLang || learning.ttsLocale || 'en-US',
       rate: settings.rate,
       enabled: settings.sound
     });
@@ -574,12 +658,13 @@ function registerServiceWorker() {
 function showFatal(error) {
   const view = $('#view');
   if (!view) return;
+  const t = app?.t || createTranslator('en');
   const isFile = window.location.protocol === 'file:';
   view.innerHTML = `<div class="empty-state fatal-state">
     <div class="empty-state__icon">${icon('info', 'icon icon--lg')}</div>
-    <h1>The course could not load</h1>
-    <p class="lead">${isFile ? 'Version A loads its curriculum from separate JSON files, and browsers block that on a double-clicked file. Use Version B for a single-file experience, or serve this folder with a local web server.' : 'Check that the data files are present and reload the page.'}</p>
-    ${isFile ? '<p class="muted">Run <code>python3 -m http.server 8080</code> inside the Version A folder, then open <code>http://localhost:8080</code>. Or open <code>version-b/index.html</code> directly.</p>' : `<p class="muted">${esc(error?.message || 'Unknown loading error')}</p>`}
+    <h1>${esc(t('The course could not load'))}</h1>
+    <p class="lead">${isFile ? esc(t('Version A loads its curriculum from separate JSON files, and browsers block that on a double-clicked file. Use Version B for a single-file experience, or serve this folder with a local web server.')) : esc(t('Check that the data files are present and reload the page.'))}</p>
+    ${isFile ? '<p class="muted">Run <code>python3 -m http.server 8080</code> inside the Version A folder, then open <code>http://localhost:8080</code>. Or open <code>version-b/index.html</code> directly.</p>' : `<p class="muted">${esc(error?.message || t('Unknown loading error'))}</p>`}
   </div>`;
 }
 
@@ -619,13 +704,19 @@ async function boot() {
   setSpeechNotifier((message) => showToast(message, 4200));
   let lastDirection = app.store.state.settings.direction;
   app.store.subscribe(() => {
+    const direction = app.store.state.settings.direction;
+    const directionChanged = direction !== lastDirection;
+    if (directionChanged) {
+      lastDirection = direction;
+      syncApplicationLanguage(app);
+      renderSidebar();
+    }
     applySettingsToDocument();
     refreshChrome();
-    const direction = app.store.state.settings.direction;
-    if (direction !== lastDirection) {
-      lastDirection = direction;
-      // Views that show the translation direction or direction-scoped progress re-render in place.
-      if (['simple', 'flashcards', 'lesson', 'practice', 'dashboard', 'learn', 'progress'].includes(parseRoute().name)) renderRoute();
+    if (directionChanged) {
+      // Rebuild an open Settings dialog and the whole page in the new base language.
+      if (document.querySelector('#modal-root .modal')) openSettings();
+      renderRoute();
     }
   });
   applySettingsToDocument();

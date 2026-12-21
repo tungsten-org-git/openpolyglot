@@ -1,4 +1,5 @@
 // Pure helpers that turn curriculum + saved state into progress facts.
+import { isReverseDirection } from './i18n.js';
 export function buildIndex(data) {
   const lessonMap = new Map();
   const lessonList = [];
@@ -19,7 +20,7 @@ export function buildIndex(data) {
 
 /** Progress key scoped to the active direction so reverse drills keep their own answers. */
 export function progressKey(lessonId, state) {
-  return state?.settings?.direction === 'ru-en' ? `${lessonId}::rev` : lessonId;
+  return isReverseDirection(state?.settings?.direction) ? `${lessonId}::rev` : lessonId;
 }
 
 export function lessonProgress(state, lessonId) {

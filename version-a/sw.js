@@ -1,6 +1,6 @@
 /* Slovo service worker — offline-first app shell.
    Bump CACHE_VERSION whenever any precached file changes. */
-const CACHE_VERSION = 'slovo-shell-v1.3.3';
+const CACHE_VERSION = 'slovo-shell-v1.3.4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -27,6 +27,7 @@ const APP_SHELL = [
   './js/core/quiz.js',
   './js/core/progress.js',
   './js/core/reverse.js',
+  './js/core/i18n.js',
   './js/views/dashboard.js',
   './js/views/learn.js',
   './js/views/lesson.js',

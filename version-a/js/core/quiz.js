@@ -17,10 +17,10 @@ function feedbackMarkup(kind, text, explanation) {
 
 /**
  * Mount one exercise inside `container`.
- * options: { saved, number, total, onAttempt({correct, firstTry}), onSolved() }
+ * options: { saved, number, total, t, onAttempt({correct, firstTry}), onSolved() }
  * Returns the exercise root element.
  */
-export function mountExercise(exercise, { container, saved = null, number = 1, total = 1, onAttempt = () => {}, onSolved = () => {} } = {}) {
+export function mountExercise(exercise, { container, saved = null, number = 1, total = 1, t = (text) => text, onAttempt = () => {}, onSolved = () => {} } = {}) {
   const root = document.createElement('article');
   root.className = `exercise exercise--${exercise.type}`;
   root.dataset.exerciseId = exercise.id;
@@ -39,22 +39,22 @@ export function mountExercise(exercise, { container, saved = null, number = 1, t
   function finishSuccess(feedbackEl, explanation) {
     solved = true;
     root.classList.add('is-solved');
-    feedbackEl.innerHTML = feedbackMarkup('ok', 'Correct.', explanation || '');
+    feedbackEl.innerHTML = feedbackMarkup('ok', t('Correct.'), explanation || '');
     feedbackEl.hidden = false;
     onSolved();
   }
 
-  function finishWrong(feedbackEl, explanation, message = 'Not quite.') {
+  function finishWrong(feedbackEl, explanation, message = t('Not quite.')) {
     feedbackEl.innerHTML = feedbackMarkup('error', message, explanation || '');
     feedbackEl.hidden = false;
   }
 
-  function headerMarkup(kindLabel = TYPE_LABELS[exercise.type] || 'Practice') {
+  function headerMarkup(kindLabel = t(TYPE_LABELS[exercise.type] || 'Practice')) {
     return `<header class="exercise__head">
       <div class="exercise__meta">
         <span class="exercise__num">${String(number).padStart(2, '0')}</span>
         <span class="exercise__kind">${esc(kindLabel)}</span>
-        ${solved ? `<span class="exercise__done">${icon('check')} Solved</span>` : ''}
+        ${solved ? `<span class="exercise__done">${icon('check')} ${esc(t('Solved'))}</span>` : ''}
       </div>
       <span class="exercise__of">${number} / ${total}</span>
     </header>`;
@@ -70,7 +70,7 @@ export function mountExercise(exercise, { container, saved = null, number = 1, t
 
   // ---------- Multiple choice ----------
   if (exercise.type === 'multiple-choice') {
-    root.innerHTML = `${headerMarkup()}${introMarkup()}<div class="options" role="group" aria-label="Answer options"></div><div class="exercise__feedback" hidden aria-live="polite"></div>`;
+    root.innerHTML = `${headerMarkup()}${introMarkup()}<div class="options" role="group" aria-label="${esc(t('Answer options'))}"></div><div class="exercise__feedback" hidden aria-live="polite"></div>`;
     const optionsEl = root.querySelector('.options');
     const feedbackEl = root.querySelector('.exercise__feedback');
     const buttons = exercise.options.map((option, index) => {
@@ -91,7 +91,7 @@ export function mountExercise(exercise, { container, saved = null, number = 1, t
           button.querySelector('.option__mark').innerHTML = icon('check');
         }
       });
-      feedbackEl.innerHTML = feedbackMarkup('ok', 'Solved.', exercise.explanation || '');
+      feedbackEl.innerHTML = feedbackMarkup('ok', t('Solved.'), exercise.explanation || '');
       feedbackEl.hidden = false;
     } else {
       optionsEl.addEventListener('click', (event) => {
@@ -113,7 +113,7 @@ export function mountExercise(exercise, { container, saved = null, number = 1, t
           button.classList.add('is-wrong');
           button.querySelector('.option__mark').innerHTML = icon('x');
           button.disabled = true;
-          finishWrong(feedbackEl, exercise.explanation, 'Not quite. Try another option.');
+          finishWrong(feedbackEl, exercise.explanation, t('Not quite. Try another option.'));
         }
       });
     }
@@ -138,10 +138,10 @@ export function mountExercise(exercise, { container, saved = null, number = 1, t
           <span>${ru(after)}</span>
         </div>
         <div class="exercise__actions">
-          <button type="submit" class="btn btn--primary btn--sm">${icon('check')} Check answer</button>
+          <button type="submit" class="btn btn--primary btn--sm">${icon('check')} ${esc(t('Check answer'))}</button>
         </div>
       </form>
-      ${exercise.hint && !solved ? `<p class="exercise__hint">${icon('sparkles')} <span><strong>Hint:</strong> ${esc(exercise.hint)}</span></p>` : ''}
+      ${exercise.hint && !solved ? `<p class="exercise__hint">${icon('sparkles')} <span><strong>${esc(t('Hint:'))}</strong> ${esc(exercise.hint)}</span></p>` : ''}
       <div class="exercise__feedback" hidden aria-live="polite"></div>`;
 
     const form = root.querySelector('.fill-form');
@@ -151,7 +151,7 @@ export function mountExercise(exercise, { container, saved = null, number = 1, t
     if (solved) {
       slot.innerHTML = `<strong class="fill-answer">${ru(accepted[0])}</strong>`;
       root.querySelector('.exercise__actions').remove();
-      feedbackEl.innerHTML = feedbackMarkup('ok', 'Solved.', exercise.explanation || '');
+      feedbackEl.innerHTML = feedbackMarkup('ok', t('Solved.'), exercise.explanation || '');
       feedbackEl.hidden = false;
     } else {
       const input = document.createElement('input');
@@ -160,7 +160,7 @@ export function mountExercise(exercise, { container, saved = null, number = 1, t
       input.autocomplete = 'off';
       input.autocapitalize = 'off';
       input.spellcheck = false;
-      input.setAttribute('aria-label', 'Your answer');
+      input.setAttribute('aria-label', t('Your answer'));
       input.placeholder = '…';
       input.style.width = `${inputWidth}ch`;
       slot.appendChild(input);
@@ -172,7 +172,7 @@ export function mountExercise(exercise, { container, saved = null, number = 1, t
         const raw = input.value.trim();
         if (!raw) {
           feedbackEl.hidden = false;
-          feedbackEl.innerHTML = feedbackMarkup('hint', 'Type an answer first.', '');
+          feedbackEl.innerHTML = feedbackMarkup('hint', t('Type an answer first.'), '');
           input.focus();
           return;
         }
@@ -187,7 +187,7 @@ export function mountExercise(exercise, { container, saved = null, number = 1, t
           finishSuccess(feedbackEl, exercise.explanation);
         } else {
           input.classList.add('is-wrong');
-          finishWrong(feedbackEl, exercise.explanation, 'Not quite. Check the form and try again.');
+          finishWrong(feedbackEl, exercise.explanation, t('Not quite. Check the form and try again.'));
           input.focus();
           input.select();
         }
@@ -210,11 +210,11 @@ export function mountExercise(exercise, { container, saved = null, number = 1, t
     }
 
     root.innerHTML = `${headerMarkup()}${introMarkup()}
-      <div class="tiles" data-answer-zone aria-label="Your sentence"></div>
-      <div class="tile-bank" data-bank aria-label="Word bank"></div>
+      <div class="tiles" data-answer-zone aria-label="${esc(t('Your sentence'))}"></div>
+      <div class="tile-bank" data-bank aria-label="${esc(t('Word bank'))}"></div>
       <div class="exercise__actions">
-        <button type="button" class="btn btn--ghost btn--sm" data-clear>${icon('rotate')} Clear</button>
-        <button type="button" class="btn btn--primary btn--sm" data-check>${icon('check')} Check sentence</button>
+        <button type="button" class="btn btn--ghost btn--sm" data-clear>${icon('rotate')} ${esc(t('Clear'))}</button>
+        <button type="button" class="btn btn--primary btn--sm" data-check>${icon('check')} ${esc(t('Check sentence'))}</button>
       </div>
       <div class="exercise__feedback" hidden aria-live="polite"></div>`;
 
@@ -235,7 +235,7 @@ export function mountExercise(exercise, { container, saved = null, number = 1, t
           button.dataset.tokenId = String(token.id);
           button.innerHTML = ru(token.text);
           button.disabled = solved;
-          if (used) button.setAttribute('aria-label', 'Remove from sentence');
+          if (used) button.setAttribute('aria-label', t('Remove from sentence'));
           zone.appendChild(button);
         });
       };
@@ -254,7 +254,7 @@ export function mountExercise(exercise, { container, saved = null, number = 1, t
       root.querySelector('.tile-bank').remove();
       actionsEl.remove();
       renderTiles();
-      feedbackEl.innerHTML = feedbackMarkup('ok', 'Solved.', exercise.explanation || '');
+      feedbackEl.innerHTML = feedbackMarkup('ok', t('Solved.'), exercise.explanation || '');
       feedbackEl.hidden = false;
     } else {
       answerZone.addEventListener('click', (event) => {
@@ -296,11 +296,11 @@ export function mountExercise(exercise, { container, saved = null, number = 1, t
             span.innerHTML = ru(token.text);
             answerZone.appendChild(span);
           });
-          feedbackEl.innerHTML = feedbackMarkup('ok', 'Correct.', exercise.explanation || '');
+          feedbackEl.innerHTML = feedbackMarkup('ok', t('Correct.'), exercise.explanation || '');
           feedbackEl.hidden = false;
           onSolved();
         } else {
-          finishWrong(feedbackEl, exercise.explanation, 'Not quite. Move a tile and try again.');
+          finishWrong(feedbackEl, exercise.explanation, t('Not quite. Move a tile and try again.'));
           answerZone.classList.remove('shake');
           void answerZone.offsetWidth;
           answerZone.classList.add('shake');
@@ -313,7 +313,7 @@ export function mountExercise(exercise, { container, saved = null, number = 1, t
   }
 
   // Fallback for an unknown future exercise type: never crash the lesson.
-  root.innerHTML = `${headerMarkup('Practice')}<p class="exercise__prompt">This exercise type is not supported yet.</p>`;
+  root.innerHTML = `${headerMarkup('Practice')}<p class="exercise__prompt">${esc(t('This exercise type is not supported yet.'))}</p>`;
   container.appendChild(root);
   return root;
 }

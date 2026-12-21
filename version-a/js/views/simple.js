@@ -4,30 +4,30 @@ import { speak } from '../core/speech.js';
 import { getRecognitionCtor, isRecognitionSupported, isOnline, startRecognition, normalizeSpeech as normalizeRecognition } from '../core/recognition.js';
 
 function speechLangs(app) {
-  const meta = app.data.meta;
+  const base = app.lang.base;
+  const learning = app.lang.learning;
   return {
-    target: meta.targetLanguage.speechLang || 'ru-RU',
-    source: meta.sourceLanguage.ttsLocale || meta.sourceLanguage.speechLang || 'en-US'
+    base: base.speechLang || base.ttsLocale || 'en-US',
+    learning: learning.speechLang || learning.ttsLocale || 'en-US'
   };
 }
 
 function phraseParts(app, phrase) {
-  const direction = app.store.state.settings.direction === 'ru-en' ? 'ru-en' : 'en-ru';
   // target/source are the neutral keys; ru/en are the older Russian-only keys.
   const targetText = phrase.target ?? phrase.ru ?? '';
   const sourceText = phrase.source ?? phrase.en ?? '';
   const langs = speechLangs(app);
-  if (direction === 'ru-en') {
-    return { sourceText: targetText, targetText: sourceText, sourceLang: langs.target, targetLang: langs.source, translit: phrase.translit || '', sourceIsTarget: true };
+  if (app.lang.reverse) {
+    return { sourceText: targetText, targetText: sourceText, sourceLang: langs.base, targetLang: langs.learning, translit: phrase.translit || '', sourceIsTarget: true };
   }
-  return { sourceText, targetText, sourceLang: langs.source, targetLang: langs.target, translit: phrase.translit || '', sourceIsTarget: false };
+  return { sourceText, targetText, sourceLang: langs.base, targetLang: langs.learning, translit: phrase.translit || '', sourceIsTarget: false };
 }
 
 function showCard(app, parts) {
   const root = document.getElementById('modal-root');
   if (!root) return;
-  root.innerHTML = `<div class="simple-show-card" role="dialog" aria-modal="true" aria-label="Show card">
-    <button type="button" class="simple-show-card__close" data-simple-close aria-label="Close card">${icon('x')}</button>
+  root.innerHTML = `<div class="simple-show-card" role="dialog" aria-modal="true" aria-label="${esc(app.t('Show card'))}">
+    <button type="button" class="simple-show-card__close" data-simple-close aria-label="${esc(app.t('Close card'))}">${icon('x')}</button>
     <div class="simple-show-card__text">${esc(parts.targetText)}</div>
     ${parts.translit ? `<div class="simple-show-card__translit">${esc(parts.translit)}</div>` : ''}
     <div class="simple-show-card__source">${esc(parts.sourceText)}</div>
@@ -41,9 +41,10 @@ function showCard(app, parts) {
 
 export function renderSimple(app) {
   const { data, store, view } = app;
+  const t = app.t;
   const simple = data.skills?.simple;
   if (!simple?.categories?.length) {
-    view.innerHTML = `<div class="empty-state"><div class="empty-state__icon">${icon('info', 'icon icon--lg')}</div><h1>Simple Mode is empty</h1><p class="lead">Add phrases to skills.json to populate it.</p></div>`;
+    view.innerHTML = `<div class="empty-state"><div class="empty-state__icon">${icon('info', 'icon icon--lg')}</div><h1>${esc(t('Simple Mode is empty'))}</h1><p class="lead">${esc(t('Add phrases to skills.json to populate it.'))}</p></div>`;
     return null;
   }
 
@@ -59,21 +60,21 @@ export function renderSimple(app) {
     view.innerHTML = `
       <section class="simple-home">
         <div class="simple-home__head">
-          <p class="eyebrow">${icon('heart')} Simple Mode</p>
-          <h1>Tap to speak and show</h1>
-          <p class="lead">Large phrases for everyday use. Tap any card to hear it and to show a full-screen card.</p>
+          <p class="eyebrow">${icon('heart')} ${esc(t('Simple Mode'))}</p>
+          <h1>${esc(t('Tap to speak and show'))}</h1>
+          <p class="lead">${esc(t('Large phrases for everyday use. Tap any card to hear it and to show a full-screen card.'))}</p>
         </div>
 
         <div class="simple-mic-card">
-          <button type="button" class="simple-mic-btn ${listening ? 'is-listening' : ''}" id="simple-mic" aria-label="Voice lookup" ${voiceAvailable ? '' : 'disabled'}>
+          <button type="button" class="simple-mic-btn ${listening ? 'is-listening' : ''}" id="simple-mic" aria-label="${esc(t('Voice lookup'))}" ${voiceAvailable ? '' : 'disabled'}>
             ${icon('mic', 'icon icon--xl')}
           </button>
           <div class="simple-mic-status" id="simple-mic-status">
-            ${voiceAvailable ? (listening ? 'Listening…' : 'Tap the microphone and say a phrase.') : 'Voice lookup needs a browser with speech recognition and a connection. Use the categories below.'}
+            ${voiceAvailable ? (listening ? esc(t('Listening…')) : esc(t('Tap the microphone and say a phrase.'))) : esc(t('Voice lookup needs a browser with speech recognition and a connection. Use the categories below.'))}
           </div>
         </div>
 
-        <div class="simple-categories" role="tablist" aria-label="Phrase categories">
+        <div class="simple-categories" role="tablist" aria-label="${esc(t('Phrase categories'))}">
           ${simple.categories.map((item) => `<button type="button" class="simple-category-btn ${item.id === selectedCategory ? 'is-active' : ''}" data-simple-category="${esc(item.id)}" role="tab" aria-selected="${item.id === selectedCategory}">${icon(item.icon)}<span>${esc(item.title)}</span></button>`).join('')}
         </div>
 
@@ -117,9 +118,8 @@ export function renderSimple(app) {
         listening = true;
         render();
         const langs = speechLangs(app);
-        const sourceLang = app.store.state.settings.direction === 'ru-en' ? langs.target : langs.source;
         recognitionController = startRecognition({
-          lang: sourceLang,
+          lang: langs.base,
           onResult(transcript) {
             const heard = normalizeRecognition(transcript).toLowerCase();
             let best = null;
@@ -135,15 +135,15 @@ export function renderSimple(app) {
               if (best) break;
             }
             if (best) {
-              app.showToast('Found a matching phrase.');
+              app.showToast(t('Found a matching phrase.'));
               speak(best.parts.targetText, { lang: best.parts.targetLang, rate: 0.85, enabled: app.store.state.settings.sound });
               showCard(app, best.parts);
             } else {
-              app.showToast('No matching phrase found. Try the categories below.');
+              app.showToast(t('No matching phrase found. Try the categories below.'));
             }
           },
           onError(error) {
-            app.showToast(error.message || 'Voice lookup stopped.');
+            app.showToast(error.message || t('Voice lookup stopped.'));
           },
           onEnd() {
             listening = false;

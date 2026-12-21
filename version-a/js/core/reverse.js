@@ -1,7 +1,9 @@
-// Reverse-direction exercise builder (target language -> English).
+// Reverse-direction exercise builder (course language -> English).
 // Lesson content stores target = Russian/Polish and source = English, so the
 // reversed drills use the target text as the prompt and the English source as the answer.
+// Prompts and feedback follow the base (native) language of the active direction.
 import { stripStress } from './utils.js';
+import { isReverseDirection } from './i18n.js';
 
 const STOPWORDS = new Set([
   'a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'for', 'and', 'or', 'but', 'is', 'are', 'am',
@@ -13,6 +15,36 @@ const STOPWORDS = new Set([
 // Sources with brackets, slashes, semicolons or colons have several variants and make poor blanks.
 const SIMPLE_SOURCE = /^[A-Za-z0-9][A-Za-z0-9 '’.,!?\-]*$/;
 const WORD = /^[A-Za-z][A-Za-z'’-]*$/;
+
+const PHRASES = {
+  en: {
+    choose: 'Choose the English meaning.',
+    fill: 'Complete the English translation.',
+    hint: (count) => `The missing word has ${count} letters.`,
+    word: 'Build the English sentence.',
+    means: (target, source) => `“${target}” means “${source}”.`,
+    translates: (target, source) => `“${target}” translates as “${source}”.`,
+    equals: (target, source) => `“${target}” = “${source}”.`
+  },
+  ru: {
+    choose: 'Выберите значение на английском.',
+    fill: 'Допишите перевод на английский.',
+    hint: (count) => `В пропущенном слове ${count} букв.`,
+    word: 'Составьте предложение на английском.',
+    means: (target, source) => `«${target}» означает «${source}».`,
+    translates: (target, source) => `«${target}» переводится как «${source}».`,
+    equals: (target, source) => `«${target}» = «${source}».`
+  },
+  pl: {
+    choose: 'Wybierz angielskie znaczenie.',
+    fill: 'Uzupełnij angielskie tłumaczenie.',
+    hint: (count) => `Brakujące słowo ma ${count} liter.`,
+    word: 'Ułóż angielskie zdanie.',
+    means: (target, source) => `„${target}” znaczy „${source}”.`,
+    translates: (target, source) => `„${target}” tłumaczy się jako „${source}”.`,
+    equals: (target, source) => `„${target}” = „${source}”.`
+  }
+};
 
 const cache = new WeakMap();
 
@@ -36,7 +68,7 @@ function eligibleItems(lesson) {
   return [...(lesson.vocab || []), ...(lesson.phrases || [])].filter((item) => item && item.target && item.source);
 }
 
-function buildMultipleChoice(lesson, items, seed, offset, id) {
+function buildMultipleChoice(lesson, items, seed, offset, id, text) {
   const item = items[(seed + offset * 3) % items.length];
   const seen = new Set([norm(item.source)]);
   const distractors = [];
@@ -53,15 +85,15 @@ function buildMultipleChoice(lesson, items, seed, offset, id) {
   return {
     id,
     type: 'multiple-choice',
-    prompt: 'Choose the English meaning.',
+    prompt: text.choose,
     target: item.target,
     options,
     answer,
-    explanation: `“${stripStress(item.target)}” means “${item.source}”.`
+    explanation: text.means(stripStress(item.target), item.source)
   };
 }
 
-function buildFillBlank(items, seed, id) {
+function buildFillBlank(items, seed, id, text) {
   const start = seed % items.length;
   for (let step = 0; step < items.length; step += 1) {
     const item = items[(start + step) % items.length];
@@ -83,12 +115,12 @@ function buildFillBlank(items, seed, id) {
     return {
       id,
       type: 'fill-blank',
-      prompt: 'Complete the English translation.',
+      prompt: text.fill,
       target: item.target,
       sentence,
       answers: [chosen.word],
-      hint: `The missing word has ${chosen.word.length} letters.`,
-      explanation: `“${stripStress(item.target)}” translates as “${source}”.`
+      hint: text.hint(chosen.word.length),
+      explanation: text.translates(stripStress(item.target), source)
     };
   }
   const fallback = items[start] || items[0];
@@ -96,16 +128,16 @@ function buildFillBlank(items, seed, id) {
   return {
     id,
     type: 'fill-blank',
-    prompt: 'Complete the English translation.',
+    prompt: text.fill,
     target: fallback.target,
     sentence: '___',
     answers: [source],
     hint: '',
-    explanation: `“${stripStress(fallback.target)}” translates as “${source}”.`
+    explanation: text.translates(stripStress(fallback.target), source)
   };
 }
 
-function buildWordOrder(items, seed, id) {
+function buildWordOrder(items, seed, id, text) {
   const start = seed % items.length;
   for (let step = 0; step < items.length; step += 1) {
     const item = items[(start + step) % items.length];
@@ -130,11 +162,11 @@ function buildWordOrder(items, seed, id) {
     return {
       id,
       type: 'word-order',
-      prompt: 'Build the English sentence.',
+      prompt: text.word,
       target: item.target,
       answer: tokens,
       distractors,
-      explanation: `“${stripStress(item.target)}” = “${source}”.`
+      explanation: text.equals(stripStress(item.target), source)
     };
   }
   const fallback = items[start] || items[0];
@@ -143,33 +175,37 @@ function buildWordOrder(items, seed, id) {
   return {
     id,
     type: 'word-order',
-    prompt: 'Build the English sentence.',
+    prompt: text.word,
     target: fallback.target,
     answer: tokens.length ? tokens : ['___'],
     distractors: [],
-    explanation: `“${stripStress(fallback.target)}” = “${source}”.`
+    explanation: text.equals(stripStress(fallback.target), source)
   };
 }
 
-function buildReverseExercises(lesson) {
+function buildReverseExercises(lesson, baseCode) {
   const items = eligibleItems(lesson);
   if (!items.length) return lesson.exercises || [];
+  const text = PHRASES[baseCode] || PHRASES.en;
   const count = Math.max(1, (lesson.exercises || []).length || 4);
   const seed = hash(lesson.id || 'lesson');
   const exercises = [];
   for (let index = 0; index < count; index += 1) {
     const id = `${lesson.id}-r${index + 1}`;
     const slot = index % 4;
-    if (slot === 2) exercises.push(buildFillBlank(items, seed + index, id));
-    else if (slot === 3) exercises.push(buildWordOrder(items, seed + index, id));
-    else exercises.push(buildMultipleChoice(lesson, items, seed, index, id));
+    if (slot === 2) exercises.push(buildFillBlank(items, seed + index, id, text));
+    else if (slot === 3) exercises.push(buildWordOrder(items, seed + index, id, text));
+    else exercises.push(buildMultipleChoice(lesson, items, seed, index, id, text));
   }
   return exercises;
 }
 
 /** Exercises for the active direction. Reverse builds once per lesson object and caches it. */
 export function exercisesForDirection(lesson, direction = 'en-ru') {
-  if (direction !== 'ru-en') return lesson.exercises || [];
-  if (!cache.has(lesson)) cache.set(lesson, buildReverseExercises(lesson));
-  return cache.get(lesson);
+  if (!isReverseDirection(direction)) return lesson.exercises || [];
+  const baseCode = String(direction).toLowerCase().split('-')[0] || 'ru';
+  if (!cache.has(lesson)) cache.set(lesson, {});
+  const cached = cache.get(lesson);
+  if (!cached[baseCode]) cached[baseCode] = buildReverseExercises(lesson, baseCode);
+  return cached[baseCode];
 }

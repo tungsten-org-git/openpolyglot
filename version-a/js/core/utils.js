@@ -62,20 +62,33 @@ export function shiftDayKey(key, amount) {
   return dayKey(date.getTime());
 }
 
-export function prettyDate(key) {
-  const [year, month, day] = key.split('-').map(Number);
-  return new Date(year, month - 1, day, 12).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+function dateTag(locale) {
+  if (locale === 'ru') return 'ru-RU';
+  if (locale === 'en') return 'en-US';
+  return undefined;
 }
 
-export function formatLongDate(timestamp = Date.now()) {
-  return new Date(timestamp).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+export function prettyDate(key, locale) {
+  const [year, month, day] = key.split('-').map(Number);
+  return new Date(year, month - 1, day, 12).toLocaleDateString(dateTag(locale), { month: 'short', day: 'numeric' });
+}
+
+export function formatLongDate(timestamp = Date.now(), locale) {
+  return new Date(timestamp).toLocaleDateString(dateTag(locale), { weekday: 'long', month: 'long', day: 'numeric' });
 }
 
 export function pluralize(count, singular, plural = `${singular}s`) {
   return `${count} ${count === 1 ? singular : plural}`;
 }
 
-export function formatDuration(days) {
+export function formatDuration(days, locale) {
+  if (locale === 'ru') {
+    if (days < 1) return 'сегодня';
+    if (days === 1) return 'завтра';
+    if (days < 30) return `через ${days} дн.`;
+    const months = Math.round(days / 30);
+    return `через ${months} мес.`;
+  }
   if (days < 1) return 'today';
   if (days === 1) return 'tomorrow';
   if (days < 30) return `in ${days} days`;
