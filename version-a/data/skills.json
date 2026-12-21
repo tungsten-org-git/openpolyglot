@@ -1192,17 +1192,7 @@
         "id": "st-5",
         "level": "a2",
         "prompt": "The train arrives at nine o'clock.",
-        "answer": [
-          "По́езд",
-          "прихо́дит",
-          "в",
-          "де́вять",
-          "часо́в"
-        ],
-        "distractors": [
-          "прийти́",
-          "девя́ть"
-        ],
+        "answer":["По́езд","прихо́дит","в","де́вять","часо́в"],"distractors":["прийти́","де́сять"],
         "explanation": "At nine o'clock = в де́вять часо́в; прихо́дит is present tense."
       },
       {

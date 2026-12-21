@@ -22,7 +22,7 @@ import { renderListening } from './views/listening.js';
 import { renderDiscrimination } from './views/discrimination.js';
 import { renderDictionary } from './views/dictionary.js';
 import { renderSimple } from './views/simple.js';
-import { createTranslator, resolveDirection, languageName } from './core/i18n.js';
+import { createTranslator, resolveDirection, languageName, translateDom } from './core/i18n.js';
 
 const APP_VERSION = '1.2.4';
 const TITLES = {
@@ -507,6 +507,7 @@ function renderRoute() {
   const result = ROUTES[route.name](app, route.param);
   currentCleanup = typeof result === 'function' ? result : null;
   lastRouteName = route.name;
+  if (app.locale === 'ru') translateDom(view, app.t);
   updateNetworkStatus(false);
   window.scrollTo(0, 0);
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -722,6 +723,21 @@ async function boot() {
   applySettingsToDocument();
   refreshChrome();
   renderRoute();
+  // Skill trainer views render in English; a small observer localizes their UI text for Russian base.
+  const view = app.view;
+  if (view && 'MutationObserver' in window) {
+    const translateAdded = (node) => {
+      if (app.locale !== 'ru' || !node) return;
+      if (node.nodeType === 1 || node.nodeType === 3) translateDom(node, app.t);
+    };
+    new MutationObserver((mutations) => {
+      if (app.locale !== 'ru') return;
+      mutations.forEach((mutation) => {
+        if (mutation.type === 'childList') mutation.addedNodes.forEach(translateAdded);
+        else if (mutation.type === 'attributes' && mutation.target.nodeType === 1) translateDom(mutation.target, app.t);
+      });
+    }).observe(view, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-label', 'title', 'placeholder', 'alt'] });
+  }
   updateNetworkStatus(false);
   registerServiceWorker();
 }

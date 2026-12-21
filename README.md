@@ -38,7 +38,7 @@ A1–C2 here means **structured courses and spaced-repetition drills**. Each lev
 
 The engine is language-agnostic. A course is a folder under `version-a/data/<id>/` plus one entry in `version-a/data/courses.json`; the UI, SRS, skill trainers, dictionary and backup work without code changes.
 
-Each course runs in two directions from Settings: English → Russian (or Polish), and Russian (or Polish) → English. The reverse direction teaches English from the course language, generates reverse exercises from the lesson vocabulary, keeps separate progress, and switches the interface of the main learning pages to Russian when Russian is the base language.
+Each course runs in two directions from Settings: English → Russian (or Polish), and Russian (or Polish) → English. The reverse direction teaches English from the course language, generates reverse exercises from the lesson vocabulary, and keeps separate progress. When Russian is the base language, the interface chrome, controls and navigation switch to Russian on the learning pages and skill trainers (course text, guide content and level descriptions stay in English). Polish base keeps the English interface.
 
 ## Features
 
@@ -82,6 +82,14 @@ Any static server works. The service worker caches the complete app shell (inclu
 ### Version B — single file
 
 Open [`version-b/index.html`](version-b/index.html) directly. No server, install, CDN or network connection is needed.
+
+### Run the data and i18n checks
+
+```bash
+node scripts/verify.mjs
+```
+
+This checks both courses (lessons, exercises, answer keys, dictionary, alphabet, grammar, placement, skill trainers) and the Russian interface dictionary and direction resolver.
 
 ### Build Version B
 

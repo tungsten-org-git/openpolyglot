@@ -38,7 +38,7 @@ function bindManualLevels(app) {
       if (!level) return;
       app.store.setActiveLevel(level.id);
       app.refreshChrome();
-      app.showToast(`${level.cefr} · ${level.title} is now your active level.`);
+      app.showToast(app.t('{level} is now your active level.', { level: `${level.cefr} · ${level.title}` }));
       app.navigate(`#/learn/${level.id}`);
     });
   });
@@ -130,7 +130,7 @@ function resultMarkup(app) {
         <div>
           <p class="eyebrow">Placement complete</p>
           <h1>Your recommended level is <span class="result-level">${esc(level.cefr)} · ${esc(level.title)}</span></h1>
-          <p class="lead">You answered ${result.score} of ${result.total} questions correctly (${percent}%). ${level.description}</p>
+          <p class="lead">${esc(app.t('You answered {score} of {total} questions correctly ({percent}%). {description}', { score: result.score, total: result.total, percent, description: level.description }))}</p>
           <div class="hero__actions">
             <a class="btn btn--primary btn--lg" href="#/learn/${level.id}">${icon('book')} Start ${esc(level.cefr)} · ${esc(level.title)}</a>
             <button type="button" class="btn btn--secondary btn--lg" data-retake-placement>${icon('rotate')} Retake check</button>
@@ -141,7 +141,7 @@ function resultMarkup(app) {
           <div class="goal-ring__center"><strong>${result.score}</strong><span>/ ${result.total}</span></div>
         </div>
       </div>
-      <p class="muted placement-result__note">${icon('info')} The recommendation is a starting point, not a verdict. To study at another level, choose it below. Your level is set to ${esc(level.cefr)} and unlocked on your path.</p>
+                <p class="muted placement-result__note">${icon('info')} ${esc(app.t('The recommendation is a starting point, not a verdict. To study at another level, choose it below.'))} ${esc(app.t('Your level is set to {level} and unlocked on your path.', { level: level.cefr }))}</p>
     </section>
 
     <section class="placement-manual">

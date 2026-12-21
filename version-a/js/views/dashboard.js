@@ -122,7 +122,7 @@ export function renderDashboard(app) {
     </section>
 
     <section aria-label="${esc(t('Five skill pillars'))}" style="margin-bottom:1.1rem">
-      <div class="card-head card-head--row" style="margin-bottom:0.55rem"><div><p class="eyebrow">${esc(t('Five skill pillars'))}</p><h2 style="font-size:1.15rem">${esc(t('Read · Write · Speak · Listen · Distinguish'))}</h2></div><a class="text-link" href="#/progress">${esc(t('Mastery'))} ${icon('arrow-right')}</a></div>
+      <div class="card-head card-head--row" style="margin-bottom:0.55rem"><div><p class="eyebrow">${esc(t('Five skill pillars'))}</p><h2 style="font-size:1.15rem">${esc(t('Read · Write · Speak · Listen · Distinguish'))}</h2></div><a class="text-link" href="#/progress">${esc(t('Mastery overview'))} ${icon('arrow-right')}</a></div>
       <div class="pillar-strip">${pillarCards}</div>
     </section>
 
