@@ -63,7 +63,7 @@ function setupMarkup(app) {
   const filterName = filterLevel === 'all' ? t('all levels') : data.levels.find((level) => level.id === filterLevel)?.cefr || '';
   const sourceLabel = languageName(data.meta.sourceLanguage, locale, 'label');
   const targetLabel = languageName(data.meta.targetLanguage, locale, 'label');
-  const nextWhen = nextReview ? new Date(nextReview).toLocaleString(locale === 'ru' ? 'ru-RU' : undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+  const nextWhen = nextReview ? new Date(nextReview).toLocaleString(locale === 'ru' ? 'ru-RU' : locale === 'pl' ? 'pl-PL' : undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit' }) : '';
 
   const modeCard = (mode, iconName, title, description, count, unit) => `
     <button class="mode-card mode-card--${mode}" type="button" data-start="${mode}" ${count === 0 ? 'disabled' : ''}>
@@ -126,7 +126,7 @@ function studyMarkup(app) {
   const total = session.queue.length;
   const percent = Math.round((session.index / total) * 100);
   const cardState = state.srs.cards[card.id] || newCardState();
-  const learningInSentence = locale === 'ru' ? languageName(info.learning, 'ru', 'name') : info.learning.name;
+  const learningInSentence = locale !== 'en' ? languageName(info.learning, locale, locale === 'pl' ? 'plain' : 'name') : info.learning.name;
   const audioText = reverse ? card.source : card.target;
   const audioLang = reverse ? (info.learning.speechLang || info.learning.ttsLocale || 'en-US') : '';
   const audio = `<button class="audio-btn" type="button" data-speak="${esc(audioText)}"${audioLang ? ` data-lang="${esc(audioLang)}"` : ''} aria-label="${esc(t('Hear pronunciation'))}" title="${esc(t('Hear pronunciation'))}">${icon('volume')}</button>`;

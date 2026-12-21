@@ -1,6 +1,6 @@
 /* Slovo service worker — offline-first app shell.
    Bump CACHE_VERSION whenever any precached file changes. */
-const CACHE_VERSION = 'slovo-shell-v1.3.5';
+const CACHE_VERSION = 'slovo-shell-v1.3.6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -28,6 +28,7 @@ const APP_SHELL = [
   './js/core/progress.js',
   './js/core/reverse.js',
   './js/core/i18n.js',
+  './js/core/i18n-pl.js',
   './js/views/dashboard.js',
   './js/views/learn.js',
   './js/views/lesson.js',
@@ -57,6 +58,7 @@ const APP_SHELL = [
   './data/levels/b2.json',
   './data/levels/c1.json',
   './data/levels/c2.json',
+  './data/i18n/ru.json',
   './data/pl/course.json',
   './data/pl/alphabet.json',
   './data/pl/grammar.json',
@@ -69,6 +71,7 @@ const APP_SHELL = [
   './data/pl/levels/b2.json',
   './data/pl/levels/c1.json',
   './data/pl/levels/c2.json',
+  './data/pl/i18n/pl.json',
   './icons/favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png'

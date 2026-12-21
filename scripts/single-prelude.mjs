@@ -22,6 +22,10 @@ function buildCourse(dataDir, entry) {
     levelModules.forEach((module) => modules.push(module));
     return { ...level, modules: levelModules };
   });
+  const i18n = {};
+  const baseCode = course.meta.targetLanguage?.code;
+  const overlayFile = baseCode ? path.join(base, 'i18n', `${baseCode}.json`) : null;
+  if (overlayFile && fs.existsSync(overlayFile)) i18n[baseCode] = readJson(overlayFile);
   const data = {
     meta: course.meta,
     levels: populatedLevels,
@@ -30,7 +34,8 @@ function buildCourse(dataDir, entry) {
     grammar: load(files.grammar),
     placement: load(files.placement),
     dictionary: load(files.dictionary || 'dictionary.json'),
-    skills: load(files.skills || 'skills.json')
+    skills: load(files.skills || 'skills.json'),
+    i18n
   };
   const lessons = modules.reduce((sum, module) => sum + module.lessons.length, 0);
   return {

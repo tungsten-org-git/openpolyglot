@@ -110,6 +110,16 @@ export async function loadCurriculum(courseId = getCourseId()) {
     return { ...level, modules: levelModules };
   });
 
+  let i18n = {};
+  const baseCode = course.meta.targetLanguage?.code;
+  if (baseCode) {
+    try {
+      i18n[baseCode] = await loadJsonAt(courseBase, `i18n/${baseCode}.json`);
+    } catch {
+      // Content overlays are optional; the course works with English explanatory text.
+    }
+  }
+
   return {
     meta: course.meta,
     levels: populatedLevels,
@@ -118,6 +128,7 @@ export async function loadCurriculum(courseId = getCourseId()) {
     grammar: grammarData,
     placement: placementData,
     dictionary: dictionaryData,
-    skills: skillsData
+    skills: skillsData,
+    i18n
   };
 }

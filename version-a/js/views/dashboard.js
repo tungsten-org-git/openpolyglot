@@ -36,7 +36,7 @@ export function renderDashboard(app) {
         : (greetings.night || { target: 'До́брой но́чи', source: 'Good night' });
   const goalCheer = data.meta.goalCheer || 'отли́чно!';
   const word = wordOfDay(deck, now);
-  const learningInSentence = locale === 'ru' ? languageNameFor(info.learning, locale) : info.learning.name;
+  const learningInSentence = locale !== 'en' ? languageNameFor(info.learning, locale) : info.learning.name;
   const pillarCards = allPillarStats(state, data).map((pillar) => `<a class="pillar-card" href="#/${pillar.route}" style="--pillar-color:${pillar.color}" aria-label="${esc(t(pillar.title))}: ${pillar.stats.mastery}%">
       <span class="pillar-card__icon">${icon(pillar.icon)}</span>
       <span class="pillar-card__body"><strong>${esc(t(pillar.title))}</strong><span class="pillar-card__bar"><span style="width:${pillar.stats.mastery}%"></span></span><small>${pillar.stats.mastery}% · ${esc(t(masteryLabel(pillar.stats.mastery)))}</small></span>
@@ -189,6 +189,10 @@ export function renderDashboard(app) {
 function languageNameFor(lang, locale) {
   if (locale === 'ru') {
     const names = { en: 'английский', ru: 'русский', pl: 'польский' };
+    return names[lang?.code] || lang?.name || '';
+  }
+  if (locale === 'pl') {
+    const names = { en: 'angielski', ru: 'rosyjski', pl: 'polski' };
     return names[lang?.code] || lang?.name || '';
   }
   return lang?.name || '';

@@ -16,7 +16,7 @@ export function renderLearn(app, param) {
   const recommended = recommendedLesson(state, data, index);
   const modules = index.modulesByLevel.get(selectedLevel.id) || [];
   const complete = stats.total > 0 && stats.completed === stats.total;
-  const learningGenitive = app.locale === 'ru' ? languageName(info.learning, 'ru', 'genitive') : info.learning.name;
+  const learningGenitive = app.locale !== 'en' ? languageName(info.learning, app.locale, 'genitive') : info.learning.name;
 
   const tabs = data.levels.map((level) => {
     const levelUnlocked = isLevelUnlocked(state, data.levels, level.id);

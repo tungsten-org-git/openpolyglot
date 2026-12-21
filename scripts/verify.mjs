@@ -9,9 +9,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = path.join(root, 'version-a', 'data');
-const { isReverseDirection, normalizeDirection, resolveDirection, createTranslator, languageName } = await import(
+const { isReverseDirection, normalizeDirection, resolveDirection, createTranslator, languageName, localizeData } = await import(
   path.join(root, 'version-a', 'js', 'core', 'i18n.js')
 );
+const { PL } = await import(path.join(root, 'version-a', 'js', 'core', 'i18n-pl.js'));
 
 const errors = [];
 const warnings = [];
@@ -514,12 +515,54 @@ function checkCourse(entry) {
     const rInfo = resolveDirection({ meta }, reverse);
     ok(rInfo.reverse && rInfo.base.code === target.code && rInfo.learning.code === 'en', w, 'reverse direction roles are wrong');
     ok(isReverseDirection(reverse) && !isReverseDirection(forward), w, 'reverse detection is wrong');
-    ok(rInfo.locale === (target.code === 'ru' ? 'ru' : 'en'), w, `reverse locale is wrong: ${rInfo.locale}`);
+    ok(rInfo.locale === (target.code === 'ru' ? 'ru' : target.code === 'pl' ? 'pl' : 'en'), w, `reverse locale is wrong: ${rInfo.locale}`);
     ok(languageName(target, 'ru', 'label').length > 0, w, 'Russian language label missing');
+    ok(languageName(target, 'pl', 'label').length > 0, w, 'Polish language label missing');
     const tRu = createTranslator('ru');
     ok(tRu('Settings') !== 'Settings', w, 'Russian translator does not translate Settings');
+    const tPl = createTranslator('pl');
+    ok(tPl('Settings') === 'Ustawienia', w, 'Polish translator does not translate Settings');
     const tEn = createTranslator('en');
     ok(tEn('Settings') === 'Settings', w, 'English translator should keep Settings');
+    // Content overlays exist for the base languages and never change target-language examples.
+    const baseDir = (where === 'course:pl' || where.startsWith('course:pl.')) ? path.join(dataDir, 'pl') : dataDir;
+    const baseCode = target.code;
+    const overlayPath = path.join(baseDir, 'i18n', `${baseCode}.json`);
+    if (fs.existsSync(overlayPath)) {
+      const overlay = readJson(overlayPath);
+      const keys = Object.keys(overlay);
+      ok(keys.length > 100, w, `content overlay is too small (${keys.length} entries)`);
+      ok(keys.every((key) => typeof overlay[key] === 'string' && overlay[key].trim().length > 0 && !/ZXQ\d+QXZ|@@@/.test(overlay[key])), w, 'content overlay has an empty or broken value');
+      const broken = Object.entries(overlay).filter(([key, value]) => /ZXQ\d+QXZ|@@@/.test(key) || /ZXQ\d+QXZ/.test(value));
+      ok(broken.length === 0, w, `${broken.length} content overlay values contain translation markers`);
+      const localized = localizeData({ ...courseDataForOverlay(where), i18n: { [baseCode]: overlay } }, baseCode);
+      ok(localized.meta === courseDataForOverlay(where).meta || localized.meta, w, 'localized meta missing');
+      const firstVocab = localized.levels[0]?.modules?.[0]?.lessons?.[0]?.vocab?.[0];
+      const rawVocab = courseDataForOverlay(where).levels[0]?.modules?.[0]?.lessons?.[0]?.vocab?.[0];
+      if (firstVocab && rawVocab) {
+        ok(firstVocab.target === rawVocab.target, w, 'overlay changed a target-language word');
+        ok(firstVocab.source === rawVocab.source, w, 'overlay changed an English example');
+      }
+      const rawAll = courseDataForOverlay(where);
+      const localizedAll = localizeData({ ...rawAll, i18n: { [baseCode]: overlay } }, baseCode);
+      const protectedKeys = new Set(['target', 'source', 'example', 'exampleSource', 'nativeTitle', 'options', 'answers', 'answer', 'translit']);
+      const leaks = [];
+      const compare = (a, b, trail) => {
+        if (Array.isArray(a)) { a.forEach((item, idx) => compare(item, b?.[idx], `${trail}[${idx}]`)); return; }
+        if (a && typeof a === 'object') {
+          for (const [key, value] of Object.entries(a)) {
+            if (protectedKeys.has(key)) {
+              if (JSON.stringify(value) !== JSON.stringify(b?.[key])) leaks.push(`${trail}.${key}`);
+            } else compare(value, b?.[key], `${trail}.${key}`);
+          }
+        }
+      };
+      compare(rawAll, localizedAll, where);
+      ok(leaks.length === 0, w, `overlay changed protected target fields: ${leaks.slice(0, 5).join(', ')}`);
+      ok(localized.levels[0]?.title !== courseDataForOverlay(where).levels[0]?.title, w, 'overlay did not translate the first level title');
+    } else {
+      err(w, `missing content overlay ${path.relative(root, overlayPath)}`);
+    }
   }
 
   return { lessonCount, exerciseCount, dictionaryEntries: dictionary.entries?.length || 0 };
@@ -534,9 +577,10 @@ function checkI18n() {
   ok(start >= 0 && end > start, 'i18n', 'RU dictionary block not found');
   const block = i18nSrc.slice(start, end);
   const dict = new Map();
-  for (const match of block.matchAll(/^\s*'((?:[^'\\]|\\.)*)':\s*'((?:[^'\\]|\\.)*)'/gm)) {
-    const key = match[1].replace(/\\'/g, "'").replace(/\\\\/g, '\\');
-    const value = match[2].replace(/\\'/g, "'").replace(/\\\\/g, '\\');
+  const unescape = (value) => value.replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+  for (const match of block.matchAll(/^\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"):\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/gm)) {
+    const key = unescape(match[1] ?? match[2]);
+    const value = unescape(match[3] ?? match[4]);
     if (dict.has(key)) {
       if (dict.get(key) !== value) err('i18n', `conflicting translations for "${key}"`);
       continue;
@@ -556,24 +600,59 @@ function checkI18n() {
     }
   })(path.join(root, 'version-a', 'js'));
   const missing = new Set();
+  const literalKeys = (src) => [...src.matchAll(/(?<![A-Za-z0-9_$.])(?:app\.)?t\(\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g)].map((m) => unescape(m[1] ?? m[2])).filter((key) => !key.includes('${'));
   for (const file of jsFiles) {
     const src = fs.readFileSync(file, 'utf8');
-    for (const match of src.matchAll(/(?<![A-Za-z0-9_$.])(?:app\.)?t\('((?:[^'\\]|\\.)*)'/g)) {
-      const key = match[1].replace(/\\'/g, "'").replace(/\\\\/g, '\\');
-      if (key.includes('${')) continue;
+    for (const key of literalKeys(src)) {
       if (!dict.has(key)) missing.add(`${path.relative(root, file)} :: ${key}`);
     }
   }
   ok(missing.size === 0, 'i18n', `${missing.size} literal t() keys have no Russian translation: ${[...missing].slice(0, 8).join(' | ')}`);
+  const missingPl = new Set();
+  for (const file of jsFiles) {
+    const src = fs.readFileSync(file, 'utf8');
+    for (const key of literalKeys(src)) {
+      if (!Object.prototype.hasOwnProperty.call(PL, key)) missingPl.add(`${path.relative(root, file)} :: ${key}`);
+    }
+  }
+  ok(missingPl.size === 0, 'i18n', `${missingPl.size} literal t() keys have no Polish translation: ${[...missingPl].slice(0, 8).join(' | ')}`);
+  const plSource = fs.readFileSync(path.join(root, 'version-a', 'js', 'core', 'i18n-pl.js'), 'utf8');
+  const plBody = plSource.match(/export const PL = \{([\s\S]*?)\n\};/)?.[1] || '';
+  const plKeysRaw = [...plBody.matchAll(/^\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'):/gm)].map((m) => unescape(m[1] ?? m[2]));
+  const plDupes = [...new Set(plKeysRaw.filter((key, index) => plKeysRaw.indexOf(key) !== index))];
+  ok(plDupes.length === 0, 'i18n', `duplicate Polish dictionary keys: ${plDupes.join(', ')}`);
+  for (const [key, value] of Object.entries(PL)) {
+    ok(typeof value === 'string' && value.trim().length > 0, 'i18n', `empty Polish translation for "${key}"`);
+    const keyVars = [...key.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
+    const valueVars = [...String(value).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
+    ok(keyVars === valueVars, 'i18n', `Polish placeholder mismatch for "${key}": {${keyVars}} vs {${valueVars}}`);
+  }
   const tRu = createTranslator('ru');
   ok(tRu('Prefer a different level?') !== 'Prefer a different level?', 'i18n', 'skill trainer UI key is not translated');
   const i18nBundle = fs.readFileSync(path.join(root, 'version-a', 'sw.js'), 'utf8');
   ok(i18nBundle.includes('./js/core/i18n.js'), 'sw.js', 'i18n.js is not in the service worker app shell');
+  ok(i18nBundle.includes('./js/core/i18n-pl.js'), 'sw.js', 'i18n-pl.js is not in the service worker app shell');
+  ok(i18nBundle.includes('./data/i18n/ru.json'), 'sw.js', 'Russian content overlay is not in the service worker app shell');
+  ok(i18nBundle.includes('./data/pl/i18n/pl.json'), 'sw.js', 'Polish content overlay is not in the service worker app shell');
   const indexHtml = fs.readFileSync(path.join(root, 'version-a', 'index.html'), 'utf8');
   ok(indexHtml.includes('js/main.js'), 'index.html', 'main.js entry missing');
 }
 
 checkI18n();
+
+function courseDataForOverlay(where) {
+  const isPl = where === 'course:pl' || where.startsWith('course:pl.');
+  const base = isPl ? path.join(dataDir, 'pl') : dataDir;
+  const course = readJson(path.join(base, 'course.json'));
+  const levels = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'].map((id) => readJson(path.join(base, 'levels', `${id}.json`)));
+  return {
+    meta: course.meta,
+    levels: course.levels.map((level) => {
+      const file = levels.find((item) => item.levelId === level.id);
+      return { ...level, modules: file?.modules || [] };
+    })
+  };
+}
 
 let totalLessons = 0;
 let totalExercises = 0;

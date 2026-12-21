@@ -11,7 +11,7 @@ short_description: Offline-first Russian and Polish courses A1–C2
 
 # OpenPolyglot — Slovo
 
-**Learn a language from English, from the first letter (A1) to C2 nuance.** OpenPolyglot is an offline-first, language-agnostic course engine with two complete courses inside: **Russian** (default) and **Polish**.
+**Learn Russian or Polish from English, or learn English from Russian or Polish, from the first letter (A1) to C2 nuance.** OpenPolyglot is an offline-first, language-agnostic course engine with two complete courses inside: **Russian** (default) and **Polish**.
 
 A1–C2 here means **structured courses and spaced-repetition drills**. Each level has lessons, exercises and skill trainers that support regular practice. The courses do not replace a teacher, a class or conversation with fluent speakers.
 
@@ -38,7 +38,11 @@ A1–C2 here means **structured courses and spaced-repetition drills**. Each lev
 
 The engine is language-agnostic. A course is a folder under `version-a/data/<id>/` plus one entry in `version-a/data/courses.json`; the UI, SRS, skill trainers, dictionary and backup work without code changes.
 
-Each course runs in two directions from Settings: English → Russian (or Polish), and Russian (or Polish) → English. The reverse direction teaches English from the course language, generates reverse exercises from the lesson vocabulary, and keeps separate progress. When Russian is the base language, the interface chrome, controls and navigation switch to Russian on the learning pages and skill trainers (course text, guide content and level descriptions stay in English). Polish base keeps the English interface.
+Each course runs in two directions from Settings: English → Russian (or Polish), and Russian (or Polish) → English. The reverse direction teaches English from the course language, generates reverse exercises from the lesson vocabulary, and keeps separate progress. Supported language pairs are **English ↔ Russian** and **English ↔ Polish**. A Russian ↔ Polish pair is not offered because the courses have no Russian↔Polish curriculum or base-language content for each other.
+
+When the base language is Russian or Polish, the interface switches to that language: shell, navigation, settings, dates and skill-trainer pages. Sources for this are the static interface dictionaries `js/core/i18n.js` (Russian) and `js/core/i18n-pl.js` (Polish). Course explanations are also shown in the base language through static content overlays embedded in the course data: `data/i18n/ru.json` for Russian and `data/pl/i18n/pl.json` for Polish. Overlays cover level, module and lesson descriptions, objectives, vocabulary notes, grammar guides, alphabet text, placement text, skill intros and dictionary notes. Target-language examples, words, sentences and answer keys are never changed by an overlay. The English UI and English explanations remain the default for the forward direction.
+
+Some trainers apply to the course language itself: reading, writing, speaking, listening, language discrimination and placement. In the reverse direction (Russian → English or Polish → English) these trainers practise the base language, not English. They stay available and show a localized notice that points learners to Lessons, Practice, Flashcards and Simple Mode for English study.
 
 ## Features
 
@@ -89,7 +93,7 @@ Open [`version-b/index.html`](version-b/index.html) directly. No server, install
 node scripts/verify.mjs
 ```
 
-This checks both courses (lessons, exercises, answer keys, dictionary, alphabet, grammar, placement, skill trainers) and the Russian interface dictionary and direction resolver.
+This checks both courses (lessons, exercises, answer keys, dictionary, alphabet, grammar, placement, skill trainers), the Russian and Polish interface dictionaries, the direction resolver and both base-language content overlays. It also checks that overlays never change target-language examples or answer keys.
 
 ### Build Version B
 
@@ -118,7 +122,8 @@ The shared build script bundles `version-a/js/main.js` with esbuild, inlines all
 │   │   ├── courses.json          course index (default: ru)
 │   │   ├── course.json, alphabet.json, grammar.json, placement.json,
 │   │   │   dictionary.json, skills.json, levels/   Russian course
-│   │   └── pl/                   Polish course (same schema)
+│   │   ├── i18n/ru.json          Russian base-language content overlay
+│   │   └── pl/                   Polish course (same schema, with i18n/pl.json overlay)
 │   └── js/
 │       ├── main.js, data-loader.js
 │       ├── core/                 language-agnostic engine + shared backup.js

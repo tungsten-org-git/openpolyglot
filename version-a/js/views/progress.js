@@ -19,7 +19,7 @@ export function renderProgress(app) {
   const fresh = newCards(deck, state.srs.cards);
   const activeLevel = data.levels.find((level) => level.id === state.profile.activeLevel) || data.levels[0];
   const overallMastery = overallPillarMastery(state, data);
-  const languageInSentence = locale === 'ru' ? languageName(app.lang.learning, 'ru', 'name') : app.lang.learning.name;
+  const languageInSentence = locale !== 'en' ? languageName(app.lang.learning, locale, locale === 'pl' ? 'plain' : 'name') : app.lang.learning.name;
   const pillarRows = allPillarStats(state, data).map((pillar) => `<a class="pillar-mastery-row" href="#/${pillar.route}" style="--pillar-color:${pillar.color}">
       <span class="pillar-mastery-row__icon">${icon(pillar.icon)}</span>
       <span class="pillar-mastery-row__main">

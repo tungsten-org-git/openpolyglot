@@ -22,7 +22,7 @@ import { renderListening } from './views/listening.js';
 import { renderDiscrimination } from './views/discrimination.js';
 import { renderDictionary } from './views/dictionary.js';
 import { renderSimple } from './views/simple.js';
-import { createTranslator, resolveDirection, languageName, translateDom } from './core/i18n.js';
+import { createTranslator, resolveDirection, languageName, translateDom, localizeData } from './core/i18n.js';
 
 const APP_VERSION = '1.2.4';
 const TITLES = {
@@ -167,6 +167,10 @@ function courseLabel(course) {
     if (course.id === 'ru') return 'Русский';
     if (course.id === 'pl') return 'Польский';
   }
+  if (app.locale === 'pl') {
+    if (course.id === 'ru') return 'Rosyjski';
+    if (course.id === 'pl') return 'Polski';
+  }
   return course.label;
 }
 
@@ -179,8 +183,8 @@ function openSettings() {
   const targetLabel = languageName(data.meta.targetLanguage, app.locale, 'label');
   const baseLabel = languageName(info.base, app.locale, 'label');
   const learningLabel = languageName(info.learning, app.locale, 'label');
-  const learningInSentence = app.locale === 'ru' ? languageName(info.learning, 'ru', 'name') : info.learning.name;
-  const baseInSentence = app.locale === 'ru' ? languageName(info.base, 'ru', 'genitive') : info.base.name;
+  const learningInSentence = app.locale === 'en' ? info.learning.name : languageName(info.learning, app.locale, 'name');
+  const baseInSentence = app.locale === 'en' ? info.base.name : languageName(info.base, app.locale, 'genitive');
   const aboutHtml = t('You are learning <strong>{learning}</strong> from <strong>{base}</strong> with the <strong>{name}</strong> engine. Curriculum version {version} · App {app}.', {
     learning: esc(learningInSentence),
     base: esc(baseInSentence),
@@ -319,16 +323,16 @@ async function downloadOfflineCopy() {
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
-    showToast('Offline copy downloaded. Open the file any time, even without a network.');
+    showToast(app.t('Offline copy downloaded. Open the file any time, even without a network.'));
   } catch {
-    showToast('Could not create the offline copy here. Open Version B from the repository instead.');
+    showToast(app.t('Could not create the offline copy here. Open Version B from the repository instead.'));
   }
 }
 
 function taglineFor(data) {
-  if (app.locale === 'ru') {
-    const base = languageName(resolveDirection(data, app.store.state.settings.direction).base, 'ru', 'label');
-    const learning = languageName(resolveDirection(data, app.store.state.settings.direction).learning, 'ru', 'label');
+  if (app.locale !== 'en') {
+    const base = languageName(resolveDirection(data, app.store.state.settings.direction).base, app.locale, 'label');
+    const learning = languageName(resolveDirection(data, app.store.state.settings.direction).learning, app.locale, 'label');
     return `${learning} ↔ ${base}, ${app.t('step by step')}`;
   }
   return app.data.meta.tagline;
@@ -507,7 +511,10 @@ function renderRoute() {
   const result = ROUTES[route.name](app, route.param);
   currentCleanup = typeof result === 'function' ? result : null;
   lastRouteName = route.name;
-  if (app.locale === 'ru') translateDom(view, app.t);
+  if (app.lang.reverse && ['reading', 'writing', 'speaking', 'listening', 'distinguish', 'placement'].includes(route.name)) {
+    view.insertAdjacentHTML('afterbegin', `<div class="notice direction-notice" role="note">${icon('info')} <span>${esc(app.t('This trainer practises {language}, your base language in this direction. For your target language, use Lessons, Practice, Flashcards and Simple Mode.', { language: languageName(app.lang.base, app.locale, 'label') }))}</span></div>`);
+  }
+  if (app.locale !== 'en') translateDom(view, app.t);
   updateNetworkStatus(false);
   window.scrollTo(0, 0);
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -518,10 +525,15 @@ function renderRoute() {
 }
 
 function syncApplicationLanguage(application) {
-  const info = resolveDirection(application.data, application.store.state.settings.direction);
+  const info = resolveDirection(application.rawData, application.store.state.settings.direction);
   application.locale = info.locale;
   application.t = createTranslator(info.locale);
   application.lang = info;
+  // Course explanations follow the base language; language examples stay in the target language.
+  const localized = localizeData(application.rawData, info.locale);
+  application.data = localized;
+  application.index = buildIndex(localized);
+  application.deck = buildDeck(localized);
 }
 
 function createApp(data, courseId) {
@@ -530,6 +542,7 @@ function createApp(data, courseId) {
   const deck = buildDeck(data);
   const application = {
     data,
+    rawData: data,
     store,
     index,
     deck,
@@ -727,11 +740,11 @@ async function boot() {
   const view = app.view;
   if (view && 'MutationObserver' in window) {
     const translateAdded = (node) => {
-      if (app.locale !== 'ru' || !node) return;
+      if (app.locale === 'en' || !node) return;
       if (node.nodeType === 1 || node.nodeType === 3) translateDom(node, app.t);
     };
     new MutationObserver((mutations) => {
-      if (app.locale !== 'ru') return;
+      if (app.locale === 'en') return;
       mutations.forEach((mutation) => {
         if (mutation.type === 'childList') mutation.addedNodes.forEach(translateAdded);
         else if (mutation.type === 'attributes' && mutation.target.nodeType === 1) translateDom(mutation.target, app.t);

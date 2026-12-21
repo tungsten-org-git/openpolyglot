@@ -1,3 +1,5 @@
+import { PL, PL_PATTERNS } from './i18n-pl.js';
+
 // Direction resolution and interface language.
 // A course stores one pair of languages: source (English) -> target (Russian or Polish).
 // settings.direction picks which one is the base (native / interface) language and which
@@ -38,7 +40,7 @@ export function resolveDirection(data, direction) {
     reverse,
     base,
     learning,
-    locale: base.code === 'ru' ? 'ru' : 'en',
+    locale: base.code === 'ru' ? 'ru' : base.code === 'pl' ? 'pl' : 'en',
     forwardValue: `${String(source.code).toLowerCase()}-${String(target.code).toLowerCase()}`,
     reverseValue: `${String(target.code).toLowerCase()}-${String(source.code).toLowerCase()}`
   };
@@ -50,10 +52,17 @@ const RU_LANGUAGES = {
   pl: { label: 'Польский', name: 'польский', genitive: 'польского языка', nativeName: 'Polski' }
 };
 
+const PL_LANGUAGES = {
+  en: { label: 'Angielski', plain: 'angielski', name: 'angielskiego', genitive: 'angielskiego', nativeName: 'English' },
+  ru: { label: 'Rosyjski', plain: 'rosyjski', name: 'rosyjskiego', genitive: 'rosyjskiego', nativeName: 'Русский язык' },
+  pl: { label: 'Polski', plain: 'polski', name: 'polskiego', genitive: 'polskiego', nativeName: 'Polski' }
+};
+
 /** Localized name of a language object from meta. form: label | name | genitive | nativeName. */
 export function languageName(lang, locale = 'en', form = 'label') {
   if (!lang) return '';
   if (locale === 'ru' && RU_LANGUAGES[lang.code]?.[form]) return RU_LANGUAGES[lang.code][form];
+  if (locale === 'pl' && PL_LANGUAGES[lang.code]?.[form]) return PL_LANGUAGES[lang.code][form];
   if (form === 'nativeName') return lang.nativeName || lang.name || lang.code;
   if (form === 'genitive') return lang.name || lang.code;
   if (form === 'name') return String(lang.name || lang.code).toLowerCase();
@@ -565,6 +574,11 @@ const RU = {
   'Has lookalike in': 'Похожие слова в языках',
   'All lookalike languages': 'Все языки',
   'English': 'Английский',
+  'Belarusian': 'Белорусский',
+  'Slovak': 'Словацкий',
+  'Bulgarian': 'Болгарский',
+  'Serbian': 'Сербский',
+  'Czech': 'Чешский',
   'Ukrainian': 'Украинский',
   'German': 'Немецкий',
   'French': 'Французский',
@@ -672,11 +686,17 @@ const RU = {
   'No answer': 'Нет ответа',
   'Your level is set to {level} and unlocked on your path.': 'Ваш уровень — {level}, он открыт в вашем пути.',
   'The recommendation is a starting point, not a verdict. To study at another level, choose it below.': 'Рекомендация — это отправная точка, а не приговор. Чтобы заниматься на другом уровне, выберите его ниже.',
-  'You answered {score} of {total} questions correctly ({percent}%). {description}': 'Верно {score} из {total} вопросов ({percent}%). {description}'
+  'You answered {score} of {total} questions correctly ({percent}%). {description}': 'Верно {score} из {total} вопросов ({percent}%). {description}',
+  'This trainer practises {language}, your base language in this direction. For your target language, use Lessons, Practice, Flashcards and Simple Mode.': 'Этот тренажёр работает с языком «{language}» — вашим основным в этом направлении. Для изучаемого языка используйте уроки, практику, карточки и простой режим.'
 };
 
 // Pattern-based UI strings for Russian base (counters and phrases with a dynamic word).
 const RU_PATTERNS = [
+  [/^(.*) · East Slavic$/, '$1 · восточнославянские'],
+  [/^(.*) · West Slavic$/, '$1 · западнославянские'],
+  [/^(.*) · South Slavic$/, '$1 · южнославянские'],
+  [/^(.*) · Germanic$/, '$1 · германские'],
+  [/^(.*) · Romance$/, '$1 · романские'],
   [/^(\d+) of (\d+) entries$/, '$1 из $2 записей'],
   [/^(\d+) min$/, '$1 мин'],
   [/^(\d+)\/(\d+) questions$/, '$1/$2 вопросов'],
@@ -709,18 +729,44 @@ const RU_PATTERNS = [
   [/^Start (.+)$/, 'Начать $1']
 ];
 
+/** Return a deep copy of course data with explanatory content translated to the base language. */
+export function localizeData(data, locale = 'en') {
+  const map = data?.i18n?.[locale];
+  if (!map) return data;
+  // Language examples, answer keys and translated words must stay in their course language.
+  const skipped = new Set(['meta', 'i18n', 'target', 'source', 'example', 'exampleSource', 'exampleTranslit', 'translit', 'nativeTitle', 'options', 'answers', 'answer', 'ru', 'en', 'word', 'sentence']);
+  const walk = (value) => {
+    if (typeof value === 'string') return map[value] ?? value;
+    if (Array.isArray(value)) return value.map(walk);
+    if (value && typeof value === 'object') {
+      const out = {};
+      for (const [key, child] of Object.entries(value)) {
+        if (skipped.has(key)) { out[key] = child; continue; }
+        if (key === 'title' && Object.prototype.hasOwnProperty.call(value, 'nativeTitle')) { out[key] = child; continue; }
+        out[key] = walk(child);
+      }
+      return out;
+    }
+    return value;
+  };
+  return walk(data);
+}
+
 /** Translate the text nodes and key attributes of a rendered view with the interface dictionary. */
 export function translateDom(root, t) {
   if (!root || typeof t !== 'function') return;
-  const skipped = 'script, style, textarea, code, pre, kbd, [data-no-i18n], .lang-grid, .contrast-words';
+  const skipped = 'script, style, textarea, code, pre, kbd, [data-no-i18n], .contrast-words';
   const localizeValue = (value) => {
     const match = String(value).match(/^(\s*)([\s\S]*?)(\s*)$/);
     const trimmed = match[2];
     if (!trimmed || !/[A-Za-z]/.test(trimmed)) return value;
     let translated = t(trimmed);
-    if (translated === trimmed && t.locale === 'ru') {
-      for (const [pattern, replacer] of RU_PATTERNS) {
-        if (pattern.test(trimmed)) { translated = trimmed.replace(pattern, replacer); break; }
+    if (translated === trimmed) {
+      const patterns = t.locale === 'ru' ? RU_PATTERNS : t.locale === 'pl' ? PL_PATTERNS : null;
+      if (patterns) {
+        for (const [pattern, replacer] of patterns) {
+          if (pattern.test(trimmed)) { translated = trimmed.replace(pattern, replacer); break; }
+        }
       }
     }
     return translated === trimmed ? value : `${match[1]}${translated}${match[3]}`;
@@ -758,7 +804,7 @@ export function translateDom(root, t) {
 
 /** Create a translator for the interface locale. Unknown or missing strings stay in English. */
 export function createTranslator(locale = 'en') {
-  const dict = locale === 'ru' ? RU : null;
+  const dict = locale === 'ru' ? RU : locale === 'pl' ? PL : null;
   const t = (text, vars) => {
     let out = (dict && dict[text]) || text;
     if (vars) {

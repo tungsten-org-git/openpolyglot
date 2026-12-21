@@ -64,6 +64,7 @@ export function shiftDayKey(key, amount) {
 
 function dateTag(locale) {
   if (locale === 'ru') return 'ru-RU';
+  if (locale === 'pl') return 'pl-PL';
   if (locale === 'en') return 'en-US';
   return undefined;
 }
@@ -88,6 +89,13 @@ export function formatDuration(days, locale) {
     if (days < 30) return `через ${days} дн.`;
     const months = Math.round(days / 30);
     return `через ${months} мес.`;
+  }
+  if (locale === 'pl') {
+    if (days < 1) return 'dziś';
+    if (days === 1) return 'jutro';
+    if (days < 30) return `za ${days} dni`;
+    const months = Math.round(days / 30);
+    return `za ${months} mies.`;
   }
   if (days < 1) return 'today';
   if (days === 1) return 'tomorrow';
