@@ -366,6 +366,7 @@ function renderSidebar() {
     <div class="sidebar__footer">
       <span class="offline-badge">${icon('check')} ${esc(t('Offline-ready'))}</span>
       <span class="sidebar__version">v${APP_VERSION} · ${esc(app.data.meta.contentVersion)}</span>
+      <span><a href="https://x.com/TungstenFern" target="_blank" rel="noopener">@TungstenFern</a> · <a href="https://tungsten-suite.tungsten-org.workers.dev/" target="_blank" rel="noopener">Tungsten suite</a></span>
     </div>
   `;
   sidebar.querySelectorAll('.nav__link').forEach((link) => {
