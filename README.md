@@ -16,9 +16,9 @@ short_description: Offline-first Russian and Polish courses A1–C2
 A1–C2 here means **structured courses and spaced-repetition drills**. Each level has lessons, exercises and skill trainers that support regular practice. The courses do not replace a teacher, a class or conversation with fluent speakers.
 
 - **Live (Version A, PWA):** https://tungsten-org-openpolyglot.static.hf.space/
-- **Suite site (same app):** https://tungsten-suite-p2h5ie.freebuff.site/openpolyglot/
+- **Suite site (same app):** https://tungsten-suite.tungsten-org.workers.dev/openpolyglot/
 - **Single-file offline build (Version B):** [`version-b/index.html`](version-b/index.html) — open from `file://`, no network needed.
-- **Guide:** [Russian A1–C2 course](https://tungsten-suite-p2h5ie.freebuff.site/guides/russian-a1-c2-course)
+- **Guide:** [Russian A1–C2 course](https://tungsten-suite.tungsten-org.workers.dev/guides/russian-a1-c2-course)
 - **Lite Space:** https://tungsten-org-openpolyglot-lite.static.hf.space/ (same single-file build)
 
 ## PWA vs Lite

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tungsten-suite-p2h5ie.freebuff.site/openpolyglot/sitemap.xml
+Sitemap: https://tungsten-suite.tungsten-org.workers.dev/openpolyglot/sitemap.xml
