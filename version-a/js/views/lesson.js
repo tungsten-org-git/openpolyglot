@@ -3,6 +3,7 @@ import { esc, ru, stripStress } from '../core/utils.js';
 import { mountExercise } from '../core/quiz.js';
 import { lessonProgress, nextLesson } from '../core/progress.js';
 import { exercisesForDirection } from '../core/reverse.js';
+import { trackEvent } from '../metrics.js';
 
 function audioButton(text, label, lang = '') {
   return `<button class="audio-btn" type="button" data-speak="${esc(text)}"${lang ? ` data-lang="${esc(lang)}"` : ''} aria-label="${esc(label || text)}" title="${esc(label || text)}">${icon('volume')}</button>`;
@@ -207,6 +208,8 @@ export function renderLesson(app, lessonId) {
           app.refreshChrome();
           if (result.completedNow) {
             showCompletion();
+            trackEvent('task_done');
+            try { window.dispatchEvent(new Event('tungsten:task-done')); } catch (error) { /* install hint is optional */ }
             const unlocked = result.unlockedLevel ? data.levels.find((item) => item.id === result.unlockedLevel) : null;
             app.showToast(unlocked ? t('Lesson complete! +20 XP · {level} {title} unlocked on your path.', { level: unlocked.cefr, title: unlocked.title }) : t('Lesson complete! +20 XP bonus added.'));
             completionSlot.scrollIntoView({ behavior: 'smooth', block: 'center' });

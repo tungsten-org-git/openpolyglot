@@ -1,6 +1,6 @@
 /* Slovo service worker — offline-first app shell.
    Bump CACHE_VERSION whenever any precached file changes. */
-const CACHE_VERSION = 'slovo-shell-v1.3.6';
+const CACHE_VERSION = 'slovo-shell-v1.3.7';
 const APP_SHELL = [
   './',
   './index.html',
@@ -74,7 +74,9 @@ const APP_SHELL = [
   './data/pl/i18n/pl.json',
   './icons/favicon.svg',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './js/metrics.js',
+  './js/install.js'
 ];
 
 self.addEventListener('install', (event) => {

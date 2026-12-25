@@ -1,4 +1,6 @@
 import { loadCurriculum, getCourseId, listCourses, saveCourseId } from './data-loader.js';
+import './install.js';
+import { trackPageView } from './metrics.js';
 import { createStore, storageKeyFor } from './core/store.js';
 import { buildIndex, levelStats, recommendedLesson } from './core/progress.js';
 import { buildDeck, DAY_MS } from './core/srs.js';
@@ -683,6 +685,7 @@ function showFatal(error) {
 }
 
 async function boot() {
+  trackPageView();
   if (window.__OPENPOLYGLOT_SINGLE_FILE__ && !window.__OPENPOLYGLOT_LOADED__) {
     // In the standalone build the bootstrap is invoked after the embedded data script runs.
   }

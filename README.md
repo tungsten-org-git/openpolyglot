@@ -16,7 +16,9 @@ short_description: Offline-first Russian and Polish courses A1–C2
 A1–C2 here means **structured courses and spaced-repetition drills**. Each level has lessons, exercises and skill trainers that support regular practice. The courses do not replace a teacher, a class or conversation with fluent speakers.
 
 - **Live (Version A, PWA):** https://tungsten-org-openpolyglot.static.hf.space/
+- **Suite site (same app):** https://tungsten-suite-p2h5ie.freebuff.site/openpolyglot/
 - **Single-file offline build (Version B):** [`version-b/index.html`](version-b/index.html) — open from `file://`, no network needed.
+- **Guide:** [Russian A1–C2 course](https://tungsten-suite-p2h5ie.freebuff.site/guides/russian-a1-c2-course)
 - **Lite Space:** https://tungsten-org-openpolyglot-lite.static.hf.space/ (same single-file build)
 
 ## PWA vs Lite
@@ -55,6 +57,7 @@ Some trainers apply to the course language itself: reading, writing, speaking, l
 - Audio through the browser's Web Speech API; Web Audio feedback tones.
 - Shared Tungsten backup contract: one JSON file for progress, XP, streak, settings and profile.
 - Dark and light themes, keyboard support, installable PWA with service worker.
+- Privacy: no account, no cookies, no ads. One anonymous page-open count (no IDs) goes to our suite counter when online; the single-file build sends nothing.
 ## How audio works
 
 No audio recordings are downloaded or bundled. Pronunciation uses the browser's built-in speech voices through the Web Speech API (`speechSynthesis`). If the browser or operating system has a voice for the language, words, examples and dictation play in that voice. If no suitable voice exists, the app says so and the transliteration and IPA stay visible.
